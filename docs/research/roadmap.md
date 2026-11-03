@@ -27,7 +27,9 @@ snapshot or restore is byte-exact. Throughput is recorded.
 `polybotPort`, savestates by replaying prefixes). That would cut search capacity by
 orders of magnitude; reduce scope to section-level bruteforce.
 
-## Phase 1: data and mechanics baseline
+## Phase 1: data and mechanics baseline (PASSED 2026-11-03)
+
+Result: see `phase1-mechanics.md`. Down is the only air control; section 7 and 4 hold the largest WR deficits; 37 line-choice regions; run #4 alternative route.
 
 1. Replay all 50 runs headless; store per-tick decoded state (position,
    quaternion, velocities, contacts, checkpoint) as `runs/research/summer-5/`.

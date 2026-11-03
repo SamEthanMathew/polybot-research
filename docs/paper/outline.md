@@ -51,5 +51,6 @@ Update whenever a result changes support for a claim.
 | Archive search beats bruteforce per simulator tick | none | open |
 | Demonstration-trained proposer improves archive search | none | open |
 | Slower stepping stones contribute to the best laps | none | open |
-| Up+down in the air is a useful mechanic (H1) | correlation −0.33 between up+down time and lap time in top 50; consistent use at about 4 s by the top six | weak, observational |
+| Up+down in the air is a useful mechanic (H1) | Causal (savestates): only down acts in the air (nose-up); up/left/right do not change attitude; 97.4% of human up+down time is airborne; WR down timing within ≤ 7 ms of best tested | refined: down = air pitch control |
+| Drivers' line choices matter beyond pace | 37 regions with partial ρ up to 0.89 after controlling for entry speed and pace (permutation null ~0); 9 runs gained 0.06–0.15 s with a left line at 2,460–2,700 m | association; needs counterfactual |
 | Best found lap beats the human WR | none | open |
