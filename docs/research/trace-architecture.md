@@ -68,8 +68,9 @@ but it is not required to set a time.
   `load_track, reset, snapshot, restore, step_events(chunk), rollout(transcript)`.
   It also implements PolyBot protocol v2 (`hello/reset/step`), so the existing
   `PolyTrackEnv` and learners can run headless without code changes.
-- Throughput target: ≥ 50k ticks/s per core, i.e. one lap per second per core
-  *(assumption: Bullet with one raycast vehicle on a BVH mesh)*.
+- Throughput: measured 90k ticks/s per thread (1.8 laps/s) and 752k ticks/s on
+  16 threads of a Ryzen 7 7700X (Phase 0, 2026-11-03). Restore 1.4 ms; full
+  snapshot copy 14–20 ms of 29.3 MB, of which about 1% of pages change per 5 s.
 
 ### 2.2 Track coordinates and the time-loss map
 

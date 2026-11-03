@@ -47,7 +47,7 @@ Update whenever a result changes support for a claim.
 
 | Claim | Evidence so far | Status |
 | --- | --- | --- |
-| The headless simulator reproduces human runs exactly | none (Phase 0 pending) | open |
+| The headless simulator reproduces human runs exactly | 50/50 Summer 5 top-50 laps exact to the ms (direct and via the game's Verify); byte-identical across 4 instances; savestates byte-exact (log 2026-11-03) | supported on one track; extend to Summer 1 |
 | Archive search beats bruteforce per simulator tick | none | open |
 | Demonstration-trained proposer improves archive search | none | open |
 | Slower stepping stones contribute to the best laps | none | open |

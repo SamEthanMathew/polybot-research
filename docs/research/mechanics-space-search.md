@@ -218,6 +218,9 @@ by SPSA, and planning over a verified mechanics graph for a minimum-time objecti
 
 ## 9. Compute budget (assumptions to measure in phase 0)
 
+*Phase 0 measured 90k ticks/s per thread and 752k ticks/s on 16 threads, so the
+figures below are conservative by roughly 2x per core.*
+
 If the headless simulator reaches ~50k ticks/s per core *(assumption)*, a
 2 s evaluation window costs ~40 ms of CPU. With 32 cores, that is ~800 evaluations/s,
 or ~2.9M per hour. A 60-gate lap with 512 cells per gate is ~30k cells; filling and
