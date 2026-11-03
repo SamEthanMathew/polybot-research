@@ -3,7 +3,9 @@
 Each phase has a gate. Do not start a phase until the previous gate passes; record
 results (including failures) in this directory.
 
-## Phase 0: headless simulator spike (blocking)
+## Phase 0: headless simulator spike (blocking) (PASSED 2026-11-03)
+
+Result: 50/50 exact, byte-exact savestates (restore 1.4 ms), 90k ticks/s per thread, 752k on 16 threads. See `log.md`. Tools: `tools/polysim/`.
 
 Goal: prove the game's physics runs outside the browser, deterministically,
 with savestates.

@@ -68,6 +68,14 @@ committed):
   deterministic by design. Every human recording is an exact fidelity test: a
   correct headless runner must finish each at its recorded millisecond.
 
+### Phase 0 confirmation (2026-11-03)
+
+H2 is confirmed. Running the game's own worker code in Node reproduces all 50
+recordings to the millisecond, and copying linear memory plus the JS car record
+is a complete savestate (byte-identical replay after restore, even after
+divergent input). Memory is 29.3 MB, of which about 1% of pages change per 5 s of
+driving. A thread runs about 90k ticks/s. Details in `log.md`.
+
 ## Consequences for the plan
 
 1. A headless, parallel, savestate-capable simulator looks achievable and is the
