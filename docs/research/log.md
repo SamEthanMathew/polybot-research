@@ -67,3 +67,43 @@ still checked at Phase 6. Snapshots copy all 29 MB; dirty-page deltas (~1% of pa
 about 100x smaller and faster, which matters once the archive holds many states.
 Paper impact: supports "the headless simulator reproduces human runs exactly". Measured throughput
 replaces the design assumption (50k ticks/s per core assumed; 90k measured).
+
+## 2026-11-03: Phase 1: full per-tick mechanics, splits, line choice and air-control experiments
+Phase: 1 | Gate: documented mechanics with measured effects; time-loss map showing where human runs differ most
+Question: What do top Summer 5 laps do, mechanic by mechanic (turns, drifts/slides, air time, landings,
+key use, contacts, lines), where is time won, do drivers' path differences pay off, and what does
+up+down in the air actually do (H1)?
+Method: branch `phase1-mechanics`. `node tools/polysim/record_states.mjs` replayed all 50 runs and wrote every
+1 ms tick (69 decoded physics fields; 2.49M ticks; each run re-checked to finish at its exact frame).
+`python tools/phase1_analysis.py` derives physics per tick (`src/polybot/research/mechanics.py`), extracts
+13,671 events and projects laps onto the WR path (`src/polybot/research/lines.py`). Line choice is a partial
+Spearman of lateral offset vs time over the next 100 m, controlling for entry speed and pace elsewhere,
+with BH-FDR and a 10-permutation null. `node tools/polysim/air_control.mjs` runs savestate experiments at
+the WR's 5 jumps. Full write-up: `docs/research/phase1-mechanics.md`; data under `runs/research/summer-5/`.
+Result:
+- Conventions verified: car +x = left; wheels FL, FR, RL, RR; the "skid" field is Bullet's traction factor
+  (slide = 1 − skid, r = 0.55–0.67 with slip angle); 9 sections (8 checkpoints + finish).
+- Per top lap (median): 5 jumps and 7.3 s airborne (15% of lap); 34 turn episodes, 2 taps each, 58 ms taps,
+  continuity 0.91; ~8 s of tyre sliding but small slip angles (p90 2.9°); 97.4% of up+down time is airborne.
+- **H1 (causal): in the air only DOWN acts** (nose-up rotation); up, left and right do not change attitude.
+  "Up+down" = down for pitch with throttle pre-held. Down-duration sweep: the WR's timing is within
+  0.00–0.31 m (≤ ~7 ms total) of the best tested at each jump; jump 2 responds chaotically.
+  Replaying recorded inputs after any air change almost always fails to finish (chaos), so open-loop splicing
+  is invalid.
+- Splits: sum of best checkpoint splits 49.546 s (0.269 s under WR); the WR holds the best split in 2/9 sections;
+  biggest WR deficits are section 7 (0.118 s) and section 4 (0.091 s); sections 8–9 correlate most with rank (ρ ≈ 0.75).
+- Time-loss map: runs differ most at 1,050–1,200 m (heavy sliding), around 1,400 m (jump 2 landing) and
+  2,430–2,620 m (start of section 7).
+- Line choice: 424/790 bins significant (null: 0 in 9/10 permutations, 9 in 1), forming 37 regions; the strongest
+  has |ρ| = 0.84–0.89. In 2 of the 8 strongest regions the WR sits on the slower side (295–370 m, 1,580–1,680 m).
+  Beneficial path changes: a line 3.6–8.5 m further left at 2,460–2,700 m gained 0.06–0.15 s for 9 different
+  runs. Section 7 line family incl. WR is 0.049 s faster (p = 0.019). Run #4 takes an alternative route
+  (72 m right, 5.1 s) before checkpoint 1, 0.14 s slower there.
+- Recurring events: at jumps 3–5, landing efficiency vs next-200 m time ρ = −0.93 to −0.98; the slide at
+  2,417 m is the only one where longer sliding goes with faster time (ρ = −0.73).
+Decision: **gate passed; continue to Phase 2** (bruteforce baseline). Bug found and fixed during the work:
+nearest-point projection jumped run #4's progress from 42 m to 3,865 m (track passes near the finish);
+replaced with a windowed search and a regression test. Limitations: observational results are associations;
+reference = WR path; thresholds documented in code; outcome of air sweep is short-horizon.
+Paper impact: mechanics section gains a causal finding (down-only air control) and quantified
+human-line structure; motivates archive cells for route and line families (stepping-stone question).

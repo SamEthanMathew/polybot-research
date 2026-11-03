@@ -76,6 +76,12 @@ is a complete savestate (byte-identical replay after restore, even after
 divergent input). Memory is 29.3 MB, of which about 1% of pages change per 5 s of
 driving. A thread runs about 90k ticks/s. Details in `log.md`.
 
+### Phase 1 update (2026-11-03)
+
+H1 is resolved causally: in the air only the down key acts (nose-up rotation),
+and up+down is down with throttle pre-held. Full Phase 1 results are in
+`phase1-mechanics.md`.
+
 ## Consequences for the plan
 
 1. A headless, parallel, savestate-capable simulator looks achievable and is the
