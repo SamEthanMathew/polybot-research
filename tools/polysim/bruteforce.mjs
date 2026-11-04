@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { loadMessage, loadSim } from "./polysim.mjs";
-import { DOWN, LEFT, RIGHT, UP, fromRecording, runToFinish, verifyTranscript } from "./transcript.mjs";
+import { DOWN, LEFT, RIGHT, UP, fromRecording, runToFinish, tracePositions, verifyTranscript } from "./transcript.mjs";
 
 const MAX_FRAMES = 60000;
 const PARAMS = {
@@ -96,7 +96,7 @@ function edit(random, keys, w0, w1) {
 }
 
 if (!isMainThread) {
-  const { versionDir, trackName, seed, windows, shared } = workerData;
+  const { versionDir, trackName, seed, windows, shared, pruneLagMs, logLag } = workerData;
   const random = rng(seed);
   const sim = await loadSim(versionDir);
   sim.init(loadMessage(join(versionDir, "init.json")));
@@ -107,6 +107,7 @@ if (!isMainThread) {
   let version = -1;
   let base = null;
   let crossings = null;
+  let lagRef = null;
   let bestFrames = 0;
   const stats = { candidates: 0, finished: 0, improved: 0, aborted: 0 };
   const car = sim.createCar(track);
@@ -120,6 +121,9 @@ if (!isMainThread) {
       const run = runToFinish(sim, car, base, bestFrames + 1);
       Atomics.add(ticks, 0, BigInt(run.ticks));
       crossings = run.checkpoints;
+      // Positions of the current best for continuous lag monitoring (optional; off by default).
+      lagRef = pruneLagMs > 0 || logLag ? tracePositions(sim, track, base, bestFrames) : null;
+      if (lagRef) Atomics.add(ticks, 0, BigInt(bestFrames));
     }
     // Choose a window.
     const length = PARAMS.window_ms[0] + Math.floor(random() * (PARAMS.window_ms[1] - PARAMS.window_ms[0]));
@@ -141,13 +145,15 @@ if (!isMainThread) {
       const ops = [];
       for (let e = 0; e < 1 + poisson(random, PARAMS.extra_edits_poisson_mean); e++) ops.push(edit(random, keys, w0, w1));
       sim.restore(save, car);
-      const result = runToFinish(sim, car, keys, bestFrames - 1, limits, startCheckpoint);
+      const monitor = lagRef ? { ref: lagRef, everyMs: 250, pruneMs: pruneLagMs, searchMs: 1000 } : null;
+      const result = runToFinish(sim, car, keys, bestFrames - 1, limits, startCheckpoint, monitor);
       Atomics.add(ticks, 0, BigInt(result.ticks));
       stats.candidates += 1;
       if (result.finished) {
         stats.finished += 1;
         stats.improved += 1;
-        parentPort.postMessage({ type: "improvement", frames: result.frames, keys: keys.slice(0, result.frames + 10), w0, w1, ops, stats: { ...stats } });
+        parentPort.postMessage({ type: "improvement", frames: result.frames, keys: keys.slice(0, result.frames + 10), w0, w1, ops,
+          max_lag_ms: Number.isFinite(result.maxLag) ? result.maxLag : null, stats: { ...stats } });
         break;
       } else if (car.frames < bestFrames - 1) stats.aborted += 1;
       if (Atomics.load(meta, 2) !== 0) break;
@@ -160,6 +166,7 @@ if (!isMainThread) {
     export: { type: "string" }, track: { type: "string", default: "summer-5" }, base: { type: "string", default: "1" },
     seed: { type: "string", default: "1" }, budget: { type: "string", default: "3e8" },
     threads: { type: "string", default: "16" }, windows: { type: "string", default: "uniform" },
+    "prune-lag-ms": { type: "string", default: "0" }, "log-lag": { type: "boolean", default: false },
     version: { type: "string", default: "0.6.3" }, cache: { type: "string", default: ".cache/polytrack" },
     out: { type: "string" },
   } });
@@ -180,7 +187,8 @@ if (!isMainThread) {
   const workerStats = {};
   const threads = Number(values.threads);
   const workers = Array.from({ length: threads }, (_, i) => new Worker(new URL(import.meta.url), {
-    workerData: { versionDir, trackName: values.track, seed: Number(values.seed) * 1000 + i, windows: values.windows, shared },
+    workerData: { versionDir, trackName: values.track, seed: Number(values.seed) * 1000 + i, windows: values.windows, shared,
+      pruneLagMs: Number(values["prune-lag-ms"]), logLag: values["log-lag"] },
   }));
   const done = workers.map((worker, i) => new Promise((resolve) => {
     worker.on("message", (message) => {
@@ -196,7 +204,8 @@ if (!isMainThread) {
           Atomics.store(meta, 1, message.frames);
           Atomics.add(meta, 0, 1);
           const point = { ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
-            frames: message.frames, worker: i, window: [message.w0, message.w1], ops: message.ops };
+            frames: message.frames, worker: i, window: [message.w0, message.w1], ops: message.ops,
+            max_lag_ms: message.max_lag_ms ?? null };
           trajectory.push(point);
           console.log(`${point.wall_s.toFixed(0)}s ${(point.ticks / 1e6).toFixed(0)}M ticks: ${message.frames} ms ` +
             `(window ${message.w0}–${message.w1}, ${message.ops.join(" ")})`);
@@ -223,7 +232,7 @@ if (!isMainThread) {
     schema: "polybot.bruteforce-run.v1", arm: `bf-${values.windows}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
     base_position: entry.position, base_frames: entry.frames, final_frames: finalFrames,
-    improvement_ms: entry.frames - finalFrames, params: PARAMS, candidate_stats: totals, trajectory,
+    improvement_ms: entry.frames - finalFrames, params: { ...PARAMS, prune_lag_ms: Number(values["prune-lag-ms"]), log_lag: values["log-lag"] }, candidate_stats: totals, trajectory,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
     final_recording: final.recording,
   };

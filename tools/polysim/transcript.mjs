@@ -39,10 +39,11 @@ export const CONTROLS = Array.from({ length: 16 }, (_, bits) => controlsOf(bits)
  * ``checkpointLimits[k]`` (optional) aborts when checkpoint k is not reached by that frame.
  * Returns { finished, frames, ticks, checkpoints } where checkpoints[k] = frame of crossing k.
  */
-export function runToFinish(sim, car, keys, limit, checkpointLimits = null, startCheckpoint = 0) {
+export function runToFinish(sim, car, keys, limit, checkpointLimits = null, startCheckpoint = 0, lagMonitor = null) {
   let ticks = 0;
   let next = startCheckpoint;
   const checkpoints = [];
+  let maxLag = -Infinity;
   while (!car.hasFinished && car.frames < limit) {
     const state = sim.step(car, CONTROLS[keys[car.frames] ?? 0]);
     ticks += 1;
@@ -52,8 +53,54 @@ export function runToFinish(sim, car, keys, limit, checkpointLimits = null, star
     const cp = bytes[offset] | (bytes[offset + 1] << 8);
     while (cp > next) { checkpoints[next] = car.frames; next += 1; }
     if (checkpointLimits && next < checkpointLimits.length && car.frames > checkpointLimits[next]) break;
+    // Continuous lag monitor: time behind the reference at the car's current position.
+    if (lagMonitor && car.frames % lagMonitor.everyMs === 0 && !car.hasFinished) {
+      const lag = lagBehind(lagMonitor.ref, state, car.frames, lagMonitor.searchMs ?? 1000);
+      if (lag > maxLag) maxLag = lag;
+      if (lagMonitor.pruneMs > 0 && lag > lagMonitor.pruneMs) break;
+    }
   }
-  return { finished: car.hasFinished, frames: car.frames, ticks, checkpoints };
+  return { finished: car.hasFinished, frames: car.frames, ticks, checkpoints, maxLag };
+}
+
+/** Per-frame positions and checkpoint crossings of a transcript (reference for lag monitoring). */
+export function tracePositions(sim, track, keys, frames) {
+  const car = sim.createCar(track);
+  const pos = new Float64Array(frames * 3);
+  const crossings = [];
+  let next = 0;
+  while (!car.hasFinished && car.frames < frames + 10) {
+    const state = sim.step(car, CONTROLS[keys[car.frames] ?? 0]);
+    const view = new DataView(state);
+    const bytes = new Uint8Array(state);
+    const o = (bytes[11] & 2) ? 17 : 14;
+    pos[(car.frames - 1) * 3] = view.getFloat32(o, true);
+    pos[(car.frames - 1) * 3 + 1] = view.getFloat32(o + 4, true);
+    pos[(car.frames - 1) * 3 + 2] = view.getFloat32(o + 8, true);
+    const co = (bytes[11] & 2) ? 15 : 12;
+    const cp = bytes[co] | (bytes[co + 1] << 8);
+    while (cp > next) { crossings[next] = car.frames; next += 1; }
+  }
+  sim.deleteCar(car);
+  return { pos, frames, crossings, finished: car.frames === frames };
+}
+
+/** Lag (ms) behind ``ref`` at the position in ``state``, searching ±searchMs around the current frame. */
+export function lagBehind(ref, state, frame, searchMs) {
+  const view = new DataView(state);
+  const bytes = new Uint8Array(state);
+  const o = (bytes[11] & 2) ? 17 : 14;
+  const x = view.getFloat32(o, true), y = view.getFloat32(o + 4, true), z = view.getFloat32(o + 8, true);
+  let best = frame - 1;
+  let bestD = Infinity;
+  const lo = Math.max(0, frame - 1 - searchMs);
+  const hi = Math.min(ref.frames - 1, frame - 1 + searchMs);
+  for (let j = lo; j <= hi; j++) {
+    const dx = ref.pos[3 * j] - x, dy = ref.pos[3 * j + 1] - y, dz = ref.pos[3 * j + 2] - z;
+    const d = dx * dx + dy * dy + dz * dz;
+    if (d < bestD) { bestD = d; best = j; }
+  }
+  return frame - 1 - best;
 }
 
 /** Full replay from frame 0 without savestates, plus the game's own Verify on the serialised recording. */
