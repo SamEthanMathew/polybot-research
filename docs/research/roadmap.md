@@ -64,6 +64,10 @@ median ≤ WR + 10 ms), V2 headroom (repaired splices of known early gains), V3 
 study below runs only if V1 and V2 pass. Its arms form an ablation ladder: +repair → archive+repair →
 +imitation proposer → +critic.
 
+**Pilot status (2026-11-04):** V1/V1b/V1c failed their cost bar, V1d showed repair cost is compute-limited (353.5 → 3.5 ms;
+six pre-horizon WR improvements), V2 passed (49.789 s from a human section-7 import). The V1d replication is running.
+The full study design is in `phase3-study.md`: budget 3×10⁹ ticks per seed, arms A0–A3.
+
 
 Time-indexed archive seeded from human runs; heuristic `T̂`, then a learned
 quantile-ensemble time-to-go critic; uncertainty-guided cell selection.
