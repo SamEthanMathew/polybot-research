@@ -107,3 +107,47 @@ replaced with a windowed search and a regression test. Limitations: observationa
 reference = WR path; thresholds documented in code; outcome of air sweep is short-horizon.
 Paper impact: mechanics section gains a causal finding (down-only air control) and quantified
 human-line structure; motivates archive cells for route and line families (stepping-stone question).
+
+## 2026-11-03: Phase 2 declaration (before running): bruteforce baseline design and budgets
+Phase: 2 | Gate: a verified headless transcript faster than 49.815 s, or a measured "no improvement after X CPU-hours"
+Declared before any bruteforce run (CLAUDE.md §5):
+- Compute metric: simulator ticks (1 ms physics steps), counted across all threads, including savestate setup
+  and pruned candidates. Host: Ryzen 7 7700X, 16 threads (~0.7M ticks/s aggregate).
+- Base transcript: the WR (#1, 49.815 s) for every arm, so arms are comparable. The splice result is a separate arm.
+- Arm `bf-uniform`: window start uniform over the lap; `bf-late`: window start density rising linearly toward
+  the finish (TAS practice of working from the end). Both: window 100–1500 ms; 300 candidates per window;
+  1 + Poisson(1) edits per candidate (shift an edge ±1–20 ms 50%, flip a 5–100 ms segment 35%, remove a
+  press 15%; key weights left .3, right .3, down .3, up .1); rest of transcript replayed unchanged; accept
+  only strictly faster finishes; prune if any later checkpoint is reached > 200 ms behind the current best.
+- Budget: **3×10⁸ ticks per seed, 5 seeds per arm** (seeds 1–5), 16 threads. About 7 min per seed.
+- Every acceptance is re-verified by full replay from frame 0 and the game's own `Verify` before it counts.
+- Reported per arm: final improvement (median, range over seeds), improvement-vs-ticks trajectories,
+  candidates, prune rate, acceptance locations.
+- Splice arm (already run, exhaustive, deterministic): every other top-50 run's inputs for one checkpoint
+  section spliced into the WR at the section start, remaining WR inputs shifted. 441 splices.
+
+## 2026-11-04: Phase 2: bruteforce and splicing baselines
+Phase: 2 | Gate: a verified headless transcript faster than 49.815 s, or a measured "no improvement after X CPU-hours"
+Question: How much can TAS-style bruteforce and human-section splicing improve the WR at a fixed compute budget,
+and where on the lap do improvements come from?
+Method: branch `phase2-bruteforce`, design declared in the previous entry. Tools: `tools/polysim/transcript.mjs`
+(per-frame key transcripts, serialisation with the game's own encoder, verification),
+`tools/polysim/splice.mjs`, `tools/polysim/bruteforce.mjs` (16 worker threads, shared best, main-thread
+verification), `tools/phase2_report.py`. 10 runs × 3×10⁸ ticks = 3.0×10⁹ ticks (9.3 thread-hours) plus
+1.5×10⁷ ticks for splicing. Write-up: `docs/research/phase2-bruteforce.md`; data under `runs/research/summer-5/phase2/`.
+Result:
+- **Gate passed: best verified lap 49.772 s (−43 ms vs WR)**, `bf-uniform` seed 2. All 10 final transcripts pass a full
+  replay from frame 0 and the game's own Verify. Not yet checked in-browser (phase 6).
+- bf-uniform gains 18, 43, 34, 22, 37 ms (median 34, bootstrap 95% 18–43); bf-late 37, 25, 29, 36, 42 ms (median 36, 25–42).
+  33 vs 36 ms per thread-hour; no significant difference between window strategies.
+- Chaos horizon: even with uniform window placement, 52/53 accepted improvements start after 38 s (sections 7–9).
+  Earlier edits break the replayed remainder. Prune rates 84% (uniform) and 77% (late).
+- Plateau: ≥ 90% of each arm's gain is reached by half the budget.
+- Splicing: sections 1–7 0/49 finish each; section 8 21/49 finish, 2 faster (best −3 ms); section 9 46/49, 0 faster.
+  Sum-of-best (−0.269 s) is not reachable by recombination with open-loop replay.
+Decision: **continue to Phase 3** (archive and critic). The baseline to beat is 33–36 ms per thread-hour and a
+median of 34–36 ms at 3×10⁸ ticks. The key question for TRACE is whether downstream re-optimisation
+(archive cells along the lap) unlocks the earlier sections (Phase 1 found WR deficits of 0.091 s in section 4 and 0.118 s
+in section 7) that bruteforce cannot reach.
+Paper impact: supports a "chaos horizon" motivation for the method; "best found lap beats the human WR" now has
+headless evidence (−43 ms).

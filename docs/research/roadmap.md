@@ -44,7 +44,9 @@ Result: see `phase1-mechanics.md`. Down is the only air control; section 7 and 4
 **Gate:** documented mechanics notes with measured effects; time-loss map
 showing where human runs differ most.
 
-## Phase 2: bruteforce baseline
+## Phase 2: bruteforce baseline (PASSED 2026-11-04)
+
+Result: best verified 49.772 s (−43 ms vs WR); median 34–36 ms per seed at 3×10⁸ ticks; improvements only in the last ~10 s (chaos horizon). See `phase2-bruteforce.md`.
 
 TMInterface-style local search around the world record using the event
 operators (shift, insert or delete, overlap) with short modification windows and

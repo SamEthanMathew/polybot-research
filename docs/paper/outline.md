@@ -48,9 +48,10 @@ Update whenever a result changes support for a claim.
 | Claim | Evidence so far | Status |
 | --- | --- | --- |
 | The headless simulator reproduces human runs exactly | 50/50 Summer 5 top-50 laps exact to the ms (direct and via the game's Verify); byte-identical across 4 instances; savestates byte-exact (log 2026-11-03) | supported on one track; extend to Summer 1 |
-| Archive search beats bruteforce per simulator tick | none | open |
+| Archive search beats bruteforce per simulator tick | baseline measured: 33–36 ms per thread-hour (5 seeds × 2 arms) | open (phase 3) |
 | Demonstration-trained proposer improves archive search | none | open |
 | Slower stepping stones contribute to the best laps | none | open |
 | Up+down in the air is a useful mechanic (H1) | Causal (savestates): only down acts in the air (nose-up); up/left/right do not change attitude; 97.4% of human up+down time is airborne; WR down timing within ≤ 7 ms of best tested | refined: down = air pitch control |
 | Drivers' line choices matter beyond pace | 37 regions with partial ρ up to 0.89 after controlling for entry speed and pace (permutation null ~0); 9 runs gained 0.06–0.15 s with a left line at 2,460–2,700 m | association; needs counterfactual |
-| Best found lap beats the human WR | none | open |
+| Best found lap beats the human WR | Headless + game Verify: 49.772 s (−43 ms) from bruteforce; 49.812 s from splicing | supported headless; in-browser check pending |
+| Open-loop search is limited to a chaos horizon | 52/53 bruteforce improvements start after 38 s despite uniform windows; splices of sections 1–7 never finish | supported (one track) |
