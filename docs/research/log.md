@@ -397,3 +397,13 @@ p = 9.5×10⁻⁶); typical repair cost at 512 is ~56 ms, not ~4 ms; pre-horizon
 screened subset is where repair pays off. Proceed to the Phase 3 study, starting with a one-seed pilot of arm A1
 (screened, escalating repair) before committing ~12 h of compute to the full A0/A1 comparison.
 Paper impact: use the pooled numbers; report the first sample's 6 pre-horizon improvements alongside the replication's 0.
+
+## 2026-11-04: Phase 3 study pilot declaration: A1 (screened repair search) vs A0 (bruteforce), one seed
+Phase: 3 study pilot | Gate (to start the 5-seed study): A1 finds ≥ 1 verified improvement from an edit before 38 s AND its final
+gain ≥ A0's on the same seed and budget
+Question: Does repair-enabled search work as a search algorithm at a realistic budget, and is it competitive with bruteforce?
+Method: `tools/polysim/search_a1.mjs` (design in `phase3-study.md`; screen lag ≤ 2 ms fixed from pilot data; escalating repair
+32 → 128 → 512 with escalation margins 150 / 60 ms; tracking the current best) vs `tools/polysim/bruteforce.mjs` (A0, Phase 2
+operators), both from the WR, seed 1, **B = 3×10⁹ ticks**, 16 threads. Budget accounting reports repair ticks per segment;
+overshoot is bounded by one repair segment per worker (~1% of B), reported as measured. Smoke runs (seeds 97–99, 4×10⁷ ticks)
+found verified improvements via 128-candidate repair, including one from an edit at 37.04 s; these are not counted.

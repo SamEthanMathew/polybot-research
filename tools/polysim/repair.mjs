@@ -167,14 +167,17 @@ export function alignIndex(ref, p, guess, width) {
  */
 export function rollingRepair(sim, car, ref, random, {
   segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, speedPenaltyMs = 0, headingPenaltyMs = 0,
-  limit, cpLimits, applied, refSelector = null,
+  limit, cpLimits, applied, refSelector = null, shouldStop = null, onTicks = null,
 }) {
   const baseRef = ref;
   let ticks = 0;
+  let reported = 0; // ticks already passed to onTicks (live budget accounting)
   const p = new Float64Array(3);
   const scratch = new Uint8Array(applied.length);
   let segments = 0;
   while (!car.hasFinished && car.frames < limit) {
+    if (onTicks) { onTicks(ticks - reported); reported = ticks; }
+    if (shouldStop && shouldStop()) break; // budget exhausted: abort (reported as not finished)
     // Optionally switch the tracked reference by state (V2: donor lap inside a section, WR after it).
     ref = refSelector && car.state ? refSelector(car.state) : baseRef;
     const s0 = car.frames;
@@ -225,6 +228,7 @@ export function rollingRepair(sim, car, ref, random, {
     }
     segments += 1;
   }
+  if (onTicks) onTicks(ticks - reported);
   return { finished: car.hasFinished, frames: car.frames, ticks, segments };
 }
 
