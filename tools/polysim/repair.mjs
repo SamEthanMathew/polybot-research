@@ -168,7 +168,10 @@ export function alignIndex(ref, p, guess, width) {
 export function rollingRepair(sim, car, ref, random, {
   segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, speedPenaltyMs = 0, headingPenaltyMs = 0,
   limit, cpLimits, applied, refSelector = null, shouldStop = null, onTicks = null, objective = "track",
+  onSegment = null,
 }) {
+  // onSegment (optional, read-only): receives each segment's candidates and winner for logging. It must not
+  // consume randomness or alter control flow (behaviour-neutral; checked by tools/polysim/check_m1_logging.mjs).
   // objective "track": being ahead of the reference earns nothing (repair). "time": lag can be negative,
   // so the search minimises time (M1 forward receding-horizon search); penalties keep it near the line.
   const baseRef = ref;
@@ -189,6 +192,8 @@ export function rollingRepair(sim, car, ref, random, {
     base.set(applied);
     // Base continuation: R1 over segment + horizon.
     let best = null;
+    const segLog = onSegment ? [] : null;
+    const startState = car.state;
     for (let c = 0; c <= candidates; c++) {
       sim.restore(save, car);
       scratch.set(base);
@@ -198,7 +203,8 @@ export function rollingRepair(sim, car, ref, random, {
         ticks += r.ticks;
         base.set(scratch.subarray(s0, s1), s0); // base segment keys for mutation
       } else {
-        editWindow(random, scratch, s0, s1);
+        const ops = editWindow(random, scratch, s0, s1);
+        if (segLog) segLog.push({ c, ops });
         const segKeys = scratch.slice(s0, s1);
         const r1 = alignedReplay(ref);
         const policy = (frame, state) => (frame < s1 ? segKeys[frame - s0] : r1(frame, state));
@@ -220,7 +226,13 @@ export function rollingRepair(sim, car, ref, random, {
         }
       }
       if (!best || score < best.score) best = { score, keys: scratch.slice(s0, s1), candidate: c };
+      if (segLog) {
+        if (c === 0) segLog.push({ c: 0, ops: [] });
+        segLog[segLog.length - 1].score = score;
+      }
     }
+    if (onSegment) onSegment({ s0, s1, state: startState, base, candidates: segLog, winner: best.candidate,
+      winnerScore: best.score, committed: Number.isFinite(best.score) });
     if (!Number.isFinite(best.score)) { sim.restore(save, car); break; }
     // Commit the best segment.
     sim.restore(save, car);

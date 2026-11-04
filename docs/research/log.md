@@ -474,3 +474,19 @@ Next step from `docs/research/method-plan.md`: behaviour-neutral per-segment can
 scores, winner) as distillation data for the proposal policy (component A), added as a declared change.
 Paper impact: supports (seed 1 only) the claim that forward receding-horizon search beats compute-matched TAS-style bruteforce at 3×10⁹ ticks
 (49.755 s vs 49.766 s, 60 vs 49 ms gain), with bruteforce faster early; not yet a paper result (needs ≥ 5 seeds with CIs and an in-browser replay).
+
+## 2026-11-04: Confirmatory declaration: M1 (c = 128) vs A0 on seeds 2–6; candidate logging for Phase 4
+Phase: 3 → 4 transition | Gate: **M1 confirmed as backbone** if, over seeds 2–6 at B = 3×10⁹ ticks, M1's final verified lap is faster than A0's in
+≥ 4 of 5 seed pairs AND the median paired difference (A0 − M1) > 0. Phase 4 (proposal policy) formally starts only if this passes.
+Question: Does M1's seed-1 advantage over compute-matched bruteforce hold on fresh seeds?
+Method: overnight queue `runs/research/summer-5/phase3/study/queue.txt`, run by `queue_supervisor.sh` in tmux `polybot-queue`, alternating
+M1 c = 128 and A0 (Phase 2 bruteforce operators, uniform windows) for seeds 2, 3, 4, 5, 6 (seed 1 chose c = 128 and stays exploratory), each
+16 threads, B = 3×10⁹ ticks; outputs `study/{m1-c128,a0}-seed{2..6}.json`. Reported: per-seed table; medians; bootstrap 95% CI of the median paired
+difference (10,000 resamples); exact Wilcoxon signed-rank p; secondary: ticks to first reach 49.790 s and 49.765 s (WR − 25 / − 50 ms), censored at B.
+A dedicated Claude monitor (tmux `polybot-monitor`, instructions `study/MONITOR_INSTRUCTIONS.md`) keeps the queue alive, records status, and on
+completion scores exactly this rule and logs it.
+Also queued (not part of the confirmation): **M1 c = 128 seed 7 with candidate logging** (`--log-candidates runs/research/summer-5/phase4/
+m1_candidates_seed7`): per segment, 55 state features (controller feature v1), every candidate's edit descriptors and score, and the winner;
+the distillation data for the proposal policy. Behaviour neutrality checked before queueing: with vs without logging, single-thread seed 77,
+1.5×10⁷ ticks: identical passes (9/9), ticks (15,061,071) and final recording.
+Estimated queue length ~15 h (M1 ~88 min, A0 ~77 min per run).

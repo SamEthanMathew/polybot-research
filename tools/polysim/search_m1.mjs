@@ -13,13 +13,14 @@
 // Usage: node tools/polysim/search_m1.mjs --seed 1 --candidates 512 --budget 3e9 --threads 16 \
 //          --out runs/research/summer-5/phase3/study/m1-c512-seed1.json
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { closeSync, mkdirSync, openSync, readFileSync, writeFileSync, writeSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
+import { FEATURE_SIZE, FEATURE_VERSION, controllerFeatures } from "./controller.mjs";
 import { rng } from "./edits.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
-import { referenceTrace, rollingRepair } from "./repair.mjs";
+import { alignIndex, referenceTrace, rollingRepair, statePosition } from "./repair.mjs";
 import { CONTROLS, fromRecording, verifyTranscript } from "./transcript.mjs";
 
 const MAX_FRAMES = 60000;
@@ -27,7 +28,10 @@ export const M1_PARAMS = { segment: 1000, horizon: 3000, metrePenaltyMs: 100, sp
   start: "frame0" };
 
 if (!isMainThread) {
-  const { versionDir, trackName, seed, shared, candidates, start } = workerData;
+  const { versionDir, trackName, seed, shared, candidates, start, logDir, workerIndex } = workerData;
+  // Optional behaviour-neutral candidate logging (distillation data for the proposal policy).
+  const logFd = logDir ? openSync(join(logDir, `worker-${workerIndex}.jsonl`), "a") : null;
+  const feats = new Float32Array(FEATURE_SIZE);
   const random = rng(seed);
   const sim = await loadSim(versionDir);
   sim.init(loadMessage(join(versionDir, "init.json")));
@@ -54,8 +58,22 @@ if (!isMainThread) {
     add(from);
     const applied = ref.keys.slice();
     stats.passes += 1;
+    const passIndex = stats.passes;
+    const passRef = ref;
+    const onSegment = logFd === null ? null : (seg) => {
+      let features = null;
+      if (seg.state) {
+        const guess = alignIndex(passRef, statePosition(seg.state), seg.s0 - 1, 4000).j;
+        const recent = Array.from(seg.base.subarray(Math.max(0, seg.s0 - 100), seg.s0));
+        controllerFeatures(seg.state, passRef, seg.s0, guess, recent, feats);
+        features = Array.from(feats, (v) => Math.round(v * 1e4) / 1e4);
+      }
+      writeSync(logFd, JSON.stringify({ worker: workerIndex, pass: passIndex, ref_frames: passRef.frames, s0: seg.s0, s1: seg.s1,
+        feature_version: FEATURE_VERSION, features, winner: seg.winner, committed: seg.committed,
+        candidates: seg.candidates.map((x) => [x.ops, Number.isFinite(x.score) ? Math.round(x.score * 100) / 100 : null]) }) + "\n");
+    };
     const r = rollingRepair(sim, car, ref, random, { ...M1_PARAMS, candidates, objective: "time",
-      limit: ref.frames + 300, cpLimits: ref.crossings.map((c) => c + 2000), applied, shouldStop: stopping, onTicks: add });
+      limit: ref.frames + 300, cpLimits: ref.crossings.map((c) => c + 2000), applied, shouldStop: stopping, onTicks: add, onSegment });
     sim.deleteCar(car);
     if (r.finished) {
       stats.finished += 1;
@@ -68,12 +86,14 @@ if (!isMainThread) {
     parentPort.postMessage({ type: "pass", from, finished: r.finished, frames: r.finished ? r.frames : null,
       ref_frames: ref.frames, stats });
   }
+  if (logFd !== null) closeSync(logFd);
   parentPort.postMessage({ type: "done", stats });
 } else {
   const { values } = parseArgs({ options: {
     export: { type: "string", default: "runs/leaderboard/summer-5-top50.json" }, track: { type: "string", default: "summer-5" },
     base: { type: "string", default: "1" }, seed: { type: "string", default: "1" }, budget: { type: "string", default: "3e9" },
     candidates: { type: "string", default: "512" }, start: { type: "string", default: "frame0" },
+    "log-candidates": { type: "string", default: "" },
     threads: { type: "string", default: "16" }, version: { type: "string", default: "0.6.3" },
     cache: { type: "string", default: ".cache/polytrack" }, out: { type: "string" },
   } });
@@ -88,6 +108,7 @@ if (!isMainThread) {
   const ticks = new BigInt64Array(shared.ticks);
   bestKeys.set(fromRecording(sim, entry.recording, entry.frames, MAX_FRAMES - entry.frames));
   Atomics.store(meta, 1, entry.frames);
+  if (values["log-candidates"]) mkdirSync(values["log-candidates"], { recursive: true });
   const budget = Number(values.budget);
   const started = performance.now();
   const trajectory = [{ ticks: 0, wall_s: 0, frames: entry.frames }];
@@ -96,7 +117,7 @@ if (!isMainThread) {
   const threads = Number(values.threads);
   const workers = Array.from({ length: threads }, (_, i) => new Worker(new URL(import.meta.url), {
     workerData: { versionDir, trackName: values.track, seed: Number(values.seed) * 1000 + i, shared,
-      candidates: Number(values.candidates), start: values.start } }));
+      candidates: Number(values.candidates), start: values.start, logDir: values["log-candidates"] || null, workerIndex: i } }));
   const done = workers.map((worker, i) => new Promise((resolve) => {
     worker.on("message", (m) => {
       workerStats[i] = m.stats;
@@ -134,7 +155,8 @@ if (!isMainThread) {
   const report = { schema: "polybot.search-m1.v1", arm: `m1-c${values.candidates}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
     base_frames: entry.frames, final_frames: finalFrames, improvement_ms: entry.frames - finalFrames,
-    params: { ...M1_PARAMS, candidates: Number(values.candidates), start: values.start }, stats: totals, trajectory, passes,
+    params: { ...M1_PARAMS, candidates: Number(values.candidates), start: values.start,
+      log_candidates: values["log-candidates"] || null }, stats: totals, trajectory, passes,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
     final_recording: final.recording };
   mkdirSync(dirname(values.out), { recursive: true });
