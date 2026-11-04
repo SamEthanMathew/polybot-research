@@ -22,6 +22,20 @@ export function statePosition(state, out = new Float64Array(3)) {
   return out;
 }
 
+/** Speed (m/s) from a state record. */
+export function stateSpeed(state) {
+  return new DataView(state).getFloat32(7, true) / 3.6;
+}
+
+/** Heading (degrees, from the car's forward axis projected on the ground plane). */
+export function stateHeading(state) {
+  const bytes = new Uint8Array(state);
+  const view = new DataView(state);
+  const o = ((bytes[11] & 2) ? 17 : 14) + 12;
+  const x = view.getFloat32(o, true), y = view.getFloat32(o + 4, true), z = view.getFloat32(o + 8, true), w = view.getFloat32(o + 12, true);
+  return Math.atan2(2 * (x * z + w * y), 1 - 2 * (x * x + y * y)) * 180 / Math.PI;
+}
+
 /** Next-checkpoint index from a state record. */
 export function stateCheckpoint(state) {
   const bytes = new Uint8Array(state);
@@ -33,6 +47,8 @@ export function stateCheckpoint(state) {
 export function referenceTrace(sim, track, keys, frames) {
   const car = sim.createCar(track);
   const pos = new Float64Array(frames * 3);
+  const speed = new Float64Array(frames); // m/s, from the state record
+  const heading = new Float64Array(frames); // degrees
   const p = new Float64Array(3);
   const crossings = [];
   let next = 0;
@@ -40,12 +56,14 @@ export function referenceTrace(sim, track, keys, frames) {
     const state = sim.step(car, CONTROLS[keys[car.frames]]);
     statePosition(state, p);
     pos.set(p, (car.frames - 1) * 3);
+    speed[car.frames - 1] = stateSpeed(state);
+    heading[car.frames - 1] = stateHeading(state);
     const cp = stateCheckpoint(state);
     while (cp > next) { crossings[next] = car.frames; next += 1; }
   }
   sim.deleteCar(car);
   if (car.frames !== frames) throw new Error(`reference finished at ${car.frames}, expected ${frames}`);
-  return { keys, frames, pos, crossings };
+  return { keys, frames, pos, speed, heading, crossings };
 }
 
 /**
@@ -148,7 +166,8 @@ export function alignIndex(ref, p, guess, width) {
  * finishes inside the lookahead scores by its finish frame.
  */
 export function rollingRepair(sim, car, ref, random, {
-  segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, limit, cpLimits, applied,
+  segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, speedPenaltyMs = 0, headingPenaltyMs = 0,
+  limit, cpLimits, applied,
 }) {
   let ticks = 0;
   const p = new Float64Array(3);
@@ -185,6 +204,11 @@ export function rollingRepair(sim, car, ref, random, {
         statePosition(car.state, p);
         const { j, dist } = alignIndex(ref, p, car.frames - 1, 4000);
         score = Math.max(0, car.frames - 1 - j) + metrePenaltyMs * dist;
+        if (speedPenaltyMs) score += speedPenaltyMs * Math.max(0, ref.speed[j] - stateSpeed(car.state));
+        if (headingPenaltyMs) {
+          const dh = Math.abs(((stateHeading(car.state) - ref.heading[j] + 540) % 360) - 180);
+          score += headingPenaltyMs * dh;
+        }
       }
       if (!best || score < best.score) best = { score, keys: scratch.slice(s0, s1), candidate: c };
     }

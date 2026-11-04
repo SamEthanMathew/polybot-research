@@ -62,5 +62,6 @@ Update whenever a result changes support for a claim.
 | Up+down in the air is a useful mechanic (H1) | Causal (savestates): only down acts in the air (nose-up); up/left/right do not change attitude; 97.4% of human up+down time is airborne; WR down timing within ≤ 7 ms of best tested | refined: down = air pitch control |
 | Drivers' line choices matter beyond pace | 37 regions with partial ρ up to 0.89 after controlling for entry speed and pace (permutation null ~0); 9 runs gained 0.06–0.15 s with a left line at 2,460–2,700 m | association; needs counterfactual |
 | Best found lap beats the human WR | Headless + game Verify: 49.772 s (−43 ms) from bruteforce; 49.812 s from splicing | supported headless; in-browser check pending |
-| Repair extends search beyond the chaos horizon | none (pilot V1) | open |
-| Open-loop search is limited to a chaos horizon | 52/53 bruteforce improvements start after 38 s despite uniform windows; splices of sections 1–7 never finish | supported (one track) |
+| Repair extends search beyond the chaos horizon | Pilot V1: zero-learning rolling repair finishes 36% of section 1–7 edits (open-loop < 1%) but at median +302 ms; before the horizon repair itself costs a median 294 ms while edits cost 1.5 ms (12 ms repair cost in sections 8–9) | **not supported (cheap repair)**; rescue supported |
+| Repair cost is the bottleneck for pre-horizon search | V1 decomposition, sections 1–7 (repair 294 ms vs edit 1.5 ms median) | supported (one track, zero-learning repair) |
+| Open-loop search is limited to a chaos horizon | 51/53 bruteforce improvements start after 38 s despite uniform windows; splices of sections 1–7 never finish | supported (one track) |

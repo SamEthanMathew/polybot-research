@@ -24,9 +24,9 @@ checked in the browser (that happens in phase 6).
 ## Findings
 
 1. **Bruteforce only improves the last ~10 s of the lap.** Window starts were
-   sampled uniformly across the whole lap in `bf-uniform`, yet 52 of its 53 accepted
+   sampled uniformly across the whole lap in `bf-uniform`, yet 51 of its 53 accepted
    improvements started after 38 s (median 42.5 s), i.e. in sections 7–9. The
-   only exception started at 21.5 s. Changes earlier in the lap break the replayed
+   two exceptions started at 21.5 s and 32.8 s. Changes earlier in the lap break the replayed
    remaining inputs (chaos), so they almost never finish faster. Phase 1 found the
    WR's largest deficits in sections 4 (0.091 s) and 7 (0.118 s); naive
    bruteforce cannot reach section 4.

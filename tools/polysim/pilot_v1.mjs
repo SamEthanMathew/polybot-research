@@ -35,7 +35,7 @@ async function setup(versionDir, trackName, exportPath) {
 }
 
 if (!isMainThread) {
-  const { versionDir, trackName, exportPath, tasks, r2Candidates, r2WindowMs, r3Candidates } = workerData;
+  const { versionDir, trackName, exportPath, tasks, r2Candidates, r2WindowMs, r3Candidates, r3Options } = workerData;
   const { sim, track, ref } = await setup(versionDir, trackName, exportPath);
   const limit = ref.frames + SLOW_LIMIT_MS;
   const cpLimits = ref.crossings.map((c) => c + CP_SLACK_MS);
@@ -65,7 +65,7 @@ if (!isMainThread) {
     if (task.control) {
       sim.restore(atW1, car);
       const r3Keys = keys.slice();
-      const r3 = rollingRepair(sim, car, ref, random, { candidates: r3Candidates, limit, cpLimits, applied: r3Keys });
+      const r3 = rollingRepair(sim, car, ref, random, { candidates: r3Candidates, ...r3Options, limit, cpLimits, applied: r3Keys });
       ticks += r3.ticks;
       record.r3 = { finished: r3.finished, frames: r3.finished ? r3.frames : null, segments: r3.segments };
       record.transcripts = r3.finished
@@ -104,7 +104,7 @@ if (!isMainThread) {
     if (task.r3) {
       sim.restore(atW1, car);
       const r3Keys = keys.slice();
-      const r3 = rollingRepair(sim, car, ref, random, { candidates: r3Candidates, limit, cpLimits, applied: r3Keys });
+      const r3 = rollingRepair(sim, car, ref, random, { candidates: r3Candidates, ...r3Options, limit, cpLimits, applied: r3Keys });
       ticks += r3.ticks;
       record.r3 = { finished: r3.finished, frames: r3.finished ? r3.frames : null, segments: r3.segments };
       if (r3.finished) finishes.push(["r3", r3.frames, r3Keys]);
@@ -123,7 +123,9 @@ if (!isMainThread) {
     version: { type: "string", default: "0.6.3" }, cache: { type: "string", default: ".cache/polytrack" },
     edits: { type: "string", default: "150" }, "r2-edits": { type: "string", default: "40" },
     "r2-candidates": { type: "string", default: "40" }, "r2-window": { type: "string", default: "1500" },
-    "r3-edits": { type: "string", default: "30" }, controls: { type: "string", default: "5" }, "r3-candidates": { type: "string", default: "16" },
+    "r3-edits": { type: "string", default: "30" }, controls: { type: "string", default: "5" },
+    "r3-segment": { type: "string", default: "1500" }, "r3-speed-penalty": { type: "string", default: "0" },
+    "r3-heading-penalty": { type: "string", default: "0" }, "max-section": { type: "string", default: "99" }, "r3-candidates": { type: "string", default: "16" },
     threads: { type: "string", default: "16" }, seed: { type: "string", default: "1" },
     out: { type: "string", default: "runs/research/summer-5/phase3/pilot_v1.json" },
   } });
@@ -158,7 +160,7 @@ if (!isMainThread) {
   const editsPerSection = Number(values.edits);
   const controlsPerSection = Number(values.controls);
   const r2Edits = Number(values["r2-edits"]);
-  for (let k = 0; k < bounds.length - 1; k++) {
+  for (let k = 0; k < Math.min(bounds.length - 1, Number(values["max-section"])); k++) {
     for (let i = 0; i < editsPerSection; i++) {
       const w0 = bounds[k] + Math.floor(random() * Math.max(1, bounds[k + 1] - bounds[k] - 100));
       const length = 100 + Math.floor(random() * 1400);
@@ -179,7 +181,9 @@ if (!isMainThread) {
     const worker = new Worker(new URL(import.meta.url), { workerData: {
       versionDir, trackName: values.track, exportPath: values.export, tasks: chunk,
       r2Candidates: Number(values["r2-candidates"]), r2WindowMs: Number(values["r2-window"]),
-      r3Candidates: Number(values["r3-candidates"]) } });
+      r3Candidates: Number(values["r3-candidates"]),
+      r3Options: { segment: Number(values["r3-segment"]), speedPenaltyMs: Number(values["r3-speed-penalty"]),
+        headingPenaltyMs: Number(values["r3-heading-penalty"]) } } });
     worker.on("message", (m) => {
       if (m.type === "record") {
         records.push(m.record);
@@ -250,7 +254,9 @@ if (!isMainThread) {
     wall_s: (performance.now() - started) / 1000, ticks: workerTicks, reference_frames: ref.frames,
     params: { edits_per_section: editsPerSection, r2_edits_per_section: r2Edits, r2_candidates: Number(values["r2-candidates"]),
       r2_window_ms: Number(values["r2-window"]), r3_edits_per_section: Number(values["r3-edits"]),
-      r3_candidates: Number(values["r3-candidates"]), slow_limit_ms: SLOW_LIMIT_MS, cp_slack_ms: CP_SLACK_MS, seed: Number(values.seed) },
+      r3_candidates: Number(values["r3-candidates"]), r3_segment_ms: Number(values["r3-segment"]),
+      r3_speed_penalty_ms_per_mps: Number(values["r3-speed-penalty"]), r3_heading_penalty_ms_per_deg: Number(values["r3-heading-penalty"]),
+      max_section: Number(values["max-section"]), slow_limit_ms: SLOW_LIMIT_MS, cp_slack_ms: CP_SLACK_MS, seed: Number(values.seed) },
     validity_checks: checks, verification: { transcripts_verified: verified, failures: verifyFailures },
     r2_consistency_errors: records.filter((r) => r.r2_consistency_error).length,
     null_edits: records.length - nonNull.length - controls.length, pooled_sections_1_7: pooled, by_section: bySection,

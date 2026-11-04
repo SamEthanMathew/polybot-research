@@ -206,3 +206,57 @@ Pilot parameters: 150 edits per section (R0, R1), first 40 also R2 (40 candidate
 16 threads. Estimated ~9×10⁸ ticks.
 Decision: run the pilot.
 Paper impact: none yet; the cross-check findings belong in the methods/appendix.
+
+## 2026-11-04: Pilot V1 result: FAIL. Repair rescues laps but costs ~0.1–0.3 s
+Phase: 3 pilot V1 | Gate: PASS needs a method finishing ≥ 30% of non-null section 1–7 edits at median ≤ WR + 10 ms
+Question: Can downstream repair rescue edits made before the chaos horizon cheaply enough for search to profit?
+Method: `node tools/polysim/pilot_v1.mjs` (parameters in the amendment entry), 3.7×10⁸ ticks, 789 s;
+follow-up `node tools/polysim/pilot_v1_decompose.mjs`. Data: `runs/research/summer-5/phase3/pilot_v1.json`, `pilot_v1_decompose.json`.
+Result:
+- Validity: all 5 no-edit checks reproduced the WR exactly (R0 and R1, identical keys); 93/93 shipped transcripts verified
+  (full replay + game Verify); 0 R2 consistency errors; 107 null edits excluded.
+- Pooled sections 1–7: R0 finishes 0.8% (median +9 ms), R1 0.9% (+16 ms), R2 3.5% (+28 ms, 1 verified −2 ms finish),
+  **R3 36% (median +302 ms, best +5 ms)**. No method meets both thresholds → **FAIL**.
+- R3 no-edit control: 45/45 finish at exactly 0 ms, so R3 adds no end-game gain of its own (no attribution confound).
+- Decomposition of R3 (250 edits, 108 finished, all sections): median edit cost (lag 300 ms after the window) **3 ms**;
+  median **repair cost 130 ms** (quartiles 17 / 129 / 465 ms). Edits with ≤ 10 ms cost still pay a 101 ms median repair cost.
+- All 6 verified faster-than-WR finishes start after 42.7 s: still inside the chaos horizon.
+Decision: **V1 fails as pre-declared; V2 does not run. The full ablation ladder is on hold.** The bottleneck is no longer
+whether a lap can be rescued (36% vs < 1%) but the **cost of repair**: tracking the WR with random-edit candidates loses
+~0.1 s, more than the early-lap gains (section 4: 0.091 s). Next: (a) write up the supported findings (simulator,
+mechanics, chaos horizon, repair cost) as the paper's empirical core; (b) attack repair cost directly. The first test
+is a richer-state, more precise search repair (V1b); the planned learned closed-loop controller (imitation on 2.5M human
+ticks) is next if V1b falls short.
+Paper impact: "Repair extends search beyond the chaos horizon" is **not supported** with zero-learning repair (rescue yes,
+cheaply no). It is replaced by a measured finding: chaos horizon plus repair cost; open question whether learned repair
+closes the gap.
+
+## 2026-11-04: Pilot V1b declaration: can a richer-state search repair be cheap?
+Phase: 3 pilot V1b | Gate: median repair cost ≤ 20 ms on finished section 1–7 edits AND finish rate ≥ 30%
+Question: Is V1's ~130 ms repair cost a property of search-based repair, or of R3's coarse scoring and resolution?
+Method: same pilot runner and the **same edits** as V1's R3 subset (seed 1, generation unchanged: 150 edits and 5 controls
+per section generated; R3 on the first 30; sections 1–7 only; R2 off). R3b changes only the repair: 1 s segments, 32
+candidates, score = max(0, lag) + 100 ms/m off-line + 20 ms per m/s speed deficit + 5 ms per degree heading error,
+3 s lookahead. Repair cost from `pilot_v1_decompose.mjs` (paired with V1 per edit).
+Decision rule: pass → repair is solvable by search and V2 runs with R3b; fail → the learned closed-loop repair
+controller (imitation on human ticks) becomes the next direction.
+
+## 2026-11-04: Correction to the Phase 2 entry
+Phase: 2 | Gate: n/a
+Question: n/a (error found while building the chaos-horizon figure).
+Method: recount of accepted-improvement window starts in `runs/research/summer-5/phase2/bf-uniform-seed*.json`.
+Result: **51 of 53** (not 52 of 53) `bf-uniform` improvements start after 38 s; the two exceptions start at 21.5 s and
+32.8 s. Fixed in `phase2-bruteforce.md`, the paper outline and the draft; the Phase 2 log entry above is left as written.
+Decision: none; the chaos-horizon conclusion is unchanged.
+Paper impact: use 51/53.
+
+## 2026-11-04: Precision note on the V1 decomposition
+Phase: 3 pilot V1 | Gate: n/a
+Question: What is the repair cost before the chaos horizon specifically?
+Method: `runs/research/summer-5/phase3/pilot_v1_decompose.json` split by section.
+Result: The 130 ms median in the V1 entry pooled all sections. **Sections 1–7: 193 R3 edits, 70 finished, median edit
+cost 1.5 ms, median repair cost 294 ms (quartiles 107 / 294 / 816).** Sections 8–9: 57 edits, 38 finished, median
+repair cost 12 ms (quartiles 1 / 12 / 41). Repair is cheap only inside the chaos horizon.
+Decision: use the per-region numbers from here on; V1b's criterion ("median repair cost ≤ 20 ms on finished section 1–7
+edits") already refers to sections 1–7.
+Paper impact: strengthens the result: repair cost rises ~25× before the horizon.
