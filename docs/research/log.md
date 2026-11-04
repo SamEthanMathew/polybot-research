@@ -407,3 +407,16 @@ Method: `tools/polysim/search_a1.mjs` (design in `phase3-study.md`; screen lag �
 operators), both from the WR, seed 1, **B = 3×10⁹ ticks**, 16 threads. Budget accounting reports repair ticks per segment;
 overshoot is bounded by one repair segment per worker (~1% of B), reported as measured. Smoke runs (seeds 97–99, 4×10⁷ ticks)
 found verified improvements via 128-candidate repair, including one from an edit at 37.04 s; these are not counted.
+
+## 2026-11-04: Direction re-evaluation (requested)
+Phase: 3 | Gate: n/a
+Question: Is edit + repair (+ learned repair) the right direction to keep building?
+Method: review of all Phase 3 evidence; write-up in `docs/research/reevaluation-2026-11-04.md`.
+Result: Infrastructure, mechanics, chaos horizon and repair findings are solid. The current *method* is doubtful: A1 trails
+compute-matched bruteforce on seed 1 (−30 ms at 3×10⁹ ticks vs A0's −45 ms by 1.2×10⁹); repair pays a "return to the old line"
+toll (~56 ms median) that forward TAS-style re-optimisation avoids; micro-edits around the WR line target small headroom.
+A learned repair controller would make A1 cheaper but not better targeted.
+Decision (proposed): pause the A3 learned-repair build; test forward receding-horizon search with a time-optimising objective
+(M1) against A0 at matched compute first; learning then enters as a proposal policy (SFT → search → distill) and an archive
+over human lines/routes. Awaiting the user's confirmation.
+Paper impact: the analysis core stands; the method contribution hinges on beating compute-matched bruteforce.
