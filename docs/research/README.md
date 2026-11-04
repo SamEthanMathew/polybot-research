@@ -12,6 +12,7 @@ human runs with exploration-heavy search and RL.
 | --- | --- |
 | [summer-5-data-findings.md](summer-5-data-findings.md) | What the top-50 leaderboard recordings show, and what we learned about the game's simulator |
 | [phase1-mechanics.md](phase1-mechanics.md) | Phase 1 results: every mechanic per tick, splits, time-loss map, line choice, air-control experiments |
+| [phase2-bruteforce.md](phase2-bruteforce.md) | Phase 2 baselines: bruteforce (−43 ms best), splicing, the chaos horizon |
 | [literature-review.md](literature-review.md) | Papers and systems surveyed, and what each contributes |
 | [trace-architecture.md](trace-architecture.md) | The proposed architecture (TRACE) in detail |
 | [argo-sft-rl.md](argo-sft-rl.md) | SFT + RL evidence and the ARGO training method proposed for publication |
