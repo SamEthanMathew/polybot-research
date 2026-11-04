@@ -167,8 +167,10 @@ export function alignIndex(ref, p, guess, width) {
  */
 export function rollingRepair(sim, car, ref, random, {
   segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, speedPenaltyMs = 0, headingPenaltyMs = 0,
-  limit, cpLimits, applied, refSelector = null, shouldStop = null, onTicks = null,
+  limit, cpLimits, applied, refSelector = null, shouldStop = null, onTicks = null, objective = "track",
 }) {
+  // objective "track": being ahead of the reference earns nothing (repair). "time": lag can be negative,
+  // so the search minimises time (M1 forward receding-horizon search); penalties keep it near the line.
   const baseRef = ref;
   let ticks = 0;
   let reported = 0; // ticks already passed to onTicks (live budget accounting)
@@ -209,7 +211,8 @@ export function rollingRepair(sim, car, ref, random, {
       else {
         statePosition(car.state, p);
         const { j, dist } = alignIndex(ref, p, car.frames - 1, 4000);
-        score = Math.max(0, car.frames - 1 - j) + metrePenaltyMs * dist;
+        const lag = car.frames - 1 - j;
+        score = (objective === "time" ? lag : Math.max(0, lag)) + metrePenaltyMs * dist;
         if (speedPenaltyMs) score += speedPenaltyMs * Math.max(0, ref.speed[j] - stateSpeed(car.state));
         if (headingPenaltyMs) {
           const dh = Math.abs(((stateHeading(car.state) - ref.heading[j] + 540) % 360) - 180);

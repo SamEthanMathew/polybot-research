@@ -1,0 +1,144 @@
+// M1: forward receding-horizon search (MPC-style TAS) on input transcripts.
+//
+// Each worker runs full-lap passes. A pass starts at frame 0 (or a random checkpoint) on the
+// current best lap and moves forward in 1 s segments: it tries ``candidates`` random edits
+// (Phase 2 operators) of the current continuation over the segment, follows the best lap
+// (position-aligned replay) for a 3 s lookahead, scores the end state by time relative to the
+// best lap at the car's position (being ahead counts) plus line-deviation, speed-deficit and
+// heading penalties, commits the best candidate and continues. Everything downstream is
+// re-optimised as the pass goes, so there is no repair toll and no fixed remainder. A pass
+// that finishes faster than the current best is re-verified by the main thread (full replay
+// and game Verify) and becomes the shared best.
+//
+// Usage: node tools/polysim/search_m1.mjs --seed 1 --candidates 512 --budget 3e9 --threads 16 \
+//          --out runs/research/summer-5/phase3/study/m1-c512-seed1.json
+
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { parseArgs } from "node:util";
+import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
+import { rng } from "./edits.mjs";
+import { loadMessage, loadSim } from "./polysim.mjs";
+import { referenceTrace, rollingRepair } from "./repair.mjs";
+import { CONTROLS, fromRecording, verifyTranscript } from "./transcript.mjs";
+
+const MAX_FRAMES = 60000;
+export const M1_PARAMS = { segment: 1000, horizon: 3000, metrePenaltyMs: 100, speedPenaltyMs: 20, headingPenaltyMs: 5,
+  start: "frame0" };
+
+if (!isMainThread) {
+  const { versionDir, trackName, seed, shared, candidates, start } = workerData;
+  const random = rng(seed);
+  const sim = await loadSim(versionDir);
+  sim.init(loadMessage(join(versionDir, "init.json")));
+  const track = loadMessage(join(versionDir, "tracks", `${trackName}.json`));
+  const bestKeys = new Uint8Array(shared.keys);
+  const meta = new Int32Array(shared.meta); // [version, bestFrames, stop]
+  const ticks = new BigInt64Array(shared.ticks);
+  const add = (n) => Atomics.add(ticks, 0, BigInt(n));
+  const stopping = () => Atomics.load(meta, 2) !== 0;
+  const stats = { passes: 0, finished: 0, faster: 0, aborted: 0 };
+  let version = -1;
+  let ref = null;
+  while (!stopping()) {
+    if (Atomics.load(meta, 0) !== version) {
+      version = Atomics.load(meta, 0);
+      ref = referenceTrace(sim, track, bestKeys.slice(), Atomics.load(meta, 1));
+      add(ref.frames);
+    }
+    // Pass start: frame 0, or a random checkpoint of the current best (diversifies passes).
+    const bounds = [0, ...ref.crossings];
+    const from = start === "frame0" ? 0 : bounds[Math.floor(random() * bounds.length)];
+    const car = sim.createCar(track);
+    for (let f = 0; f < from; f++) sim.step(car, CONTROLS[ref.keys[f]]);
+    add(from);
+    const applied = ref.keys.slice();
+    stats.passes += 1;
+    const r = rollingRepair(sim, car, ref, random, { ...M1_PARAMS, candidates, objective: "time",
+      limit: ref.frames + 300, cpLimits: ref.crossings.map((c) => c + 2000), applied, shouldStop: stopping, onTicks: add });
+    sim.deleteCar(car);
+    if (r.finished) {
+      stats.finished += 1;
+      if (r.frames < Atomics.load(meta, 1)) {
+        stats.faster += 1;
+        parentPort.postMessage({ type: "improvement", frames: r.frames, keys: applied.slice(0, r.frames + 10), from,
+          ref_frames: ref.frames, stats });
+      }
+    } else stats.aborted += 1;
+    parentPort.postMessage({ type: "pass", from, finished: r.finished, frames: r.finished ? r.frames : null,
+      ref_frames: ref.frames, stats });
+  }
+  parentPort.postMessage({ type: "done", stats });
+} else {
+  const { values } = parseArgs({ options: {
+    export: { type: "string", default: "runs/leaderboard/summer-5-top50.json" }, track: { type: "string", default: "summer-5" },
+    base: { type: "string", default: "1" }, seed: { type: "string", default: "1" }, budget: { type: "string", default: "3e9" },
+    candidates: { type: "string", default: "512" }, start: { type: "string", default: "frame0" },
+    threads: { type: "string", default: "16" }, version: { type: "string", default: "0.6.3" },
+    cache: { type: "string", default: ".cache/polytrack" }, out: { type: "string" },
+  } });
+  const versionDir = join(values.cache, values.version);
+  const entry = JSON.parse(readFileSync(values.export, "utf8")).entries.find((e) => e.position === Number(values.base));
+  const sim = await loadSim(versionDir);
+  sim.init(loadMessage(join(versionDir, "init.json")));
+  const track = loadMessage(join(versionDir, "tracks", `${values.track}.json`));
+  const shared = { keys: new SharedArrayBuffer(MAX_FRAMES), meta: new SharedArrayBuffer(12), ticks: new SharedArrayBuffer(8) };
+  const bestKeys = new Uint8Array(shared.keys);
+  const meta = new Int32Array(shared.meta);
+  const ticks = new BigInt64Array(shared.ticks);
+  bestKeys.set(fromRecording(sim, entry.recording, entry.frames, MAX_FRAMES - entry.frames));
+  Atomics.store(meta, 1, entry.frames);
+  const budget = Number(values.budget);
+  const started = performance.now();
+  const trajectory = [{ ticks: 0, wall_s: 0, frames: entry.frames }];
+  const passes = [];
+  const workerStats = {};
+  const threads = Number(values.threads);
+  const workers = Array.from({ length: threads }, (_, i) => new Worker(new URL(import.meta.url), {
+    workerData: { versionDir, trackName: values.track, seed: Number(values.seed) * 1000 + i, shared,
+      candidates: Number(values.candidates), start: values.start } }));
+  const done = workers.map((worker, i) => new Promise((resolve) => {
+    worker.on("message", (m) => {
+      workerStats[i] = m.stats;
+      if (m.type === "pass") passes.push({ worker: i, from: m.from, finished: m.finished, frames: m.frames, ref_frames: m.ref_frames,
+        ticks: Number(Atomics.load(ticks, 0)) });
+      if (m.type === "improvement" && m.frames < Atomics.load(meta, 1)) {
+        const keys = new Uint8Array(MAX_FRAMES);
+        keys.set(bestKeys);
+        keys.set(m.keys);
+        keys.fill(m.keys[m.keys.length - 1] ?? 0, m.keys.length);
+        const check = verifyTranscript(sim, track, keys, m.frames);
+        if (check.ok) {
+          bestKeys.set(keys);
+          Atomics.store(meta, 1, m.frames);
+          Atomics.add(meta, 0, 1);
+          const point = { ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
+            frames: m.frames, worker: i, from: m.from, ref_frames: m.ref_frames };
+          trajectory.push(point);
+          console.log(`${point.wall_s.toFixed(0)}s ${(point.ticks / 1e6).toFixed(0)}M: ${m.frames} (pass from ${m.from} on ${m.ref_frames})`);
+        } else console.log(`REJECTED ${m.frames} (replay ${check.replay_frames}, verify ${check.game_verify})`);
+      }
+      if (m.type === "done") resolve();
+    });
+  }));
+  const timer = setInterval(() => { if (Number(Atomics.load(ticks, 0)) >= budget) Atomics.store(meta, 2, 1); }, 500);
+  await Promise.all(done);
+  clearInterval(timer);
+  await Promise.all(workers.map((w) => w.terminate()));
+  const finalFrames = Atomics.load(meta, 1);
+  const final = verifyTranscript(sim, track, bestKeys, finalFrames);
+  const totals = Object.values(workerStats).reduce((acc, s) => {
+    for (const [k, v] of Object.entries(s)) acc[k] = (acc[k] ?? 0) + v;
+    return acc;
+  }, {});
+  const report = { schema: "polybot.search-m1.v1", arm: `m1-c${values.candidates}`, seed: Number(values.seed), threads,
+    budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
+    base_frames: entry.frames, final_frames: finalFrames, improvement_ms: entry.frames - finalFrames,
+    params: { ...M1_PARAMS, candidates: Number(values.candidates), start: values.start }, stats: totals, trajectory, passes,
+    final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
+    final_recording: final.recording };
+  mkdirSync(dirname(values.out), { recursive: true });
+  writeFileSync(values.out, JSON.stringify(report, null, 2));
+  console.log(`done: ${entry.frames} → ${finalFrames} (Δ ${entry.frames - finalFrames}), ${(report.ticks / 1e9).toFixed(2)}e9 ticks, ` +
+    `${report.wall_s.toFixed(0)} s, verified ${final.ok}; ${JSON.stringify(totals)}`);
+}

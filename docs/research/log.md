@@ -420,3 +420,15 @@ Decision (proposed): pause the A3 learned-repair build; test forward receding-ho
 (M1) against A0 at matched compute first; learning then enters as a proposal policy (SFT → search → distill) and an archive
 over human lines/routes. Awaiting the user's confirmation.
 Paper impact: the analysis core stands; the method contribution hinges on beating compute-matched bruteforce.
+
+## 2026-11-04: M1 declaration: forward receding-horizon search vs bruteforce (user approved the re-evaluation)
+Phase: 3 (method backbone) | Gate: M1 becomes the backbone if, on seed 1 at B = 3×10⁹ ticks, its final verified gain exceeds A0's AND
+its best-lap-vs-ticks curve is at or below A0's at ≥ 50% of the checkpoints 0.5, 1.0, 1.5, 2.0, 2.5, 3.0 ×10⁹; if so, seeds 2–3 for the
+best M1 configuration and for A0 follow (confirmatory, declared separately).
+Question: Does forward, time-optimising receding-horizon search (no repair toll, no fixed remainder) beat compute-matched bruteforce?
+Method: `tools/polysim/search_m1.mjs`: full-lap passes from frame 0 on the current best; 1 s segments; candidates = edits of the
+continuation (Phase 2 operators); 3 s lookahead following the best lap; score = time relative to the best lap at the car's position
+(ahead counts) + 100 ms/m off-line + 20 ms per m/s speed deficit + 5 ms/deg heading error; commit best; verified acceptance.
+Configs c = 32, 128, 512 candidates per segment (dose-response), seed 1, 16 threads, B = 3×10⁹ each, run sequentially after A0 seed 1
+finishes. Comparison: A0 seed 1 (`study/a0-seed1.json`). A smoke run (8 candidates, 2 threads, 3×10⁷ ticks) reached a verified 49.797 s
+in 7×10⁶ ticks; not counted.
