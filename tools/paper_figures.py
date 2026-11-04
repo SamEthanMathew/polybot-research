@@ -33,7 +33,7 @@ def main() -> int:
         run = json.loads(path.read_text(encoding="utf-8"))
         starts += [p["window"][0] / 1000 for p in run["trajectory"][1:]]
     pilots = {name: json.loads((args.runs / "phase3" / f"{name}.json").read_text(encoding="utf-8"))
-              for name in ("pilot_v1", "pilot_v1b") if (args.runs / "phase3" / f"{name}.json").exists()}
+              for name in ("pilot_v1", "pilot_v1b", "pilot_v1c") if (args.runs / "phase3" / f"{name}.json").exists()}
     fig, ax = plt.subplots(2, 1, figsize=(10, 6.5), sharex=True, gridspec_kw={"height_ratios": [1, 1.2]})
     ax[0].hist(starts, bins=np.arange(0, LAP_S + 1, 1.0), color="#E2590F")
     ax[0].set_ylabel("accepted improvements")
@@ -44,7 +44,8 @@ def main() -> int:
               ("pilot_v1", "r1"): ("position-aligned replay", "#3559C7", "s"),
               ("pilot_v1", "r2"): ("local repair after edit", "#8E5BD0", "^"),
               ("pilot_v1", "r3"): ("rolling repair (V1)", "#E2590F", "D"),
-              ("pilot_v1b", "r3"): ("rolling repair, richer state (V1b)", "#12855A", "P")}
+              ("pilot_v1b", "r3"): ("rolling repair, richer state (V1b)", "#12855A", "P"),
+              ("pilot_v1c", "r4"): ("retrieval repair, nearest human lap (V1c)", "#B08800", "X")}
     for (pilot, method), (label, color, marker) in styles.items():
         if pilot not in pilots:
             continue
@@ -65,8 +66,10 @@ def main() -> int:
 
     # Figure: repair cost distribution.
     fig, ax = plt.subplots(figsize=(8, 4))
-    for name, color in (("pilot_v1", "#E2590F"), ("pilot_v1b", "#12855A")):
-        path = args.runs / "phase3" / f"{name}_decompose.json"
+    for name, color, file in (("pilot_v1", "#E2590F", "pilot_v1_decompose.json"),
+                              ("pilot_v1b", "#12855A", "pilot_v1b_decompose.json"),
+                              ("pilot_v1c", "#B08800", "pilot_v1c_decompose_r4.json")):
+        path = args.runs / "phase3" / file
         if not path.exists():
             continue
         rows = json.loads(path.read_text(encoding="utf-8"))

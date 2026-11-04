@@ -284,3 +284,28 @@ Pre-declared: PASS if median repair cost ≤ 20 ms with finish ≥ 30%; also rep
 fails, the learned closed-loop controller is next.
 Paper impact: repair cost becomes a quantity the paper can push down across methods (294 → 159 ms so far), and the first
 pre-horizon gain exists.
+
+## 2026-11-04: Pilot V1c result: FAIL. Retrieval repair is more robust but costlier
+Phase: 3 pilot V1c | Gate: median repair cost ≤ 20 ms on finished section 1–7 edits AND finish rate ≥ 30%
+Question: Does tracking the nearest of 50 human laps (instead of only the WR) make repair cheaper?
+Method: as declared; same 193 edits; 7.5×10⁸ ticks, 1,651 s. Data: `pilot_v1c.json`, `pilot_v1c_decompose_r4.json`.
+Result:
+- Validity: 59/59 transcripts verified; R4 no-edit controls 35/35 at 0 ms.
+- Finish rate **75%** (V1b 63%, V1 36%), but median repair cost **352 ms** (quartiles 223 / 352 / 546). Paired with V1b
+  on the 110 edits both finished: **+146.5 ms worse**; 34 edits finish only with V1c, 11 only with V1b. No faster-than-WR finish.
+- The WR was the tracked lap in only 14% of segments; tracking slower human laps trades time for robustness.
+  Cost still rises with edit deviation (270 → 540 ms).
+Decision: **FAIL; the retrieval hypothesis is refuted** (other human lines are not cheaper to rejoin than the WR line). The
+three pilots now form a repair ladder (R3 294 ms → R3b 159 ms → R4 352 ms median repair cost, sections 1–7). Before
+investing in the learned controller, test whether repair cost is compute-limited or a physical floor (V1d below).
+Paper impact: adds a negative result on retrieval repair and the robustness/cost trade-off.
+
+## 2026-11-04: Pilot V1d declaration: is repair cost compute-limited or a physical floor?
+Phase: 3 pilot V1d | Gate: decision rule below (no pass/fail on the paper claim)
+Question: Does the best search repair (R3b scoring) get much cheaper with more search?
+Method: R3b settings (1 s segments, 3 s lookahead, speed and heading penalties) at 32, 128 and 512 candidates per segment
+(1×, 4×, 16× compute) on the same first 4 R3 edits per section 1–7 (28 edits; seed 1 generation unchanged).
+Decision rule (declared): **compute-limited** if the median repair cost of edits finished at all levels at 16× ≤ 0.5× the 1×
+value and falls monotonically → build the learned controller / proposer (learning can amortise search). **Floor** if
+16× ≥ 0.8× the 1× value → repair is physically expensive before the horizon; reframe the method toward whole-lap
+coordinated re-optimisation rather than local repair. In between → report as partial and run a larger sample.

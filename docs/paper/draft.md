@@ -103,7 +103,19 @@ methods (to be added: multiple shooting, Lyapunov-exponent estimates in control)
   rate 63%, median repair cost 159 ms (quartiles 69 / 159 / 399), and the **first verified pre-horizon improvement**
   (49.810 s from a 17 ms timing shift at 25.6 s). Repair cost grows with how far an edit pushes the car off the
   WR line (median 70 ms below 5 cm, 430 ms beyond 1 m).
-- **[open]** V1c: retrieval repair tracking the nearest of the 50 human laps.
+- V1c (retrieval repair: track the nearest of the 50 human laps): the most robust (75% finish) but the most
+  costly (median 352 ms; +146.5 ms paired vs V1b). Other human lines are not cheaper to rejoin than the WR's.
+- Repair ladder, sections 1–7, same 193 edits:
+
+  | Repair | Finish | Median repair cost (IQR) |
+  | --- | --- | --- |
+  | Open-loop replay | 0.8% | n/a |
+  | Position-aligned replay | 0.9% | n/a |
+  | Rolling search repair (V1) | 36% | 294 ms (107–816) |
+  | + speed/heading scoring, finer segments (V1b) | 63% | 159 ms (69–399) |
+  | Retrieval of nearest human lap (V1c) | 75% | 352 ms (223–546) |
+
+- **[open]** V1d: does repair cost fall with more search (compute-limited) or plateau (physical floor)?
 - **[open]** Learned closed-loop repair (imitation on 2.5M human ticks, then on-policy correction).
 
 ## 7. Discussion (to be written)
