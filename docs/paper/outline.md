@@ -3,6 +3,14 @@
 Working title: *Stepping Stones and Human Priors: Search Efficiency for
 Time-Optimal Control with Exact Demonstrations*
 
+## Working claim (2026-11-04)
+
+Open-loop search over input transcripts is confined to a *chaos horizon* (on Summer 5, the last ~10 s of a
+50 s lap): earlier edits break the replayed remainder. Search that *repairs* downstream inputs can reach
+earlier sections where real time is available (Phase 1 sum-of-best: 0.269 s), and diversity-preserving archives
+and human-trained proposals make that search more efficient. Pilots V1 (repairability) and V2 (headroom) test
+the premise before the full study.
+
 ## Abstract (to be written last)
 
 ## 1. Introduction
@@ -54,4 +62,5 @@ Update whenever a result changes support for a claim.
 | Up+down in the air is a useful mechanic (H1) | Causal (savestates): only down acts in the air (nose-up); up/left/right do not change attitude; 97.4% of human up+down time is airborne; WR down timing within ≤ 7 ms of best tested | refined: down = air pitch control |
 | Drivers' line choices matter beyond pace | 37 regions with partial ρ up to 0.89 after controlling for entry speed and pace (permutation null ~0); 9 runs gained 0.06–0.15 s with a left line at 2,460–2,700 m | association; needs counterfactual |
 | Best found lap beats the human WR | Headless + game Verify: 49.772 s (−43 ms) from bruteforce; 49.812 s from splicing | supported headless; in-browser check pending |
+| Repair extends search beyond the chaos horizon | none (pilot V1) | open |
 | Open-loop search is limited to a chaos horizon | 52/53 bruteforce improvements start after 38 s despite uniform windows; splices of sections 1–7 never finish | supported (one track) |

@@ -58,6 +58,13 @@ TRACE must beat (improvement per CPU-hour).
 
 ## Phase 3: archive and critic
 
+**Phase 3 pilots (before the full study; see log 2026-11-04):** V1 repairability (R0 open-loop, R1
+position-aligned replay, R2 local repair; PASS = some method finishes ≥ 30% of non-null section 1–7 edits at
+median ≤ WR + 10 ms), V2 headroom (repaired splices of known early gains), V3 Summer 1 generality. The full
+study below runs only if V1 and V2 pass. Its arms form an ablation ladder: +repair → archive+repair →
++imitation proposer → +critic.
+
+
 Time-indexed archive seeded from human runs; heuristic `T̂`, then a learned
 quantile-ensemble time-to-go critic; uncertainty-guided cell selection.
 

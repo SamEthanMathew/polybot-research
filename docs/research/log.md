@@ -151,3 +151,58 @@ median of 34–36 ms at 3×10⁸ ticks. The key question for TRACE is whether do
 in section 7) that bruteforce cannot reach.
 Paper impact: supports a "chaos horizon" motivation for the method; "best found lap beats the human WR" now has
 headless evidence (−43 ms).
+
+## 2026-11-04: Phase 3 plan: validate the repair mechanism, then the ablation ladder
+Phase: 3 (planning) | Gate: pilots V1/V2 decide whether the full Phase 3 study runs
+Question: After Phase 2's chaos horizon, what must be true for the paper's claim to hold, and how do we check it cheaply?
+Method: decision only (no runs).
+Result: The paper's working claim becomes: *open-loop search is confined to a chaos horizon (last ~10 s on Summer 5);
+search that repairs the downstream inputs reaches earlier sections where time is available; diversity (stepping
+stones) and human-trained priors make that search more efficient.* It rests on two untested assumptions, which the pilots test first:
+- **V1 repairability.** Random edits (same operators as Phase 2) in every section, each followed by three repair
+  methods: R0 open-loop replay (Phase 2 baseline), R1 position-aligned replay (play the WR key state recorded at the
+  car's current track position, not at the same time), R2 local repair (bruteforce a short window after the edit,
+  then continue with R1). Pre-declared rule: **PASS** if, pooled over sections 1–7 and excluding edits that leave
+  the state unchanged, some method finishes ≥ 30% of edits with median finish ≤ WR + 10 ms. **STRONG PASS** if any
+  method also produces ≥ 1 verified finish faster than the WR from an edit in sections 1–7 (something bruteforce never found).
+  **FAIL** otherwise.
+- **V2 headroom** (runs only after V1 passes). Splice known early gains (run #13's section 4, the left line at
+  2,460–2,700 m, the other best splits) into the WR and repair downstream with V1's best method. PASS if ≥ 1 yields a
+  verified lap faster than the WR.
+- **V3 generality** (optional). Summer 1 top-50 replay fidelity plus one bruteforce seed: is the chaos horizon general?
+Then, only if V1 and V2 pass, the results ladder at a fixed budget (3×10⁸ ticks/seed, 5 seeds): bruteforce (done) →
++repair → archive+repair (human runs seeded as separate cells) → +imitation proposer → +critic, with parent
+links on every archive entry for stepping-stone attribution, then Summer 1 and in-browser verification.
+If V1 fails: the paper becomes a measured negative result on the chaos horizon, and the method pivots to closed-loop control (a learned
+tracking controller as the repair operator).
+Decision: build and run V1 next.
+Paper impact: fixes the paper's central claim and its falsification test.
+
+## 2026-11-04: Pilot V1 amendments before the run (cross-check findings)
+Phase: 3 pilot V1 | Gate: unchanged (PASS / STRONG PASS rule from the plan entry, now applied to R0–R3)
+Question: Is the V1 setup valid and sufficient to test the proof of concept?
+Method: code review plus diagnostics on 6 hand-picked edits and 4 tiny smoke runs (seeds 97–99; not counted as data).
+Result (findings and fixes, all made before the pilot run):
+1. **Phase 2 correction:** `bruteforce.mjs` re-drew the Poisson sample in its loop condition, so edits per candidate were
+   not exactly 1 + Poisson(1) (P(2 edits) ≈ 0.47 instead of 0.37; mean slightly < 2). Phase 2 code is left unchanged for
+   reproducibility; the deviation is noted here. Pilots use the corrected sampler in `tools/polysim/edits.mjs`.
+2. **Two-car bug fixed:** the first pilot worker kept two physics cars alive (runner + test car) and stepped the runner's
+   body without restoring it. Fixed to exactly one car per worker (as in every earlier phase), restored after each task.
+3. **Validity checks built in:** with no edit, R0 and R1 must reproduce the WR exactly (same keys, 49,815 frames) from
+   frames 0, 1, 7,622, 25,000 and 44,000, or the pilot refuses to run. R2's candidate 0 must equal R1. Every faster-than-WR
+   finish and a 5% sample of all finishes are re-verified by full replay and the game's Verify.
+4. **Design flaw found, R3 added:** a diagnostic showed divergence is *slow-burn*. A 20 ms steer edit at 15 s stays
+   within 0.1 m for 7 s, then crashes around 23 s (jump 2), so R1 cannot correct it and R2's 1.5 s window after the edit
+   cannot reach it. Added **R3 rolling repair**: R1 in 1.5 s segments, 16 edited variants per segment, scored 3 s ahead
+   (covering the 2.45 s jump-2 flight) by max(0, lag behind the WR at the car's position) + 100 ms per metre off the WR
+   line; commit the best and continue. An earlier R3 variant (1.5 s lookahead, 10 ms/m, rewarding being "ahead")
+   chose risky off-line paths and crashed after jump 2; the tracking objective repaired the same case to a 49.860 s
+   finish (+45 ms, max 0.9 m off line).
+5. **Attribution control added:** R3 optimises finishing time inside its last segments (end-game search like Phase 2).
+   A no-edit R3 control (5 per section) measures what R3 gains on its own, so a faster-than-WR result after an early edit
+   is attributed to the edit only beyond the control.
+Pilot parameters: 150 edits per section (R0, R1), first 40 also R2 (40 candidates, 1.5 s window), first 30 also R3
+(16 candidates); 5 controls per section; finish counts if ≤ WR + 3 s; abort if a checkpoint is reached > 2 s late; seed 1;
+16 threads. Estimated ~9×10⁸ ticks.
+Decision: run the pilot.
+Paper impact: none yet; the cross-check findings belong in the methods/appendix.
