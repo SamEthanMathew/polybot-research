@@ -361,3 +361,10 @@ the donor's gain is large. Next: (1) replicate V1d@512 on a fresh edit sample (s
 Phase 3 study (repair-enabled search, archive, learned amortisation) at fixed budgets.
 Paper impact: adds "human strategies from other runs can be recombined once repair exists" (one verified case) and a
 quantified transfer cost.
+
+## 2026-11-04: V1d replication declaration (fresh sample)
+Phase: 3 pilot V1d-rep | Gate: REPLICATES if the paired median repair cost at 512 candidates ≤ 0.5× that at 32 AND ≥ 1 verified
+faster-than-WR finish from a section 1–7 edit at 512
+Question: Do V1d's findings (compute-limited repair; pre-horizon WR improvements) hold on an independent edit sample?
+Method: identical settings to V1d at 32 and 512 candidates, but task generation seed 2 (fresh edits), 4 edits per section,
+sections 1–7. Same verification and no-edit controls.
