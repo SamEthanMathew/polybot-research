@@ -56,6 +56,7 @@ Update whenever a result changes support for a claim.
 | Claim | Evidence so far | Status |
 | --- | --- | --- |
 | The headless simulator reproduces human runs exactly | 50/50 Summer 5 top-50 laps exact to the ms (direct and via the game's Verify); byte-identical across 4 instances; savestates byte-exact (log 2026-11-03) | supported on one track; extend to Summer 1 |
+| Human section strategies can be recombined once repair exists | V2: 18/21 donor imports finish (vs 0/49 open-loop); run #3's section 7 → verified 49.789 s (−26 ms); median transfer cost 176 ms | supported, one positive case |
 | Archive search beats bruteforce per simulator tick | baseline measured: 33–36 ms per thread-hour (5 seeds × 2 arms) | open (phase 3) |
 | Demonstration-trained proposer improves archive search | none | open |
 | Slower stepping stones contribute to the best laps | none | open |

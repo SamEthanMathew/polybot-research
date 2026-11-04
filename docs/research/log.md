@@ -342,3 +342,22 @@ section and the **WR** afterwards. Controls: the same repair tracking only the W
 finish is verified (full replay + game Verify). A smoke run (2 candidates) failed all donor tasks, as expected at that budget; a
 diagnostic showed plain donor tracking holds the donor line within 0.6–6 m through section 4.
 Reported: per task the finish delta vs WR, versus the donor's split advantage (how much of the human gain survives).
+
+## 2026-11-04: Pilot V2 result: PASS. A human section-7 line carried to a verified 49.789 s
+Phase: 3 pilot V2 | Gate: ≥ 1 verified finish faster than the WR from a section 1–7 donor
+Question: Can real human early-section gains reach the finish once downstream inputs are repaired?
+Method: as declared; 21 donor tasks + 2 controls; 1.28×10⁹ ticks, 2,442 s. Data: `runs/research/summer-5/phase3/pilot_v2.json`.
+Result:
+- **PASS: run #3's section 7 (split advantage 117 ms; the left line at 2,460–2,700 m from Phase 1), tracked from the WR's
+  section-7 start and repaired downstream, finishes at 49.789 s (−26 ms vs WR)**; full replay and game Verify pass.
+  Controls (no donor, sections 1 and 4) finish at exactly 0 ms.
+- 18/21 donor tasks finish (open-loop splicing of sections 1–7 in Phase 2: 0/49 each); 1/21 is net faster. Median finish
+  delta +138 ms. Transfer cost (finish delta + donor advantage) has median 176 ms over all finished tasks, and 109 ms over the 5
+  donors with ≥ 50 ms advantage (section 7 #2: +99 ms from a 118 ms advantage; section 4 #13: +11 ms from 91 ms; section 4 #8:
+  +44 ms from 65 ms; section 4 #20: +627 ms).
+Decision: the pilots pass overall: V1 family (repair is compute-limited; pre-horizon edits can beat the WR) and V2 (human
+headroom can reach the finish). Moving onto and off a donor's line currently costs ~100+ ms, so headroom is captured only when
+the donor's gain is large. Next: (1) replicate V1d@512 on a fresh edit sample (seed 2) before claims; (2) design the full
+Phase 3 study (repair-enabled search, archive, learned amortisation) at fixed budgets.
+Paper impact: adds "human strategies from other runs can be recombined once repair exists" (one verified case) and a
+quantified transfer cost.

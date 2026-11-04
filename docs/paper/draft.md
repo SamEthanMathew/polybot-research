@@ -122,6 +122,11 @@ methods (to be added: multiple shooting, Lyapunov-exponent estimates in control)
   beyond the chaos horizon. **[open: replication on the full 193-edit set; efficiency per tick]**
 - **[open]** Learned closed-loop repair (imitation on 2.5M human ticks, then on-policy correction).
 
+- V2 (headroom): importing a human's section from the WR's state and repairing downstream finishes in 18/21 cases
+  (open-loop splicing: 0/49 per early section). One import, run #3's section-7 line (117 ms split advantage), yields a
+  verified **49.789 s (−26 ms)**. Transfer cost (finish delta + donor advantage) has median 176 ms, so only large human gains
+  survive the move onto and off another line.
+
 ## 7. Discussion (to be written)
 
 Why the chaos horizon matters for TAS practice, RL fine-tuning from demonstrations, and
