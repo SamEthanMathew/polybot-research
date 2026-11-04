@@ -260,3 +260,27 @@ repair cost 12 ms (quartiles 1 / 12 / 41). Repair is cheap only inside the chaos
 Decision: use the per-region numbers from here on; V1b's criterion ("median repair cost ≤ 20 ms on finished section 1–7
 edits") already refers to sections 1–7.
 Paper impact: strengthens the result: repair cost rises ~25× before the horizon.
+
+## 2026-11-04: Pilot V1b result: FAIL, but repair cost halves; first pre-horizon improvement
+Phase: 3 pilot V1b | Gate: median repair cost ≤ 20 ms on finished section 1–7 edits AND finish rate ≥ 30%
+Question: Is repair cost a property of search repair, or of R3's coarse scoring?
+Method: as declared (same 193 edits as V1's R3 set, sections 1–7; 1 s segments, 32 candidates, speed and heading
+penalties). 7.2×10⁸ ticks, 1,537 s. Data: `pilot_v1b.json`, `pilot_v1b_decompose.json`.
+Result:
+- Validity: no-edit checks pass; 54/54 transcripts verified; no-edit R3b controls all 0 ms (35/35).
+- Finish rate **63%** (V1: 36%); median repair cost **159 ms** (quartiles 69 / 159 / 399; V1: 294). Paired: on the 63
+  edits both finished, V1b ends a median 133 ms faster; 58 edits finish only with V1b, 7 only with V1.
+- **First verified pre-horizon improvement:** a +17 ms shift of a left-press edge at 25.6 s (section 5), repaired over 25
+  segments, finishes at **49.810 s (−5 ms vs WR)**; full replay and game Verify pass. The no-edit controls rule out
+  repair-only gains.
+- Repair cost rises with how far the edit moved the car from the WR line (Spearman 0.44, p = 6×10⁻⁷): median 70 ms below
+  5 cm, 151 ms at 5–30 cm, 198 ms at 0.3–1 m, 430 ms beyond 1 m.
+Decision: **V1b fails the rule** (159 ≫ 20 ms). Repair cost is clearly *tunable* (halved by better scoring), and
+pre-horizon gains can survive repair (one case). The cost–deviation relation suggests the repair wastes time forcing the
+car back onto the single WR line, while Phase 1 found several good human lines metres apart. **Next: V1c retrieval repair**
+(imitation by retrieval): at each segment, replay-track the nearest of all 50 human laps (8 nearest, by position and
+speed), then search around the best one. Equal compute to V1b (32 rollouts per segment), same 193 edits (paired).
+Pre-declared: PASS if median repair cost ≤ 20 ms with finish ≥ 30%; also reported: paired change vs V1b. If V1c
+fails, the learned closed-loop controller is next.
+Paper impact: repair cost becomes a quantity the paper can push down across methods (294 → 159 ms so far), and the first
+pre-horizon gain exists.

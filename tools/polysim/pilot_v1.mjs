@@ -18,25 +18,25 @@ import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { editWindow, rng } from "./edits.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
-import { alignedReplay, drive, localRepair, openLoop, referenceTrace, rollingRepair, statePosition } from "./repair.mjs";
+import { alignedReplay, drive, localRepair, openLoop, referenceTrace, rollingRepair, rollingRepairMulti, statePosition } from "./repair.mjs";
 import { CONTROLS, fromRecording, verifyTranscript } from "./transcript.mjs";
 
 const SLOW_LIMIT_MS = 3000; // a finish up to 3 s slower than the reference still counts as "finished"
 const CP_SLACK_MS = 2000; // give up when a checkpoint is reached > 2 s later than the reference
 
-async function setup(versionDir, trackName, exportPath) {
+async function setup(versionDir, trackName, exportPath, allRefs = false) {
   const sim = await loadSim(versionDir);
   sim.init(loadMessage(join(versionDir, "init.json")));
   const track = loadMessage(join(versionDir, "tracks", `${trackName}.json`));
-  const entry = JSON.parse(readFileSync(exportPath, "utf8")).entries[0];
-  const keys = fromRecording(sim, entry.recording, entry.frames);
-  const ref = referenceTrace(sim, track, keys, entry.frames);
-  return { sim, track, ref };
+  const entries = JSON.parse(readFileSync(exportPath, "utf8")).entries.filter((e) => e.recording);
+  const traces = (allRefs ? entries : entries.slice(0, 1))
+    .map((e) => referenceTrace(sim, track, fromRecording(sim, e.recording, e.frames), e.frames));
+  return { sim, track, ref: traces[0], refs: traces };
 }
 
 if (!isMainThread) {
-  const { versionDir, trackName, exportPath, tasks, r2Candidates, r2WindowMs, r3Candidates, r3Options } = workerData;
-  const { sim, track, ref } = await setup(versionDir, trackName, exportPath);
+  const { versionDir, trackName, exportPath, tasks, r2Candidates, r2WindowMs, r3Candidates, r3Options, r4Options } = workerData;
+  const { sim, track, ref, refs } = await setup(versionDir, trackName, exportPath, tasks.some((t) => t.r4));
   const limit = ref.frames + SLOW_LIMIT_MS;
   const cpLimits = ref.crossings.map((c) => c + CP_SLACK_MS);
   // One reference car advanced through the tasks in w0 order; savestate at each w0.
@@ -65,9 +65,13 @@ if (!isMainThread) {
     if (task.control) {
       sim.restore(atW1, car);
       const r3Keys = keys.slice();
-      const r3 = rollingRepair(sim, car, ref, random, { candidates: r3Candidates, ...r3Options, limit, cpLimits, applied: r3Keys });
+      // The control exercises the repair method under test (R4 when enabled, otherwise R3).
+      const r3 = tasks.some((t) => t.r4)
+        ? rollingRepairMulti(sim, car, refs, ref, random, { ...r4Options, limit, cpLimits, applied: r3Keys })
+        : rollingRepair(sim, car, ref, random, { candidates: r3Candidates, ...r3Options, limit, cpLimits, applied: r3Keys });
       ticks += r3.ticks;
-      record.r3 = { finished: r3.finished, frames: r3.finished ? r3.frames : null, segments: r3.segments };
+      record.r3 = { finished: r3.finished, frames: r3.finished ? r3.frames : null, segments: r3.segments,
+        method: tasks.some((t) => t.r4) ? "r4" : "r3" };
       record.transcripts = r3.finished
         ? [{ method: "r3_control", frames: r3.frames, keys: Buffer.from(r3Keys.subarray(0, r3.frames + 10)).toString("base64") }] : [];
       parentPort.postMessage({ type: "record", record });
@@ -100,6 +104,15 @@ if (!isMainThread) {
       if (r1.finished && (!r2.best || r2.best.frames > r1.frames)) record.r2_consistency_error = true;
       if (r2.best) finishes.push(["r2", r2.best.frames, r2.best.keys]);
     }
+    // R4 retrieval repair (V1c).
+    if (task.r4) {
+      sim.restore(atW1, car);
+      const r4Keys = keys.slice();
+      const r4 = rollingRepairMulti(sim, car, refs, ref, random, { ...r4Options, limit, cpLimits, applied: r4Keys });
+      ticks += r4.ticks;
+      record.r4 = { finished: r4.finished, frames: r4.finished ? r4.frames : null, segments: r4.segments, refs_used: r4.refs_used };
+      if (r4.finished) finishes.push(["r4", r4.frames, r4Keys]);
+    }
     // R3 rolling repair (amendment logged before the run).
     if (task.r3) {
       sim.restore(atW1, car);
@@ -125,7 +138,9 @@ if (!isMainThread) {
     "r2-candidates": { type: "string", default: "40" }, "r2-window": { type: "string", default: "1500" },
     "r3-edits": { type: "string", default: "30" }, controls: { type: "string", default: "5" },
     "r3-segment": { type: "string", default: "1500" }, "r3-speed-penalty": { type: "string", default: "0" },
-    "r3-heading-penalty": { type: "string", default: "0" }, "max-section": { type: "string", default: "99" }, "r3-candidates": { type: "string", default: "16" },
+    "r3-heading-penalty": { type: "string", default: "0" }, "max-section": { type: "string", default: "99" },
+    "r4-edits": { type: "string", default: "0" }, "r4-candidates": { type: "string", default: "32" },
+    "r4-nearest": { type: "string", default: "8" }, "r3-candidates": { type: "string", default: "16" },
     threads: { type: "string", default: "16" }, seed: { type: "string", default: "1" },
     out: { type: "string", default: "runs/research/summer-5/phase3/pilot_v1.json" },
   } });
@@ -166,7 +181,7 @@ if (!isMainThread) {
       const length = 100 + Math.floor(random() * 1400);
       const w1 = Math.min(w0 + length, ref.frames - 50);
       tasks.push({ section: k + 1, index: i, w0, w1, seed: Math.floor(random() * 2 ** 31), r2: i < r2Edits,
-        r3: i < Number(values["r3-edits"]) });
+        r3: i < Number(values["r3-edits"]), r4: i < Number(values["r4-edits"]) });
     }
     for (let i = 0; i < controlsPerSection; i++) {
       const w0 = bounds[k] + Math.floor(random() * Math.max(1, bounds[k + 1] - bounds[k] - 100));
@@ -183,7 +198,8 @@ if (!isMainThread) {
       r2Candidates: Number(values["r2-candidates"]), r2WindowMs: Number(values["r2-window"]),
       r3Candidates: Number(values["r3-candidates"]),
       r3Options: { segment: Number(values["r3-segment"]), speedPenaltyMs: Number(values["r3-speed-penalty"]),
-        headingPenaltyMs: Number(values["r3-heading-penalty"]) } } });
+        headingPenaltyMs: Number(values["r3-heading-penalty"]) },
+      r4Options: { candidates: Number(values["r4-candidates"]), nearest: Number(values["r4-nearest"]) } } });
     worker.on("message", (m) => {
       if (m.type === "record") {
         records.push(m.record);
@@ -241,11 +257,11 @@ if (!isMainThread) {
   for (let k = 1; k < bounds.length; k++) {
     const rows = nonNull.filter((r) => r.section === k);
     bySection[k] = { null_edits: records.filter((r) => r.section === k && r.null_edit).length,
-      r0: summarise(rows, "r0"), r1: summarise(rows, "r1"), r2: summarise(rows, "r2"), r3: summarise(rows, "r3") };
+      r0: summarise(rows, "r0"), r1: summarise(rows, "r1"), r2: summarise(rows, "r2"), r3: summarise(rows, "r3"), r4: summarise(rows, "r4") };
   }
   const early = nonNull.filter((r) => r.section <= 7);
   const pooled = { r0: summarise(early, "r0"), r1: summarise(early, "r1"), r2: summarise(early, "r2"),
-    r3: summarise(early, "r3") };
+    r3: summarise(early, "r3"), r4: summarise(early, "r4") };
   const passing = Object.entries(pooled).filter(([, s]) => s.finish_rate >= 0.3 && s.median_delta_ms !== null && s.median_delta_ms <= 10);
   const strong = Object.entries(pooled).filter(([, s]) => s.faster_than_reference_verified > 0);
   const verdict = passing.length ? (strong.length ? "STRONG PASS" : "PASS") : "FAIL";
@@ -256,7 +272,8 @@ if (!isMainThread) {
       r2_window_ms: Number(values["r2-window"]), r3_edits_per_section: Number(values["r3-edits"]),
       r3_candidates: Number(values["r3-candidates"]), r3_segment_ms: Number(values["r3-segment"]),
       r3_speed_penalty_ms_per_mps: Number(values["r3-speed-penalty"]), r3_heading_penalty_ms_per_deg: Number(values["r3-heading-penalty"]),
-      max_section: Number(values["max-section"]), slow_limit_ms: SLOW_LIMIT_MS, cp_slack_ms: CP_SLACK_MS, seed: Number(values.seed) },
+      max_section: Number(values["max-section"]), r4_edits_per_section: Number(values["r4-edits"]),
+      r4_candidates: Number(values["r4-candidates"]), r4_nearest: Number(values["r4-nearest"]), slow_limit_ms: SLOW_LIMIT_MS, cp_slack_ms: CP_SLACK_MS, seed: Number(values.seed) },
     validity_checks: checks, verification: { transcripts_verified: verified, failures: verifyFailures },
     r2_consistency_errors: records.filter((r) => r.r2_consistency_error).length,
     null_edits: records.length - nonNull.length - controls.length, pooled_sections_1_7: pooled, by_section: bySection,
@@ -270,7 +287,7 @@ if (!isMainThread) {
     verification: report.verification, r2_consistency_errors: report.r2_consistency_errors,
     ticks: workerTicks, wall_s: report.wall_s }, null, 1));
   for (const [k, s] of Object.entries(bySection)) {
-    console.log(`section ${k}: null ${s.null_edits} | ` + ["r0", "r1", "r2", "r3"].map((m) =>
+    console.log(`section ${k}: null ${s.null_edits} | ` + ["r0", "r1", "r2", "r3", "r4"].map((m) =>
       `${m} ${s[m].finished}/${s[m].edits} med ${s[m].median_delta_ms} fast ${s[m].faster_than_reference_verified}`).join(" | "));
   }
 }

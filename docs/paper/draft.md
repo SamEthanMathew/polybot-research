@@ -99,7 +99,11 @@ methods (to be added: multiple shooting, Lyapunov-exponent estimates in control)
 - Decomposition (sections 1–7): the median edit costs 1.5 ms; the median **repair costs 294 ms** (quartiles
   107 / 294 / 816 ms), versus 12 ms in sections 8–9. Pre-horizon search therefore cannot profit unless repair
   becomes more than an order of magnitude cheaper.
-- **[open]** V1b: richer-state search repair (speed, heading, finer segments).
+- V1b (richer-state search repair: speed and heading terms, 1 s segments, 32 candidates; same 193 edits): finish
+  rate 63%, median repair cost 159 ms (quartiles 69 / 159 / 399), and the **first verified pre-horizon improvement**
+  (49.810 s from a 17 ms timing shift at 25.6 s). Repair cost grows with how far an edit pushes the car off the
+  WR line (median 70 ms below 5 cm, 430 ms beyond 1 m).
+- **[open]** V1c: retrieval repair tracking the nearest of the 50 human laps.
 - **[open]** Learned closed-loop repair (imitation on 2.5M human ticks, then on-policy correction).
 
 ## 7. Discussion (to be written)

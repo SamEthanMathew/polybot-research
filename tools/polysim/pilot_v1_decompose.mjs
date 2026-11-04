@@ -14,7 +14,7 @@ const { values } = parseArgs({ options: {
   pilot: { type: "string", default: "runs/research/summer-5/phase3/pilot_v1.json" },
   export: { type: "string", default: "runs/leaderboard/summer-5-top50.json" },
   cache: { type: "string", default: ".cache/polytrack/0.6.3" }, track: { type: "string", default: "summer-5" },
-  settle: { type: "string", default: "300" },
+  settle: { type: "string", default: "300" }, method: { type: "string", default: "r3" },
 } });
 const pilot = JSON.parse(readFileSync(values.pilot, "utf8"));
 const sim = await loadSim(values.cache);
@@ -22,7 +22,8 @@ sim.init(loadMessage(join(values.cache, "init.json")));
 const track = loadMessage(join(values.cache, "tracks", `${values.track}.json`));
 const entry = JSON.parse(readFileSync(values.export, "utf8")).entries[0];
 const ref = referenceTrace(sim, track, fromRecording(sim, entry.recording, entry.frames), entry.frames);
-const rows = pilot.records.filter((r) => r.r3 && !r.control && !r.null_edit);
+const M = values.method;
+const rows = pilot.records.filter((r) => r[M] && !r.control && !r.null_edit);
 const settle = Number(values.settle);
 const p = new Float64Array(3);
 const out = [];
@@ -43,10 +44,10 @@ for (const r of rows) {
     dev = a.dist;
   }
   sim.deleteCar(car);
-  out.push({ section: r.section, w0: r.w0, w1: r.w1, r3_finished: r.r3.finished, r3_delta_ms: r.r3.finished ? r.r3.frames - ref.frames : null,
-    edit_lag_ms: lag, edit_dev_m: dev, repair_cost_ms: r.r3.finished && lag !== null ? r.r3.frames - ref.frames - lag : null });
+  out.push({ section: r.section, w0: r.w0, w1: r.w1, r3_finished: r[M].finished, r3_delta_ms: r[M].finished ? r[M].frames - ref.frames : null,
+    edit_lag_ms: lag, edit_dev_m: dev, repair_cost_ms: r[M].finished && lag !== null ? r[M].frames - ref.frames - lag : null, method: M });
 }
-writeFileSync(values.pilot.replace(/\.json$/, "_decompose.json"), JSON.stringify(out, null, 2));
+writeFileSync(values.pilot.replace(/\.json$/, M === "r3" ? "_decompose.json" : `_decompose_${M}.json`), JSON.stringify(out, null, 2));
 const med = (xs) => { const s = xs.filter((x) => x !== null).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 const fin = out.filter((o) => o.r3_finished && o.edit_lag_ms !== null);
 console.log(`R3 edits ${out.length}, finished ${fin.length}`);

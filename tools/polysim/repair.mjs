@@ -224,3 +224,81 @@ export function rollingRepair(sim, car, ref, random, {
   }
   return { finished: car.hasFinished, frames: car.frames, ticks, segments };
 }
+
+/** Score an end state: lag behind ``wr`` at the car's position (being ahead earns nothing)
+ * plus deviation, speed deficit and heading error relative to the tracked reference ``ref``. */
+function scoreAgainst(car, wr, ref, end, opts, p) {
+  if (car.hasFinished) return car.frames - wr.frames - 1e6;
+  if (!car.state || car.frames < end) return Infinity;
+  statePosition(car.state, p);
+  const lag = Math.max(0, car.frames - 1 - alignIndex(wr, p, car.frames - 1, 4000).j);
+  const a = alignIndex(ref, p, car.frames - 1, 4000);
+  let score = lag + opts.metrePenaltyMs * a.dist;
+  score += opts.speedPenaltyMs * Math.max(0, ref.speed[a.j] - stateSpeed(car.state));
+  score += opts.headingPenaltyMs * Math.abs(((stateHeading(car.state) - ref.heading[a.j] + 540) % 360) - 180);
+  return score;
+}
+
+/**
+ * R4 retrieval repair: like R3 but tracks the nearest of several human laps instead of only
+ * the WR. At each segment: rank ``refs`` by distance (plus speed difference) to the car,
+ * replay-track each of the ``nearest`` closest (position-aligned), keep the best-scoring
+ * reference, then try ``candidates - nearest`` random edits of its segment keys (tracking it
+ * afterwards). Equal rollout count to R3 with the same ``candidates``.
+ */
+export function rollingRepairMulti(sim, car, refs, wr, random, {
+  segment = 1000, horizon = 3000, nearest = 8, candidates = 32, metrePenaltyMs = 100, speedPenaltyMs = 20,
+  headingPenaltyMs = 5, limit, cpLimits, applied,
+}) {
+  const opts = { metrePenaltyMs, speedPenaltyMs, headingPenaltyMs };
+  let ticks = 0;
+  const p = new Float64Array(3);
+  const scratch = new Uint8Array(applied.length);
+  let segments = 0;
+  const refUse = new Map();
+  while (!car.hasFinished && car.frames < limit) {
+    const s0 = car.frames;
+    const s1 = Math.min(s0 + segment, limit);
+    const end = Math.min(s1 + horizon, limit);
+    const save = sim.snapshot(car);
+    statePosition(car.state, p);
+    const v = stateSpeed(car.state);
+    const ranked = refs.map((ref, i) => {
+      const a = alignIndex(ref, p, car.frames - 1, 4000);
+      return { i, d: a.dist + 0.5 * Math.abs(ref.speed[a.j] - v) };
+    }).sort((x, y) => x.d - y.d).slice(0, nearest);
+    let best = null;
+    for (const { i } of ranked) {
+      sim.restore(save, car);
+      scratch.set(applied);
+      const r = drive(sim, car, alignedReplay(refs[i]), scratch, end, cpLimits);
+      ticks += r.ticks;
+      const score = scoreAgainst(car, wr, refs[i], end, opts, p);
+      if (!best || score < best.score) best = { score, ref: i, keys: scratch.slice(s0, s1) };
+    }
+    const baseKeys = best.keys;
+    for (let c = 0; c < candidates - nearest; c++) {
+      sim.restore(save, car);
+      scratch.set(applied);
+      scratch.set(baseKeys, s0);
+      editWindow(random, scratch, s0, s1);
+      const segKeys = scratch.slice(s0, s1);
+      const track = alignedReplay(refs[best.ref]);
+      const policy = (frame, state) => (frame < s1 ? segKeys[frame - s0] : track(frame, state));
+      const r = drive(sim, car, policy, scratch, end, cpLimits);
+      ticks += r.ticks;
+      const score = scoreAgainst(car, wr, refs[best.ref], end, opts, p);
+      if (score < best.score) best = { score, ref: best.ref, keys: segKeys };
+    }
+    if (!Number.isFinite(best.score)) { sim.restore(save, car); break; }
+    sim.restore(save, car);
+    for (let f = s0; f < s1 && !car.hasFinished; f++) {
+      applied[f] = best.keys[f - s0];
+      sim.step(car, CONTROLS[applied[f]]);
+      ticks += 1;
+    }
+    refUse.set(best.ref, (refUse.get(best.ref) ?? 0) + 1);
+    segments += 1;
+  }
+  return { finished: car.hasFinished, frames: car.frames, ticks, segments, refs_used: Object.fromEntries(refUse) };
+}
