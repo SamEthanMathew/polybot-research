@@ -34,8 +34,9 @@ richer or learned repair closes this gap, and the efficiency of archive-based se
      per 3×10⁸-tick budget, but only in the final ~10 s (Section 5).
   4. A repair study: zero-learning repair rescues pre-horizon edits but at a cost exceeding
      the available gain; repair cost, not edit quality, is the bottleneck (Section 6).
-  5. **[open]** A repair method cheap enough to unlock pre-horizon search, and the efficiency of
-     diversity-preserving archives and human-trained proposals on top of it.
+  5. Evidence that sufficiently strong downstream repair unlocks pre-horizon improvements (repair cost falls
+     ~100× with 16× search; first verified pre-horizon WR improvements). **[open: replication; efficiency]**
+  6. **[open]** Amortising repair with learned (imitation-initialised) controllers, and archive-based search on top.
 
 ## 2. Related work
 
@@ -115,7 +116,10 @@ methods (to be added: multiple shooting, Lyapunov-exponent estimates in control)
   | + speed/heading scoring, finer segments (V1b) | 63% | 159 ms (69–399) |
   | Retrieval of nearest human lap (V1c) | 75% | 352 ms (223–546) |
 
-- **[open]** V1d: does repair cost fall with more search (compute-limited) or plateau (physical floor)?
+- V1d (dose-response, 27 edits): with 32 / 128 / 512 candidates per segment, median repair cost on the edits finished at
+  every level falls **353.5 → 92.5 → 3.5 ms**. Repair cost is compute-limited, not a physical floor. At 512 candidates,
+  six edits in sections 2–7 finish faster than the WR (best 49.805 s, −10 ms, from section 4), the first improvements
+  beyond the chaos horizon. **[open: replication on the full 193-edit set; efficiency per tick]**
 - **[open]** Learned closed-loop repair (imitation on 2.5M human ticks, then on-policy correction).
 
 ## 7. Discussion (to be written)

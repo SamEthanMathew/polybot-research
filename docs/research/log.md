@@ -309,3 +309,24 @@ Decision rule (declared): **compute-limited** if the median repair cost of edits
 value and falls monotonically → build the learned controller / proposer (learning can amortise search). **Floor** if
 16× ≥ 0.8× the 1× value → repair is physically expensive before the horizon; reframe the method toward whole-lap
 coordinated re-optimisation rather than local repair. In between → report as partial and run a larger sample.
+
+## 2026-11-04: Pilot V1d result: repair cost is compute-limited; pre-horizon improvements exist
+Phase: 3 pilot V1d | Gate: declared decision rule (compute-limited vs floor)
+Question: Does the best search repair get much cheaper with more search?
+Method: as declared; R3b at 32 / 128 / 512 candidates per segment on 27 edits (the 28th was a null edit) from sections 1–7.
+2.4×10⁸ / 8.6×10⁸ / 3.3×10⁹ ticks (571 / 1,849 / 5,427 s). Data: `pilot_v1d_c{32,128,512}.json` and `_decompose.json`.
+Result:
+- Validity: c=32 reproduces V1b **exactly** on 27/27 edits; 48 + 51 + 55 transcripts verified, 0 failures; all no-edit
+  controls 0 ms.
+- Finished: 16 / 22 / 22 of 27. Median repair cost on the 16 edits finished at all levels: **353.5 → 92.5 → 3.5 ms**
+  (16×/1× ratio 0.0099). Over all finished edits at 512: median repair cost 4.5 ms, median finish delta +5 ms.
+- **Six verified faster-than-WR finishes from pre-horizon edits at 512** (sections 2, 3, 4, 5, 7, 7; best **49.805 s, −10 ms,
+  from a section 4 edit**) plus two at 128 (sections 6 and 7; best 49.809 s).
+- Per-edit costs fall unevenly (some stay > 100 ms even at 512), so the median hides a heavy tail.
+Decision (declared rule): **compute-limited**. More search makes pre-horizon repair cheap and pre-horizon gains appear. On this
+27-edit sample, R3b@512 also meets the original V1 bar (81% finish, median finish +5 ms) and the STRONG bar; this must be
+replicated on the full 193-edit set before it is claimed. Consequences: (1) continue with **V2 headroom** using R3b@512;
+(2) the learned controller/proposer is now motivated as **amortising** this search (≈1.2×10⁸ ticks per repair), not as a
+missing capability.
+Paper impact: the central mechanism is supported in principle: search with sufficient downstream repair reaches beyond
+the chaos horizon (first pre-horizon WR improvements); the open question becomes efficiency.
