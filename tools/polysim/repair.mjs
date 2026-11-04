@@ -167,13 +167,16 @@ export function alignIndex(ref, p, guess, width) {
  */
 export function rollingRepair(sim, car, ref, random, {
   segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, speedPenaltyMs = 0, headingPenaltyMs = 0,
-  limit, cpLimits, applied,
+  limit, cpLimits, applied, refSelector = null,
 }) {
+  const baseRef = ref;
   let ticks = 0;
   const p = new Float64Array(3);
   const scratch = new Uint8Array(applied.length);
   let segments = 0;
   while (!car.hasFinished && car.frames < limit) {
+    // Optionally switch the tracked reference by state (V2: donor lap inside a section, WR after it).
+    ref = refSelector && car.state ? refSelector(car.state) : baseRef;
     const s0 = car.frames;
     const s1 = Math.min(s0 + segment, limit);
     const save = sim.snapshot(car);

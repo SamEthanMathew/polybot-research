@@ -330,3 +330,15 @@ replicated on the full 193-edit set before it is claimed. Consequences: (1) cont
 missing capability.
 Paper impact: the central mechanism is supported in principle: search with sufficient downstream repair reaches beyond
 the chaos horizon (first pre-horizon WR improvements); the open question becomes efficiency.
+
+## 2026-11-04: Pilot V2 declaration (headroom with strong repair)
+Phase: 3 pilot V2 | Gate: PASS if ≥ 1 verified finish faster than the WR from a section 1–7 donor
+Question: Can real human early-section gains (Phase 1 sum of best: 0.269 s) reach the finish once downstream inputs are
+repaired with the compute-limited repair from V1d?
+Method: `tools/polysim/pilot_v2.mjs`. For sections 1–7, donors = the 3 non-WR runs with the fastest split in that section
+(advantages vs the WR from −4 to +118 ms). From the WR's state at the section start, R3b-style rolling repair with 512
+candidates per segment (1 s segments, 3 s lookahead, speed/heading penalties) tracks the **donor's** lap while inside the
+section and the **WR** afterwards. Controls: the same repair tracking only the WR from the starts of sections 1 and 4. Every
+finish is verified (full replay + game Verify). A smoke run (2 candidates) failed all donor tasks, as expected at that budget; a
+diagnostic showed plain donor tracking holds the donor line within 0.6–6 m through section 4.
+Reported: per task the finish delta vs WR, versus the donor's split advantage (how much of the human gain survives).
