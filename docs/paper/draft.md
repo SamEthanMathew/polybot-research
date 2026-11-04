@@ -34,8 +34,9 @@ richer or learned repair closes this gap, and the efficiency of archive-based se
      per 3×10⁸-tick budget, but only in the final ~10 s (Section 5).
   4. A repair study: zero-learning repair rescues pre-horizon edits but at a cost exceeding
      the available gain; repair cost, not edit quality, is the bottleneck (Section 6).
-  5. Evidence that sufficiently strong downstream repair unlocks pre-horizon improvements (repair cost falls
-     ~100× with 16× search; first verified pre-horizon WR improvements). **[open: replication; efficiency]**
+  5. Evidence that sufficiently strong downstream repair unlocks pre-horizon improvements: repair cost falls ~10× with
+     16× search (pooled, p ≈ 10⁻⁵); verified pre-horizon WR improvements exist, and a cheap screen predicts them.
+     **[open: efficiency at a matched budget]**
   6. **[open]** Amortising repair with learned (imitation-initialised) controllers, and archive-based search on top.
 
 ## 2. Related work
@@ -116,12 +117,12 @@ methods (to be added: multiple shooting, Lyapunov-exponent estimates in control)
   | + speed/heading scoring, finer segments (V1b) | 63% | 159 ms (69–399) |
   | Retrieval of nearest human lap (V1c) | 75% | 352 ms (223–546) |
 
-- V1d (dose-response, 27 edits): with 32 / 128 / 512 candidates per segment, median repair cost on the edits finished at
-  every level falls **353.5 → 92.5 → 3.5 ms**. Repair cost is compute-limited, not a physical floor. At 512 candidates,
-  six edits in sections 2–7 finish faster than the WR (best 49.805 s, −10 ms, from section 4), the first improvements
-  beyond the chaos horizon. **[open: replication on the full 193-edit set; efficiency per tick]**
-- **[open]** Learned closed-loop repair (imitation on 2.5M human ticks, then on-policy correction).
-
+- V1d (dose-response) plus a pre-declared replication on fresh edits (51 edits pooled): median repair cost falls from
+  254 ms at 32 candidates per segment to 26 ms at 512 (paired n = 27, Wilcoxon p = 9.5×10⁻⁶). Repair cost is
+  compute-limited, not a physical floor, though heavy-tailed (at 512: quartiles 1.5 / 56.5 / 223 ms). Six repaired
+  pre-horizon edits beat the WR in the first sample (edits at 8.2–36.4 s; best 49.805 s from section 4), none in the
+  replication. A cheap screen (the edit's own lag 300 ms after the edit ≤ 2 ms) separates promising edits: median
+  final +3.5 ms with 7/20 faster than the WR, against +173 ms and 0/20.
 - V2 (headroom): importing a human's section from the WR's state and repairing downstream finishes in 18/21 cases
   (open-loop splicing: 0/49 per early section). One import, run #3's section-7 line (117 ms split advantage), yields a
   verified **49.789 s (−26 ms)**. Transfer cost (finish delta + donor advantage) has median 176 ms, so only large human gains

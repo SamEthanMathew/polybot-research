@@ -377,3 +377,23 @@ Result: edit lag (300 ms after the window) predicts the final delta (V1b Spearma
 At 512 candidates, lag < 3 ms: 13 edits, median final 0 ms, all 6 faster finishes; lag ≥ 3 ms: median +124 ms, none faster.
 Decision: the study's A1 screen is "edit lag ≤ 2 ms", fixed now (before the study). Recheck on the replication sample.
 Paper impact: a cheap screen makes repair-enabled search affordable; to report with its small-sample caveat.
+
+## 2026-11-04: V1d replication result: replicates (as declared), with smaller effects
+Phase: 3 pilot V1d-rep | Gate: paired median repair cost at 512 ≤ 0.5× at 32 AND ≥ 1 verified faster-than-WR finish from a section 1–7 edit at 512
+Question: Do V1d's findings hold on a fresh edit sample (seed 2)?
+Method: as declared; 24 non-null edits; 2.2×10⁸ + 3.2×10⁹ ticks. Data: `pilot_v1d_rep_c{32,512}.json` and `_decompose.json`.
+Result:
+- Replication sample: paired median repair cost **254 → 31 ms** (n = 11, ratio 0.12); R3 at 512 gives one verified faster finish
+  (section 7, edit at 39.29 s, 49.813 s). Criterion met **as written**, but that finish is just inside the chaos horizon
+  (> 38 s); **no repaired pre-horizon improvement in this sample** (original sample: 6, edits at 8.2–36.4 s). Median repair cost
+  over all finished at 512: 136 ms (original sample 4.5 ms). Validity: 47 + 47 transcripts verified, controls 0 ms.
+  An open-loop R1 finish from a section-6 edit at 31.94 s was also 3 ms faster (verified).
+- **Pooled (both samples, 51 edits):** paired median repair cost 254 → 26 ms (n = 27, Wilcoxon p = 9.5×10⁻⁶);
+  median repair cost at 512 over all 40 finished edits **56.5 ms** (quartiles 1.5 / 56.5 / 223): heavy-tailed.
+- **Screen validated on pooled data:** Spearman(edit lag, final delta) 0.47 (p = 0.002); lag ≤ 2 ms → median final
+  **+3.5 ms**, 7/20 faster than WR; lag > 2 ms → median +173 ms, 0/20 faster.
+Decision: **replicates as declared, with the effect size revised.** "Repair cost is compute-limited" is supported (pooled
+p = 9.5×10⁻⁶); typical repair cost at 512 is ~56 ms, not ~4 ms; pre-horizon gains occur but are sample-dependent. The
+screened subset is where repair pays off. Proceed to the Phase 3 study, starting with a one-seed pilot of arm A1
+(screened, escalating repair) before committing ~12 h of compute to the full A0/A1 comparison.
+Paper impact: use the pooled numbers; report the first sample's 6 pre-horizon improvements alongside the replication's 0.
