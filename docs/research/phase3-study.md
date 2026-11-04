@@ -39,8 +39,10 @@ re-runs bruteforce at the same B for a compute-matched baseline. Budget for 4 ar
 
 ## Open design decisions (settle before running)
 
-1. Screening threshold (lag < 0 vs ≤ +1 ms) and horizon (300 ms vs 1 s): take from V1/V1b data, where edit lag and
-   final delta are both known for 193 edits; choose by predictive value, not by outcome tuning on the full study.
+1. **Decided (pilot data, before the study):** screen = edit lag ≤ 2 ms, measured 300 ms after the edit window. In V1d@512,
+   edits with lag < 3 ms (13/22) had a median final delta of 0 ms and contained all 6 faster finishes; the rest had a median of
+   +124 ms and none faster. In V1b, Spearman(edit lag, final delta) = 0.34 (p = 1.2×10⁻⁴). A strict lag < 0 screen kept
+   too few edits and worse ones (median +99 to +218 ms). Small samples: recheck on the V1d replication.
 2. Escalation stop rule: abort a repair once its partial lap is behind the current best by more than its
    remaining-improvement potential (estimate from the V1d cost distribution).
 3. Whether A1 keeps one current best (hill-climbing) or a small population. Start with one; the archive question belongs to A2.

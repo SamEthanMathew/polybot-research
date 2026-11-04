@@ -368,3 +368,12 @@ faster-than-WR finish from a section 1–7 edit at 512
 Question: Do V1d's findings (compute-limited repair; pre-horizon WR improvements) hold on an independent edit sample?
 Method: identical settings to V1d at 32 and 512 candidates, but task generation seed 2 (fresh edits), 4 edits per section,
 sections 1–7. Same verification and no-edit controls.
+
+## 2026-11-04: Phase 3 study design decision: edit screening
+Phase: 3 (design) | Gate: n/a
+Question: Can a cheap measurement decide which edits deserve an expensive repair?
+Method: pilot data only (`pilot_v1b_decompose.json`, `pilot_v1d_c512_decompose.json`, sections 1–7, finished edits).
+Result: edit lag (300 ms after the window) predicts the final delta (V1b Spearman 0.34, p = 1.2×10⁻⁴; V1d@512 0.55, p = 0.008).
+At 512 candidates, lag < 3 ms: 13 edits, median final 0 ms, all 6 faster finishes; lag ≥ 3 ms: median +124 ms, none faster.
+Decision: the study's A1 screen is "edit lag ≤ 2 ms", fixed now (before the study). Recheck on the replication sample.
+Paper impact: a cheap screen makes repair-enabled search affordable; to report with its small-sample caveat.
