@@ -446,3 +446,31 @@ Decision: **gate fails** (A1 reaches pre-horizon improvements but loses on lap t
 re-evaluation, M1 (forward receding-horizon search) is tested next (declared; queued to start now).
 Paper impact: an informative negative comparison (repair-based search reaches new regions but loses on lap time at matched compute) and
 a stronger A0 baseline: 49.766 s.
+
+## 2026-11-04: M1 result: forward receding-horizon search vs A0 bruteforce, seed 1. Rule PASSES (c = 128 and c = 512)
+Phase: 3 (method backbone) | Gate: as declared in "M1 declaration": final verified gain > A0's AND best lap ≤ A0's at ≥ 50% (≥ 3/6) of
+the checkpoints 0.5, 1.0, 1.5, 2.0, 2.5, 3.0 ×10⁹ ticks
+Question: Does forward, time-optimising receding-horizon search beat compute-matched bruteforce?
+Method: `tools/polysim/search_m1.mjs` (commit d5aea22; schema polybot.search-m1.v1; segment 1000, horizon 3000, penalties 100 ms/m,
+20 ms per m/s, 5 ms/deg; start frame 0), seed 1, 16 threads, B = 3×10⁹, c = 32/128/512 run sequentially by `study/m1_supervisor.sh`.
+Data: `runs/research/summer-5/phase3/study/m1-c{32,128,512}-seed1.json` (SHA-256 21ae935c…, 0fd64df7…, f3eced9f…). Comparison: A0 seed 1
+(`study/a0-seed1.json`, verified 49.766 s, gain 49 ms). Checkpoint value = best frames among trajectory entries with ticks ≤ checkpoint.
+Result (all final laps verified: full replay from t=0 and game Verify both true):
+
+| Config | Final (verified) | Gain | Ticks | Wall | Best at 0.5 / 1.0 / 1.5 / 2.0 / 2.5 / 3.0 ×10⁹ | ≤ A0 | Rule |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A0 bruteforce | 49.766 s | 49 ms | 3.00×10⁹ | — | 49773 / 49771 / 49766 / 49766 / 49766 / 49766 | — | — |
+| M1 c = 32 | 49.763 s | 52 ms | 3.00×10⁹ | 5064 s | 49787 / 49776 / 49776 / 49776 / 49773 / 49763 | 1/6 | fail |
+| M1 c = 128 | **49.755 s** | **60 ms** | 3.01×10⁹ | 5286 s | 49784 / 49777 / 49762 / 49762 / 49755 / 49755 | 4/6 | **pass** |
+| M1 c = 512 | 49.757 s | 58 ms | 3.03×10⁹ | 4732 s | 49815 / 49815 / 49815 / 49757 / 49757 / 49757 | 3/6 | **pass** (exactly at threshold) |
+
+- Pass statistics (passes / finished / faster / aborted): c = 32: 481/421/15/60; c = 128: 130/87/6/43; c = 512: 34/9/3/25.
+- All three M1 configs end below A0; M1 is behind A0 at 0.5 and 1.0×10⁹ in every config (A0 is faster early), and ahead from 1.5×10⁹ (c = 128)
+  or 2.0×10⁹ (c = 512). c = 512 made no improvement until its first pass finished (~1.58×10⁹ ticks); its 3/6 consists of the last three checkpoints only.
+- Dose-response is not monotone: 128 > 512 > 32 in final gain (single seed; differences of 2–8 ms).
+Decision: **continue: M1 becomes the method backbone** under the declared rule (c = 128 passes 4/6 with +11 ms over A0; c = 512 also passes, at the
+threshold). Caveat: one seed; per the declaration, confirmatory seeds 2–3 for M1 c = 128 and for A0 follow, declared separately before running.
+Next step from `docs/research/method-plan.md`: behaviour-neutral per-segment candidate logging in M1 (state features, candidate edit descriptors and
+scores, winner) as distillation data for the proposal policy (component A), added as a declared change.
+Paper impact: supports (seed 1 only) the claim that forward receding-horizon search beats compute-matched TAS-style bruteforce at 3×10⁹ ticks
+(49.755 s vs 49.766 s, 60 vs 49 ms gain), with bruteforce faster early; not yet a paper result (needs ≥ 5 seeds with CIs and an in-browser replay).
