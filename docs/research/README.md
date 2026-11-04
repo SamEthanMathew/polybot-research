@@ -17,6 +17,8 @@ human runs with exploration-heavy search and RL.
 | [trace-architecture.md](trace-architecture.md) | The proposed architecture (TRACE) in detail |
 | [argo-sft-rl.md](argo-sft-rl.md) | SFT + RL evidence and the ARGO training method proposed for publication |
 | [mechanics-space-search.md](mechanics-space-search.md) | Each mechanic as a search dimension: randomised QD search, physics-space steering, mechanics graph, ARGO-M |
+| [method-plan.md](method-plan.md) | The publishable method built on the M1 search backbone: proposal policy (SFT + distillation) and line archive |
+| [reevaluation-2026-11-04.md](reevaluation-2026-11-04.md) | Why we moved from edit + repair to forward receding-horizon search |
 | [phase3-study.md](phase3-study.md) | Full Phase 3 study design after the pilots (budgets, arms A0–A3, gates) |
 | [learned-repair.md](learned-repair.md) | Design of the learned closed-loop repair controller |
 | [critique.md](critique.md) | Adversarial review of ARGO and ARGO-M, a refocused study and kill criteria |
