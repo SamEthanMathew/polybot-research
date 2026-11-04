@@ -57,7 +57,9 @@ Update whenever a result changes support for a claim.
 | --- | --- | --- |
 | The headless simulator reproduces human runs exactly | 50/50 Summer 5 top-50 laps exact to the ms (direct and via the game's Verify); byte-identical across 4 instances; savestates byte-exact (log 2026-11-03) | supported on one track; extend to Summer 1 |
 | Human section strategies can be recombined once repair exists | V2: 18/21 donor imports finish (vs 0/49 open-loop); run #3's section 7 → verified 49.789 s (−26 ms); median transfer cost 176 ms | supported, one positive case |
-| Archive search beats bruteforce per simulator tick | baseline measured: 33–36 ms per thread-hour (5 seeds × 2 arms) | open (phase 3) |
+| Repair-based search (A1) beats bruteforce at matched compute | Seed 1, 3×10⁹ ticks: A1 −30 ms (5 pre-horizon improvements) vs A0 −49 ms (0 pre-horizon) | **not supported** (one seed) |
+| Forward receding-horizon search (M1) beats bruteforce at matched compute | running | open |
+| Archive search beats bruteforce per simulator tick | baseline measured: 33–36 ms per thread-hour (5 seeds × 2 arms); A0 at 3×10⁹ ticks: −49 ms | open |
 | Demonstration-trained proposer improves archive search | none | open |
 | Slower stepping stones contribute to the best laps | none | open |
 | Up+down in the air is a useful mechanic (H1) | Causal (savestates): only down acts in the air (nose-up); up/left/right do not change attitude; 97.4% of human up+down time is airborne; WR down timing within ≤ 7 ms of best tested | refined: down = air pitch control |

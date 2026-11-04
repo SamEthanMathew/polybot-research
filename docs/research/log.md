@@ -432,3 +432,17 @@ continuation (Phase 2 operators); 3 s lookahead following the best lap; score = 
 Configs c = 32, 128, 512 candidates per segment (dose-response), seed 1, 16 threads, B = 3×10⁹ each, run sequentially after A0 seed 1
 finishes. Comparison: A0 seed 1 (`study/a0-seed1.json`). A smoke run (8 candidates, 2 threads, 3×10⁷ ticks) reached a verified 49.797 s
 in 7×10⁶ ticks; not counted.
+
+## 2026-11-04: Study pilot result: A1 vs A0, seed 1. Gate FAILS (A1 slower than bruteforce)
+Phase: 3 study pilot | Gate: A1 ≥ 1 verified pre-38 s improvement AND A1 final gain ≥ A0's (same seed and budget)
+Question: Is screened repair search competitive with bruteforce at a realistic budget?
+Method: as declared; both 3.0×10⁹ ticks, seed 1, 16 threads. Data: `runs/research/summer-5/phase3/study/{a0,a1}-seed1.json`.
+Result:
+- A1: 49.785 s (−30 ms), 15 accepted improvements, **5 from edits before 38 s** (10.8–33.7 s); verified.
+- A0: **49.766 s (−49 ms)**, 18 improvements, **0 before 38 s**; verified. A0 is ahead at every checkpoint
+  (0.5×10⁹: 49.773 vs 49.811; 3×10⁹: 49.766 vs 49.785) and plateaus after 1.5×10⁹ ticks.
+- Compute-matched bruteforce at 10× the Phase 2 budget gains only 5 ms more than Phase 2's best seed (−43), consistent with the plateau.
+Decision: **gate fails** (A1 reaches pre-horizon improvements but loses on lap time). A1 is not the method backbone. As agreed after the
+re-evaluation, M1 (forward receding-horizon search) is tested next (declared; queued to start now).
+Paper impact: an informative negative comparison (repair-based search reaches new regions but loses on lap time at matched compute) and
+a stronger A0 baseline: 49.766 s.
