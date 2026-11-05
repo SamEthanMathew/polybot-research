@@ -55,7 +55,8 @@ def segment_metrics(pred: np.ndarray, y: np.ndarray, rng: np.random.Generator, t
     draws = np.argsort(rng.random((200, *y.shape)), axis=2)[:, :, :top_k]
     random_best = np.take_along_axis(np.broadcast_to(y, draws.shape[:2] + y.shape[1:]), draws, axis=2).min(axis=2)
     gains = random_best.mean(axis=0) - ranked
-    return {"hit_rate": float(hits.mean()), "median_gain_ms": float(np.median(gains)), "mean_gain_ms": float(gains.mean())}
+    return {"hit_rate": float(hits.mean()), "median_gain_ms": float(np.median(gains)),
+            "mean_gain_ms": float(gains.mean())}
 
 
 def predict(model, X: torch.Tensor) -> np.ndarray:
