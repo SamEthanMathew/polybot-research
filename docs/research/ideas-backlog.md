@@ -17,3 +17,4 @@ exists.
 | Jump 2 (s ≈ 1,300 m) down-timing search | Phase 1 air sweep (chaotic response) | Phase 2 bruteforce operators exist; try as first air-phase target |
 | Left line at 2,460–2,700 m applied to the WR | Phase 1 deviations | Phase 2 section-7 bruteforce; seed with the left-line runs as alternative elites |
 | Explore run #4's start route as a separate archive branch | Phase 1 off-route detection | Phase 3 archive (route as a descriptor) |
+| Advantage-weighted SFT: keep only human differences from sections where the donor beat the WR | SFT prior result (log 2026-11-05) | P4b shows proposals matter online, and a pre-declared offline test is written first; it must not be a silent retry of S1 |

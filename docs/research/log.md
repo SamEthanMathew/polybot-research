@@ -698,3 +698,35 @@ Rules, fixed before any data is generated:
 Decision rule: S1 fails → a demonstration prior does not rank search candidates offline; log it and do not build an online SFT arm. S1 passes but
 S2 and S3 fail → it is another edit prior, with no case for extra online arms beyond reporting it. S3 passes → an online SFT arm is justified, to be declared after
 P4b reports. Limit: seed 7 candidates only, and the positive/negative mix is not the online candidate distribution.
+
+## 2026-11-05: SFT prior result: human-only prior fails S1; no online SFT arm
+Phase: 4 | Gate: S1–S3 as in "SFT prior declaration" (offline, no gate skipped online)
+Question: Can a prior trained only on human laps rank M1's candidates, does it use state, and does it add to distillation?
+Method: as declared. `node tools/polysim/sft_dataset.mjs --out runs/research/summer-5/phase4/sft/dataset` (seed 0, PolyTrack 0.6.3, physics WASM sha256
+d4ef0267…); `.venv-gpu/bin/python tools/phase4_sft.py train` then `score`, 2 × RTX 4090, 20 fits in under 2 min. Outputs `runs/research/summer-5/phase4/sft/`
+(`score.json`, `results_*.json`). All 49 runs replayed to their exact finish tick. 24,105 anchors, 1,280 skipped as > 5 m off the WR line, 1,262 with no
+in-support edit; 86,252 positives plus 86,252 negatives. Positive ops: 64% flips, 22% removes, 15% shifts. Commit: the one containing this entry.
+Result (test = 1,460 held-out segments, chance hit 12.5%; mean over 5 model seeds; distill = capacity-check 128×2):
+
+| Arm | Hit rate | Median gain (ms) | Mean gain (ms) |
+| --- | --- | --- | --- |
+| sft, state | 14.5% (13.4–15.2) | 2.5 (2.0–2.9) | −6.5 |
+| sft, state-free | 10.1% (8.8–11.0) | 0.02 (0.00–0.04) | −21.4 |
+| both, state | 47.2% | 19.9 | 29.9 |
+| both, state-free | 50.7% | 21.6 | 32.1 |
+| distill, state | 49.0% | 19.9 | — |
+| distill, state-free | 51.8% | 21.7 | — |
+
+- **S1: FAIL.** Median gain was positive on all 5 seeds, but the mean hit rate is 14.5%, below the 18.75% bar.
+- **S2: PASS** (5/5 paired on both metrics). State beats state-free, by small margins, on a prior that failed S1.
+- **S3: FAIL** at both state settings. Fine-tuning from the prior does not beat distillation (hit wins 1/5 in both; median gain wins 3/5 and 2/5).
+
+The models did learn their training task: 86% accuracy separating held-out human edits from random edits with state, 79% without. So "looks like a human
+difference" is learnable but is not what search rewards. Negative mean gain means the prior prefers some candidates much worse than random picks. A likely but
+**untested** reason is that most positives are slower drivers' differences from the WR, with no advantage weighting. Early-stopping epochs hit the 40 cap
+for sft state-free (39–40), so that row may be slightly under-trained; it does not affect S1, which is on the state arm, whose stops were 18–30.
+Decision: **stop the SFT arm under the declared rule (S1 fails): no online SFT arm.** S2 does not override that. No retry was run; the advantage-weighted variant
+goes to the backlog and would need its own declaration. P4b continues unchanged.
+Paper impact: weakens part (b) as written: a demonstration-trained proposal as specified does not rank search candidates offline, and search logs are far more
+informative than 2.49M human ticks for this purpose. Limits: one encoding of "human difference", one run's candidates, offline only. Human laps still supply
+M1's starting lap, and that role is untested here. S2 is the only place state has helped so far; report it as a side observation.

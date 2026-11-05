@@ -16,6 +16,7 @@ downstream, so it has no chaos horizon. Its cost is dominated by candidates × l
 Random edits are wasteful: almost all candidates are worse than the continuation. Replace them with a learned
 proposal distribution π(edit | state, reference context):
 
+- *Status 2026-11-05: the SFT stage as specified here failed its declared offline bar and is not built online (log, "SFT prior result"). Distillation is under test in P4b.*
 - **SFT stage (imitation):** pretrain π on human laps. Targets are the *differences* between human runs at
   aligned track positions (how a different elite driver would have pressed keys from a similar state), drawn
   from the 2.49M recorded human ticks. This gives a prior over plausible, human-like corrections.
