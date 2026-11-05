@@ -150,14 +150,16 @@ def main(argv: list[str] | None = None) -> int:
     if mask is not None:
         mean, std = mean * mask, np.where(mask == 0, 1.0, std).astype(np.float32)
     result = evaluate(model, mean, std, held, seed=args.seed, mask=mask)
-    result.update({"train_segments": len(train), "state_free": args.state_free, "epochs": args.epochs, "seed": args.seed,
+    result.update({"train_segments": len(train), "state_free": args.state_free, "epochs": args.epochs,
+                   "seed": args.seed,
                    "top_k": TOP_K, "clip_ms": CLIP, "aborted_ms": ABORTED})
     args.out.mkdir(parents=True, exist_ok=True)
     layers = [m for m in model if isinstance(m, torch.nn.Linear)]
     (args.out / "ranker.json").write_text(json.dumps({
         "schema": "polybot.phase4-ranker.v1", "feature_version": 1, "state_free": args.state_free,
         "input_mean": mean.tolist(), "input_std": std.tolist(), "max_edits": MAX_EDITS,
-        "layers": [{"w": layer.weight.detach().numpy().tolist(), "b": layer.bias.detach().numpy().tolist()} for layer in layers],
+        "layers": [{"w": layer.weight.detach().numpy().tolist(), "b": layer.bias.detach().numpy().tolist()}
+                   for layer in layers],
     }))
     (args.out / "p4a_result.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))

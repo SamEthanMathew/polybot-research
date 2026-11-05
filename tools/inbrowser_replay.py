@@ -142,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", required=True)
     parser.add_argument("--mod-port", type=int, default=8801)
     parser.add_argument("--bridge-port", type=int, default=8765)
-    parser.add_argument("--chrome", default=str(Path.home() / ".cache/ms-playwright/chromium-1234/chrome-linux64/chrome"))
+    parser.add_argument("--chrome",
+                        default=str(Path.home() / ".cache/ms-playwright/chromium-1234/chrome-linux64/chrome"))
     args = parser.parse_args(argv)
 
     from playwright.sync_api import sync_playwright
