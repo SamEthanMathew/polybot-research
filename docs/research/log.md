@@ -641,3 +641,34 @@ Smoke (seed 77, c = 128, 3×10⁷ ticks, 1 thread; not evidence): π 49.788 s an
 about 5.7 s of rollouts per segment. Tests: `tests/test_proposer.mjs`, `tests/test_phase4_ranker.py`, `tests/test_score_p4b.py`.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-05: P4a capacity check declaration (exploratory, offline, GPU): is "state adds nothing" a model-capacity artefact?
+Phase: 4 | Gate: none (offline follow-up to P4a; touches neither P4b nor its frozen rankers)
+Question: With much larger models trained on the GPU, does state conditioning beat the state-free edit prior on held-out segments?
+Method: `tools/phase4_capacity.py`, data `m1_candidates_seed7`. Workers 0–9 train, 10–11 validation (early stopping, patience 5, max 40 epochs),
+12–15 test, as in P4a. Grid: {128×2, 512×3, 1024×4} × {state, state-free} × 5 model seeds = 30 fits. Metrics as P4a: top-16 hit rate, median
+per-segment gain against random best-of-16. CUDA torch lives in `.venv-gpu` (`.venv` is CPU-only).
+Rule, fixed before running: state conditioning **matters offline** only if, at some capacity, state beats state-free on both mean hit rate and mean
+median gain, with all 5 paired model seeds in the same direction. Otherwise the P4a reading (edit prior) stands. Offline only: held-out workers share a
+run with the training data, so this cannot show online value. P4b's secondary comparison and a seed-held-out repeat on P4b logs remain the real tests.
+
+## 2026-11-05: P4a capacity check result: larger models do not rescue state conditioning. Rule not met
+Phase: 4 | Gate: none (exploratory, rule in "P4a capacity check declaration")
+Question: With much larger models, does state conditioning beat the state-free edit prior on held-out segments?
+Method: as declared; `tools/phase4_capacity.py`, CUDA torch in `.venv-gpu`, 2 × RTX 4090, 30 fits in about 3 min. Outputs
+`runs/research/summer-5/phase4/capacity/all_results.json`. Seed 7 logs; test workers 12–15 (1,460 segments).
+Result (mean ± SD over 5 model seeds; "better" counts paired seeds where state beats state-free):
+
+| Model | Hit rate, state | Hit rate, state-free | Better | Median gain, state (ms) | Median gain, state-free (ms) | Better |
+| --- | --- | --- | --- | --- | --- | --- |
+| 128×2 | 0.490 ± 0.010 | 0.518 ± 0.008 | 0/5 | 19.9 ± 0.4 | 21.7 ± 0.2 | 0/5 |
+| 512×3 | 0.529 ± 0.013 | 0.526 ± 0.009 | 2/5 | 20.6 ± 0.4 | 21.7 ± 0.1 | 0/5 |
+| 1024×4 | 0.533 ± 0.011 | 0.537 ± 0.013 | 2/5 | 20.6 ± 0.4 | 21.8 ± 0.1 | 0/5 |
+
+State-free gain is flat with capacity (21.7–21.8 ms), so the edit prior is saturated by the smallest model. State never wins on median gain in any
+of the 15 pairs. Early stopping used validation workers only; the first GPU 1 launch died in a transient CUDA initialisation race and was rerun
+unchanged.
+Decision: **continue; the rule is not met, so the P4a reading stands: offline, the gain is an edit prior.** P4b's frozen arms are unaffected. The
+result covers these 55 features and one run's data, with held-out workers from that same run. It does not show that no state signal exists.
+The seed-held-out repeat on P4b logs is the better test.
+Paper impact: strengthens "the proposal gain is an edit prior"; weakens any claim of state-conditioned proposals.
