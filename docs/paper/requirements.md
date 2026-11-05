@@ -13,7 +13,7 @@ demonstration-trained proposal models improve search efficiency over TAS brutefo
 | 3 | Repair cost is compute-limited; A1 repair search loses to bruteforce (negative); M1 beats bruteforce on 5/5 confirmatory seeds (median 44 ms, CI [26, 54]), plus 1 exploratory seed in the same direction |
 | 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms) |
 
-Best lap: 49.723 s (WR 49.815 s), headless replay + game Verify.
+Best lap: 49.723 s (WR 49.815 s), headless replay + game Verify. Lap audit: 13/13 laps reproduce; A0 gains 0 ms in sections 1–6 on every seed, M1 a net median 27 ms (seeds 2–6).
 
 ## Gaps against the north-star question
 
@@ -25,19 +25,23 @@ These two matter most. Neither is closed by P4b alone.
 2. **Part (a) and the stepping-stone question have no evidence yet.** M1 keeps no archive. Component B (route/line archive) is the only planned test of
    them, and critique §7 decision point 3 applies to it.
 
-## Experiments still to run
+## Experiments still to run, in recommended order
 
-| # | Item | Depends on | Compute |
+Running order matters because the search takes all 16 cores. `tools/polysim/` search code must not change until P4b ends.
+
+| # | Item | Why | Compute |
 | --- | --- | --- | --- |
-| 1 | **P4b**: 4 arms × seeds 8–12 | running; about 23 h | 16 cores |
-| 2 | **Component B** (method-plan §3): needs its own declaration; arms M1+B and M1+A+B, 5 seeds; stepping-stone attribution (share of the final lap's sections from a non-WR line family) | not started; A+B arm depends on P4b | 16 cores, about 12 h per 10 runs |
-| 3 | ~~SFT-on-human-laps prior~~ **Done offline: failed S1; no online arm** | closed unless a backlog idea is justified | none |
-| 4 | **Seed-held-out ranker repeat** on P4b logs (train on some seeds, test on others) | P4b logs | GPU, minutes |
-| 5 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export (`tools/fetch_leaderboard.py`) and a fidelity re-check on those recordings | after 1–3 | 16 cores, about 12 h or more |
-| 6 | **Optional: seeds to n = 10** for the headline A0 vs M1 comparison. At n = 5 the exact Wilcoxon floor is p = 0.0625 | reviewer risk | 16 cores, about 12 h |
+| 1 | **P4b**: 4 arms × seeds 8–12 | Running | about 23 h |
+| 2 | **Provenance:** add commit and game hashes to result JSONs | CLAUDE.md §5, after P4b only | none |
+| 3 | **E1: end-of-lap polish.** Bruteforce M1's final laps. Needs a declaration and `bruteforce.mjs` to accept a lap from a file. Report at the total budget (3.3×10⁹) | M1 leaves about 18 ms in sections 8–9, likely the cheapest gain on the board | about 40 min |
+| 4 | **E2: small-edit bruteforce baseline**, A0 with `SMALL_EDIT_PARAMS`, seeds 2–6 | A reviewer will ask why A0 keeps operators we found too coarse. Protects the headline claim (CLAUDE.md §5, baseline care) | about 6.5 h |
+| 5 | **Seed-held-out ranker repeat** on P4b logs | Stronger test of state conditioning; also a fairer ranker test | GPU, minutes |
+| 6 | **Component B** (`docs/research/component-b.md`): pilot, then 10–15 runs | Only test of part (a) and stepping stones | about 13–19 h |
+| 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
+| 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625 | about 12 h |
 
-The search is CPU-only WASM and uses all 16 cores, so experiments 1, 2, 5 and 6 run one at a time. GPUs help only model training, which takes minutes at
-this scale, so GPU capacity is not the constraint on this paper.
+About 3–4 days of queue time after P4b. If compute runs short, cut item 8 first. Experiment 3 of the earlier list (SFT prior) is done: it failed S1, so no online arm.
+GPUs only help model training, which takes minutes at this scale, so they are not the constraint. If proposals pass P4b, more seed logs give the GPUs real work (item 5).
 
 ## Reporting
 
@@ -49,14 +53,12 @@ this scale, so GPU capacity is not the constraint on this paper.
 4. **Figures:** improvement vs ticks per arm (`tools/paper_figures.py`); chaos horizon; edit prior (winner rate by edit size and op); best lap vs WR
    overlay (`tools/render_ghost_video.py`, headless render).
 5. **Negative results appendix:** A1 repair search, pilot V1/V2 bars, bridge non-exactness, the state-free finding, the capacity check and the SFT prior.
-6. **Related work:** add MPC / receding-horizon control and search distillation to the outline's list, plus the baseline-bug study arXiv:2604.23747.
+6. **Related work:** verified list in [`references.md`](references.md). Still needed: a direct reference on chaos limits in control. Do not claim learned proposals as new (Sacks23, Brud25).
 
 ## Draft and outline upkeep
 
-- **`draft.md` predates M1.** Its contributions, abstract and Sections 6–7 stop at the repair study. The story is now: chaos horizon → repair is too
-  costly → forward search beats bruteforce → proposal priors. Rewrite once P4b reports.
-- The outline's working title and claim centre on repair and archives; revisit after Component B.
-- `draft.md` says in-browser replay is pending; replace with the interim standard (log 2026-11-05).
+- `draft.md` now covers M1, the lap audit, P4a and the SFT prior, with `[open]` markers for P4b, Component B and Summer 1.
+- The outline's working title and claim still centre on repair and archives; revisit after Component B. Likely framing: the chaos horizon, then forward search, then what learning adds.
 
 ## Before submission
 

@@ -1,6 +1,6 @@
 # Draft: The Chaos Horizon in Time-Optimal Game Control
 
-Working draft, 2026-11-04. Every number here is traceable to `docs/research/log.md`.
+Working draft, updated 2026-11-05. Every number here is traceable to `docs/research/log.md`.
 Statements marked **[open]** are not yet supported and must not survive into a submission
 unless later evidence supports them. Venue target and framing are revisited after pilot V1b
 and the learned-repair experiment.
@@ -11,42 +11,49 @@ Speedrun and time-trial problems look ideal for search: physics is deterministic
 are cheap, and the objective (lap time) is exact and verifiable. We study a commercial
 racing game, PolyTrack, whose physics we run headless from the game's own code. The top 50
 human laps reproduce to the millisecond, giving exact human demonstrations. Tool-assisted-speedrun-style
-bruteforce beats the human world record by 43 ms (49.772 s vs 49.815 s, verified by the game's
-own verifier), but every improvement it finds lies in the final ~10 s of a 50 s lap.
-Earlier input changes desynchronise the replayed remainder of the lap; we call the window that open-loop search can reach the *chaos horizon*.
-Rolling search-based repair rescues 36% of pre-horizon edits (vs < 1% open-loop) but loses a median
-294 ms per repair before the horizon (12 ms inside it), more than the time available in any single early section. **[open: whether
-richer or learned repair closes this gap, and the efficiency of archive-based search once it does.]**
+bruteforce beats the human world record by a median 41 ms at 3×10⁹ simulator ticks, but it gains no time in the first 34 s of
+a 50 s lap: earlier edits desynchronise the replayed remainder, a limit we call the *chaos horizon*.
+Forward receding-horizon search re-optimises everything downstream and removes the limit: it beats compute-matched
+bruteforce on 5/5 confirmatory seeds (median 44 ms faster, bootstrap 95% CI [26, 54]; best lap 49.723 s against the 49.815 s human
+record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing.
+A candidate ranker distilled from search logs ranks well offline, but as an edit prior: the car's state adds nothing, even
+at high capacity. A prior trained only on human laps fails to rank search candidates. **[open: online effect of the distilled
+proposal (P4b); whether a line archive and slower stepping stones help (Component B); Summer 1 replication.]**
 
 ## 1. Introduction
 
 - Deterministic simulators with savestates make exhaustive-looking search tempting; TAS
   communities (e.g. TMInterface bruteforce for Trackmania) rely on it, and RL systems such as
   Linesight reach world-record level on Trackmania.
-- Gap: no measurement of *where along a trajectory* open-loop search can still improve it,
-  or of what it costs to extend that reach.
+- Gap: no measurement of *where along a trajectory* open-loop search can still improve it, of
+  what it costs to go further, or of how much exact demonstrations help a planner.
 - Contributions (supported so far):
   1. A headless, bit-exact reproduction of a commercial game's physics with savestates, with a
      fidelity oracle from 50 human leaderboard laps (Section 3).
   2. A per-tick mechanics analysis of elite human driving, including a causal test of air
      control by savestate intervention (Section 4).
-  3. A measured chaos horizon: open-loop bruteforce improves the human WR by a median of 34–36 ms
-     per 3×10⁸-tick budget, but only in the final ~10 s (Section 5).
-  4. A repair study: zero-learning repair rescues pre-horizon edits but at a cost exceeding
-     the available gain; repair cost, not edit quality, is the bottleneck (Section 6).
-  5. Evidence that sufficiently strong downstream repair unlocks pre-horizon improvements: repair cost falls ~10× with
-     16× search (pooled, p ≈ 10⁻⁵); verified pre-horizon WR improvements exist, and a cheap screen predicts them.
-     **[open: efficiency at a matched budget]**
-  6. **[open]** Amortising repair with learned (imitation-initialised) controllers, and archive-based search on top.
+  3. A measured chaos horizon: bruteforce gains are confined to the end of the lap (Section 5).
+  4. A repair study: repair rescues pre-horizon edits, its cost is compute-limited, and repair-based search still loses to
+     bruteforce at matched compute (Section 6).
+  5. Forward receding-horizon search beats matched bruteforce and gains where bruteforce cannot (Section 7).
+  6. Measured limits of learned proposals on this task: search-distilled proposals are edit priors, and human-only
+     priors fail to rank candidates (Section 8). **[open: online result]**
+  7. **[open]** Whether diversity archives and slower stepping stones improve search (Section 9).
 
 ## 2. Related work
 
-Go-Explore and descendants (return-then-explore with savestates); quality-diversity search
-(MAP-Elites, CVT-MAP-Elites, CMA-ME); expert iteration / AlphaZero; TAS bruteforce
-(TMInterface); racing RL (Linesight, GT Sophy, BeTAIL, DeltaZero); demonstration-augmented RL
-(RLPD, IBRL, Rainbow-DemoRL); chaos and sensitivity in trajectory optimisation and shooting
-methods (to be added: multiple shooting, Lyapunov-exponent estimates in control). Full notes in
-`docs/research/literature-review.md`.
+Keys refer to `references.md`, which records how each was checked.
+
+- **Receding-horizon control and racing:** Liniger14, Brown16; sampling planners Williams17, Pinneri20.
+- **Learned proposals for planners (closest prior work):** Sacks23 and Brud25 learn sampling distributions from a planner's own output. Our distilled ranker is
+  an instance of that idea, not a new method. We add a controlled test of what such a model learns, with state-free and hand-tuned controls and exact verification.
+- **Search distillation:** Anthony17, Silver17, Hubert21, Wang25, Liu26, Mhammedi26.
+- **Archives and quality-diversity:** Mouret15, Ecoffet21, Lu25.
+- **Demonstrations:** Salimans18, Wagenmaker25, Bhatt26, Jain25; in racing Weaver24; demonstrations plus emulator search Murphy13. We did not find a study of whether
+  demonstrations help a sample-based planner.
+- **Racing RL:** Wurman22, Linesight, DeltaZero. **TAS practice:** SaiMoen. **Speedrunning benchmarks:** SBench26.
+- **Chaos and shooting methods:** Blonigan, Schoukens19 (from sensitivity analysis and system identification). A direct reference for control is still needed **[open]**.
+- **Baseline care:** Limozin26, where two baseline bugs reversed a published comparison.
 
 ## 3. Setting
 
@@ -62,7 +69,8 @@ methods (to be added: multiple shooting, Lyapunov-exponent estimates in control)
 - **Data.** Top-50 verified Summer 5 laps (49.815–50.508 s), exported read-only from the game's
   page; 2.49M ticks × 69 physics fields per lap after replay.
 - **Verification protocol.** Every reported time passes full replay from frame 0 and the game's
-  own `Verify` on the serialised recording. In-browser replay is pending **[open]**.
+  own `Verify` on the serialised recording. We do not claim in-browser verification: the PolyModLoader build we can drive
+  is not tick-exact with official 0.6.3 (even the human WR fails on it), and an official route is pending the developer's reply **[open]**.
 - **Ethics.** Local research only; no leaderboard submissions (the bridge blocks them); game files
   are never redistributed; nicknames are anonymised; developer permission is to be sought before submission.
 
@@ -128,17 +136,44 @@ methods (to be added: multiple shooting, Lyapunov-exponent estimates in control)
   verified **49.789 s (−26 ms)**. Transfer cost (finish delta + donor advantage) has median 176 ms, so only large human gains
   survive the move onto and off another line.
 
-## 7. Discussion (to be written)
+## 7. Forward search removes the horizon
 
-Why the chaos horizon matters for TAS practice, RL fine-tuning from demonstrations, and
-savestate-based exploration methods; what a cheap repair would enable (archive search over the
-whole lap).
+- **M1:** full-lap passes in 1 s segments; 128 sampled edits per segment, each scored by a 3 s lookahead that follows the current best lap, with a time score and
+  line, speed and heading penalties; commit the winner and move on. Everything downstream is re-optimised.
+- **Repair-first search loses:** A1 (bruteforce plus repair) reached −30 ms against A0's −49 ms on one seed, so we dropped it (negative result).
+- **Confirmatory study** (declared in advance; seeds 2–6; 3×10⁹ ticks; 16 threads): M1 is faster in 5/5 pairs. Median laps 49.732 s vs 49.774 s, paired median 44 ms, bootstrap
+  95% CI [26, 54], exact Wilcoxon p = 0.0625, the floor at n = 5. A0 never reaches 49.765 s within budget; M1 does on every seed (1.08–1.97×10⁹ ticks). A0 is ahead early.
+- **Where the gain lands** (exploratory): A0's split times through the first six sections (0–34.2 s) equal the WR's on every seed. Its inputs first differ at 31.4–39.7 s, so the earliest changes gain nothing there. M1 gains a net 7–32 ms there (median 27), about 60% of its advantage.
+- **Not all gains stack:** M1's section 4 gains are largely repaid in sections 5–6 (r = −0.94, n = 7). M1 also gains little in the last two sections (3 ms against A0's 21.5 ms).
+- M1 is still improving at the budget's end (last improvements at 1.98–2.98×10⁹ ticks); A0 is nearly flat after 0.5×10⁹.
+- Figures: `m1-vs-a0-gain-vs-ticks.png`, `m1-vs-a0-section-gains.png`.
 
-## 8. Limitations
+## 8. What a proposal model learns
 
-One track (Summer 5) so far; the Summer 1 replication is pending. Search budgets are modest. The
-observational line-choice results need counterfactual confirmation. In-browser verification is
-pending. The edit-count sampler in Phase 2 deviated slightly from its declaration (logged).
+- **Distillation (offline):** a ranker trained on 6,027 segments × 129 scored candidates from one M1 run puts the best candidate in its top 16 of 128 in 47% of held-out segments
+  (chance 12.5%), a median gain of 18.8 ms [17.0, 20.5].
+- **It is an edit prior.** Removing the state does not hurt (51.5%, 21.1 ms). Larger models do not change this: in 30 fits up to 1024×4, state lost on median gain in 15/15
+  pairs, and state-free gain stayed at 21.7–21.8 ms. Winners are shorter, smaller, single edits. Limit: these features, one run.
+- **Human-only prior (offline, declared rules):** trained on 86,252 human differences from the WR against random edits, with no search data. It separates human from random edits
+  (86% accuracy), but it fails the bar on search candidates (hit 14.5%; bar 18.75%; gain 2.5 ms), and pretraining adds nothing to distillation. State does help this
+  prior (5/5), by small margins. Looking human is not what search rewards here. Untested explanation: most differences come from slower drivers.
+- **Online (P4b):** **[open: M1, M1+π, M1+π-statefree, M1-small × seeds 8–12]**.
+
+## 9. Archives and stepping stones
+
+**[open: Component B, design in `docs/research/component-b.md`.]**
+
+## 10. Discussion (to be written)
+
+Why the chaos horizon matters for TAS practice, RL fine-tuning from demonstrations, and savestate-based exploration; why the search budget should be
+spent on forward re-optimisation rather than cheaper repair; what it means that a planner's own logs teach more than expert demonstrations.
+
+## 11. Limitations
+
+One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. All learned-proposal results so far come from one run's
+data and are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625. The observational line-choice results need counterfactual confirmation.
+Times are verified by headless replay and game Verify, not in-browser. The bruteforce baseline uses Phase 2 operators, which P4a suggests are coarse **[open: small-edit baseline]**.
+The edit-count sampler in Phase 2 deviated slightly from its declaration (logged).
 
 ## Figures and tables to produce
 
@@ -147,3 +182,4 @@ pending. The edit-count sampler in Phase 2 deviated slightly from its declaratio
 3. Bruteforce trajectories plus histogram of accepted-improvement locations over the lap (chaos horizon).
 4. Repair finish rate by section and method; repair-cost distribution (V1, V1b, learned).
 5. Ghost-duel figure: WR vs best transcript time gap (exists as an artifact and video).
+6. M1 vs A0: gain vs ticks, and section gains (exist). 7. Edit-prior figure: winner rate by edit size and op. 8. Time-to-target curves. 9. Archive and lineage figure **[open]**.

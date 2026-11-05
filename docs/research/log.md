@@ -730,3 +730,29 @@ goes to the backlog and would need its own declaration. P4b continues unchanged.
 Paper impact: weakens part (b) as written: a demonstration-trained proposal as specified does not rank search candidates offline, and search logs are far more
 informative than 2.49M human ticks for this purpose. Limits: one encoding of "human difference", one run's candidates, offline only. Human laps still supply
 M1's starting lap, and that role is untested here. S2 is the only place state has helped so far; report it as a side observation.
+
+## 2026-11-05: Lap audit: M1 gains before the chaos horizon; bruteforce gains nothing there
+Phase: 4 (paper analysis) | Gate: none (exploratory; no rule declared, no search budget used)
+Question: Where on the lap do M1 and A0 gain time, and does M1 really escape the chaos horizon?
+Method: `node tools/polysim/lap_audit.mjs` on the 13 final laps (M1 c = 128 seeds 1–7, A0 seeds 1–6): fresh process, full replay from t = 0, game Verify,
+per-section splits against the WR, distance from the WR line. Output `runs/research/summer-5/paper/lap_audit.json`. Also `tools/paper_figures_search.py`
+(figures `m1-vs-a0-gain-vs-ticks.png`, `m1-vs-a0-section-gains.png`) and `tools/make_manifest.py` (`runs/research/summer-5/paper/manifest.json`: game and
+result hashes; it also fails if a search source changed since the P4b queue started).
+Result:
+- **Audit:** 13/13 laps reproduce their reported frames and pass game Verify.
+- **Chaos horizon, confirmatory seeds 2–6:** A0's split times through the first six sections (0–34.2 s) equal the WR's on every seed, 0 ms. Its inputs are not always identical there: the first differing frame is 31.4–39.7 s over seeds 1–6, before 34.2 s on seeds 5 and 6, with no time gained in those sections. M1 gains a net **7–32 ms** there (median
+  27). Sections 7–9: M1 median 56 ms, A0 41 ms. So about 60% of M1's 44 ms median advantage comes from where A0 gains exactly nothing.
+- **Median section gains, seeds 2–6 (ms):** M1 0, 0, 14, 35, −11, −13, 53, 3, 0; A0 0, 0, 0, 0, 0, 0, 20, 18, 4.
+- **Trade-off:** across 7 M1 laps, section 4 gain and sections 5–6 gain correlate at r = −0.94. Seed 2 gains 80 ms in section 4, then loses 84 ms in 5–6. Gains
+  there are mostly repaid. Cause untested (it may be lookahead myopia).
+- **M1 weakness:** median 3 ms in sections 8–9 against A0's 21.5 ms (all seeds). A simple M1-then-bruteforce polish could recover some of that; untested.
+- **Headroom:** best per-section gains across all 13 laps sum to 183 ms (49.632 s), but this ignores the coupling. With sections 4–6 as one block, about 125 ms
+  (49.690 s). Both are bounds, not predictions.
+- **Saturation:** median M1 lap 49.777 (0.5×10⁹), 49.763 (1.5×10⁹), 49.742 (2.5×10⁹), 49.732 s (3×10⁹), last improvements at 1.98–2.98×10⁹ ticks. M1 is budget-limited, while A0 is
+  nearly flat after 0.5×10⁹ (49.780 → 49.774 s). M1 c = 128 stays within 3.79 m of the WR line at all times.
+- **Provenance gap:** result JSONs record neither commit nor game hashes, against CLAUDE.md §5. The manifest fixes this retrospectively, and seed 1 runs are marked pre-queue.
+  Search code gets the fields after the P4b queue ends, because it must not change during the study.
+Decision: continue. Component B designed around these findings (`docs/research/component-b.md`, draft declaration, not in force). Two cheap follow-ups go into
+`docs/paper/requirements.md`: end-of-lap polish and a small-edit bruteforce baseline.
+Paper impact: **supports** "forward search escapes the chaos horizon", now with a direct measurement. Exploratory: the section analysis was not declared in advance, though the
+A0 = 0 result needs no statistics, since those split times equal the WR's on every seed. The trade-off weakens any reading of M1's large section gains as net improvement.

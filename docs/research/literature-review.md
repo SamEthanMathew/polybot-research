@@ -76,7 +76,7 @@ from both ends of a section. [arXiv:2610.03395](https://arxiv.org/abs/2610.03395
 
 ## Learning from demonstrations, then RL
 
-**RLPD / IBRL and Rainbow-DemoRL (Bhatt, Chou, Atanasov, 2026).** A systematic
+**Rainbow-DemoRL (Bhatt, Chou, Atanasov, ICRA 2026).** A systematic
 comparison found that directly reusing demonstration transitions in the replay
 buffer and initialising with behaviour cloning beat more complex offline-RL
 pretraining for online sample efficiency. *Take:* keep imitation simple:
