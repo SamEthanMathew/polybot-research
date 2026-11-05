@@ -536,3 +536,66 @@ segments accept an edit over holding course, consistent with the log data being 
 dominated by the no-op case.
 Decision: continue — data is usable; proceed to Phase 4 proposal-policy work per `docs/research/method-plan.md`.
 Paper impact: none directly (infrastructure/data for Phase 4); supports feasibility of the distillation approach (43.6% non-trivial winners).
+
+## 2026-11-05: In-browser replay through the bridge: blocked. The bridge path is not tick-exact (fails on the human WR too)
+Phase: 3 → 4 (paper requirement, CLAUDE.md §5 "verified times only") | Gate: a headline lap replayed in the real browser game must finish at
+the same tick as in the headless simulator
+Question: Does the best verified lap (M1 c = 128 seed 3, 49.723 s) finish at 49,723 ticks when replayed in the browser game through the bridge?
+Method: new `tools/inbrowser_replay.py` (commit after fad7a7b): serves the repo's `pml-mod/` (bridge 0.1.51) on loopback, loads it into the
+PolyModLoader web build (v0.6.3-3) in headless Chromium (GPU), enters Summer 5, then `hello` (the lap's own controls as the saved racing line, for
+observations only) → `reset` → `step` with `action_sequence`, 250 ticks per request, the exact per-tick controls. Left+right together (122 ticks)
+is sent as no steering; checked headless first: this remap gives the identical finish (49,723) and game Verify true. Per-step positions are
+compared with the headless trace. Control: the human WR recording (49,815 ticks) through the same path.
+Result: **neither lap finishes.** Both trajectories match headless to ~1e-9 m for the first 1,000 ticks, then drift identically (5.5e-5 m at tick
+5,000, 1 mm at 10,750, 0.16 m at 20,000, metres by 25,000); our lap stalls at checkpoint 5/8. Headless itself is exact (50/50 human recordings at
+their finish tick, game Verify). Diagnosis so far: the physics WASM served by PolyModLoader is byte-identical to the official 0.6.3 file
+(sha256 d4ef0267…), the PML `simulation_worker.bundle.js` is not (8ba0cd41…, 649 KB vs the official 323 KB), and running extra cars in the
+same headless world does not change results. So the drift comes from PML's repackaged worker/track set-up, not from our inputs or the bridge's
+action encoding. Outputs: `runs/research/summer-5/inbrowser/{m1-c128-seed3,wr}/` (report.json, trace.json, screenshots).
+Decision: **pivot the in-browser check.** The PML bridge path cannot serve as the in-browser verification for any lap (it fails the WR control),
+so it gives no evidence either way. Needed instead: a replay in the official game build. Options and the choice go to the user; until then
+headline times remain "verified headless + game Verify", and the paper must not call them in-browser verified.
+Paper impact: the in-browser requirement is unmet for all headline times. New infrastructure finding for the reproducibility appendix: the
+PolyModLoader build is not tick-exact with official 0.6.3, so bridge-based training/evaluation (the repo's original PolyBot path) does not
+transfer bit-exactly to the official game.
+
+## 2026-11-05: Phase 4 declaration: learned proposal (search distillation) for M1
+Phase: 4 (proposal policy) | Gates (roadmap Phase 4; critique §7 decision point 4: "only if the proposer improves search efficiency"):
+- **P4a (offline, cheap, first):** a proposal ranker trained on M1 seed-7 candidate logs must pick better candidates than chance on held-out
+  segments: on held-out workers, (i) the median per-segment gain of best-of-16 ranked vs best-of-16 random (expected over 200 random draws) is
+  > 0 ms with a segment-bootstrap 95% CI excluding 0, AND (ii) the true winner is in the ranker's top 16 of 128 edited candidates in ≥ 1.5× the
+  chance rate (≥ 18.75%; chance 12.5%). Fail → one declared retry (state-independent ranker, to separate "edit prior" from "state
+  conditioning"); a second fail stops component A (logged as a negative result) and moves to component B (route archive).
+- **P4b (online, only if P4a passes):** M1+π vs M1 at c = 128, seeds 8–12, B = 3×10⁹ ticks, 16 threads. **PASS** if M1+π's final verified lap is
+  faster in ≥ 4 of 5 seed pairs AND the median paired difference (M1 − M1+π) > 0. Secondary (roadmap "improvement rate by a measured factor"):
+  ratio of median ticks to first reach 49.765 s (WR − 50 ms) and 49.740 s (WR − 75 ms), censored at B; bootstrap CI and exact Wilcoxon p reported.
+Question: Does a proposal model distilled from M1's own scored candidates make forward search more compute-efficient?
+Method: data `runs/research/summer-5/phase4/m1_candidates_seed7/` (6,027 segments × 129 scored candidates; 131 first-segment records without
+state features are dropped). Split by worker: 0–11 train, 12–15 held out (different RNG streams, same run, so held-out is optimistic; P4b on fresh
+seeds is the real test). Ranker f(state, edit) = small MLP predicting the candidate's score relative to the no-edit candidate (clipped to
+[−100, 400] ms; aborted candidates = 400). Inputs: the 55 controller-v1 state features, segment progress, and an edit descriptor (edit count; for
+the first 3 edits: op one-hot, key one-hot, position in segment, length/shift). Tool: `tools/phase4_ranker.py` (train + P4a evaluation + JSON export
+for the Node workers). Use in M1+π (P4b): per segment draw 512 random edits with the Phase 2 operators (generation is free; only lookahead costs
+ticks), keep the no-edit candidate, the top 64 by f and 63 of the remaining at random (exploration mixture), so the evaluated candidate count
+stays 128 and the tick budget is matched exactly. Ranker inference is not simulator ticks: its CPU time per segment and total wall-clock are
+reported for both arms. The M1 arm reruns c = 128 on seeds 8–12 (no reuse of seeds 2–6). Ablations deferred until P4b passes (method plan §2):
+SFT-on-human-laps prior, distillation only, both.
+
+## 2026-11-05: P4a result: the distilled ranker picks better candidates offline. PASS, but the gain is an edit prior, not state conditioning
+Phase: 4 | Gate: P4a as declared ("Phase 4 declaration"): held-out median best-of-16 gain > 0 with 95% CI excluding 0 AND winner hit rate ≥ 18.75%
+Question: Can a model trained on M1's scored candidates rank new candidates better than chance?
+Method: `.venv/bin/python tools/phase4_ranker.py --data runs/research/summer-5/phase4/m1_candidates_seed7 --out runs/research/summer-5/phase4/ranker_v1`
+(seed 0, 8 epochs, MLP 84→128→128→1, Huber loss); train workers 0–11 (4,420 segments, 565,760 candidates), held out 12–15 (1,460 segments).
+Result: **PASS.** Median per-segment gain of ranked vs random best-of-16 = **18.8 ms** (bootstrap 95% CI [17.0, 20.5]; mean 28.8 ms); the best
+edited candidate is in the ranker's top 16 in **47.3%** of held-out segments (chance 12.5%, 3.8×).
+Exploratory diagnostic (not the declared retry, run because the effect was large): the **state-free** ranker (state features zeroed) does as
+well or better: median gain 21.1 ms [19.1, 22.5], hit rate 51.5%. So the offline gain comes from an **edit prior**, not from conditioning on the
+car's state. Descriptive (all segments, winner rate relative to chance): short flips (≤ 20 ms) 2.2×, small shifts (|Δ| ≤ 5 ms) 1.8×, single edits
+1.3×, removals 0.39×; only 3.9% of edited candidates beat the no-edit candidate. M1 inherits Phase 2's bruteforce operators, which are too
+coarse for forward search.
+Decision: **continue to P4b, with a design question for the user before queueing.** The state-conditioned π passed as declared. But a reviewer will
+ask whether a hand-retuned random operator distribution does as well, and whether state conditioning adds anything online. Recommended P4b
+arms (to be declared before running): M1 (Phase 2 operators), M1+π (state), M1+π (state-free), and optionally M1 with a hand-set small-edit
+operator distribution; 5 seeds each at B = 3×10⁹.
+Paper impact: supports that search distillation finds a better proposal distribution than the inherited operators (offline only so far). Weakens
+any claim that the proposal model uses state; the paper must report the state-free control.
