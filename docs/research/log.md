@@ -524,3 +524,15 @@ effect — the bootstrap CI excludes zero and every seed agrees in direction and
 Paper impact: **supports** the claim "forward receding-horizon search (M1) beats compute-matched TAS-style bruteforce" — now with 6 seeds
 total (1 exploratory + 5 confirmatory), all in the same direction, median gain 44 ms, bootstrap CI excluding zero. Still needs an in-browser
 replay of the best M1 lap before being cited as a paper result (per CLAUDE.md §5, "verified times only").
+
+## 2026-11-05: Phase 4 data collected: M1 (c = 128, seed 7) candidate logging for the proposal policy
+Phase: 4 (proposal policy) | Gate: none (data collection, not a decision point)
+Question: Does the queued, behaviour-neutral candidate logging (declared in "Confirmatory declaration") produce usable distillation data?
+Method: as declared; `m1-c128-seed7-logged` ran to completion as the last queue job, `--log-candidates runs/research/summer-5/phase4/m1_candidates_seed7`
+(16 worker JSONL files: state features, every candidate's edit descriptors and score, and the winner, per segment).
+Result: final verified lap 49.729 s (full replay + game Verify both true). Candidate log: 6,027 segment records across 16 worker files,
+37 MB total (38,322,434 bytes). Winner is not candidate 0 (the no-edit baseline) in 2,627/6,027 segments (43.6%) — a substantial share of
+segments accept an edit over holding course, consistent with the log data being informative for a proposal policy rather than
+dominated by the no-op case.
+Decision: continue — data is usable; proceed to Phase 4 proposal-policy work per `docs/research/method-plan.md`.
+Paper impact: none directly (infrastructure/data for Phase 4); supports feasibility of the distillation approach (43.6% non-trivial winners).
