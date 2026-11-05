@@ -672,3 +672,29 @@ Decision: **continue; the rule is not met, so the P4a reading stands: offline, t
 result covers these 55 features and one run's data, with held-out workers from that same run. It does not show that no state signal exists.
 The seed-held-out repeat on P4b logs is the better test.
 Paper impact: strengthens "the proposal gain is an edit prior"; weakens any claim of state-conditioned proposals.
+
+## 2026-11-05: SFT prior declaration (offline, GPU): do human demonstrations rank M1's candidates?
+Phase: 4 | Gate: none online. The Phase 4 declaration deferred this until P4b passes; the user approved starting early (15:41 UTC), **offline only**.
+No online arm runs before P4b reports, and P4b and its frozen rankers are untouched.
+Question: Part (b) of the north star asks about a *demonstration-trained* proposer, and ranker_v1 is distilled from search logs. Can a prior trained
+only on human laps rank search candidates, does it use state, and does it add anything to distillation?
+Method: method-plan §2 SFT. Reference = WR. For each other top-50 human run and each anchor every 100 ms, replay to the anchor (exact finish tick
+asserted), align to the WR (skip if > 5 m off the WR line), and take the WR's keys from the aligned index as the base segment and the human's next 1 s as
+the target. The per-key differences are expressed in M1's edit grammar (`tools/polysim/human_edits.mjs`), **kept only inside the Phase 2 operator
+support** (same shift and flip sizes), so the classifier cannot separate on range alone. Each anchor gives 4 positives (a random subset of the human's
+edits, count 1 + Poisson(1) as in Phase 2) and 4 negatives (random Phase 2 edits of the same base). Model: f(state, edit) with the P4b ranker's inputs,
+trained by binary cross-entropy (noise-contrastive), so -f ranks candidates. No search data in SFT-only training. Human runs at positions 41–50 are
+held out for early stopping. Test: the same 1,460 held-out seed-7 segments (workers 12–15), same metrics as P4a.
+Arms, 128×2 (the size of the frozen online ranker), 5 model seeds, each with and without state:
+- `sft`: human data only.
+- `both`: `sft` body, last layer reset, fine-tuned on workers 0–9 with early stopping on workers 10–11.
+- `distill`: the 128×2 rows already measured in the capacity check (same split, seeds and metrics).
+
+Rules, fixed before any data is generated:
+- **S1 (prior works):** `sft` with state has mean hit rate ≥ 18.75% and median gain > 0 on all 5 model seeds.
+- **S2 (demonstrations supply state information):** `sft` with state beats `sft` state-free on both mean hit rate and mean median gain, 5/5 paired seeds.
+- **S3 (prior adds to distillation):** `both` beats `distill` at the same state setting on both means, 5/5 paired seeds.
+
+Decision rule: S1 fails → a demonstration prior does not rank search candidates offline; log it and do not build an online SFT arm. S1 passes but
+S2 and S3 fail → it is another edit prior, with no case for extra online arms beyond reporting it. S3 passes → an online SFT arm is justified, to be declared after
+P4b reports. Limit: seed 7 candidates only, and the positive/negative mix is not the online candidate distribution.
