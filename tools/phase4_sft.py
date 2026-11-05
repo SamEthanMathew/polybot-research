@@ -5,7 +5,7 @@ Needs CUDA torch (.venv-gpu) to train; scoring does not.
 
 Usage:
   .venv-gpu/bin/python tools/phase4_sft.py train --dataset <dir>/dataset --search-cache seed7.npz --out <dir>
-  .venv/bin/python tools/phase4_sft.py score --out <dir> --distill runs/research/summer-5/phase4/capacity/all_results.json
+  .venv/bin/python tools/phase4_sft.py score --out <dir> --distill <capacity>/all_results.json
 """
 
 # ruff: noqa: B023 -- the closures in train() run inside their own loop iteration.
