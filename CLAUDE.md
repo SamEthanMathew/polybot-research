@@ -73,6 +73,10 @@ These exist so the paper survives review.
 - **Verified times only.** A lap time is claimed only after a full replay from
   t=0 without savestates. A time reported as a paper result must also be
   replayed in the real browser game through the bridge.
+  *Pending (2026-11-05):* the bridge path is not tick-exact, so until the developer
+  replies, headline times are "full headless replay from t=0 plus game Verify" and
+  must not be called in-browser verified. See the log entry "Interim verification
+  standard" (2026-11-05). This rule stands; only its check is pending.
 - **Fixed compute metric.** Compare methods at equal budgets measured in
   simulator ticks, plus GPU-hours at a stated exchange rate. Declare the
   budget before running.

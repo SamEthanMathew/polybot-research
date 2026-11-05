@@ -168,8 +168,11 @@ export function alignIndex(ref, p, guess, width) {
 export function rollingRepair(sim, car, ref, random, {
   segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, speedPenaltyMs = 0, headingPenaltyMs = 0,
   limit, cpLimits, applied, refSelector = null, shouldStop = null, onTicks = null, objective = "track",
-  onSegment = null,
+  onSegment = null, proposer = null, editParams = undefined,
 }) {
+  // proposer (optional, Phase 4 P4b): after the base continuation is known, returns the segment's edited
+  // candidates [{keys, ops}] (or null = plain random edits). editParams (optional): edit operator parameters
+  // for plain random edits (default: Phase 2 EDIT_PARAMS). Both unset = the original M1 behaviour.
   // onSegment (optional, read-only): receives each segment's candidates and winner for logging. It must not
   // consume randomness or alter control flow (behaviour-neutral; checked by tools/polysim/check_m1_logging.mjs).
   // objective "track": being ahead of the reference earns nothing (repair). "time": lag can be negative,
@@ -194,6 +197,7 @@ export function rollingRepair(sim, car, ref, random, {
     let best = null;
     const segLog = onSegment ? [] : null;
     const startState = car.state;
+    let proposed = null;
     for (let c = 0; c <= candidates; c++) {
       sim.restore(save, car);
       scratch.set(base);
@@ -202,8 +206,13 @@ export function rollingRepair(sim, car, ref, random, {
         const r = drive(sim, car, r1, scratch, Math.min(s1 + horizon, limit), cpLimits);
         ticks += r.ticks;
         base.set(scratch.subarray(s0, s1), s0); // base segment keys for mutation
+        if (proposer) proposed = proposer({ s0, s1, base, state: startState, ref, random, count: candidates });
       } else {
-        const ops = editWindow(random, scratch, s0, s1);
+        let ops;
+        if (proposed && proposed[c - 1]) {
+          scratch.set(proposed[c - 1].keys, s0);
+          ops = proposed[c - 1].ops;
+        } else ops = editWindow(random, scratch, s0, s1, editParams);
         if (segLog) segLog.push({ c, ops });
         const segKeys = scratch.slice(s0, s1);
         const r1 = alignedReplay(ref);

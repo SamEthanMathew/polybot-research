@@ -599,3 +599,45 @@ arms (to be declared before running): M1 (Phase 2 operators), M1+π (state), M1+
 operator distribution; 5 seeds each at B = 3×10⁹.
 Paper impact: supports that search distillation finds a better proposal distribution than the inherited operators (offline only so far). Weakens
 any claim that the proposal model uses state; the paper must report the state-free control.
+
+## 2026-11-05: Interim verification standard for headline times
+Phase: 4 | Gate: none (standard change, recorded by user decision, 14:55 UTC)
+Question: How are headline times verified while the in-browser path is blocked?
+Method: user decision after "In-browser replay through the bridge: blocked". The user will ask the developer about an official replay or
+verification route. No other way of getting recordings into the official game is to be tried, and the game's leaderboard or recording network
+responses are never to be intercepted or rewritten.
+Result: until further notice a headline time means a **full headless replay from t = 0 plus the game's own Verify**, both true. No time may be
+called "in-browser verified". CLAUDE.md §5 keeps the in-browser rule, marked pending, with a pointer to this entry.
+Decision: continue on this interim standard; revisit when the developer replies.
+Paper impact: the paper must state this standard and report the PolyModLoader non-exactness finding. The claims-table notes that say "needs
+in-browser replay" stay open.
+
+## 2026-11-05: P4b declaration (amends "Phase 4 declaration"), written before any P4b run
+Phase: 4 | Gate: P4b (roadmap Phase 4; critique §7 decision point 4)
+Question: Does the learned proposal make M1 more compute-efficient online, is any gain due to state conditioning, and does it beat a
+hand-tuned edit distribution?
+Method: 4 arms × seeds 8–12, all c = 128, B = 3×10⁹ ticks, 16 threads. No reuse of seeds 2–6. Queue `runs/research/summer-5/phase4/p4b/`, jobs
+interleaved by seed. Rankers were frozen before this entry (trained on seed 7 only).
+- `m1`: Phase 2 operators.
+- `m1-pi`: `--ranker runs/research/summer-5/phase4/ranker_v1/ranker.json` (state-conditioned; the arm declared earlier).
+- `m1-pi-statefree`: `--ranker runs/research/summer-5/phase4/ranker_v1_statefree/ranker.json`.
+- `m1-small`: `--edit-params small` (hand-set from the P4a descriptive statistics, no model; `SMALL_EDIT_PARAMS` in `tools/polysim/edits.mjs`).
+
+Corrections to the earlier declaration: the mixture is **top 64 + 64 random** edited candidates plus the no-edit candidate, matching plain M1's
+1 + 128 (the earlier text said 64 + 63). Segments with no start state (frame 0) use plain random edits.
+Addition: every arm runs with `--log-candidates` (`p4b/logs/<job>/`), to collect multi-seed distillation data with a split by seed. Logging was
+checked neutral on the new arms (seed 78, c = 8, pool 32, top 4, 1 thread, 1.5×10⁷ ticks, with vs without logging): the 8 completed passes are
+identical in both arms; the only difference is where the final aborted π pass stopped (15,081,896 vs 15,044,896 ticks), which comes from the
+500 ms wall-clock budget timer, not from logging. Consequence: a run's total ticks overshoot B slightly and non-deterministically.
+Rules, each scored per seed pair in the same form as before (≥ 4/5 pairs faster AND median paired difference > 0), by `tools/score_p4b.py`:
+- **Primary:** M1+π vs M1.
+- **Secondary, declared:** M1+π-statefree vs M1; M1-small vs M1; M1+π vs M1+π-statefree (does state help?); M1+π vs M1-small (does learning
+  beat hand-tuning?). All are reported, with no multiplicity spin.
+- **Efficiency:** median ticks to first reach 49.765 s and 49.740 s, censored at B, and the ratio to M1 (roadmap: "improvement rate by a
+  measured factor").
+- **Reported, not gated:** bootstrap CI (10,000 resamples, seed 0), exact Wilcoxon p, `proposer_ms`, wall-clock time.
+
+Smoke (seed 77, c = 128, 3×10⁷ ticks, 1 thread; not evidence): π 49.788 s and small 49.815 s, both verified; proposer 13.8 ms per segment against
+about 5.7 s of rollouts per segment. Tests: `tests/test_proposer.mjs`, `tests/test_phase4_ranker.py`, `tests/test_score_p4b.py`.
+Decision: continue; run as declared.
+Paper impact: none yet.

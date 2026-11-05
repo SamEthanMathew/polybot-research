@@ -12,6 +12,18 @@ export const EDIT_PARAMS = {
   extra_edits_poisson_mean: 1,
 };
 
+// Phase 4 P4b hand-tuned control arm ("M1-small"), declared 2026-11-05 before any P4b run: the P4a descriptive
+// statistics (short flips, small shifts and single edits win more often; removals rarely), set by hand without
+// a model. Window length is irrelevant in M1 (the window is the 1 s segment).
+export const SMALL_EDIT_PARAMS = {
+  window_ms: [100, 1500],
+  shift_ms: 5,
+  flip_ms: [5, 20],
+  op_probs: { shift: 0.55, flip: 0.4, remove: 0.05 },
+  key_probs: [[LEFT, 0.3], [RIGHT, 0.3], [DOWN, 0.3], [UP, 0.1]],
+  extra_edits_poisson_mean: 0.3,
+};
+
 export function rng(seed) {
   // mulberry32
   let a = seed >>> 0;

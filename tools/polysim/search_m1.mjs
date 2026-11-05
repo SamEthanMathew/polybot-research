@@ -18,7 +18,8 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { FEATURE_SIZE, FEATURE_VERSION, controllerFeatures } from "./controller.mjs";
-import { rng } from "./edits.mjs";
+import { SMALL_EDIT_PARAMS, rng } from "./edits.mjs";
+import { loadRanker, makeProposer } from "./proposer.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
 import { alignIndex, referenceTrace, rollingRepair, statePosition } from "./repair.mjs";
 import { CONTROLS, fromRecording, verifyTranscript } from "./transcript.mjs";
@@ -28,7 +29,8 @@ export const M1_PARAMS = { segment: 1000, horizon: 3000, metrePenaltyMs: 100, sp
   start: "frame0" };
 
 if (!isMainThread) {
-  const { versionDir, trackName, seed, shared, candidates, start, logDir, workerIndex } = workerData;
+  const { versionDir, trackName, seed, shared, candidates, start, logDir, workerIndex, rankerPath, pool, top,
+    editParamsName } = workerData;
   // Optional behaviour-neutral candidate logging (distillation data for the proposal policy).
   const logFd = logDir ? openSync(join(logDir, `worker-${workerIndex}.jsonl`), "a") : null;
   const feats = new Float32Array(FEATURE_SIZE);
@@ -42,6 +44,11 @@ if (!isMainThread) {
   const add = (n) => Atomics.add(ticks, 0, BigInt(n));
   const stopping = () => Atomics.load(meta, 2) !== 0;
   const stats = { passes: 0, finished: 0, faster: 0, aborted: 0 };
+  // Phase 4 P4b arms (all optional; unset = original M1).
+  if (rankerPath) Object.assign(stats, { proposer_ms: 0, proposer_segments: 0 });
+  const proposer = rankerPath
+    ? makeProposer(loadRanker(JSON.parse(readFileSync(rankerPath, "utf8"))), { pool, top, stats }) : null;
+  const editParams = editParamsName === "small" ? SMALL_EDIT_PARAMS : undefined;
   let version = -1;
   let ref = null;
   while (!stopping()) {
@@ -73,7 +80,8 @@ if (!isMainThread) {
         candidates: seg.candidates.map((x) => [x.ops, Number.isFinite(x.score) ? Math.round(x.score * 100) / 100 : null]) }) + "\n");
     };
     const r = rollingRepair(sim, car, ref, random, { ...M1_PARAMS, candidates, objective: "time",
-      limit: ref.frames + 300, cpLimits: ref.crossings.map((c) => c + 2000), applied, shouldStop: stopping, onTicks: add, onSegment });
+      limit: ref.frames + 300, cpLimits: ref.crossings.map((c) => c + 2000), applied, shouldStop: stopping, onTicks: add, onSegment,
+      proposer, editParams });
     sim.deleteCar(car);
     if (r.finished) {
       stats.finished += 1;
@@ -94,9 +102,13 @@ if (!isMainThread) {
     base: { type: "string", default: "1" }, seed: { type: "string", default: "1" }, budget: { type: "string", default: "3e9" },
     candidates: { type: "string", default: "512" }, start: { type: "string", default: "frame0" },
     "log-candidates": { type: "string", default: "" },
+    ranker: { type: "string", default: "" }, pool: { type: "string", default: "512" }, top: { type: "string", default: "64" },
+    "edit-params": { type: "string", default: "phase2" },
     threads: { type: "string", default: "16" }, version: { type: "string", default: "0.6.3" },
     cache: { type: "string", default: ".cache/polytrack" }, out: { type: "string" },
   } });
+  if (!["phase2", "small"].includes(values["edit-params"])) throw new Error("--edit-params must be phase2 or small");
+  if (values.ranker && values["edit-params"] !== "phase2") throw new Error("--ranker uses the Phase 2 operators");
   const versionDir = join(values.cache, values.version);
   const entry = JSON.parse(readFileSync(values.export, "utf8")).entries.find((e) => e.position === Number(values.base));
   const sim = await loadSim(versionDir);
@@ -117,7 +129,9 @@ if (!isMainThread) {
   const threads = Number(values.threads);
   const workers = Array.from({ length: threads }, (_, i) => new Worker(new URL(import.meta.url), {
     workerData: { versionDir, trackName: values.track, seed: Number(values.seed) * 1000 + i, shared,
-      candidates: Number(values.candidates), start: values.start, logDir: values["log-candidates"] || null, workerIndex: i } }));
+      candidates: Number(values.candidates), start: values.start, logDir: values["log-candidates"] || null, workerIndex: i,
+      rankerPath: values.ranker || null, pool: Number(values.pool), top: Number(values.top),
+      editParamsName: values["edit-params"] } }));
   const done = workers.map((worker, i) => new Promise((resolve) => {
     worker.on("message", (m) => {
       workerStats[i] = m.stats;
@@ -152,11 +166,14 @@ if (!isMainThread) {
     for (const [k, v] of Object.entries(s)) acc[k] = (acc[k] ?? 0) + v;
     return acc;
   }, {});
-  const report = { schema: "polybot.search-m1.v1", arm: `m1-c${values.candidates}`, seed: Number(values.seed), threads,
+  const armSuffix = values.ranker ? `-pi-${values.ranker.split("/").at(-2)}` : values["edit-params"] === "small" ? "-small" : "";
+  const report = { schema: "polybot.search-m1.v1", arm: `m1-c${values.candidates}${armSuffix}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
     base_frames: entry.frames, final_frames: finalFrames, improvement_ms: entry.frames - finalFrames,
     params: { ...M1_PARAMS, candidates: Number(values.candidates), start: values.start,
-      log_candidates: values["log-candidates"] || null }, stats: totals, trajectory, passes,
+      log_candidates: values["log-candidates"] || null, ranker: values.ranker || null,
+      pool: values.ranker ? Number(values.pool) : null, top: values.ranker ? Number(values.top) : null,
+      edit_params: values["edit-params"] }, stats: totals, trajectory, passes,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
     final_recording: final.recording };
   mkdirSync(dirname(values.out), { recursive: true });
