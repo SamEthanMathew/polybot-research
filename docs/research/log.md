@@ -490,3 +490,37 @@ m1_candidates_seed7`): per segment, 55 state features (controller feature v1), e
 the distillation data for the proposal policy. Behaviour neutrality checked before queueing: with vs without logging, single-thread seed 77,
 1.5×10⁷ ticks: identical passes (9/9), ticks (15,061,071) and final recording.
 Estimated queue length ~15 h (M1 ~88 min, A0 ~77 min per run).
+
+## 2026-11-05: Confirmatory result: M1 (c = 128) beats A0 bruteforce on seeds 2–6. Rule PASSES
+Phase: 3 → 4 transition | Gate: as declared in "Confirmatory declaration": M1 confirmed as backbone if, over seeds 2–6 at B = 3×10⁹ ticks,
+M1's final verified lap is faster than A0's in ≥ 4 of 5 seed pairs AND the median paired difference (A0 − M1) > 0
+Question: Does M1's seed-1 advantage over compute-matched bruteforce hold on fresh seeds?
+Method: as declared; overnight queue `study/queue_supervisor.sh` in tmux `polybot-queue`, monitored by `polybot-monitor`
+(`study/MONITOR_INSTRUCTIONS.md`); M1 c = 128 and A0 alternating for seeds 2–6, each 16 threads, B = 3×10⁹ ticks. Data:
+`runs/research/summer-5/phase3/study/{m1-c128,a0}-seed{2..6}.json`. Scoring: `.venv/bin/python` (scipy 1.18.1), bootstrap 10,000
+resamples seed 0, exact Wilcoxon signed-rank.
+Result (all final laps verified: full replay from t=0 and game Verify both true):
+
+| Seed | M1 (c=128) | A0 bruteforce | Diff (A0−M1) | M1 ticks→49.790 s | M1 ticks→49.765 s | A0 ticks→49.790 s | A0 ticks→49.765 s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 | 49.745 s | 49.771 s | 26 ms | 677M | 1076M | 129M | censored (budget) |
+| 3 | 49.723 s | 49.777 s | 54 ms | 795M | 1606M | 143M | censored (budget) |
+| 4 | 49.737 s | 49.772 s | 35 ms | 394M | 1187M | 89M | censored (budget) |
+| 5 | 49.730 s | 49.774 s | 44 ms | 397M | 1972M | 37M | censored (budget) |
+| 6 | 49.732 s | 49.778 s | 46 ms | 397M | 1194M | 261M | censored (budget) |
+
+- M1 faster in **5/5** seed pairs. Median lap: M1 49.732 s, A0 49.774 s. Median paired difference (A0 − M1) = **44 ms**.
+- Bootstrap 95% CI of the median paired difference (10,000 resamples, seed 0): **[26, 54] ms** (does not cross zero).
+- Exact Wilcoxon signed-rank (two-sided): W = 0, p = **0.0625** (n = 5; smallest possible p at this sample size is 0.0625, so this is the
+  maximum significance obtainable with 5 pairs despite all 5 favoring M1).
+- Secondary: A0 never reaches 49.765 s (WR − 50 ms) within the 3×10⁹-tick budget in any of the 5 seeds (all censored); M1 reaches it in
+  every seed, between 1.08×10⁹ and 1.97×10⁹ ticks. Both reach 49.790 s (WR − 25 ms) well inside budget, A0 consistently earlier (37–261M
+  ticks) than M1 (394–795M ticks) — consistent with the seed-1 finding that A0 is faster early and M1 overtakes later.
+- Seed 1 (exploratory, not part of the confirmatory set): M1 49.755 s vs A0 49.766 s, diff 11 ms — smallest margin of the six seeds, but
+  same direction.
+Decision: **continue: M1 is confirmed as the method backbone.** Phase 4 (proposal policy, per `docs/research/method-plan.md`) formally
+starts. The rule passes on both legs (5/5 pairs, median diff 44 ms > 0); the Wilcoxon p (0.0625) reflects the n = 5 ceiling, not a weak
+effect — the bootstrap CI excludes zero and every seed agrees in direction and magnitude (26–54 ms).
+Paper impact: **supports** the claim "forward receding-horizon search (M1) beats compute-matched TAS-style bruteforce" — now with 6 seeds
+total (1 exploratory + 5 confirmatory), all in the same direction, median gain 44 ms, bootstrap CI excluding zero. Still needs an in-browser
+replay of the best M1 lap before being cited as a paper result (per CLAUDE.md §5, "verified times only").
