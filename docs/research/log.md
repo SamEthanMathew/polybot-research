@@ -862,3 +862,14 @@ Kill rule: no rerun with other parameters, budget or seeds under this declaratio
 Tooling: `--edit-params` in `bruteforce.mjs`, `editOverrides` in `tools/polysim/edits.mjs`, tests `tests/test_edit_overrides.mjs`. Default-path check, not evidence: seed 78, 1 thread, 3×10⁶ ticks, old and new code give identical ticks, stats, params, trajectory and recording. Smoke, not evidence: `--edit-params small`, seed 79, 3×10⁶ ticks, no improvement, verified.
 Decision: continue; run as declared after E1 is scored.
 Paper impact: none yet.
+
+## 2026-11-06: Seed-held-out ranker declaration (offline, GPU), written before any fit
+Phase: 4 follow-up (requirements item 5) | Gate: none in critique §7; own rule below. It cannot reverse P4b, which failed online
+Question: P4a's state-free reading and hit rates came from workers of one seed-7 run. On a search seed the model never saw, does state conditioning beat the state-free edit prior? And how well do the frozen P4b rankers rank unseen seeds?
+Data: `p4b/logs/m1-seed{8..12}` only: about 6,000 segments per seed, each with 128 candidates, scored by M1 without any filter. The `m1-pi*` and `m1-small` logs are excluded, since their candidates are already chosen by a proposer. Only counts and schema were read before this entry.
+Method: `tools/phase4_seed_heldout.py`, `.venv-gpu`, outputs `runs/research/summer-5/phase4/seed_heldout/`. Leave one seed out, 5 folds: train on workers 0–13 of the other four seeds, early stopping on their workers 14–15, test on all workers of the held-out seed. Models and training as the capacity check (`capacity.run`): {128×2, 512×3, 1024×4} × {state, state-free} × 3 model seeds × 5 folds = 90 fits. Metrics as P4a: top-16-of-128 hit rate, median per-segment gain against random best-of-16.
+**Rule** (`score` in the tool, tests `tests/test_phase4_seed_heldout.py`), as in the capacity check, with the held-out seed as the unit: average over model seeds within each fold. State conditioning **matters offline** only if, at some capacity, state beats state-free on both hit rate and median gain in 5/5 folds. Otherwise the edit-prior reading stands. Ties count as not better.
+Reported, not gated: per-fold table; the P4a bars on each arm's fold means (hit ≥ 18.75%, gain > 0); frozen `ranker_v1` and `ranker_v1_statefree` (trained on seed 7) on each seed's whole log, against their P4a results. Any reading of why P4b failed offline-vs-online is exploratory.
+Kill rule: no rerun with other features, sizes, splits or logs under this declaration. A job that dies on an environmental cause is rerun unchanged. It runs alongside E2 on one CPU thread per process and touches neither E2 nor `tools/polysim/`.
+Decision: continue; run as declared.
+Paper impact: none yet.

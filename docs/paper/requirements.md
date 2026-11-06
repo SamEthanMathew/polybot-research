@@ -35,7 +35,7 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 2 | **Provenance:** add commit and game hashes to result JSONs | CLAUDE.md §5, after P4b only | none |
 | 3 | **E1: end-of-lap polish** | **Done: passes** (log 2026-11-06): polish gains more than M1's last 0.3×10⁹ ticks on 5/5 seeds, median polish gain 16 ms, new best 49.691 s | 33 min |
 | 4 | **E2: small-edit bruteforce baseline**, A0 with `SMALL_EDIT_PARAMS`, seeds 2–6. Declared in the log | A reviewer will ask why A0 keeps operators we found too coarse. Protects the headline claim (CLAUDE.md §5, baseline care) | about 6.5 h |
-| 5 | **Seed-held-out ranker repeat** on P4b logs | Stronger test of state conditioning; also a fairer ranker test | GPU, minutes |
+| 5 | **Seed-held-out ranker repeat** on P4b logs. Declared in the log | Stronger test of state conditioning; also a fairer ranker test | GPU, minutes |
 | 6 | **Component B** (`docs/research/component-b.md`): pilot, then 10–15 runs | Only test of part (a) and stepping stones | about 13–19 h |
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
 | 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625 | about 12 h |
