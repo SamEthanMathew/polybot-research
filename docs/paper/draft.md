@@ -14,8 +14,8 @@ human laps reproduce to the millisecond, giving exact human demonstrations. Tool
 bruteforce beats the human world record by a median 41 ms at 3×10⁹ simulator ticks, but it gains no time in the first 34 s of
 a 50 s lap: earlier edits desynchronise the replayed remainder, a limit we call the *chaos horizon*.
 Forward receding-horizon search re-optimises everything downstream and removes the limit: it beats compute-matched
-bruteforce on 5/5 confirmatory seeds (median 44 ms faster, bootstrap 95% CI [26, 54]; best lap in any run 49.721 s against the 49.815 s human
-record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing.
+bruteforce on 5/5 confirmatory seeds (median 44 ms faster, bootstrap 95% CI [26, 54]; best lap of that study 49.723 s against the 49.815 s human
+record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing. The two are complementary: a short bruteforce polish of forward search's final laps gains a median 16 ms more, for a best lap of 49.691 s.
 A candidate ranker distilled from search logs ranks well offline, but as an edit prior: the car's state adds nothing, even
 at high capacity. Online at equal ticks it does not help: it is slower than plain forward search on 5/5 seeds (median 9 ms, 95% CI [1, 15]). A prior trained only on human laps fails to rank search candidates.
 **[open: whether a line archive and slower stepping stones help (Component B); Summer 1 replication.]**
@@ -146,6 +146,7 @@ Keys refer to `references.md`, which records how each was checked.
 - **Where the gain lands** (exploratory): A0's split times through the first six sections (0–34.2 s) equal the WR's on every seed. Its inputs first differ at 31.4–39.7 s, so the earliest changes gain nothing there. M1 gains a net 7–32 ms there (median 27), about 60% of its advantage.
 - **Not all gains stack:** M1's section 4 gains are largely repaid in sections 5–6 (r = −0.94, n = 7). M1 also gains little in the last two sections (3 ms against A0's 21.5 ms).
 - M1 is still improving at the budget's end (last improvements at 1.98–2.98×10⁹ ticks); A0 is nearly flat after 0.5×10⁹.
+- **End-of-lap polish (E1, declared; seeds 2–6):** 0.3×10⁹ ticks of unchanged bruteforce from each M1 final lap gain 7–39 ms (median 16), more than M1 gained in its own last 0.3×10⁹ ticks on 5/5 seeds (median difference 10 ms, 95% CI [7, 39], p = 0.0625, the n = 5 floor). Gains are exactly 0 ms in sections 1–6 and a median 17 ms in sections 8–9, as the chaos horizon predicts. Polished laps have a median of 49.718 s and a best of 49.691 s (seed 5, 124 ms under the WR, 3.3×10⁹ ticks). The control is M1's last ticks, not further M1 ticks, so this shows a positive marginal gain, not an optimal split of the budget.
 - Figures: `m1-vs-a0-gain-vs-ticks.png`, `m1-vs-a0-section-gains.png`.
 
 ## 8. What a proposal model learns

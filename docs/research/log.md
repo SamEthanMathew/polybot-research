@@ -827,3 +827,27 @@ Kill rule: on FAIL, polish is reported as a negative and not repeated on other s
 Tooling: `--base-json` in `bruteforce.mjs` (`tools/polysim/base_lap.mjs`, tests `tests/test_base_lap.mjs`); the default export path gives the same ticks, stats and recording as before (seed 78, 10⁷ ticks). Smoke, not evidence: seed 99, 3×10⁶ ticks, base 49.723 s, verified.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-06: E1 result: end-of-lap polish passes; new best lap 49.691 s
+Phase: 4 follow-up (requirements item 3) | Gate: E1's own declared rule
+Question: Is a short bruteforce polish of M1's final lap a better use of the last ticks than more M1?
+Method: as declared (log "E1 declaration"), 5 jobs in `runs/research/summer-5/e1/`, all finished on attempt 1. `.venv/bin/python tools/score_e1.py` unchanged, output `e1/e1_score.json`. Fresh-process audit `node tools/polysim/lap_audit.mjs`, output `e1/lap_audit_e1.json`.
+Seed 2 ran at 71236d9, seeds 3–6 at 5a05eee; the only difference is `tools/score_e1.py`, so the search code is the same. PolyTrack 0.6.3; commit, config, seed and game hashes are in each JSON's `provenance`.
+Result: **primary rule PASS.** Polish gains more than M1's last 0.3×10⁹ ticks on 5/5 seeds, median paired difference 10 ms, 95% CI [7, 39], exact Wilcoxon p = 0.0625 (the n = 5 floor). The bar was deliberately modest (declaration), since polish cannot lose time and the control is mostly 0 ms.
+
+| Seed | M1 lap (3×10⁹) | Polished (3.3×10⁹) | Polish gain, ms | M1 gain in last 0.3×10⁹, ms | A0 lap (3×10⁹) | Section 7 / 8 / 9 gain, ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | 49.745 | 49.729 | 16 | 6 | 49.771 | −1 / 14 / 3 |
+| 3 | 49.723 | 49.716 | 7 | 0 | 49.777 | 1 / 5 / 1 |
+| 4 | 49.737 | 49.718 | 19 | 0 | 49.772 | 2 / 14 / 3 |
+| 5 | 49.730 | 49.691 | 39 | 0 | 49.774 | 21 / 15 / 3 |
+| 6 | 49.732 | 49.722 | 10 | 0 | 49.778 | 5 / 4 / 1 |
+
+Median polish gain 16 ms; median polished lap 49.718 s. Reported, unequal budget and so not a test: polished at 3.3×10⁹ vs A0 at 3×10⁹, faster on 5/5, median 56 ms, CI [42, 83], p = 0.0625.
+Sections: polish gains exactly 0 ms in sections 1–6 on every seed, which matches the chaos horizon. Sections 8–9 give a median 17 ms, matching the roughly 18 ms the lap audit said M1 leaves there; section 7 gives a median 2 ms, with seed 5's 21 ms the exception.
+Audit: 5/5 polished laps and their 5 M1 parents reproduce at their reported frames in a fresh process, with game Verify true. Seed 5's section gains sum to the full 124 ms under the WR.
+Compute: ticks 300.2–300.4×10⁶ per job, wall-clock 385–401 s, about 32.5 min in total.
+New best lap: **49.691 s** (seed 5, M1 then polish, 124 ms under the 49.815 s WR), replacing 49.721 s, by headless replay + game Verify, not in-browser. It is the best of the runs, not a typical result, and uses 3.3×10⁹ ticks.
+Limits: the control is M1's last 0.3×10⁹ ticks, not a further 0.3×10⁹ after them, and M1's gains are lumpy. So this shows that polish has a positive marginal gain at the end of a run, not that the 3:0.3 split is the best one. No claim about the optimal split is made.
+Decision: continue. The pass needs no further E1 run under this declaration. Next is E2.
+Paper impact: supports a new claim that forward search and open-loop polish are complementary, with M1 gaining before the horizon and polish after it. Best-lap row and figures updated; no earlier comparison changes, since M1 vs A0 stays at equal ticks.
