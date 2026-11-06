@@ -24,6 +24,13 @@ export const SMALL_EDIT_PARAMS = {
   extra_edits_poisson_mean: 0.3,
 };
 
+// Named edit distributions for `--edit-params`. "phase2" changes nothing; bruteforce keeps its own defaults.
+export function editOverrides(name) {
+  if (name === "phase2") return {};
+  if (name === "small") return SMALL_EDIT_PARAMS;
+  throw new Error(`unknown edit params: ${name}`);
+}
+
 export function rng(seed) {
   // mulberry32
   let a = seed >>> 0;

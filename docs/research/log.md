@@ -827,3 +827,15 @@ Kill rule: on FAIL, polish is reported as a negative and not repeated on other s
 Tooling: `--base-json` in `bruteforce.mjs` (`tools/polysim/base_lap.mjs`, tests `tests/test_base_lap.mjs`); the default export path gives the same ticks, stats and recording as before (seed 78, 10⁷ ticks). Smoke, not evidence: seed 99, 3×10⁶ ticks, base 49.723 s, verified.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-06: E2 declaration: small-edit bruteforce baseline, written before any E2 run
+Phase: 4 follow-up (requirements item 4) | Gate: none in critique §7; own rule below
+Question: A0 keeps Phase 2's operators, which P4a found too coarse for forward search. Does M1 still beat bruteforce when bruteforce gets the small operators too? This tests the headline M1-over-bruteforce claim against the baseline-care standard (CLAUDE.md §5).
+Arm: `e2-small`: `tools/polysim/bruteforce.mjs --edit-params small` (`SMALL_EDIT_PARAMS`: shift 5 ms, flip 5–20 ms, ops 0.55/0.40/0.05, extra edits Poisson 0.3), otherwise as A0: uniform windows of 100–1500 ms, 300 candidates per window, base = leaderboard position 1 (49.815 s), seeds 2–6, B = 3×10⁹ ticks, 16 threads. Queue `runs/research/summer-5/e2/`, about 6.5 h.
+Controls, reused and already known at declaration time, same seeds and budget: M1 c = 128 and A0 from `phase3/study/`. Laps: M1 49.745, 49.723, 49.737, 49.730, 49.732 s; A0 49.771, 49.777, 49.772, 49.774, 49.778 s. The default bruteforce path was checked as below. Limit: `SMALL_EDIT_PARAMS` was set by hand on 2026-11-05 from forward-search statistics, so it is one reasonable retune for bruteforce, not an optimal one. No further retuning under this declaration.
+**Primary rule** (`tools/score_e2.py`, tests `tests/test_score_e2.py`): M1's final verified lap is faster than `e2-small`'s in ≥ 4 of 5 seed pairs AND the median paired difference (`e2-small` − M1) > 0. PASS means the headline claim survives the retuned baseline. FAIL means it does not, as stated.
+Reported, not gated: per-seed table, medians, bootstrap 95% CI of the median paired difference (10,000 resamples, seed 0), exact Wilcoxon p, `e2-small` vs A0 with the same statistics, and ticks to first reach 49.790 s and 49.765 s, censored at B.
+Kill rule: no rerun with other parameters, budget or seeds under this declaration. On FAIL, the paper's headline claim changes, so the outcome goes to `NEEDS_USER.md` before any paper text claims M1 beats bruteforce beyond the inherited operators. Any headline lap failing replay or Verify also goes to `NEEDS_USER.md`.
+Tooling: `--edit-params` in `bruteforce.mjs`, `editOverrides` in `tools/polysim/edits.mjs`, tests `tests/test_edit_overrides.mjs`. Default-path check, not evidence: seed 78, 1 thread, 3×10⁶ ticks, old and new code give identical ticks, stats, params, trajectory and recording. Smoke, not evidence: `--edit-params small`, seed 79, 3×10⁶ ticks, no improvement, verified.
+Decision: continue; run as declared after E1 is scored.
+Paper impact: none yet.
