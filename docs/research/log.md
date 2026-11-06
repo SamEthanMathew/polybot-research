@@ -756,3 +756,51 @@ Decision: continue. Component B designed around these findings (`docs/research/c
 `docs/paper/requirements.md`: end-of-lap polish and a small-edit bruteforce baseline.
 Paper impact: **supports** "forward search escapes the chaos horizon", now with a direct measurement. Exploratory: the section analysis was not declared in advance, though the
 A0 = 0 result needs no statistics, since those split times equal the WR's on every seed. The trade-off weakens any reading of M1's large section gains as net improvement.
+
+## 2026-11-06: P4b result: the distilled proposer does not help online. Primary rule FAILS, all secondary rules FAIL
+Phase: 4 | Gate: P4b (roadmap Phase 4 "improves the improvement rate by a measured factor"; critique §7 decision point 4)
+Question: Does the learned proposal make M1 more compute-efficient online, is any gain due to state conditioning, and does it beat a hand-tuned edit distribution?
+Method: as declared ("P4b declaration"), no deviation. 4 arms × seeds 8–12, c = 128, B = 3×10⁹ ticks, 16 threads. Commit 97cf395 (queue started 3 s after it; `git diff 97cf395 HEAD -- tools/polysim`
+shows only new files, `human_edits.mjs`, `lap_audit.mjs`, `sft_dataset.mjs`, no search source). PolyTrack 0.6.3, hashes in `runs/research/summer-5/paper/manifest.json` (retrospective; result JSONs have no
+provenance fields yet). Data `runs/research/summer-5/phase4/p4b/`. Scored with `.venv/bin/python tools/score_p4b.py`, used as is.
+Result: all 20 jobs finished on attempt 1 with `final_verification.ok` true. All times are headless replay + game Verify; a separate fresh-process audit (`node tools/polysim/lap_audit.mjs`, output
+`runs/research/summer-5/paper/lap_audit_p4b.json`) reproduces 20/20 laps at their reported frames, 20/20 game Verify true.
+
+Final lap (s):
+
+| Seed | M1 | M1+π | M1+π-statefree | M1-small |
+| --- | --- | --- | --- | --- |
+| 8 | 49.736 | 49.745 | 49.758 | 49.741 |
+| 9 | 49.741 | 49.745 | 49.730 | 49.731 |
+| 10 | 49.741 | 49.742 | 49.742 | 49.734 |
+| 11 | 49.721 | 49.736 | 49.733 | 49.754 |
+| 12 | 49.734 | 49.745 | 49.731 | 49.728 |
+| Median | 49.736 | 49.745 | 49.733 | 49.734 |
+
+Comparisons (rule: first arm faster in ≥ 4/5 pairs AND median paired difference > 0; positive difference = first arm faster):
+
+| Role | Comparison | Faster pairs | Median diff (ms) | Bootstrap 95% CI | Wilcoxon p | Rule |
+| --- | --- | --- | --- | --- | --- | --- |
+| Primary | M1+π vs M1 | 0/5 | −9 | [−15, −1] | 0.0625 | **FAIL** |
+| Secondary | M1+π-statefree vs M1 | 2/5 | −1 | [−22, 11] | 0.625 | **FAIL** |
+| Secondary | M1-small vs M1 | 3/5 | +6 | [−33, 10] | 0.8125 | **FAIL** |
+| Secondary | M1+π vs M1+π-statefree | 1/5 (1 tie) | −3 | [−15, 13] | 0.375 | **FAIL** |
+| Secondary | M1+π vs M1-small | 1/5 | −8 | [−17, 18] | 0.625 | **FAIL** |
+
+The primary comparison is not merely null in direction: M1+π is slower than M1 on all five seeds. p = 0.0625 is the n = 5 floor, and no rule was declared for harm, so this is reported as a direction, not as a test of harm.
+
+Median ticks to first reach a target, censored at B (ratio = M1 ticks / arm ticks, so > 1 means faster than M1):
+
+| Target | M1 | M1+π | M1+π-statefree | M1-small |
+| --- | --- | --- | --- | --- |
+| 49.765 s | 0.813×10⁹ (0 censored) | 1.196×10⁹, 0.68× (0) | 0.814×10⁹, 1.00× (0) | 1.193×10⁹, 0.68× (0) |
+| 49.740 s | 2.390×10⁹ (2 censored) | not reached in the median (4 censored) | 2.378×10⁹, 1.01× (2) | 2.004×10⁹, 1.19× (2) |
+
+Compute: ticks 3.008–3.009×10⁹ on every job, so the budget is matched. Proposer cost 27.6–31.2 ms per segment (M1+π), 28.8–31.3 ms (statefree); total proposer time on seed 8 is 162 s of about 64,000 thread-seconds, so
+inference cost does not explain the loss, and the arms are compared in ticks in any case. Wall-clock per arm 5.97 h (M1), 5.92 h (M1+π), 5.98 h (statefree), 5.90 h (small); 23.77 h in total.
+New best lap: **49.721 s** (M1 seed 11, plain M1, 94 ms under the 49.815 s WR), replacing 49.723 s (M1 seed 3). It comes from the control arm, so it is no evidence for any learned component.
+Decision: **stop the distilled-proposer line as a claimed improvement; critique §7 decision point 4 is not met, so the full ARGO RL loop is not justified by this result.** The Phase 4 gate fails on the declared rule, and M1
+stays the reference search. The offline P4a pass did not transfer online. Why it did not is untested here, and the seed-held-out ranker repeat (requirements item 5) is an offline measure, so it cannot reverse this. Any
+further design choice is left to the user (`orchestrator/NEEDS_USER.md`). Remaining listed steps that do not depend on the proposer continue.
+Paper impact: **weakens** north-star part (b) further. Neither proposer kind helps: the human-only prior failed offline and the search-distilled proposer failed online, at equal ticks. Claim row updated. Note this proposer is
+distilled from search logs, not trained on human demonstrations, so the two negatives are separate results. Supports reporting P4a as an offline-only effect that does not predict online gain.
