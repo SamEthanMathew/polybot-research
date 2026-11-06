@@ -804,3 +804,26 @@ stays the reference search. The offline P4a pass did not transfer online. Why it
 further design choice is left to the user (`orchestrator/NEEDS_USER.md`). Remaining listed steps that do not depend on the proposer continue.
 Paper impact: **weakens** north-star part (b) further. Neither proposer kind helps: the human-only prior failed offline and the search-distilled proposer failed online, at equal ticks. Claim row updated. Note this proposer is
 distilled from search logs, not trained on human demonstrations, so the two negatives are separate results. Supports reporting P4a as an offline-only effect that does not predict online gain.
+
+## 2026-11-06: Provenance in result JSONs
+Phase: 4 (infrastructure) | Gate: CLAUDE.md §5 reproducibility
+Question: Can new results record commit, config, seed, game version and game SHA-256 without changing search?
+Method: `tools/polysim/provenance.mjs`, called once in the main thread before workers start; adds a `provenance` field to `search_m1.mjs` and `bruteforce.mjs` reports. Tests `tests/test_provenance.mjs`. `tools/make_manifest.py` loses its P4b-only
+"sources unchanged" check, which applied while that study ran, and prefers a report's own commit. Earlier results keep the manifest's retrospective commits.
+Result: neutrality, before vs after on the same seed: `search_m1.mjs` (seed 78, c = 8, 1 thread, 1.5×10⁷ ticks) same ticks (15,054,406) and same finished passes; `bruteforce.mjs` (seed 78, 1 thread, 10⁷ ticks) same ticks (10,023,044), same candidate stats and same recording.
+The only difference is the added field plus wall-clock times. Simulator files are unchanged, so no fidelity re-run is needed. Commit b3d41dc.
+Decision: continue.
+Paper impact: none on claims; closes the provenance gap for new results.
+
+## 2026-11-06: E1 declaration: end-of-lap polish of M1's final laps, written before any E1 run
+Phase: 4 follow-up (requirements item 3) | Gate: none in critique §7; own rule below
+Question: M1 leaves about 18 ms in sections 8–9 against A0 (lap audit, exploratory). Is a short bruteforce polish of M1's final lap a better use of the last ticks than more M1?
+Arm: `e1-polish`: `tools/polysim/bruteforce.mjs` with A0's operators and uniform windows, unchanged, from M1 c = 128's verified final lap. One run for each of seeds 2–6, each starting from that seed's lap and using that seed, B = 0.3×10⁹ ticks, 16 threads. Queue `runs/research/summer-5/e1/`.
+Control, reused and already known at declaration time: M1's own gain over its last 0.3×10⁹ ticks on the same seeds, from `phase3/study/m1-c128-seed{2..6}.json`: best lap at 2.7×10⁹ minus final lap = 6, 0, 0, 0, 0 ms. This is an equal-tick marginal comparison at no extra compute. Limits: M1's improvements are lumpy, and its last 0.3×10⁹
+ticks are not the same as a further 0.3×10⁹ after it, which was not measured. Requirements item 3 asks for reporting at the total budget, so polished laps are reported at 3.3×10⁹.
+**Primary rule** (`tools/score_e1.py`, tests `tests/test_score_e1.py`): per seed, polish gain over 0.3×10⁹ ticks against M1's gain over its last 0.3×10⁹ ticks. PASS if polish gains more on ≥ 4/5 seeds AND the median paired difference > 0. Polish cannot lose time (it accepts only faster laps), and the control is mostly 0 ms, so this bar is deliberately modest; a pass shows a positive marginal gain, not that it is large.
+Reported, not gated: polish gain per seed and median, bootstrap CI (10,000 resamples, seed 0), exact Wilcoxon p, polished lap at 3.3×10⁹ vs A0 at 3×10⁹ (unequal budget, stated as such, so no pass/fail), section gains from `lap_audit.mjs`.
+Kill rule: on FAIL, polish is reported as a negative and not repeated on other seeds. Any polished lap failing replay or Verify goes to `NEEDS_USER.md`. No rerun with a different budget or windows under this declaration.
+Tooling: `--base-json` in `bruteforce.mjs` (`tools/polysim/base_lap.mjs`, tests `tests/test_base_lap.mjs`); the default export path gives the same ticks, stats and recording as before (seed 78, 10⁷ ticks). Smoke, not evidence: seed 99, 3×10⁶ ticks, base 49.723 s, verified.
+Decision: continue; run as declared.
+Paper impact: none yet.

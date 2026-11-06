@@ -12,10 +12,11 @@
 //          --track summer-5 --seed 1 --budget 3e8 --threads 16 --windows uniform \
 //          --out runs/research/summer-5/phase2/bf-uniform-seed1.json
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
+import { loadBaseLap } from "./base_lap.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
 import { provenance } from "./provenance.mjs";
 import { DOWN, LEFT, RIGHT, UP, fromRecording, runToFinish, tracePositions, verifyTranscript } from "./transcript.mjs";
@@ -165,6 +166,7 @@ if (!isMainThread) {
 } else {
   const { values } = parseArgs({ options: {
     export: { type: "string" }, track: { type: "string", default: "summer-5" }, base: { type: "string", default: "1" },
+    "base-json": { type: "string" },
     seed: { type: "string", default: "1" }, budget: { type: "string", default: "3e8" },
     threads: { type: "string", default: "16" }, windows: { type: "string", default: "uniform" },
     "prune-lag-ms": { type: "string", default: "0" }, "log-lag": { type: "boolean", default: false },
@@ -173,7 +175,7 @@ if (!isMainThread) {
   } });
   const versionDir = join(values.cache, values.version);
   const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });
-  const entry = JSON.parse(readFileSync(values.export, "utf8")).entries.find((e) => e.position === Number(values.base));
+  const entry = loadBaseLap({ exportPath: values.export, position: Number(values.base), baseJson: values["base-json"] });
   const sim = await loadSim(versionDir);
   sim.init(loadMessage(join(versionDir, "init.json")));
   const track = loadMessage(join(versionDir, "tracks", `${values.track}.json`));
@@ -233,7 +235,7 @@ if (!isMainThread) {
   const report = {
     schema: "polybot.bruteforce-run.v1", arm: `bf-${values.windows}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
-    base_position: entry.position, base_frames: entry.frames, final_frames: finalFrames,
+    base_position: entry.position, base_json: entry.source ?? null, base_frames: entry.frames, final_frames: finalFrames,
     improvement_ms: entry.frames - finalFrames, params: { ...PARAMS, prune_lag_ms: Number(values["prune-lag-ms"]), log_lag: values["log-lag"] }, candidate_stats: totals, trajectory,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
     final_recording: final.recording, provenance: prov,
