@@ -11,12 +11,14 @@
 // Usage: node tools/polysim/bruteforce.mjs --export runs/leaderboard/summer-5-top50.json \
 //          --track summer-5 --seed 1 --budget 3e8 --threads 16 --windows uniform \
 //          --out runs/research/summer-5/phase2/bf-uniform-seed1.json
+// Optional: --base-json <result.json> starts from that run's verified lap; --edit-params small uses SMALL_EDIT_PARAMS.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { loadBaseLap } from "./base_lap.mjs";
+import { editOverrides } from "./edits.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
 import { provenance } from "./provenance.mjs";
 import { DOWN, LEFT, RIGHT, UP, fromRecording, runToFinish, tracePositions, verifyTranscript } from "./transcript.mjs";
@@ -32,6 +34,8 @@ const PARAMS = {
   extra_edits_poisson_mean: 1,
   checkpoint_slack_ms: 200, // abort if a checkpoint is reached this much later than the best
 };
+
+if (!isMainThread) Object.assign(PARAMS, editOverrides(workerData.editParams));
 
 function rng(seed) {
   // mulberry32
@@ -166,13 +170,14 @@ if (!isMainThread) {
 } else {
   const { values } = parseArgs({ options: {
     export: { type: "string" }, track: { type: "string", default: "summer-5" }, base: { type: "string", default: "1" },
-    "base-json": { type: "string" },
+    "base-json": { type: "string" }, "edit-params": { type: "string", default: "phase2" },
     seed: { type: "string", default: "1" }, budget: { type: "string", default: "3e8" },
     threads: { type: "string", default: "16" }, windows: { type: "string", default: "uniform" },
     "prune-lag-ms": { type: "string", default: "0" }, "log-lag": { type: "boolean", default: false },
     version: { type: "string", default: "0.6.3" }, cache: { type: "string", default: ".cache/polytrack" },
     out: { type: "string" },
   } });
+  Object.assign(PARAMS, editOverrides(values["edit-params"]));
   const versionDir = join(values.cache, values.version);
   const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });
   const entry = loadBaseLap({ exportPath: values.export, position: Number(values.base), baseJson: values["base-json"] });
@@ -192,7 +197,7 @@ if (!isMainThread) {
   const threads = Number(values.threads);
   const workers = Array.from({ length: threads }, (_, i) => new Worker(new URL(import.meta.url), {
     workerData: { versionDir, trackName: values.track, seed: Number(values.seed) * 1000 + i, windows: values.windows, shared,
-      pruneLagMs: Number(values["prune-lag-ms"]), logLag: values["log-lag"] },
+      editParams: values["edit-params"], pruneLagMs: Number(values["prune-lag-ms"]), logLag: values["log-lag"] },
   }));
   const done = workers.map((worker, i) => new Promise((resolve) => {
     worker.on("message", (message) => {
@@ -233,7 +238,7 @@ if (!isMainThread) {
     return acc;
   }, {});
   const report = {
-    schema: "polybot.bruteforce-run.v1", arm: `bf-${values.windows}`, seed: Number(values.seed), threads,
+    schema: "polybot.bruteforce-run.v1", arm: `bf-${values.windows}${values["edit-params"] === "phase2" ? "" : `-${values["edit-params"]}`}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
     base_position: entry.position, base_json: entry.source ?? null, base_frames: entry.frames, final_frames: finalFrames,
     improvement_ms: entry.frames - finalFrames, params: { ...PARAMS, prune_lag_ms: Number(values["prune-lag-ms"]), log_lag: values["log-lag"] }, candidate_stats: totals, trajectory,
