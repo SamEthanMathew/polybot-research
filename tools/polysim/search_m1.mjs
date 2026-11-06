@@ -21,6 +21,7 @@ import { FEATURE_SIZE, FEATURE_VERSION, controllerFeatures } from "./controller.
 import { SMALL_EDIT_PARAMS, rng } from "./edits.mjs";
 import { loadRanker, makeProposer } from "./proposer.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
+import { provenance } from "./provenance.mjs";
 import { alignIndex, referenceTrace, rollingRepair, statePosition } from "./repair.mjs";
 import { CONTROLS, fromRecording, verifyTranscript } from "./transcript.mjs";
 
@@ -110,6 +111,7 @@ if (!isMainThread) {
   if (!["phase2", "small"].includes(values["edit-params"])) throw new Error("--edit-params must be phase2 or small");
   if (values.ranker && values["edit-params"] !== "phase2") throw new Error("--ranker uses the Phase 2 operators");
   const versionDir = join(values.cache, values.version);
+  const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });
   const entry = JSON.parse(readFileSync(values.export, "utf8")).entries.find((e) => e.position === Number(values.base));
   const sim = await loadSim(versionDir);
   sim.init(loadMessage(join(versionDir, "init.json")));
@@ -175,7 +177,7 @@ if (!isMainThread) {
       pool: values.ranker ? Number(values.pool) : null, top: values.ranker ? Number(values.top) : null,
       edit_params: values["edit-params"] }, stats: totals, trajectory, passes,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
-    final_recording: final.recording };
+    final_recording: final.recording, provenance: prov };
   mkdirSync(dirname(values.out), { recursive: true });
   writeFileSync(values.out, JSON.stringify(report, null, 2));
   console.log(`done: ${entry.frames} → ${finalFrames} (Δ ${entry.frames - finalFrames}), ${(report.ticks / 1e9).toFixed(2)}e9 ticks, ` +

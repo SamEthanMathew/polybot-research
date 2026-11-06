@@ -17,6 +17,7 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { loadMessage, loadSim } from "./polysim.mjs";
+import { provenance } from "./provenance.mjs";
 import { DOWN, LEFT, RIGHT, UP, fromRecording, runToFinish, tracePositions, verifyTranscript } from "./transcript.mjs";
 
 const MAX_FRAMES = 60000;
@@ -171,6 +172,7 @@ if (!isMainThread) {
     out: { type: "string" },
   } });
   const versionDir = join(values.cache, values.version);
+  const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });
   const entry = JSON.parse(readFileSync(values.export, "utf8")).entries.find((e) => e.position === Number(values.base));
   const sim = await loadSim(versionDir);
   sim.init(loadMessage(join(versionDir, "init.json")));
@@ -234,7 +236,7 @@ if (!isMainThread) {
     base_position: entry.position, base_frames: entry.frames, final_frames: finalFrames,
     improvement_ms: entry.frames - finalFrames, params: { ...PARAMS, prune_lag_ms: Number(values["prune-lag-ms"]), log_lag: values["log-lag"] }, candidate_stats: totals, trajectory,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
-    final_recording: final.recording,
+    final_recording: final.recording, provenance: prov,
   };
   mkdirSync(dirname(values.out), { recursive: true });
   writeFileSync(values.out, JSON.stringify(report, null, 2));
