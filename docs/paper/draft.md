@@ -147,6 +147,7 @@ Keys refer to `references.md`, which records how each was checked.
 - **Not all gains stack:** M1's section 4 gains are largely repaid in sections 5–6 (r = −0.94, n = 7). M1 also gains little in the last two sections (3 ms against A0's 21.5 ms).
 - M1 is still improving at the budget's end (last improvements at 1.98–2.98×10⁹ ticks); A0 is nearly flat after 0.5×10⁹.
 - **End-of-lap polish (E1, declared; seeds 2–6):** 0.3×10⁹ ticks of unchanged bruteforce from each M1 final lap gain 7–39 ms (median 16), more than M1 gained in its own last 0.3×10⁹ ticks on 5/5 seeds (median difference 10 ms, 95% CI [7, 39], p = 0.0625, the n = 5 floor). Gains are exactly 0 ms in sections 1–6 and a median 17 ms in sections 8–9, as the chaos horizon predicts. Polished laps have a median of 49.718 s and a best of 49.691 s (seed 5, 124 ms under the WR, 3.3×10⁹ ticks). The control is M1's last ticks, not further M1 ticks, so this shows a positive marginal gain, not an optimal split of the budget.
+- **Small-edit bruteforce baseline (E2, declared; seeds 2–6):** P4a found Phase 2's operators too coarse for forward search, so we gave bruteforce the small operators too. M1 still wins on 5/5 seeds, median 49 ms, 95% CI [30, 59], p = 0.0625, the n = 5 floor. Small edits did not help bruteforce: 5/5 seeds slower than A0, median 4 ms. No small-edit run reaches 49.765 s within budget. The operators were set by hand, so this is one reasonable retune, not an optimal one.
 - Figures: `m1-vs-a0-gain-vs-ticks.png`, `m1-vs-a0-section-gains.png`.
 
 ## 8. What a proposal model learns
@@ -175,7 +176,7 @@ spent on forward re-optimisation rather than cheaper repair; what it means that 
 ## 11. Limitations
 
 One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. The learned proposers were trained on data from at most five search seeds of one track, and the state-conditioning results are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625. The observational line-choice results need counterfactual confirmation.
-Times are verified by headless replay and game Verify, not in-browser. The bruteforce baseline uses Phase 2 operators, which P4a suggests are coarse **[open: small-edit baseline]**.
+Times are verified by headless replay and game Verify, not in-browser. The bruteforce baseline was retuned once, by hand, with small edits (Section 7); that is one reasonable retune, not an optimal bruteforce.
 The edit-count sampler in Phase 2 deviated slightly from its declaration (logged).
 
 ## Figures and tables to produce

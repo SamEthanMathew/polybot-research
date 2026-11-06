@@ -892,3 +892,22 @@ Exploratory, not a finding: these numbers make it harder to explain the P4b fail
 Limits: same features as P4a, offline, M1 segment logs only.
 Decision: continue. The edit-prior reading stands, and no rerun under this declaration. P4b stays failed and decision point 4 is unchanged.
 Paper impact: removes the "one run" limit on the edit-prior claim. Outline, draft and requirements updated.
+
+## 2026-11-06: E2 result: M1 still beats bruteforce with small edits. Primary rule PASSES
+Phase: 4 follow-up (requirements item 4) | Gate: own declared rule (log "E2 declaration"); none in critique §7
+Question: Does M1 still beat bruteforce when bruteforce gets the small operators too?
+Method: as declared, `tools/polysim/bruteforce.mjs --edit-params small`, seeds 2–6, B = 3×10⁹ ticks, 16 threads, queue `runs/research/summer-5/e2/` (`queue_supervisor.log` ends `QUEUE DONE`, 16:22–22:43Z, wall 6.4 h, 65–93 min per job, later jobs slowed by other users). Provenance: seed 2 commit 8a06f61, seeds 3–6 commit 51693be, all clean trees; `tools/polysim/` is identical between the two commits. `tools/score_e2.py` unchanged, output `runs/research/summer-5/e2/e2_score.json`. No job failed or was rerun. All five laps pass full headless replay from t=0 and game Verify. M1 and A0 are the declared reused controls.
+Result: **primary rule PASSES.** M1 faster than `e2-small` in 5/5 pairs, median paired difference (`e2-small` − M1) 49 ms, bootstrap 95% CI [30, 59], exact Wilcoxon p = 0.0625 (the n = 5 floor).
+
+| Seed | M1 s | `e2-small` s | A0 s | `e2-small` − M1 ms | `e2-small` − A0 ms |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 49.745 | 49.775 | 49.771 | 30 | +4 |
+| 3 | 49.723 | 49.782 | 49.777 | 59 | +5 |
+| 4 | 49.737 | 49.792 | 49.772 | 55 | +20 |
+| 5 | 49.730 | 49.776 | 49.774 | 46 | +2 |
+| 6 | 49.732 | 49.781 | 49.778 | 49 | +3 |
+
+Medians: M1 49.732 s, `e2-small` 49.781 s, A0 49.774 s. Reported, not gated: `e2-small` is slower than A0 on 5/5 seeds, median 4 ms, CI [2, 20], p = 0.0625, so the small operators did not help bruteforce. Ticks to 49.790 s: median 3.19×10⁸ with 1 of 5 censored at B (seed 4 ends at 49.792 s). No `e2-small` run reaches 49.765 s within B; M1 does on every seed. Ticks spent: 3.0003–3.0005×10⁹.
+Limits: `SMALL_EDIT_PARAMS` was set by hand from forward-search statistics, so this is one reasonable retune, not an optimal bruteforce. The M1 and A0 controls were already known at declaration. Same track, same five seeds. Why small edits lose to A0 was not tested here.
+Decision: continue. The rule passed, so the kill rule's `NEEDS_USER.md` step does not apply and there is no rerun under this declaration. Next is Component B.
+Paper impact: the headline M1-over-bruteforce claim survives the one declared retune of bruteforce's operators. Outline, draft and requirements updated.

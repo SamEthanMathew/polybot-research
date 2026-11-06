@@ -11,7 +11,7 @@ demonstration-trained proposal models improve search efficiency over TAS brutefo
 | 1 | Measured mechanics: only down acts in the air, key-overlap semantics, 37 line-choice regions |
 | 2 | Bruteforce baseline; chaos horizon (bruteforce gains concentrate in the last ~10 s) |
 | 3 | Repair cost is compute-limited; A1 repair search loses to bruteforce (negative); M1 beats bruteforce on 5/5 confirmatory seeds (median 44 ms, CI [26, 54]), plus 1 exploratory seed in the same direction |
-| 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms). **P4b fails online:** M1+π vs M1 0/5 seeds faster, median −9 ms, CI [−15, −1]; all four secondary rules fail. **E1 polish passes:** 0.3×10⁹ ticks of bruteforce on M1's final laps gains a median 16 ms, nearly all in sections 7–9 and none in sections 1–6 |
+| 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms). **P4b fails online:** M1+π vs M1 0/5 seeds faster, median −9 ms, CI [−15, −1]; all four secondary rules fail. **E1 polish passes:** 0.3×10⁹ ticks of bruteforce on M1's final laps gains a median 16 ms, nearly all in sections 7–9 and none in sections 1–6. **E2 passes:** M1 beats small-edit bruteforce on 5/5 seeds, median 49 ms, CI [30, 59] |
 
 Best lap: 49.691 s (WR 49.815 s; M1 seed 5 plus E1 polish, 3.3×10⁹ ticks), headless replay + game Verify; best without polish 49.721 s (plain M1, seed 11). Lap audit: 38/38 laps reproduce (13 earlier, 20 P4b, 5 E1); A0 gains 0 ms in sections 1–6 on every seed, M1 a net median 27 ms (seeds 2–6).
 
@@ -34,7 +34,7 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 1 | **P4b**: 4 arms × seeds 8–12 | **Done: all rules fail** (log 2026-11-06) | 23.8 h |
 | 2 | **Provenance:** add commit and game hashes to result JSONs | CLAUDE.md §5, after P4b only | none |
 | 3 | **E1: end-of-lap polish** | **Done: passes** (log 2026-11-06): polish gains more than M1's last 0.3×10⁹ ticks on 5/5 seeds, median polish gain 16 ms, new best 49.691 s | 33 min |
-| 4 | **E2: small-edit bruteforce baseline**, A0 with `SMALL_EDIT_PARAMS`, seeds 2–6. Declared in the log | A reviewer will ask why A0 keeps operators we found too coarse. Protects the headline claim (CLAUDE.md §5, baseline care) | about 6.5 h |
+| 4 | **E2: small-edit bruteforce baseline** | **Done: passes** (log 2026-11-06): M1 beats A0 with `SMALL_EDIT_PARAMS` on 5/5 seeds, median 49 ms, CI [30, 59]; small edits did not help bruteforce (5/5 slower than A0, median 4 ms) | 6.4 h |
 | 5 | **Seed-held-out ranker repeat** on P4b logs | **Done: rule not met** (log 2026-11-06): state loses on gain in 15/15 fold-size pairs, so the edit-prior reading stands on unseen seeds | GPU, 28 min |
 | 6 | **Component B** (`docs/research/component-b.md`): pilot, then 10–15 runs | Only test of part (a) and stepping stones | about 13–19 h |
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
