@@ -1,4 +1,4 @@
-# What the paper still needs (2026-11-05)
+# What the paper still needs (2026-11-06)
 
 Checked against `outline.md` and `draft.md`. North-star question (CLAUDE.md §1): how much do (a) diversity-preserving archives and (b)
 demonstration-trained proposal models improve search efficiency over TAS bruteforce, and do slower stepping stones contribute?
@@ -11,27 +11,27 @@ demonstration-trained proposal models improve search efficiency over TAS brutefo
 | 1 | Measured mechanics: only down acts in the air, key-overlap semantics, 37 line-choice regions |
 | 2 | Bruteforce baseline; chaos horizon (bruteforce gains concentrate in the last ~10 s) |
 | 3 | Repair cost is compute-limited; A1 repair search loses to bruteforce (negative); M1 beats bruteforce on 5/5 confirmatory seeds (median 44 ms, CI [26, 54]), plus 1 exploratory seed in the same direction |
-| 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms) |
+| 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms). **P4b fails online:** M1+π vs M1 0/5 seeds faster, median −9 ms, CI [−15, −1]; all four secondary rules fail |
 
-Best lap: 49.723 s (WR 49.815 s), headless replay + game Verify. Lap audit: 13/13 laps reproduce; A0 gains 0 ms in sections 1–6 on every seed, M1 a net median 27 ms (seeds 2–6).
+Best lap: 49.721 s (WR 49.815 s; plain M1, seed 11), headless replay + game Verify. Lap audit: 33/33 laps reproduce (13 earlier, 20 P4b); A0 gains 0 ms in sections 1–6 on every seed, M1 a net median 27 ms (seeds 2–6).
 
 ## Gaps against the north-star question
 
-These two matter most. Neither is closed by P4b alone.
+The first is now answered in the negative. The second is still open.
 
 1. **Part (b) asks about a *demonstration-trained* proposer, and the first test is negative.** A prior trained only on human laps failed its declared offline
    bar and added nothing to distillation (log 2026-11-05, "SFT prior result"), so no online SFT arm is built. ranker_v1 is distilled from search logs,
-   which P4b tests. The paper must report the negative and separate the two kinds of proposer. Human laps still supply M1's starting lap.
+   and P4b tested it: it passed offline and failed online (log 2026-11-06). The paper must report both negatives and separate the two kinds of proposer. Human laps still supply M1's starting lap.
 2. **Part (a) and the stepping-stone question have no evidence yet.** M1 keeps no archive. Component B (route/line archive) is the only planned test of
    them, and critique §7 decision point 3 applies to it.
 
 ## Experiments still to run, in recommended order
 
-Running order matters because the search takes all 16 cores. `tools/polysim/` search code must not change until P4b ends.
+Running order matters because the search takes all 16 cores. P4b has ended, so `tools/polysim/` search code may change between queues, not during one.
 
 | # | Item | Why | Compute |
 | --- | --- | --- | --- |
-| 1 | **P4b**: 4 arms × seeds 8–12 | Running | about 23 h |
+| 1 | **P4b**: 4 arms × seeds 8–12 | **Done: all rules fail** (log 2026-11-06) | 23.8 h |
 | 2 | **Provenance:** add commit and game hashes to result JSONs | CLAUDE.md §5, after P4b only | none |
 | 3 | **E1: end-of-lap polish.** Bruteforce M1's final laps. Needs a declaration and `bruteforce.mjs` to accept a lap from a file. Report at the total budget (3.3×10⁹) | M1 leaves about 18 ms in sections 8–9, likely the cheapest gain on the board | about 40 min |
 | 4 | **E2: small-edit bruteforce baseline**, A0 with `SMALL_EDIT_PARAMS`, seeds 2–6 | A reviewer will ask why A0 keeps operators we found too coarse. Protects the headline claim (CLAUDE.md §5, baseline care) | about 6.5 h |
@@ -41,7 +41,7 @@ Running order matters because the search takes all 16 cores. `tools/polysim/` se
 | 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625 | about 12 h |
 
 About 3–4 days of queue time after P4b. If compute runs short, cut item 8 first. Experiment 3 of the earlier list (SFT prior) is done: it failed S1, so no online arm.
-GPUs only help model training, which takes minutes at this scale, so they are not the constraint. If proposals pass P4b, more seed logs give the GPUs real work (item 5).
+GPUs only help model training, which takes minutes at this scale, so they are not the constraint. Proposals did not pass P4b, so item 5 can only explain the failure, not reverse it.
 
 ## Reporting
 

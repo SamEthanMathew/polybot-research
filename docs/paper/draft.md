@@ -14,11 +14,11 @@ human laps reproduce to the millisecond, giving exact human demonstrations. Tool
 bruteforce beats the human world record by a median 41 ms at 3×10⁹ simulator ticks, but it gains no time in the first 34 s of
 a 50 s lap: earlier edits desynchronise the replayed remainder, a limit we call the *chaos horizon*.
 Forward receding-horizon search re-optimises everything downstream and removes the limit: it beats compute-matched
-bruteforce on 5/5 confirmatory seeds (median 44 ms faster, bootstrap 95% CI [26, 54]; best lap 49.723 s against the 49.815 s human
+bruteforce on 5/5 confirmatory seeds (median 44 ms faster, bootstrap 95% CI [26, 54]; best lap in any run 49.721 s against the 49.815 s human
 record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing.
 A candidate ranker distilled from search logs ranks well offline, but as an edit prior: the car's state adds nothing, even
-at high capacity. A prior trained only on human laps fails to rank search candidates. **[open: online effect of the distilled
-proposal (P4b); whether a line archive and slower stepping stones help (Component B); Summer 1 replication.]**
+at high capacity. Online at equal ticks it does not help: it is slower than plain forward search on 5/5 seeds (median 9 ms, 95% CI [1, 15]). A prior trained only on human laps fails to rank search candidates.
+**[open: whether a line archive and slower stepping stones help (Component B); Summer 1 replication.]**
 
 ## 1. Introduction
 
@@ -157,7 +157,9 @@ Keys refer to `references.md`, which records how each was checked.
 - **Human-only prior (offline, declared rules):** trained on 86,252 human differences from the WR against random edits, with no search data. It separates human from random edits
   (86% accuracy), but it fails the bar on search candidates (hit 14.5%; bar 18.75%; gain 2.5 ms), and pretraining adds nothing to distillation. State does help this
   prior (5/5), by small margins. Looking human is not what search rewards here. Untested explanation: most differences come from slower drivers.
-- **Online (P4b):** **[open: M1, M1+π, M1+π-statefree, M1-small × seeds 8–12]**.
+- **Online (P4b, declared rules, seeds 8–12, 3×10⁹ ticks each):** the offline gain does not transfer. Median final laps: M1 49.736 s, M1+π 49.745 s, M1+π-statefree 49.733 s, M1-small 49.734 s. The primary rule fails: M1+π is faster than M1 on 0/5 seeds
+  (median −9 ms, 95% CI [−15, −1], Wilcoxon p = 0.0625, the n = 5 floor), and reaches 49.765 s at 0.68× M1's rate. All four secondary rules fail: statefree vs M1 2/5, −1 ms; hand-set small edits vs M1 3/5, +6 ms; π vs statefree 1/5, −3 ms; π vs small 1/5, −8 ms.
+  Proposer inference is negligible, about 30 ms per segment. Why the offline gain fails to transfer is untested. No harm rule was declared, so the 0/5 is a direction, not a test of harm.
 
 ## 9. Archives and stepping stones
 
