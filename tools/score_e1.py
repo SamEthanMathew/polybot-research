@@ -1,7 +1,7 @@
 """Score E1 (end-of-lap polish) exactly as declared in docs/research/log.md ("E1 declaration").
 
-Primary, per seed over seeds 2-6, at equal ticks: bruteforce polish gain over 0.3e9 ticks against M1's own gain over its last
-0.3e9 ticks. PASS if polish gains more on >= 4 of 5 seeds AND the median paired difference is > 0.
+Primary, per seed over seeds 2-6, at equal ticks: bruteforce polish gain over 0.3e9 ticks against M1's own gain over
+its last 0.3e9 ticks. PASS if polish gains more on >= 4 of 5 seeds AND the median paired difference is > 0.
 
 Usage: .venv/bin/python tools/score_e1.py [--dir runs/research/summer-5/e1]
            [--study runs/research/summer-5/phase3/study]
@@ -53,7 +53,8 @@ def score(directory: Path, study: Path) -> dict:
     primary = score_p4b.compare([-g for g in polish_gain], [-g for g in m1_tail_gain])
     return {"seeds": SEEDS, "m1_lap_ms": m1_laps, "polished_lap_ms": polished, "a0_lap_ms": a0_laps,
             "polish_gain_ms": polish_gain, "m1_last_0.3e9_gain_ms": m1_tail_gain,
-            "median_polish_gain_ms": float(np.median(polish_gain)), "median_polished_lap_ms": float(np.median(polished)),
+            "median_polish_gain_ms": float(np.median(polish_gain)),
+            "median_polished_lap_ms": float(np.median(polished)),
             "primary_polish_vs_m1_tail": {**primary, "role": "primary"},
             "reported_polished_3.3e9_vs_a0_3e9_unequal_budget": {
                 k: v for k, v in score_p4b.compare(polished, a0_laps).items() if k != "pass"},
