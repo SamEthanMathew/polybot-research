@@ -1,8 +1,8 @@
 # Component B: line archive and stepping stones (design, 2026-11-05)
 
-Status: **design and draft declaration only. No code, no runs.** Runs start only after P4b reports, because `tools/polysim/` must not change while the
-queue runs (each job starts a fresh `node`). Code goes in a separate worktree. The declaration below takes effect when it is copied into `log.md` and
-committed, after P4b reports and the pilot is done. Extends `method-plan.md` §3.
+Status: **code written (`search_m1.mjs --archive`, `archive.mjs`, `tools/export_families.py`, `tools/score_component_b.py`), no study runs.** `tools/polysim/`
+must not change while a queue runs (each job starts a fresh `node`), so it merges after E2. The declaration below takes effect when it is copied into `log.md` and
+committed, after the pilot. Extends `method-plan.md` §3.
 
 ## 1. What it must answer
 
@@ -27,9 +27,11 @@ From the lap audit (log 2026-11-05, exploratory):
 - **Cells:** (section *k*, line family *f*), using the Phase 1 families (`phase1/section_lines.csv`): 18 cells over 9 sections, fixed before running.
 - **Elite:** one per cell: the lap with the lowest time through sections *k* and *k* + 1 (*k* alone for section 9). A lap may be an elite however slow it
   is overall. This is what makes the archive diversity-preserving.
-- **Seeding:** the fastest human lap per cell.
-- **Insertion:** every finished lap is labelled per section by nearest family mean offset, then offered to its cells. Tracing a new elite's reference
-  costs one lap of ticks, counted in the budget.
+- **Seeding:** the human lap with the best elite score per cell, the same rule insertion uses. All 18 cells are occupied.
+- **Insertion:** every finished lap is labelled per section by nearest Phase 1 k-means centroid of its offset profile (bins of 5 m, offset from the human median,
+  against the WR line), then offered to its cells. This replaces the earlier "nearest family mean offset": in section 8 the two family means are 0.22 m apart and that
+  rule agrees with the k-means on only 60% of humans. The centroid rule reproduces it on 50/50 humans, and the JS labels match Python on 450/450 section labels.
+  Tracing a lap or a new elite's reference costs one lap of ticks, counted in the budget, and so does tracing the 50 human laps at the start.
 - **Provenance:** each elite stores lap id, parent lap, source (human or search), overall lap time and insertion tick.
 
 ## 4. Search
@@ -39,7 +41,8 @@ Each worker's next pass is one of:
 - **Ordinary pass (probability 2/3):** plain M1 on the incumbent, unchanged.
 - **Switch pass (probability 1/3):** pick a section uniformly among those with an alternative, then a cell uniformly among those the incumbent does not use.
   Replay the incumbent to the start of that section (existing pass-start mechanism, ticks counted), track the elite through the section with `refSelector`
-  (as in V2), then the incumbent. M1's segment search applies throughout, same c = 128.
+  (as in V2), then the incumbent. M1's segment search applies throughout, same c = 128. A switch pass may finish up to 3 s behind the incumbent (V2's limit), against
+  300 ms for an ordinary pass, so that a slow lap can still become an elite.
 
 A lap becomes the incumbent only on an exact, faster finish. All 128 candidates in a segment share a reference, so lag scores stay comparable within a
 segment, and comparison across references uses exact lap times only. Starting at the section keeps the mean switch pass near half a lap's cost.
@@ -53,9 +56,9 @@ All at c = 128, B = 3×10⁹, 16 threads, seeds 8–12.
 | `m1` | Control: P4b's `m1` runs, paired by seed. No rerun | 0 |
 | `m1-b` | Full archive | 5 |
 | `m1-b-human` | Ablation: human elites only, no insertion | 5 |
-| `m1-ab` | `m1-b` plus the P4b proposer arm with the largest median gain over `m1` among those passing. Dropped if none pass | 5 or 0 |
+| `m1-ab` | **Dropped:** no P4b proposer arm passed (log 2026-11-06) | 0 |
 
-10–15 runs, about 12–18 h. **Pilot (exploratory):** `m1-b`, seed 13, one run. Checks that the code works and verifies, measures the switch-pass finish
+10 runs, about 12 h. **Pilot (exploratory):** `m1-b`, seed 13, one run. Checks that the code works and verifies, measures the switch-pass finish
 rate, and is never pooled with the study. Tuning uses seed 13 only.
 
 ## 6. Stepping-stone attribution
@@ -69,7 +72,7 @@ Logged for every accepted lap, then computed by walking the final lap's lineage 
 ## 7. Draft declaration (not in force)
 
 - **Primary:** `m1-b` vs `m1`: PASS if faster in ≥ 4/5 seed pairs AND median paired difference > 0.
-- **Secondary:** `m1-b` vs `m1-b-human` (do search-found elites add?); `m1-ab` vs `m1-b`; `m1-ab` vs the proposer arm alone. All reported.
+- **Secondary:** `m1-b` vs `m1-b-human` (do search-found elites add?). Reported.
 - **Efficiency:** median ticks to 49.740 s and 49.720 s, censored at B, ratio to `m1`.
 - **Stepping stones contribute** only if the primary passes AND, in ≥ 3/5 `m1-b` seeds, the final lineage has a slower-stone gain totalling ≥ 10 ms. The threshold
   is set above M1's seed-to-seed SD (8.2 ms, seeds 2–6). Per-seed values are reported too.
