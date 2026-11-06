@@ -154,7 +154,8 @@ Keys refer to `references.md`, which records how each was checked.
 - **Distillation (offline):** a ranker trained on 6,027 segments × 129 scored candidates from one M1 run puts the best candidate in its top 16 of 128 in 47% of held-out segments
   (chance 12.5%), a median gain of 18.8 ms [17.0, 20.5].
 - **It is an edit prior.** Removing the state does not hurt (51.5%, 21.1 ms). Larger models do not change this: in 30 fits up to 1024×4, state lost on median gain in 15/15
-  pairs, and state-free gain stayed at 21.7–21.8 ms. Winners are shorter, smaller, single edits. Limit: these features, one run.
+  pairs, and state-free gain stayed at 21.7–21.8 ms. Winners are shorter, smaller, single edits. A declared repeat on search seeds held out of training (5 folds, 90 fits, seeds 8–12) agrees: state loses on median
+  gain in 15/15 fold-size pairs, and beats state-free on hit rate in at most 3/5 folds. Frozen seed-7 rankers score about as well on the unseen seeds (hit 44.5–48.4%, state-free 48.9–54.1%). Limit: these features, offline.
 - **Human-only prior (offline, declared rules):** trained on 86,252 human differences from the WR against random edits, with no search data. It separates human from random edits
   (86% accuracy), but it fails the bar on search candidates (hit 14.5%; bar 18.75%; gain 2.5 ms), and pretraining adds nothing to distillation. State does help this
   prior (5/5), by small margins. Looking human is not what search rewards here. Untested explanation: most differences come from slower drivers.
@@ -173,8 +174,7 @@ spent on forward re-optimisation rather than cheaper repair; what it means that 
 
 ## 11. Limitations
 
-One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. All learned-proposal results so far come from one run's
-data and are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625. The observational line-choice results need counterfactual confirmation.
+One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. The learned proposers were trained on data from at most five search seeds of one track, and the state-conditioning results are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625. The observational line-choice results need counterfactual confirmation.
 Times are verified by headless replay and game Verify, not in-browser. The bruteforce baseline uses Phase 2 operators, which P4a suggests are coarse **[open: small-edit baseline]**.
 The edit-count sampler in Phase 2 deviated slightly from its declaration (logged).
 

@@ -873,3 +873,22 @@ Reported, not gated: per-fold table; the P4a bars on each arm's fold means (hit 
 Kill rule: no rerun with other features, sizes, splits or logs under this declaration. A job that dies on an environmental cause is rerun unchanged. It runs alongside E2 on one CPU thread per process and touches neither E2 nor `tools/polysim/`.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-06: Seed-held-out ranker result: state conditioning does not help on unseen seeds. Rule not met
+Phase: 4 follow-up (requirements item 5) | Gate: own declared rule (log "Seed-held-out ranker declaration"); cannot reverse P4b
+Question: On a search seed the model never saw, does state conditioning beat the state-free edit prior? How well do the frozen P4b rankers rank unseen seeds?
+Method: as declared, commit 2e3d819, `.venv-gpu`, 90 fits on cuda:0 (folds 8, 9, 10) and cuda:1 (folds 11, 12), 16:27–16:55Z, alongside E2. `tools/phase4_seed_heldout.py score` unchanged, output `runs/research/summer-5/phase4/seed_heldout/seed_heldout_score.json`. The first launch on GPU 1 died in a CUDA driver initialisation race before any fit (`fit_gpu1_attempt1_cuda_init.log`) and was rerun unchanged, as the kill rule allows.
+Result: **rule not met.** State does not beat state-free on both metrics in 5/5 folds at any capacity. On median gain it loses in all 15 fold-size pairs. Fold means over 3 model seeds, held-out seeds 8–12:
+
+| Size | Hit rate, state | Hit rate, state-free | Folds state better | Median gain ms, state | Median gain ms, state-free | Folds state better |
+| --- | --- | --- | --- | --- | --- | --- |
+| 128×2 | 48.5–53.9% | 51.6–56.8% | 0/5 | 19.2–22.1 | 20.3–23.0 | 0/5 |
+| 512×3 | 52.2–59.4% | 52.3–57.9% | 2/5 | 19.8–22.5 | 20.4–23.1 | 0/5 |
+| 1024×4 | 53.0–59.8% | 52.3–58.5% | 3/5 | 19.9–22.6 | 20.4–23.1 | 0/5 |
+
+Median paired difference, state minus state-free: gain −0.90, −0.63, −0.54 ms; hit rate −2.8, −0.06, +0.73 points. Every arm clears the P4a bars in every fold (hit ≥ 18.75%, gain > 0).
+Frozen rankers, reported and not gated, trained on seed 7 and tested on each seed's whole log. `ranker_v1`: hit 44.5–48.4%, gain 18.0–20.7 ms (P4a 47%, 18.8 ms). `ranker_v1_statefree`: hit 48.9–54.1%, gain 20.1–22.5 ms (P4a 51.5%, 21.1 ms). So the P4a figures carry over to unseen seeds, and state-free stays ahead of state on every seed.
+Exploratory, not a finding: these numbers make it harder to explain the P4b failure as a ranker that does not generalise across seeds. The filter ranks unseen seeds about as well as it ranked seed 7, and still loses online.
+Limits: same features as P4a, offline, M1 segment logs only.
+Decision: continue. The edit-prior reading stands, and no rerun under this declaration. P4b stays failed and decision point 4 is unchanged.
+Paper impact: removes the "one run" limit on the edit-prior claim. Outline, draft and requirements updated.
