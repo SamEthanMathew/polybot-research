@@ -39,7 +39,7 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 5 | **Seed-held-out ranker repeat** on P4b logs | **Done: rule not met** (log 2026-11-06): state loses on gain in 15/15 fold-size pairs, so the edit-prior reading stands on unseen seeds | GPU, 28 min |
 | 6 | **Component B** (`docs/research/component-b.md`) | **Done: primary passes narrowly, stepping stones fail** (log 2026-11-07): `m1-b` vs `m1` 4/5, median 4 ms, CI [−2, 19]; slower-stone gain ≥ 10 ms in 0/5 seeds | 14.1 h |
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
-| 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625 | about 12 h |
+| 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625. **Declared and running** (log 2026-11-07, "Seeds-to-10 declaration"): new A0 seeds 8–12, reusing P4b `m1` seeds 8–12; rule ≥ 8/10, median > 0, p < 0.05 | about 6.5 h |
 
 About 3–4 days of queue time after P4b. If compute runs short, cut item 8 first. Experiment 3 of the earlier list (SFT prior) is done: it failed S1, so no online arm.
 GPUs only help model training, which takes minutes at this scale, so they are not the constraint. Proposals did not pass P4b, so item 5 can only explain the failure, not reverse it.
