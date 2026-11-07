@@ -10,7 +10,7 @@ demonstration-trained proposal models improve search efficiency over TAS brutefo
 | 0 | Exact headless simulator: 50/50 human laps at their exact finish tick, byte-exact savestates, 90k ticks/s per thread |
 | 1 | Measured mechanics: only down acts in the air, key-overlap semantics, 37 line-choice regions |
 | 2 | Bruteforce baseline; chaos horizon (bruteforce gains concentrate in the last ~10 s) |
-| 3 | Repair cost is compute-limited; A1 repair search loses to bruteforce (negative); M1 beats bruteforce on 5/5 confirmatory seeds (median 44 ms, CI [26, 54]), plus 1 exploratory seed in the same direction |
+| 3 | Repair cost is compute-limited; A1 repair search loses to bruteforce (negative); M1 beats bruteforce on 5/5 confirmatory seeds (median 44 ms, CI [26, 54]), plus 1 exploratory seed in the same direction; **at n = 10: 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002** (log 2026-11-07) |
 | 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms). **P4b fails online:** M1+π vs M1 0/5 seeds faster, median −9 ms, CI [−15, −1]; all four secondary rules fail. **E1 polish passes:** 0.3×10⁹ ticks of bruteforce on M1's final laps gains a median 16 ms, nearly all in sections 7–9 and none in sections 1–6. **E2 passes:** M1 beats small-edit bruteforce on 5/5 seeds, median 49 ms, CI [30, 59]. **Component B passes narrowly:** line archive vs M1 4/5 seeds, median 4 ms, CI [−2, 19], p = 0.19; search elites add nothing over human ones; stepping stones 0/5 seeds at the 10 ms bar |
 
 Best lap: 49.691 s (WR 49.815 s; M1 seed 5 plus E1 polish, 3.3×10⁹ ticks), headless replay + game Verify; best without polish 49.721 s (plain M1, seed 11). Lap audit: 38/38 laps reproduce (13 earlier, 20 P4b, 5 E1); A0 gains 0 ms in sections 1–6 on every seed, M1 a net median 27 ms (seeds 2–6).
@@ -39,7 +39,7 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 5 | **Seed-held-out ranker repeat** on P4b logs | **Done: rule not met** (log 2026-11-06): state loses on gain in 15/15 fold-size pairs, so the edit-prior reading stands on unseen seeds | GPU, 28 min |
 | 6 | **Component B** (`docs/research/component-b.md`) | **Done: primary passes narrowly, stepping stones fail** (log 2026-11-07): `m1-b` vs `m1` 4/5, median 4 ms, CI [−2, 19]; slower-stone gain ≥ 10 ms in 0/5 seeds | 14.1 h |
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
-| 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625. **Declared and running** (log 2026-11-07, "Seeds-to-10 declaration"): new A0 seeds 8–12, reusing P4b `m1` seeds 8–12; rule ≥ 8/10, median > 0, p < 0.05 | about 6.5 h |
+| 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625. **Done: passes** (log 2026-11-07, "Seeds-to-10 result"): M1 faster in 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002; seeds 8–12 alone 5/5 | 6.5 h |
 
 About 3–4 days of queue time after P4b. If compute runs short, cut item 8 first. Experiment 3 of the earlier list (SFT prior) is done: it failed S1, so no online arm.
 GPUs only help model training, which takes minutes at this scale, so they are not the constraint. Proposals did not pass P4b, so item 5 can only explain the failure, not reverse it.

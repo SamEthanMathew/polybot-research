@@ -14,7 +14,7 @@ human laps reproduce to the millisecond, giving exact human demonstrations. Tool
 bruteforce beats the human world record by a median 41 ms at 3×10⁹ simulator ticks, but it gains no time in the first 34 s of
 a 50 s lap: earlier edits desynchronise the replayed remainder, a limit we call the *chaos horizon*.
 Forward receding-horizon search re-optimises everything downstream and removes the limit: it beats compute-matched
-bruteforce on 5/5 confirmatory seeds (median 44 ms faster, bootstrap 95% CI [26, 54]; best lap of that study 49.723 s against the 49.815 s human
+bruteforce on 10/10 seed pairs (median 39 ms faster, bootstrap 95% CI [35, 49], Wilcoxon p = 0.002; best lap of that study 49.723 s against the 49.815 s human
 record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing. The two are complementary: a short bruteforce polish of forward search's final laps gains a median 16 ms more, for a best lap of 49.691 s.
 A candidate ranker distilled from search logs ranks well offline, but as an edit prior: the car's state adds nothing, even
 at high capacity. Online at equal ticks it does not help: it is slower than plain forward search on 5/5 seeds (median 9 ms, 95% CI [1, 15]). A prior trained only on human laps fails to rank search candidates.
@@ -143,6 +143,7 @@ Keys refer to `references.md`, which records how each was checked.
 - **Repair-first search loses:** A1 (bruteforce plus repair) reached −30 ms against A0's −49 ms on one seed, so we dropped it (negative result).
 - **Confirmatory study** (declared in advance; seeds 2–6; 3×10⁹ ticks; 16 threads): M1 is faster in 5/5 pairs. Median laps 49.732 s vs 49.774 s, paired median 44 ms, bootstrap
   95% CI [26, 54], exact Wilcoxon p = 0.0625, the floor at n = 5. A0 never reaches 49.765 s within budget; M1 does on every seed (1.08–1.97×10⁹ ticks). A0 is ahead early.
+- **Ten seeds** (declared; new A0 runs on seeds 8–12, paired with the P4b M1 control runs): M1 is faster in 10/10 pairs, median laps 49.735 s vs 49.774 s, paired median 39 ms, 95% CI [35, 49], exact Wilcoxon p = 0.002. A0 reaches 49.790 s first (median 1.5×10⁸ vs 4.0×10⁸ ticks) but never 49.765 s; M1 reaches it on all 10 seeds (median 1.13×10⁹ ticks). The M1 side of seeds 8–12 was known before the A0 runs.
 - **Where the gain lands** (exploratory): A0's split times through the first six sections (0–34.2 s) equal the WR's on every seed. Its inputs first differ at 31.4–39.7 s, so the earliest changes gain nothing there. M1 gains a net 7–32 ms there (median 27), about 60% of its advantage.
 - **Not all gains stack:** M1's section 4 gains are largely repaid in sections 5–6 (r = −0.94, n = 7). M1 also gains little in the last two sections (3 ms against A0's 21.5 ms).
 - M1 is still improving at the budget's end (last improvements at 1.98–2.98×10⁹ ticks); A0 is nearly flat after 0.5×10⁹.
@@ -185,7 +186,7 @@ spent on forward re-optimisation rather than cheaper repair; what it means that 
 
 ## 11. Limitations
 
-One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. The learned proposers were trained on data from at most five search seeds of one track, and the state-conditioning results are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625. The observational line-choice results need counterfactual confirmation. The Component B control reuses P4b's M1 runs from an earlier commit rather than rerunning them alongside the archive arms.
+One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. The learned proposers were trained on data from at most five search seeds of one track, and the state-conditioning results are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625; only the M1-vs-A0 headline has 10 seeds. The observational line-choice results need counterfactual confirmation. The Component B control reuses P4b's M1 runs from an earlier commit rather than rerunning them alongside the archive arms.
 Times are verified by headless replay and game Verify, not in-browser. The bruteforce baseline was retuned once, by hand, with small edits (Section 7); that is one reasonable retune, not an optimal bruteforce.
 The edit-count sampler in Phase 2 deviated slightly from its declaration (logged).
 

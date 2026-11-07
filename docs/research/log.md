@@ -987,3 +987,32 @@ Reported, not gated: per-seed table, medians, bootstrap 95% CI of the median pai
 Kill rule: no rerun with other parameters, budget or seeds under this declaration. On primary FAIL the headline claim's strength changes, so the outcome goes to `NEEDS_USER.md` before any paper text cites n = 10. Any headline lap failing replay or Verify goes to `NEEDS_USER.md`.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-07: Seeds-to-10 result: M1 beats A0 bruteforce on 10/10 seed pairs, p = 0.002. Primary rule PASSES
+Phase: 3 headline, strengthened (requirements item 8) | Gate: none in critique §7; own rule (log "Seeds-to-10 declaration")
+Question: As declared: does "M1 beats compute-matched bruteforce" hold with p < 0.05 over 10 seed pairs?
+Method: as declared, `tools/polysim/bruteforce.mjs --export runs/leaderboard/summer-5-top50.json --seed <s> --budget 3e9 --threads 16 --windows uniform`, seeds 8–12. Queue `runs/research/summer-5/seeds10/` (`queue_supervisor.log` ends `QUEUE DONE`, 2026-11-07 15:25–21:07Z, 65–75 min per job). All 5 JSONs record commit ac24f35, dirty false, node v24.11.1, game 0.6.3 with game-file SHA-256s, track sha256 6bcbb91e…; no job failed or was rerun; ticks 3.0003–3.0004×10⁹ each. Reused as declared: seeds 2–6 M1 and A0 (`phase3/study/`), seeds 8–12 M1 (`phase4/p4b/m1-seed*.json`). Scorer `tools/score_seeds10.py` unchanged since ac24f35, run once with defaults, output `seeds10/seeds10_score.json` (sha256 cc62246a…). All 5 new A0 final laps pass full headless replay from t=0 (49774, 49774, 49778, 49783, 49774 frames) and game Verify.
+Result:
+
+| Seed | M1 | A0 | A0 − M1 |
+| --- | --- | --- | --- |
+| 2 | 49.745 | 49.771 | +26 ms |
+| 3 | 49.723 | 49.777 | +54 ms |
+| 4 | 49.737 | 49.772 | +35 ms |
+| 5 | 49.730 | 49.774 | +44 ms |
+| 6 | 49.732 | 49.778 | +46 ms |
+| 8 | 49.736 | 49.774 | +38 ms |
+| 9 | 49.741 | 49.774 | +33 ms |
+| 10 | 49.741 | 49.778 | +37 ms |
+| 11 | 49.721 | 49.783 | +62 ms |
+| 12 | 49.734 | 49.774 | +40 ms |
+| Median | 49.735 | 49.774 | +39 ms |
+
+- **Primary (n = 10): PASS.** M1 faster in 10/10 pairs (rule ≥ 8), median paired difference 39 ms > 0, exact two-sided Wilcoxon p = 0.00195 < 0.05. Reported: bootstrap 95% CI [35, 49] ms.
+- **Secondary (seeds 8–12 only, fresh A0 runs): PASS.** 5/5 pairs, median 38 ms, CI [33, 62], p = 0.0625 (n = 5 floor).
+- **Ticks to target (median over 10 seeds, censored at B):** 49.790 s: A0 1.46×10⁸, M1 3.99×10⁸ (none censored); A0 is ahead early, as at n = 5. 49.765 s: M1 1.13×10⁹ (0/10 censored); A0 never reaches it (10/10 censored).
+- New A0 laps 49.774–49.783 s match the seeds 2–6 A0 spread (49.771–49.778 s): bruteforce from the WR plateaus near 49.774 s.
+- A0 wall time 3882–4519 s per job (not a compute measure).
+Limits: the M1 side of all 10 pairs was known before the A0 runs; the M1 seeds 8–12 runs come from P4b (commit 97cf395) and the A0 runs from ac24f35, at different times (default-path checks in the declaration showed identical behaviour). One track. No rerun under this declaration.
+Decision: continue. The headline claim now holds at n = 10 with p < 0.05; kill rule not triggered. This was the last tick-runnable item in `requirements.md`; what remains (Summer 1 export, more Component B seeds, framing, decision point 4) is with the user.
+Paper impact: headline "M1 beats compute-matched bruteforce" strengthened: 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002 (replaces the n = 5 p = 0.0625 floor as the main statistic; the declared n = 5 confirmatory result stands as reported).
