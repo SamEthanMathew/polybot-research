@@ -1,8 +1,7 @@
 # Component B: line archive and stepping stones (design, 2026-11-05)
 
-Status: **code written (`search_m1.mjs --archive`, `archive.mjs`, `tools/export_families.py`, `tools/score_component_b.py`), no study runs.** `tools/polysim/`
-must not change while a queue runs (each job starts a fresh `node`), so it merges after E2. The declaration below takes effect when it is copied into `log.md` and
-committed, after the pilot. Extends `method-plan.md` §3.
+Status: **code written (`search_m1.mjs --archive`, `archive.mjs`, `tools/export_families.py`, `tools/score_component_b.py`), pilot done (log 2026-11-07), study declared.** `tools/polysim/`
+must not change while a queue runs (each job starts a fresh `node`). The declaration in force is the one in `log.md` (2026-11-07); §7 keeps its text. Extends `method-plan.md` §3.
 
 ## 1. What it must answer
 
@@ -69,7 +68,7 @@ Logged for every accepted lap, then computed by walking the final lap's lineage 
 - **Slower-stone contribution:** for each accepted *switch* pass in the lineage, the ms gained (incumbent before minus after) when its elite's lap was slower
   than the incumbent. Human and search-found stones are reported separately.
 
-## 7. Draft declaration (not in force)
+## 7. Declaration (in force, log 2026-11-07)
 
 - **Primary:** `m1-b` vs `m1`: PASS if faster in ≥ 4/5 seed pairs AND median paired difference > 0.
 - **Secondary:** `m1-b` vs `m1-b-human` (do search-found elites add?). Reported.
@@ -86,7 +85,7 @@ Logged for every accepted lap, then computed by walking the final lap's lineage 
 
 | Risk | Handling |
 | --- | --- |
-| Too few passes for a third to be exploration | One third of passes at half cost puts about 20% of ticks at risk. The pilot measures it |
+| Too few passes for a third to be exploration | One third of passes at half cost puts about 20% of ticks at risk. Pilot (seed 13): 16.1% of ticks, 49/55 finished, 0/55 faster |
 | Families from humans miss search's lines | Off-WR share and cell occupancy reveal it; family discovery from search laps goes to the backlog |
 | Reusing `m1` as control adds correlation across comparisons | Disclosed. Seeds are paired by number only; search paths diverge at once |
 | Section 4–6 coupling defeats recombination | Two-section elite score is the mitigation; the outcome is reported either way |

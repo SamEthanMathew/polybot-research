@@ -911,3 +911,41 @@ Medians: M1 49.732 s, `e2-small` 49.781 s, A0 49.774 s. Reported, not gated: `e2
 Limits: `SMALL_EDIT_PARAMS` was set by hand from forward-search statistics, so this is one reasonable retune, not an optimal bruteforce. The M1 and A0 controls were already known at declaration. Same track, same five seeds. Why small edits lose to A0 was not tested here.
 Decision: continue. The rule passed, so the kill rule's `NEEDS_USER.md` step does not apply and there is no rerun under this declaration. Next is Component B.
 Paper impact: the headline M1-over-bruteforce claim survives the one declared retune of bruteforce's operators. Outline, draft and requirements updated.
+
+## 2026-11-07: Component B pilot (exploratory, seed 13): works and verifies; no switch pass was faster
+Phase: 4 follow-up (requirements item 6) | Gate: none; pilot for critique §7 decision point 3. Exploratory, one seed, never pooled with the study
+Question: Does `--archive` run end to end and verify, and what are the switch-pass finish rate, share of ticks in switch passes and cell occupancy (`component-b.md` §5, §8)?
+Method: `node tools/polysim/search_m1.mjs --seed 13 --candidates 128 --budget 3e9 --threads 16 --archive runs/research/summer-5/component-b/families.json`, commit a1976da (clean), game 0.6.3, 22:51–00:28Z, wall 5818 s under load from other users. Output `runs/research/summer-5/component-b/pilot/m1-b-seed13.json`, supervisor log ends `QUEUE DONE`. Metrics from the functions in `tools/score_component_b.py`, unchanged. Per-pass deficits were tabulated by hand from the `passes` list.
+Result: lap 49.815 → 49.739 s (76 ms), 3.008×10⁹ ticks, `final_verification.ok` true (replay 49.739 s + game Verify). 163 passes: 108 ordinary (75 finished; all 6 faster passes) and 55 switch (33.7%).
+
+| Measure | Pilot | Design expectation |
+| --- | --- | --- |
+| Switch-pass finish rate | 49/55 (89%) | V2: 18/21 |
+| Switch passes faster than the incumbent | **0/55** | Most lose (median transfer cost 176 ms in V2) |
+| Median switch-pass deficit (finished) | 35 ms; 10 exact ties, 22 within 5 ms, largest 1677 ms | n/a |
+| Share of ticks in switch passes | 16.1% | about 20% |
+| Mean switch-pass cost | 8.8×10⁶ ticks; ordinary pass 23.2×10⁶ | near half a lap; measured about 0.38 of an ordinary pass |
+| Share of ticks tracing laps | 0.28% | small |
+| Cell occupancy | 18/18; 8 elites from search, 10 human | all occupied |
+| Elite insertions from search | 17 (15 laps): 11 from ordinary passes, 6 from switch passes | n/a |
+| Final lineage | 3 accepted laps, all ordinary; slower-stone gain 0 ms; off-WR share 2/9 | n/a |
+
+Switch passes by section (finished median deficit): section 2, 5 passes, 72 ms; 3, 4, 81 ms; 4, 9, 924 ms; 5, 6, 86 ms; 6, 3, 133 ms; 7, 7, 252 ms; 8, 12, 1.5 ms; 9, 9, 0 ms. Section 1 has only one family, so it has no switch. Sections 8–9 took 21 of 55 passes but only 28×10⁶ ticks. All 10 ties and 20 of the 22 passes within 5 ms are there: those tails are 1.6–5.4 s long and start from the incumbent, so they cost little and move the lap little. The two tails are therefore cheap but unlikely to contribute. That is a reading of one seed, not a tested effect.
+Limits: one seed, so 0/55 says nothing about the study outcome. Labels of switch laps that were not inserted are not logged, so how often a switch pass reached its target family is unknown; of the 6 inserted, 3 entered the targeted cell. A 49.739 s lap is not comparable to the `m1` control from one seed.
+Decision: continue. The code runs, verifies and measures in line with the design. No parameter is retuned: §5 lets seed 13 inform tuning but does not require it, and the pilot gives no failure to fix. Whether switch passes help is the study's question. The declaration follows unchanged from `component-b.md` §7.
+Paper impact: none. Exploratory; not evidence for part (a) or stepping stones.
+
+## 2026-11-07: Component B declaration: line archive and stepping stones, written before any study run
+Phase: 4 follow-up (requirements item 6) | Gate: critique §7 decision point 3
+Question: Part (a) of the north-star question and the stepping-stone question: does keeping diverse lines improve search over M1, and do initially slower lines contribute to the best lap?
+Arms: all c = 128, B = 3×10⁹ ticks, 16 threads, seeds 8–12, base = leaderboard position 1 (49.815 s), `tools/polysim/search_m1.mjs --archive runs/research/summer-5/component-b/families.json` (sha256 97cdcda7…1a94). `m1-b`: full archive. `m1-b-human`: the same plus `--archive-human-only` (human elites, no insertion). `m1`: control, P4b's `m1` runs paired by seed, no rerun. `m1-ab` is dropped: no P4b proposer arm passed. 10 runs, queue `runs/research/summer-5/component-b/study/`, about 12–16 h at current load. Design: `docs/research/component-b.md`, §§3–4 and 6 apply as written.
+Already known at declaration: control laps for seeds 8–12 are 49.736, 49.741, 49.741, 49.721, 49.734 s (median 49.736 s; those JSONs predate provenance fields), and the seed 13 pilot above. The rule text below is the draft of `component-b.md` §7, unchanged by the pilot.
+**Primary rule** (`tools/score_component_b.py`, unchanged since merge a1976da): `m1-b` vs `m1`: PASS if faster in ≥ 4/5 seed pairs AND median paired difference > 0.
+Secondary: `m1-b` vs `m1-b-human` (do search-found elites add?). Reported.
+Efficiency: median ticks to 49.740 s and 49.720 s, censored at B, ratio to `m1`.
+Stepping stones contribute only if the primary passes AND, in ≥ 3/5 `m1-b` seeds, the final lineage has a slower-stone gain totalling ≥ 10 ms. The threshold is set above M1's seed-to-seed SD (8.2 ms, seeds 2–6). Per-seed values are reported too.
+Reported, not gated: bootstrap CI (10,000 resamples, seed 0), exact Wilcoxon p, switch-pass finish rate, share of ticks in switch passes, cell occupancy.
+Comparator: critique §7 decision point 3 names bruteforce, but M1 already beats it, so an archive on M1 would pass trivially. This uses the stricter comparator, M1 itself.
+Kill rule: if the primary fails, the archive adds nothing over M1 on this track. Log it as a negative result and do not build ARGO, under critique §7 decision point 3. If the primary passes without stepping stones, report the archive gain and say that slower stones were not shown to matter. No rerun with other parameters, budget or seeds under this declaration. Any headline lap failing replay or Verify goes to `NEEDS_USER.md`.
+Decision: continue; run as declared.
+Paper impact: none yet.

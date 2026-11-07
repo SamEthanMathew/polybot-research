@@ -36,7 +36,7 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 3 | **E1: end-of-lap polish** | **Done: passes** (log 2026-11-06): polish gains more than M1's last 0.3×10⁹ ticks on 5/5 seeds, median polish gain 16 ms, new best 49.691 s | 33 min |
 | 4 | **E2: small-edit bruteforce baseline** | **Done: passes** (log 2026-11-06): M1 beats A0 with `SMALL_EDIT_PARAMS` on 5/5 seeds, median 49 ms, CI [30, 59]; small edits did not help bruteforce (5/5 slower than A0, median 4 ms) | 6.4 h |
 | 5 | **Seed-held-out ranker repeat** on P4b logs | **Done: rule not met** (log 2026-11-06): state loses on gain in 15/15 fold-size pairs, so the edit-prior reading stands on unseen seeds | GPU, 28 min |
-| 6 | **Component B** (`docs/research/component-b.md`): pilot, then 10–15 runs | Only test of part (a) and stepping stones | about 13–19 h |
+| 6 | **Component B** (`docs/research/component-b.md`): pilot done (log 2026-11-07), 10 study runs declared and queued | Only test of part (a) and stepping stones | about 12–16 h |
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
 | 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625 | about 12 h |
 
