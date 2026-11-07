@@ -949,3 +949,28 @@ Comparator: critique §7 decision point 3 names bruteforce, but M1 already beats
 Kill rule: if the primary fails, the archive adds nothing over M1 on this track. Log it as a negative result and do not build ARGO, under critique §7 decision point 3. If the primary passes without stepping stones, report the archive gain and say that slower stones were not shown to matter. No rerun with other parameters, budget or seeds under this declaration. Any headline lap failing replay or Verify goes to `NEEDS_USER.md`.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-07: Component B result: the archive passes its primary rule by a small margin; slower stepping stones not shown to matter
+Phase: 4 follow-up (requirements item 6) | Gate: critique §7 decision point 3 (stricter comparator M1, as declared)
+Question: As declared (log "Component B declaration"): does a line archive improve M1 on Summer 5 at equal ticks, and do initially slower lines contribute to the best lap?
+Method: as declared, `tools/polysim/search_m1.mjs --archive runs/research/summer-5/component-b/families.json` (`m1-b`) and the same plus `--archive-human-only` (`m1-b-human`), seeds 8–12, c = 128, B = 3×10⁹ ticks, 16 threads. Queue `runs/research/summer-5/component-b/study/` (`queue_supervisor.log` ends `QUEUE DONE`, 2026-11-07 00:41–14:47Z, 69–107 min per job, slower early runs from other users' load). All 10 JSONs record commit 02d8ed2, dirty false, game 0.6.3 with the game-file SHA-256s, track sha256 6bcbb91e…. No job failed or was rerun. Control `m1` = P4b's `m1` runs, seeds 8–12, reused as declared. Scorer `tools/score_component_b.py` unchanged since 27b8ab1 (merged a1976da), run once with defaults, output `study/component_b_score.json` (sha256 2f9324a1…). All 10 final laps pass full headless replay from t=0 and game Verify.
+Result:
+
+| Seed | `m1` (control) | `m1-b` | `m1-b-human` | `m1` − `m1-b` |
+| --- | --- | --- | --- | --- |
+| 8 | 49.736 | 49.723 | 49.734 | +13 ms |
+| 9 | 49.741 | 49.722 | 49.717 | +19 ms |
+| 10 | 49.741 | 49.740 | 49.747 | +1 ms |
+| 11 | 49.721 | 49.717 | 49.714 | +4 ms |
+| 12 | 49.734 | 49.736 | 49.732 | −2 ms |
+| Median | 49.736 | 49.723 | 49.732 | +4 ms |
+
+- **Primary (`m1-b` vs `m1`): PASS.** Faster on 4/5 seed pairs, median paired difference 4 ms > 0. Reported, not gated: bootstrap 95% CI [−2, 19] ms, exact Wilcoxon p = 0.1875. The CI includes 0 and the median gain is below M1's seed-to-seed SD (8.2 ms, seeds 2–6), so the rule passes but the effect is small and not separated from noise at n = 5.
+- **Secondary (`m1-b` vs `m1-b-human`, reported):** `m1-b` faster on 2/5, median −3 ms, CI [−5, 11], p = 0.8125. Elites found by search did not add over the 10 human elites. Descriptive only, not a declared comparison: `m1-b-human` vs `m1` per seed is +2, +24, −6, +7, +2 ms (4/5, median 2 ms).
+- **Stepping stones: do not contribute** under the declared rule. Slower-stone gain in the final lineage per `m1-b` seed: 6, 1, 4, 4, 6 ms; 0/5 seeds reach 10 ms (rule needs 3/5). Of that, human stones 6, 0, 1, 4, 6 ms and search stones 0, 1, 3, 0, 0 ms; ordinary-pass gain 86, 92, 71, 94, 73 ms. `m1-b-human`: 10, 0, 0, 4, 2 ms (1/5 at 10 ms).
+- **Efficiency:** median ticks to 49.740 s: `m1` 2.39×10⁹ (2/5 censored), `m1-b` 2.42×10⁹ (0 censored), ratio 0.99×; `m1-b-human` 1.93×10⁹ (1 censored), 1.24×. 49.720 s censored in 5/5 `m1`, 4/5 `m1-b`, 3/5 `m1-b-human` seeds, so no ratio.
+- **Archive behaviour:** `m1-b` switch passes 287 (257 finished, 90%), 9 faster than the incumbent; switch tick share 17–25%; cells 18/18 on every seed; 8–10 search elites. `m1-b-human` 275 switch passes (253 finished), 7 faster.
+- Wall time `m1-b` 4171–6379 s vs `m1` 4101–4403 s, under different load; not a compute measure (budgets are ticks).
+Limits: the control runs are P4b's (an earlier commit and a different time); the tick budget is equal, and `--archive` is off by default, but the controls were not rerun at 02d8ed2. n = 5 sets the Wilcoxon floor at 0.0625. One track. The best study lap (49.714 s) does not beat the E1 best (49.691 s).
+Decision: continue, as the declaration fixes. The primary passes, so the kill rule is not triggered and critique §7 decision point 3 is met (against M1, hence also against bruteforce). Stepping stones did not pass, so the paper says slower stones were not shown to matter on this track. ARGO is still not built: decision point 4 failed (P4b). No rerun with other parameters, budget or seeds under this declaration; more seeds for Component B would need a new declaration (left to the user, NEEDS_USER).
+Paper impact: part (a) gets weak positive support (the declared rule passes; CI includes 0, below seed SD); the gain is not attributable to search-found elites. Stepping-stone claim: not supported.

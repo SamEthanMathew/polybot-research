@@ -81,6 +81,12 @@ Logged for every accepted lap, then computed by walking the final lap's lineage 
 - **Kill rule:** if the primary fails, the archive adds nothing over M1 on this track. Log it as a negative result and do not build ARGO, under critique
   §7 decision point 3. If the primary passes without stepping stones, report the archive gain and say that slower stones were not shown to matter.
 
+## 7a. Result (log 2026-11-07, "Component B result")
+
+Primary PASSES as declared: `m1-b` faster than `m1` on 4/5 seeds, median 4 ms, bootstrap 95% CI [−2, 19], p = 0.1875; small and within M1's seed SD. Secondary:
+`m1-b` vs `m1-b-human` 2/5, median −3 ms, so search-found elites add nothing. Stepping stones do **not** contribute: slower-stone gain 6, 1, 4, 4, 6 ms, 0/5 at 10 ms.
+Ticks to 49.740 s 0.99× M1. Switch passes 90% finish, 9/287 faster, 17–25% of ticks, 18/18 cells. Switch passes took about the 20% of ticks §8 expected, and few beat the incumbent.
+
 ## 8. Risks
 
 | Risk | Handling |
