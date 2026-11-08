@@ -1031,3 +1031,35 @@ The seeds 8–12 rule and its result (log "Component B result", `tools/score_com
 Kill rule: no rerun with other parameters, budget or seeds under this declaration. Primary FAIL means part (a) is not supported at n = 10: log it as a negative result and put the outcome in `NEEDS_USER.md`. Any headline lap failing replay or Verify goes to `NEEDS_USER.md`.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-08: Component B extension result: the line archive does not beat M1 at n = 10. Primary rule FAILS
+Phase: 4 follow-up (requirements item 6b) | Gate: critique §7 decision point 3 (stricter comparator M1), extension declared 2026-11-08 (commit 33a622a)
+Question: As declared (log "Component B extension declaration"): over 10 seed pairs (seeds 2–6 new, 8–12 from the study), does the line archive `m1-b` beat M1 with p < 0.05, and does the n = 5 gain replicate on fresh seeds 2–6?
+Method: as declared, `tools/polysim/search_m1.mjs --seed <s> --candidates 128 --budget 3e9 --threads 16 --archive runs/research/summer-5/component-b/families.json` (`m1-b`) and the same plus `--archive-human-only` (`m1-b-human`), seeds 2–6. Queue `runs/research/summer-5/component-b/seeds2-6/` (`queue_supervisor.log` ends `QUEUE DONE`, 2026-11-08 09:32–23:08Z); no job failed or was rerun. Families file sha256 97cdcda7…1a94 (unchanged). All 10 JSONs record commit 33a622a, dirty false, game 0.6.3 with the game-file SHA-256s, track sha256 6bcbb91e…. Control M1 c = 128 seeds 2–6 from `phase3/study/` and seeds 8–12 pairs reused as declared. Scorer `tools/score_component_b_n10.py` (committed with the declaration, unchanged), run once with defaults, output `seeds2-6/component_b_n10_score.json` (sha256 30eb8af3…). All 10 new final laps pass full headless replay from t=0 and game Verify.
+Result:
+
+| Seed | `m1` (control) | `m1-b` | `m1-b-human` | `m1` − `m1-b` |
+| --- | --- | --- | --- | --- |
+| 2 | 49.745 | 49.734 | 49.755 | +11 ms |
+| 3 | 49.723 | 49.768 | 49.735 | −45 ms |
+| 4 | 49.737 | 49.733 | 49.717 | +4 ms |
+| 5 | 49.730 | 49.757 | 49.744 | −27 ms |
+| 6 | 49.732 | 49.749 | 49.737 | −17 ms |
+| 8 | 49.736 | 49.723 | 49.734 | +13 ms |
+| 9 | 49.741 | 49.722 | 49.717 | +19 ms |
+| 10 | 49.741 | 49.740 | 49.747 | +1 ms |
+| 11 | 49.721 | 49.717 | 49.714 | +4 ms |
+| 12 | 49.734 | 49.736 | 49.732 | −2 ms |
+| Median (n = 10) | 49.735 | 49.735 | 49.7345 | +2.5 ms |
+
+- **Primary (pooled n = 10, `m1-b` vs `m1`): FAIL.** Faster on 6/10 pairs (rule needs ≥ 8), median paired difference +2.5 ms (> 0), bootstrap 95% CI [−17, 11] ms, exact two-sided Wilcoxon p = 1.0 (rule needs < 0.05). Two of the three conditions fail.
+- **Secondary, fresh seeds 2–6 (original n = 5 form): FAIL.** `m1-b` faster on 2/5 (needs ≥ 4), median −17 ms, CI [−45, 11], p = 0.3125. The n = 5 study gain does not replicate; on the fresh seeds the archive is slower in the median, and seeds 3 and 5 are the two largest differences in either direction.
+- **Secondary, `m1-b` vs `m1-b-human` pooled (reported):** `m1-b` faster on 3/10, median −4.5 ms, CI [−14, 7], p = 0.375. Search-found elites still add nothing over human-only elites.
+- **Stepping stones: do not contribute.** The rule needs the primary to pass, which it does not; separately, 1/10 `m1-b` seeds reach a 10 ms slower-stone lineage gain (needs 6/10). Per seed (2–6, 8–12): 3, 0, 0, 12, 0, 6, 1, 4, 4, 6 ms (seed 5's 12 ms is from a search stone); ordinary-pass gain 46–94 ms. `m1-b-human` (not gated): 7, 3, 35, 1, 2, 10, 0, 0, 4, 2 ms; its seed 4 lap (49.717 s) took 35 ms from a slower human stone, the one large stepping-stone case seen, in an arm the rule does not gate.
+- **Efficiency (reported):** median ticks to 49.740 s over 10 seeds: `m1` 2.51×10⁹, `m1-b` 2.45×10⁹ (1.02×), `m1-b-human` 2.36×10⁹ (1.06×), 3/10 censored in each arm. 49.720 s censored in 10/10 `m1`, 9/10 `m1-b`, 7/10 `m1-b-human`, so no ratio.
+- **Archive behaviour, seeds 2–6:** `m1-b` 273 switch passes (248 finished), 5 faster than the incumbent, switch tick share 17–20%, cells 18/18, 7–10 search elites; `m1-b-human` 269 (252 finished), 9 faster.
+- Wall time seeds 2–6: `m1-b` 4680–5728 s, `m1-b-human` 4515–5199 s, vs control 4059–4155 s at an earlier time and load; not a compute measure (budgets are ticks).
+- Best new lap 49.717 s (`m1-b-human` seed 4); the overall best stays 49.691 s (E1).
+Limits: 5 of the 10 pairs were known at declaration (stated there); controls are reused from earlier commits (`phase3/study/`, P4b), not rerun at 33a622a, at equal tick budget with `--archive` off by default. One track.
+Decision: **stop** for part (a) of Component B under this design. As the kill rule fixes: part (a) is not supported at n = 10; this is logged as a negative result, with no rerun under other parameters, budget or seeds. The n = 5 pass (log 2026-11-07) stands as logged but did not replicate, so critique §7 decision point 3 is no longer supported by the pooled evidence; how the paper treats that is a framing choice for the user (NEEDS_USER, with the open framing / decision point 4 item). Stepping stones: not supported.
+Paper impact: claim "archive search beats bruteforce per tick" (against M1): weak support → **not supported** at n = 10 (6/10, median 2.5 ms, CI [−17, 11], p = 1.0; fresh-seed replication 2/5, −17 ms). Stepping-stone claim: still not supported. M1 beating A0 bruteforce (10/10, p = 0.002) is unaffected.

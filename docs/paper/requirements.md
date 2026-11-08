@@ -11,7 +11,7 @@ demonstration-trained proposal models improve search efficiency over TAS brutefo
 | 1 | Measured mechanics: only down acts in the air, key-overlap semantics, 37 line-choice regions |
 | 2 | Bruteforce baseline; chaos horizon (bruteforce gains concentrate in the last ~10 s) |
 | 3 | Repair cost is compute-limited; A1 repair search loses to bruteforce (negative); M1 beats bruteforce on 5/5 confirmatory seeds (median 44 ms, CI [26, 54]), plus 1 exploratory seed in the same direction; **at n = 10: 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002** (log 2026-11-07) |
-| 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms). **P4b fails online:** M1+π vs M1 0/5 seeds faster, median −9 ms, CI [−15, −1]; all four secondary rules fail. **E1 polish passes:** 0.3×10⁹ ticks of bruteforce on M1's final laps gains a median 16 ms, nearly all in sections 7–9 and none in sections 1–6. **E2 passes:** M1 beats small-edit bruteforce on 5/5 seeds, median 49 ms, CI [30, 59]. **Component B passes narrowly:** line archive vs M1 4/5 seeds, median 4 ms, CI [−2, 19], p = 0.19; search elites add nothing over human ones; stepping stones 0/5 seeds at the 10 ms bar |
+| 4 | P4a offline ranker passes, but the gain is an edit prior: state adds nothing, even at 1024×4 capacity. Human-only SFT prior fails offline (hit 14.5%, gain 2.5 ms). **P4b fails online:** M1+π vs M1 0/5 seeds faster, median −9 ms, CI [−15, −1]; all four secondary rules fail. **E1 polish passes:** 0.3×10⁹ ticks of bruteforce on M1's final laps gains a median 16 ms, nearly all in sections 7–9 and none in sections 1–6. **E2 passes:** M1 beats small-edit bruteforce on 5/5 seeds, median 49 ms, CI [30, 59]. **Component B fails at n = 10:** line archive vs M1 6/10 seeds, median 2.5 ms, CI [−17, 11], p = 1.0 (the n = 5 pass, 4/5, median 4 ms, did not replicate: fresh seeds 2/5, median −17 ms); search elites add nothing over human ones; stepping stones 1/10 seeds at the 10 ms bar |
 
 Best lap: 49.691 s (WR 49.815 s; M1 seed 5 plus E1 polish, 3.3×10⁹ ticks), headless replay + game Verify; best without polish 49.721 s (plain M1, seed 11). Lap audit: 38/38 laps reproduce (13 earlier, 20 P4b, 5 E1); A0 gains 0 ms in sections 1–6 on every seed, M1 a net median 27 ms (seeds 2–6).
 
@@ -22,9 +22,9 @@ The first is answered in the negative. The second now has weak evidence.
 1. **Part (b) asks about a *demonstration-trained* proposer, and the first test is negative.** A prior trained only on human laps failed its declared offline
    bar and added nothing to distillation (log 2026-11-05, "SFT prior result"), so no online SFT arm is built. ranker_v1 is distilled from search logs,
    and P4b tested it: it passed offline and failed online (log 2026-11-06). The paper must report both negatives and separate the two kinds of proposer. Human laps still supply M1's starting lap.
-2. **Part (a) has weak positive evidence; stepping stones are not supported.** Component B (log 2026-11-07): the declared primary rule passes (4/5, median 4 ms),
-   but the CI includes 0 and the gain is below seed noise; the gain is not from search-found elites. Slower-stone gains are 1–6 ms per seed (0/5 reach 10 ms).
-   Decision point 3 is met against M1. More seeds would need a new declaration (NEEDS_USER).
+2. **Part (a) is not supported at n = 10; stepping stones are not supported.** Component B passed its n = 5 rule narrowly (log 2026-11-07, 4/5, median 4 ms), but the
+   declared n = 10 extension fails (log 2026-11-08): 6/10, median 2.5 ms, CI [−17, 11], p = 1.0, and fresh seeds 2–6 go the other way (2/5, median −17 ms). Search-found
+   elites add nothing. Slower-stone gains reach 10 ms on 1/10 seeds. Archive search beats bruteforce only through M1. How the paper frames this is with the user (NEEDS_USER).
 
 ## Experiments still to run, in recommended order
 
@@ -38,7 +38,7 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 4 | **E2: small-edit bruteforce baseline** | **Done: passes** (log 2026-11-06): M1 beats A0 with `SMALL_EDIT_PARAMS` on 5/5 seeds, median 49 ms, CI [30, 59]; small edits did not help bruteforce (5/5 slower than A0, median 4 ms) | 6.4 h |
 | 5 | **Seed-held-out ranker repeat** on P4b logs | **Done: rule not met** (log 2026-11-06): state loses on gain in 15/15 fold-size pairs, so the edit-prior reading stands on unseen seeds | GPU, 28 min |
 | 6 | **Component B** (`docs/research/component-b.md`) | **Done: primary passes narrowly, stepping stones fail** (log 2026-11-07): `m1-b` vs `m1` 4/5, median 4 ms, CI [−2, 19]; slower-stone gain ≥ 10 ms in 0/5 seeds | 14.1 h |
-| 6b | **Component B extension:** `m1-b`, `m1-b-human` seeds 2–6, pooled n = 10 (user-approved 2026-11-08) | **Declared** (log 2026-11-08, "Component B extension declaration"): primary ≥ 8/10 AND median > 0 AND p < 0.05; queue `component-b/seeds2-6/` | about 14 h |
+| 6b | **Component B extension:** `m1-b`, `m1-b-human` seeds 2–6, pooled n = 10 (user-approved 2026-11-08) | **Done: primary fails** (log 2026-11-08, "Component B extension result"): `m1-b` vs `m1` 6/10, median 2.5 ms, CI [−17, 11], p = 1.0 (rule ≥ 8/10, p < 0.05); fresh seeds 2/5, median −17 ms; stepping stones 1/10 | 13.6 h |
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
 | 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625. **Done: passes** (log 2026-11-07, "Seeds-to-10 result"): M1 faster in 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002; seeds 8–12 alone 5/5 | 6.5 h |
 
@@ -60,7 +60,7 @@ GPUs only help model training, which takes minutes at this scale, so they are no
 ## Draft and outline upkeep
 
 - `draft.md` covers M1, the lap audit, P4a, the SFT prior, P4b and Component B; `[open]` markers remain for Summer 1 and the bridge.
-- The outline's working title ("Stepping Stones and Human Priors") is not supported by the results: stepping stones and human-trained priors both fail. Retitling is a framing decision for the user (NEEDS_USER). Likely framing: the chaos horizon, then forward search, then what learning adds.
+- The outline's working title ("Stepping Stones and Human Priors") is not supported by the results: stepping stones, the line archive (at n = 10) and human-trained priors all fail. Retitling is a framing decision for the user (NEEDS_USER). Likely framing: the chaos horizon, then forward search, then what learning adds.
 
 ## Before submission
 

@@ -87,6 +87,13 @@ Primary PASSES as declared: `m1-b` faster than `m1` on 4/5 seeds, median 4 ms, b
 `m1-b` vs `m1-b-human` 2/5, median −3 ms, so search-found elites add nothing. Stepping stones do **not** contribute: slower-stone gain 6, 1, 4, 4, 6 ms, 0/5 at 10 ms.
 Ticks to 49.740 s 0.99× M1. Switch passes 90% finish, 9/287 faster, 17–25% of ticks, 18/18 cells. Switch passes took about the 20% of ticks §8 expected, and few beat the incumbent.
 
+## 7b. Extension result, pooled n = 10 (log 2026-11-08, "Component B extension result")
+
+Seeds 2–6 added under a separate declaration (commit 33a622a). Primary **FAILS**: `m1-b` faster than `m1` on 6/10 pairs, median 2.5 ms, CI [−17, 11], exact Wilcoxon p = 1.0
+(rule ≥ 8/10 AND median > 0 AND p < 0.05). Fresh seeds 2–6 alone: 2/5, median −17 ms, so the §7a pass did not replicate. Search elites still add nothing (3/10 vs
+`m1-b-human`, median −4.5 ms). Stepping stones: 1/10 seeds at 10 ms. By the kill rule above, the archive adds nothing measurable over M1 on this track; §7a stands as the
+n = 5 result but is superseded as the headline.
+
 ## 8. Risks
 
 | Risk | Handling |

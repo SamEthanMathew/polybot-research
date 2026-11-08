@@ -18,7 +18,7 @@ bruteforce on 10/10 seed pairs (median 39 ms faster, bootstrap 95% CI [35, 49], 
 record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing. The two are complementary: a short bruteforce polish of forward search's final laps gains a median 16 ms more, for a best lap of 49.691 s.
 A candidate ranker distilled from search logs ranks well offline, but as an edit prior: the car's state adds nothing, even
 at high capacity. Online at equal ticks it does not help: it is slower than plain forward search on 5/5 seeds (median 9 ms, 95% CI [1, 15]). A prior trained only on human laps fails to rank search candidates.
-A line archive of human and search-found lines, sampled into forward search, is faster than plain forward search on 4/5 seeds, but by a median of only 4 ms (95% CI [−2, 19]), and the gain does not come from search-found elites. Initially slower stepping stones add at most 6 ms to any final lap. **[open: Summer 1 replication.]**
+A line archive of human and search-found lines, sampled into forward search, does not beat plain forward search over 10 seed pairs (faster on 6/10, median 2.5 ms, 95% CI [−17, 11], Wilcoxon p = 1.0); an initial 4/5 result on five seeds did not replicate on five fresh ones (2/5, median −17 ms). Search-found elites add nothing over human ones, and initially slower stepping stones reach 10 ms of the final lap on 1/10 seeds. **[open: Summer 1 replication.]**
 
 ## 1. Introduction
 
@@ -38,7 +38,7 @@ A line archive of human and search-found lines, sampled into forward search, is 
   5. Forward receding-horizon search beats matched bruteforce and gains where bruteforce cannot (Section 7).
   6. Measured limits of learned proposals on this task: search-distilled proposals are edit priors, and human-only
      priors fail to rank candidates (Section 8). **[open: online result]**
-  7. A declared test of a line archive and of slower stepping stones: a small gain within seed noise, and no stepping-stone contribution (Section 9).
+  7. A declared test of a line archive and of slower stepping stones at n = 10: no gain over forward search, and no stepping-stone contribution (Section 9).
 
 ## 2. Related work
 
@@ -169,15 +169,23 @@ Keys refer to `references.md`, which records how each was checked.
 
 Design in `docs/research/component-b.md`; declared before any study run (log 2026-11-07). The archive keeps one line per family in 18 cells (10 human, the rest filled by search) and
 about a third of passes are *switch passes*, which trace an elite's line into a section and run forward search from there. Arms, seeds 8–12, 3×10⁹ ticks each: `m1-b` (full archive), `m1-b-human` (human elites only),
-`m1` (P4b's runs as control). A one-seed pilot (seed 13) set nothing and is not pooled.
+`m1` (P4b's runs as control). A one-seed pilot (seed 13) set nothing and is not pooled. A declared extension (log 2026-11-08) added seeds 2–6 for both archive arms, with M1's
+Phase 3 study runs on those seeds as control, and a pooled n = 10 rule (≥ 8/10 faster, median > 0, Wilcoxon p < 0.05). Five of the ten pairs were known when it was declared.
 
-- **Primary (declared rule passes, small effect):** median final laps `m1` 49.736 s, `m1-b` 49.723 s, `m1-b-human` 49.732 s. `m1-b` is faster than `m1` on 4/5 seeds, median 4 ms, bootstrap 95% CI [−2, 19],
+**Pooled n = 10 result (the headline for this section): the archive does not beat M1.** `m1-b` is faster than `m1` on 6/10 seeds, median 2.5 ms, bootstrap 95% CI [−17, 11], exact Wilcoxon
+p = 1.0; the declared rule fails. On the five fresh seeds alone `m1-b` is faster on 2/5, median −17 ms, so the n = 5 result below did not replicate. Pooled median laps are 49.735 s for both `m1` and `m1-b`
+(49.7345 s for `m1-b-human`). Search-found elites still add nothing (`m1-b` vs `m1-b-human` 3/10, median −4.5 ms). Slower-stone lineage gains reach 10 ms on 1/10 `m1-b` seeds (rule needs 6/10).
+Median ticks to 49.740 s: 1.02× (`m1-b`) and 1.06× (`m1-b-human`) M1's, 3/10 censored in each arm. One `m1-b-human` lap (seed 4, 49.717 s) took 35 ms from a slower human stone, the only large case.
+
+The first five seeds (8–12), as originally declared:
+
+- **n = 5 primary (declared rule passed, small effect; not replicated):** median final laps `m1` 49.736 s, `m1-b` 49.723 s, `m1-b-human` 49.732 s. `m1-b` is faster than `m1` on 4/5 seeds, median 4 ms, bootstrap 95% CI [−2, 19],
   Wilcoxon p = 0.1875. The CI includes 0 and the gain is below M1's seed-to-seed SD (8.2 ms), so this is weak evidence, and on one track. Median ticks to 49.740 s are the same as M1's (0.99×).
 - **Search-found elites do not add:** `m1-b` vs `m1-b-human` 2/5, median −3 ms. If the archive helps, the help comes from switching to human lines.
 - **Stepping stones are not shown to matter:** gains from initially slower stones in the final lineage are 1–6 ms per seed, against 71–94 ms from ordinary passes; 0/5 seeds reach the declared 10 ms.
 - **Behaviour:** 90% of switch passes finish, 9 of 287 beat the incumbent, they take 17–25% of ticks, and all 18 cells stay occupied.
 
-Reading: on Summer 5 the QD premise is not falsified, since the archive is not worse than M1 and M1 beats bruteforce, but diversity buys little over plain forward search, and the stepping-stone story is not supported.
+Reading: on Summer 5 a diversity-preserving line archive adds nothing measurable to forward search at 10 seeds and 3×10⁹ ticks, and the stepping-stone story is not supported. The archive is not shown to be worse either (CI [−17, 11] ms), and M1 itself beats bruteforce, so archive search still beats bruteforce, but only through M1.
 
 ## 10. Discussion (to be written)
 
@@ -186,7 +194,7 @@ spent on forward re-optimisation rather than cheaper repair; what it means that 
 
 ## 11. Limitations
 
-One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. The learned proposers were trained on data from at most five search seeds of one track, and the state-conditioning results are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625; only the M1-vs-A0 headline has 10 seeds. The observational line-choice results need counterfactual confirmation. The Component B control reuses P4b's M1 runs from an earlier commit rather than rerunning them alongside the archive arms.
+One track (Summer 5) so far; the Summer 1 replication is pending. Budgets are modest and M1 has not saturated. The learned proposers were trained on data from at most five search seeds of one track, and the state-conditioning results are offline. The section analysis was exploratory. Five seeds cap exact Wilcoxon at p = 0.0625; only the M1-vs-A0 headline and the Component B archive test have 10 seeds. The observational line-choice results need counterfactual confirmation. The Component B control reuses M1 runs from earlier commits (P4b, Phase 3 study) rather than rerunning them alongside the archive arms.
 Times are verified by headless replay and game Verify, not in-browser. The bruteforce baseline was retuned once, by hand, with small edits (Section 7); that is one reasonable retune, not an optimal bruteforce.
 The edit-count sampler in Phase 2 deviated slightly from its declaration (logged).
 
