@@ -38,6 +38,7 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 4 | **E2: small-edit bruteforce baseline** | **Done: passes** (log 2026-11-06): M1 beats A0 with `SMALL_EDIT_PARAMS` on 5/5 seeds, median 49 ms, CI [30, 59]; small edits did not help bruteforce (5/5 slower than A0, median 4 ms) | 6.4 h |
 | 5 | **Seed-held-out ranker repeat** on P4b logs | **Done: rule not met** (log 2026-11-06): state loses on gain in 15/15 fold-size pairs, so the edit-prior reading stands on unseen seeds | GPU, 28 min |
 | 6 | **Component B** (`docs/research/component-b.md`) | **Done: primary passes narrowly, stepping stones fail** (log 2026-11-07): `m1-b` vs `m1` 4/5, median 4 ms, CI [−2, 19]; slower-stone gain ≥ 10 ms in 0/5 seeds | 14.1 h |
+| 6b | **Component B extension:** `m1-b`, `m1-b-human` seeds 2–6, pooled n = 10 (user-approved 2026-11-08) | **Declared** (log 2026-11-08, "Component B extension declaration"): primary ≥ 8/10 AND median > 0 AND p < 0.05; queue `component-b/seeds2-6/` | about 14 h |
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
 | 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625. **Done: passes** (log 2026-11-07, "Seeds-to-10 result"): M1 faster in 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002; seeds 8–12 alone 5/5 | 6.5 h |
 

@@ -1016,3 +1016,18 @@ Result:
 Limits: the M1 side of all 10 pairs was known before the A0 runs; the M1 seeds 8–12 runs come from P4b (commit 97cf395) and the A0 runs from ac24f35, at different times (default-path checks in the declaration showed identical behaviour). One track. No rerun under this declaration.
 Decision: continue. The headline claim now holds at n = 10 with p < 0.05; kill rule not triggered. This was the last tick-runnable item in `requirements.md`; what remains (Summer 1 export, more Component B seeds, framing, decision point 4) is with the user.
 Paper impact: headline "M1 beats compute-matched bruteforce" strengthened: 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002 (replaces the n = 5 p = 0.0625 floor as the main statistic; the declared n = 5 confirmatory result stands as reported).
+
+## 2026-11-08: Component B extension declaration: seeds 2–6 added, pooled n = 10, written before any new run
+Phase: 4 follow-up (requirements item 6b, user-approved 2026-11-08) | Gate: critique §7 decision point 3 (stricter comparator M1, as in the Component B declaration)
+Question: At n = 5 Component B's primary passed narrowly (4/5, median 4 ms, CI [−2, 19], p = 0.19, floor 0.0625). Does the line archive beat M1 with p < 0.05 over 10 seed pairs, and does the gain replicate on fresh seeds?
+Arms (new runs): `m1-b` and `m1-b-human` on seeds 2–6, the exact study commands: `tools/polysim/search_m1.mjs --seed <s> --candidates 128 --budget 3e9 --threads 16 --archive runs/research/summer-5/component-b/families.json` (`m1-b`), the same plus `--archive-human-only` (`m1-b-human`). Families file sha256 97cdcda7…1a94, checked unchanged at declaration; base = leaderboard position 1 (49.815 s). 10 jobs, queue `runs/research/summer-5/component-b/seeds2-6/`, about 12–16 h. `tools/polysim/` is unchanged since 02d8ed2 (the study's commit).
+Control, reused, no rerun: M1 c = 128 seeds 2–6 from `phase3/study/` (49.745, 49.723, 49.737, 49.730, 49.732 s), which the seeds-to-10 declaration's default-path checks showed matches the current default path; seeds 8–12 pairs are the Component B study's `m1-b`/`m1-b-human` and P4b `m1` runs. Seeds 7 and 13 stay out.
+Already known at declaration: the control laps above, and all 5 seeds 8–12 pairs (`m1-b` faster on 4/5, median 4 ms). So the pooled test is a declared extension, not a fresh test; the fresh-seed secondary below is the replication.
+**Primary rule** (`tools/score_component_b_n10.py`, tests `tests/test_score_component_b_n10.py`, written before any new run): over 10 pairs (seeds 2–6 and 8–12), `m1-b` faster than `m1` in ≥ 8/10 pairs AND median paired difference (`m1` − `m1-b`) > 0 AND exact two-sided Wilcoxon signed-rank p < 0.05.
+**Secondary, declared:** seeds 2–6 alone in the original form (≥ 4/5 faster AND median > 0), as a replication on fresh seeds. `m1-b` vs `m1-b-human` pooled over 10 (do search-found elites add?), reported.
+**Stepping stones, pooled:** contribute only if the primary passes AND ≥ 6/10 `m1-b` seeds have a slower-stone lineage gain ≥ 10 ms (same lineage definition as `tools/score_component_b.py`). Per-seed values reported.
+Reported, not gated: per-seed table, medians, bootstrap 95% CI of the median paired difference (10,000 resamples, seed 0), ticks to 49.740 and 49.720 s (censored at B), switch-pass stats, wall time.
+The seeds 8–12 rule and its result (log "Component B result", `tools/score_component_b.py`) are unchanged.
+Kill rule: no rerun with other parameters, budget or seeds under this declaration. Primary FAIL means part (a) is not supported at n = 10: log it as a negative result and put the outcome in `NEEDS_USER.md`. Any headline lap failing replay or Verify goes to `NEEDS_USER.md`.
+Decision: continue; run as declared.
+Paper impact: none yet.
