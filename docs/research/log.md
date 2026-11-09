@@ -1283,3 +1283,16 @@ Kill rule: no other weights, bounds, profile size or budget under this declarati
 Limits: the controls ran at earlier commits (default path shown identical); the profile is of the base lap, not of later best laps.
 Decision: continue; queue after A2.
 Paper impact: none yet.
+
+## 2026-11-09: D result: forward search and polish do not improve the best known TAS lap (0/5 seeds)
+Phase: chaos-horizon programme, item 11 | Gate: none (demonstration, as declared)
+Question: as declared ("PolyTAS import and fidelity; D declaration").
+Method: as declared, queue `runs/research/summer-5/tas-start/` (11 jobs, QUEUE DONE 13:35Z), code b0360d8 (default M1 path, no `--alloc`). Base = PolyTAS position 1 in `runs/tas/summer-5.json` (49,577 frames). M1 c = 128, B = 3×10⁹, seeds 2–6 (68–72 min each), then bruteforce polish B = 3×10⁸ uniform windows (6–7 min each). Plus the reported A1 profile of the 49.577 s lap (A1 settings, seed 1): 486 points, 0.91×10⁹ ticks, 1,452 s.
+Result (declared outcome):
+- **Seeds with a verified lap faster than 49,577 at 3.3×10⁹ ticks: 0/5.** Every final lap is 49,577 frames (fresh replay 49,577 and game Verify true on all 10 final laps). Best lap: 49.577 s, unchanged.
+- **M1-only at 3×10⁹: 0/5** improving seeds (improvement 0 ms on every seed). Polish adds 0 ms on every seed.
+- **Section gains against 49.577 s:** none to audit. `lap_audit.mjs` is declared for laps faster than 49,577 and there are none.
+- **Reported (A1b names this profile):** survival horizon of the 49.577 s lap = 6.98 s remaining (t* = 42.6 s), by `score_sensitivity.horizon_remaining_s`. For comparison, also already reported or known: 49.691 s (M1) profile 7.69 s, 49.815 s (WR) profile 9.32 s. No A0 events on this lap, so no AUC.
+Forward search did not improve the best known lap at this budget. The measured horizon is present near the optimum but starts later in absolute terms (about 7 s remaining rather than 9 s) on the faster laps. That is a descriptive observation from three profiles of one track, not a test.
+Decision: continue. D is complete as declared. A2 (`runs/research/multitrack/`, 44 jobs) started 13:37Z per the queue order.
+Paper impact: claim "forward search finds gains beyond the best known TAS lap" → not supported (0/5 at 3.3×10⁹ ticks). Results stay local; PolyTAS is credited for the base lap.

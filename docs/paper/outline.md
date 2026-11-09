@@ -84,4 +84,4 @@ Update whenever a result changes support for a claim.
 | The horizon generalises across tracks and predicts the M1 advantage | Fidelity: 37/37 PolyTAS recordings exact on all 17 tracks. A2 (4 tracks) and A1b (survival AUC; horizon at 9.3 s ± 50% remaining) declared and queued | **open** |
 | Search compute can be allocated by measured sensitivity | Offline gate passes narrowly (log 2026-11-09): σ recovers 51.3% of an in-sample oracle reallocation gain (bar 50%) in lookahead-score units. Online `m1-σ` (n = 10, profile ticks charged) declared and queued | **open** (offline gate only) |
 | Learned priors help only at small search budgets | Planned: c = 16 and 32 sweep, `m1` vs `m1-pi` | **open** |
-| Forward search can improve the best known TAS lap | Planned: M1 + polish from PolyTAS 49.577 s, 5 seeds | **open** (demonstration) |
+| Forward search can improve the best known TAS lap | D (log 2026-11-09 "D result"): M1 + polish from PolyTAS 49.577 s, seeds 2–6, 3.3×10⁹ ticks: 0/5 seeds faster, every final lap 49.577 s (replay + Verify). Horizon of that lap 6.98 s remaining (reported) | **not supported** (demonstration, negative) |
