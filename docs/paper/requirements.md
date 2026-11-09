@@ -1,7 +1,8 @@
-# What the paper still needs (2026-11-07)
+# What the paper still needs (2026-11-09)
 
-Checked against `outline.md` and `draft.md`. North-star question (CLAUDE.md §1): how much do (a) diversity-preserving archives and (b)
-demonstration-trained proposal models improve search efficiency over TAS bruteforce, and do slower stepping stones contribute?
+Checked against `outline.md` and `draft.md`. North-star question (CLAUDE.md §1, re-aimed 2026-11-09): does a directly measured sensitivity horizon predict where open-loop bruteforce
+fails and forward search succeeds, across tracks; can compute be allocated by it; why do learned proposals fail at high budget? The earlier
+question (archives, demonstration-trained proposals, stepping stones) is answered negatively by the declared experiments below.
 
 ## Evidence in hand
 
@@ -42,8 +43,20 @@ Running order matters because the search takes all 16 cores. P4b has ended, so `
 | 7 | **Summer 1 replication**: A0 vs M1 plus the best Phase 4 arm, ≥ 5 seeds. Needs a read-only, paced export and a fidelity re-check | Generalisation; required by the paper's design | 12 h or more |
 | 8 | **Optional: seeds to n = 10** for A0 vs M1 | At n = 5 the Wilcoxon floor is p = 0.0625. **Done: passes** (log 2026-11-07, "Seeds-to-10 result"): M1 faster in 10/10 pairs, median 39 ms, CI [35, 49], p = 0.002; seeds 8–12 alone 5/5 | 6.5 h |
 
-About 3–4 days of queue time after P4b. If compute runs short, cut item 8 first. Experiment 3 of the earlier list (SFT prior) is done: it failed S1, so no online arm.
-GPUs only help model training, which takes minutes at this scale, so they are not the constraint. Proposals did not pass P4b, so item 5 can only explain the failure, not reverse it.
+Item 7 (Summer 1 from a leaderboard export) is replaced by A2 below, which uses PolyTAS recordings instead of a leaderboard export (user decision 2026-11-09).
+
+## Chaos-horizon programme (2026-11-09), in order
+
+Plan: log entry "Literature review 2 and re-aim". Each item is declared in the log before data. One machine, one 16-thread search at a time.
+
+| # | Item | Why | Compute |
+| --- | --- | --- | --- |
+| 9 | **A1: direct sensitivity profile, Summer 5** (`tools/polysim/sensitivity.mjs`): open-loop and position-aligned rollouts of M1-style edits, plus one-tick flips, every 100 ms | The paper's central measurement; tests P1–P3 | about 1–2 h |
+| 10 | **Allocation offline gate** on existing M1 candidate logs | Decides whether `m1-σ` is built | minutes |
+| 11 | **D: beat-the-best-TAS demonstration** from PolyTAS 49.577 s (fidelity first) | Is there still a horizon, and gain, near the best known lap | about 7 h |
+| 12 | **A2: four further tracks** (PolyTAS base laps; fidelity on every PolyTAS run of the track; A1 profile; A0 vs M1, 5 seeds, budget scaled to lap length) | Generalisation; does the horizon predict the M1 advantage | about 30 h |
+| 13 | **`m1-σ` online**, only if item 10 passes: Summer 5 n = 10, one A2 track | Method contribution | about 12 h |
+| 14 | **Budget sweep:** `m1` vs `m1-pi` at c = 16, 32 (seeds 8–12) | Tests the literature explanation of the P4b failure | about 23 h (cut first) |
 
 ## Reporting
 

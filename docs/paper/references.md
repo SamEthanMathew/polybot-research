@@ -37,9 +37,52 @@ reference to the paper without checking it this way.
 | DeltaZero | cheatoskar/DeltaZero (software, no paper) | github.com/cheatoskar/DeltaZero | repo only | Trackmania BC plus PPO |
 | SaiMoen | TMInterface bruteforce intuition (blog) | sai-moen.github.io/TMInterface-AS-SaiMoen/blog/bf_intuition/ | yes; no official manual found | Baseline |
 
+## Added 2026-11-09 (literature review 2)
+
+Found by the three sweeps in the log entry "Literature review 2 and re-aim". "yes" means the page was found and the abstract matches; "partial" means search snippets only, so read the paper before citing.
+
+| Key | Reference | Link | Check | Use |
+| --- | --- | --- | --- | --- |
+| PolyTAS | nickita-khylkouski/polytrack-tas: PolyTrack TAS leaderboard (software, MIT, not peer-reviewed). Records dated to 2026-10-26 | github.com/nickita-khylkouski/polytrack-tas | yes (README and run file read) | **Prior art on our track**: faster verified TAS on all 17 tracks; base laps and fidelity checks for A2 (credit it) |
+| Metz21 | Metz, Freeman, Schoenholz, Kachman. Gradients are Not All You Need. 2021 | arxiv.org/abs/2111.05803 | yes | Chaos makes long-horizon gradients unreliable |
+| Parmas18 | Parmas, Rasmussen, Peters, Doya. PIPPS: Flexible Model-Based Policy Search Robust to the Curse of Chaos. ICML 2018 | arxiv.org/abs/1902.01240 | yes | "Curse of chaos" |
+| Suh22 | Suh, Simchowitz, Zhang, Tedrake. Do Differentiable Simulators Give Better Policy Gradients? ICML 2022 | arxiv.org/abs/2202.00817 | yes (horizon example partial) | Stiffness and discontinuity; zeroth vs first order |
+| Xu22 | Xu et al. Accelerated Policy Learning with Parallel Differentiable Simulation (SHAC). ICLR 2022 | arxiv.org/abs/2204.07137 | yes | Short truncated windows against exploding gradients |
+| Georgiev24 | Georgiev, Srinivasan, Xu, Heiden, Garg. Adaptive Horizon Actor-Critic. ICML 2024 | arxiv.org/abs/2405.17784 | yes | **Closest prior work** to sensitivity-adapted horizons (gradient-based) |
+| Wang23 | Wang, Herbert, Gao. Fractal Landscapes in Policy Optimization. NeurIPS 2023 | arxiv.org/abs/2310.15418 | yes | Lyapunov exponents and non-smooth objectives |
+| Krishna23 | Krishna, Brunton, Song. Finite Time Lyapunov Exponent Analysis of MPC and RL. IEEE Access 2023 | arxiv.org/abs/2304.03326 | yes | FTLE analysis of planners |
+| Young24 | Young, Pugeault. Enhancing Robustness in Deep RL: A Lyapunov Exponent Approach. NeurIPS 2024 | arxiv.org/abs/2410.10674 | yes | Measures chaos in a physics simulator (for robustness) |
+| Krener16 | Krener. Adaptive Horizon Model Predictive Control. 2016 | arxiv.org/abs/1602.08619 | yes | Adaptive-horizon MPC |
+| Bohn21 | Bøhn, Gros, Moe. Reinforcement Learning of the Prediction Horizon in MPC. 2021 | arxiv.org/abs/2102.11122 | partial | State-dependent horizon |
+| Chung16 | Chung, Pollard. Predictable behavior during contact simulation: a comparison of selected physics engines. CAVW 27, 2016 | ri.cmu.edu/app/uploads/2017/12/ChungCAVW2016.pdf | yes | **Bullet's butterfly effect** |
+| Chance22 | Chance et al. On Determinism of Game Engines used for Simulation-based AV Verification. IEEE T-ITS 2022 | arxiv.org/abs/2104.06262 | yes | Determinism per binary |
+| Howell22 | Howell et al. Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo. 2022 | arxiv.org/abs/2212.00541 | yes | Simple sampling planner is competitive |
+| Ichter18 | Ichter, Harrison, Pavone. Learning Sampling Distributions for Robot Motion Planning. ICRA 2018 | arxiv.org/abs/1709.05448 | yes | Learned proposals |
+| Power24 | Power, Berenson. Learning a Generalizable Trajectory Sampling Distribution for MPC. IEEE T-RO 2024 | ieeexplore.ieee.org/document/10449376 | partial | Learned MPPI/iCEM proposals, OOD |
+| Kurtz25 | Kurtz, Burdick. Generative Predictive Control. 2025 | arxiv.org/abs/2502.13406 | yes | Bootstrapped proposal for sampling MPC |
+| Grill20 | Grill et al. Monte-Carlo Tree Search as Regularized Policy Optimization. ICML 2020 | misovalko.github.io/publications/grill2020monte-carlo.pdf | partial | Prior's effect fades with more simulations |
+| Danihelka22 | Danihelka et al. Policy improvement by planning with Gumbel. ICLR 2022 | iclr.cc/virtual/2022/poster/6418 | partial | Priors matter most at few simulations |
+| Snell25 | Snell et al. Scaling LLM Test-Time Compute Optimally. ICLR 2025 | arxiv.org/abs/2408.03314 | yes | Guided search wins at low budget, best-of-N at high |
+| Lambert20 | Lambert et al. Objective Mismatch in Model-based RL. L4DC 2020 | arxiv.org/abs/2002.04523 | yes | Offline proxy does not track control performance |
+| Hansen23b | Hansen et al. MoDem. ICLR 2023 | arxiv.org/abs/2212.05698 | yes | Demonstrations for a planner need care |
+| Bagatella22 | Bagatella, Christen, Hilliges. SFP: State-free Priors for Exploration. TMLR 2022 | arxiv.org/abs/2205.13528 | yes | Action-only priors (cf. our state-free result) |
+| Wen20 | Wen et al. Fighting Copycat Agents. NeurIPS 2020 | arxiv.org/abs/2010.14876 | yes | Imitators copy previous actions |
+| Hay12 | Hay, Russell, Tolpin, Shimony. Selecting Computations: Theory and Applications. UAI 2012 | arxiv.org/abs/1207.5879 | yes | Metareasoning for compute allocation |
+| Jones21 | Jones. Scaling Scaling Laws with Board Games. 2021 | arxiv.org/abs/2104.03113 | yes | Train vs test-time compute |
+| Fuchs21 | Fuchs et al. Super-Human Performance in Gran Turismo Sport Using Deep RL. RA-L 2021 | arxiv.org/abs/2008.07971 | yes | Superhuman time trial (RL, no search) |
+| Heilmeier20 | Heilmeier et al. Vehicle System Dynamics 58(10), 2020 (title and link not confirmed) | not confirmed | no | Minimum-lap-time optimisation |
+| Toromanoff19 | Toromanoff, Wirbel, Moutarde. Is Deep RL Really Superhuman on Atari? (SABER). 2019 | arxiv.org/abs/1908.04683 | yes | Human world records as baselines |
+| Boldi23 | Boldi, Ding, Spector. Objectives Are All You Need. NeurIPS 2023 ALOE workshop | arxiv.org/abs/2311.02283 | yes | Diversity not needed: closest negative for archives |
+| Cuccu11 | Cuccu, Gomez. When Novelty Is Not Enough. EvoApplications 2011, LNCS 6624 | record only (LNCS 6624) | partial | Novelty alone underperforms |
+| Gaier19 | Gaier, Asteroth, Mouret. Are QD algorithms better at generating stepping stones than objective-based search? GECCO 2019 Companion | pub.h-brs.de/frontdoor/index/index/year/2019/docId/4545 | partial | The stepping-stone claim we test |
+
+Cautions from this sweep: "beats the human WR" is not a contribution (PolyTAS). Never claim fastest or state of the art. Sensitivity-allocated search is
+partly anticipated by Georgiev24 and Krener16; claim only the gradient-free, measured, across-segment version, and only if it passes its tests. Before
+submission, search Google Scholar for "Lyapunov" with "MPPI" or "sampling-based MPC".
+
 ## Open gaps and cautions
 
-- No direct reference found for chaos limits in trajectory optimisation for control, or for MPPI in racing.
+- Chaos limits in optimisation: now covered by Metz21, Parmas18, Suh22, Xu22 and Chung16 (added 2026-11-09). Still none for MPPI in racing.
 - Learned proposals for sampling planners are **not new** (Sacks23, Brud25). Our distilled ranker can't be claimed as a novel method. What's new is the measurement setting:
   exact demonstrations, exact verification, and the state-free control.
 - No paper found that tests whether demonstrations help a sample-based planner, so the SFT negative looks new, but this is a failure to find, not proof of absence.

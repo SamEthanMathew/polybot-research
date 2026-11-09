@@ -1,24 +1,29 @@
 # Paper outline (working draft)
 
-Working title: *Stepping Stones and Human Priors: Search Efficiency for
-Time-Optimal Control with Exact Demonstrations*
+Working title: *The Chaos Horizon: Measuring Where Open-Loop Search Fails in an Exact Game Simulator*
+(re-aimed 2026-11-09; the earlier title "Stepping Stones and Human Priors" no longer fits the results).
 
-## Working claim (2026-11-04)
+## Working claim (2026-11-09)
 
-Open-loop search over input transcripts is confined to a *chaos horizon* (on Summer 5, the last ~10 s of a
-50 s lap): earlier edits break the replayed remainder. Search that *repairs* downstream inputs can reach
-earlier sections where real time is available (Phase 1 sum-of-best: 0.269 s), and diversity-preserving archives
-and human-trained proposals make that search more efficient. Pilots V1 (repairability) and V2 (headroom) test
-the premise before the full study.
+In an exact, chaotic contact simulator, open-loop bruteforce over input transcripts can only improve the part of a
+trajectory after a *chaos horizon*: earlier edits are amplified until they break the replayed remainder. The paper
+(1) measures that horizon directly, by perturbation, along the lap and on several tracks; (2) tests whether it predicts
+where bruteforce fails and where forward receding-horizon search (M1) wins at equal simulator ticks; (3) tests whether
+search compute can be allocated by it; and (4) reports, as declared negatives, that learned proposals, demonstration
+priors, line archives and stepping stones do not improve on plain forward search, with a budget sweep that tests the
+literature's explanation (priors help only at small budgets).
+
+Not a contribution: beating the human record. A public TAS board (PolyTAS, `references.md`) has faster verified laps
+on all 17 tracks. Never claim fastest or state of the art.
 
 ## Abstract (to be written last)
 
 ## 1. Introduction
 - Time-trial racing as a clean testbed: deterministic physics, exact verifiable
-  objective, exact human demonstrations at millisecond resolution.
-- Question: do diversity-preserving archives and demonstration-trained proposals
-  make search more efficient than TAS-style bruteforce, and do slower stepping
-  stones matter?
+  objective, top leaderboard laps reproduced at millisecond resolution.
+- Question (CLAUDE.md §1): does a measured sensitivity horizon predict where open-loop
+  bruteforce fails and forward search succeeds, can compute be allocated by it, and why
+  do learned proposals not help at high budget?
 - Contributions (only those supported by evidence by submission time).
 
 ## 2. Related work
@@ -69,9 +74,14 @@ Update whenever a result changes support for a claim.
 | Slower stepping stones contribute to the best laps | Component B, pooled n = 10 (logs 2026-11-07, 2026-11-08): slower-stone gain in the final lineage per `m1-b` seed 3, 0, 0, 12, 0, 6, 1, 4, 4, 6 ms; 1/10 reach 10 ms (rule needs 6/10, and the primary to pass); ordinary passes give 46–94 ms. One `m1-b-human` lap (seed 4) took 35 ms from a human stone, not gated | **not supported** on Summer 5 |
 | Up+down in the air is a useful mechanic (H1) | Causal (savestates): only down acts in the air (nose-up); up/left/right do not change attitude; 97.4% of human up+down time is airborne; WR down timing within ≤ 7 ms of best tested | refined: down = air pitch control |
 | Drivers' line choices matter beyond pace | 37 regions with partial ρ up to 0.89 after controlling for entry speed and pace (permutation null ~0); 9 runs gained 0.06–0.15 s with a left line at 2,460–2,700 m | association; needs counterfactual |
-| Best found lap beats the human WR | Headless + game Verify: 49.691 s (−124 ms) from M1 plus polish (seed 5, 3.3×10⁹ ticks); 49.721 s from M1 alone; 49.772 s from bruteforce alone; 49.812 s from splicing | supported headless; in-browser check pending |
+| Best found lap beats the human WR | Headless + game Verify: 49.691 s (−124 ms) from M1 plus polish (seed 5, 3.3×10⁹ ticks); 49.721 s from M1 alone; 49.772 s from bruteforce alone; 49.812 s from splicing. The public PolyTAS board already has 49.577 s (2026-10-26), so this is **not a contribution** (log 2026-11-09) | supported headless, demoted to context; in-browser check pending |
 | Forward search and open-loop polish are complementary | E1, seeds 2–6: polish gains more than M1's last 0.3×10⁹ ticks on 5/5 (median difference 10 ms, CI [7, 39], p = 0.0625); gains 0 ms in sections 1–6, median 17 ms in sections 8–9 (log 2026-11-06) | supported as a positive marginal gain (modest declared bar); best budget split not measured |
 | Repair extends search beyond the chaos horizon | Pilot V1: zero-learning rolling repair finishes 36% of section 1–7 edits (open-loop < 1%) but at median +302 ms; before the horizon repair itself costs a median 294 ms while edits cost 1.5 ms (12 ms repair cost in sections 8–9) | **not supported (cheap repair)**; rescue supported |
 | Repair cost is compute-limited, and strong repair yields pre-horizon gains | Pooled V1d + replication: paired 254 → 26 ms (p = 9.5×10⁻⁶); typical cost at 512 is 56.5 ms (heavy tail); 6 pre-horizon WR improvements in sample 1, 0 in sample 2; lag screen (≤ 2 ms) → median +3.5 ms, 7/20 faster | supported (compute-limited); pre-horizon gains sample-dependent |
 | Repair cost is the bottleneck for pre-horizon search | V1 decomposition, sections 1–7 (repair 294 ms vs edit 1.5 ms median) | supported (one track, zero-learning repair) |
 | Open-loop search is limited to a chaos horizon | 51/53 bruteforce improvements start after 38 s despite uniform windows; splices of sections 1–7 never finish | supported (one track) |
+| A directly measured sensitivity horizon predicts where open-loop bruteforce gains | Planned: A1 perturbation profile on Summer 5 (log 2026-11-09) | **open** |
+| The horizon generalises across tracks and predicts the M1 advantage | Planned: A2, 4 tracks with PolyTAS base laps | **open** |
+| Search compute can be allocated by measured sensitivity | Planned: offline gate, then `m1-σ` at n = 10 | **open** |
+| Learned priors help only at small search budgets | Planned: c = 16 and 32 sweep, `m1` vs `m1-pi` | **open** |
+| Forward search can improve the best known TAS lap | Planned: M1 + polish from PolyTAS 49.577 s, 5 seeds | **open** (demonstration) |

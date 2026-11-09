@@ -1063,3 +1063,54 @@ Result:
 Limits: 5 of the 10 pairs were known at declaration (stated there); controls are reused from earlier commits (`phase3/study/`, P4b), not rerun at 33a622a, at equal tick budget with `--archive` off by default. One track.
 Decision: **stop** for part (a) of Component B under this design. As the kill rule fixes: part (a) is not supported at n = 10; this is logged as a negative result, with no rerun under other parameters, budget or seeds. The n = 5 pass (log 2026-11-07) stands as logged but did not replicate, so critique §7 decision point 3 is no longer supported by the pooled evidence; how the paper treats that is a framing choice for the user (NEEDS_USER, with the open framing / decision point 4 item). Stepping stones: not supported.
 Paper impact: claim "archive search beats bruteforce per tick" (against M1): weak support → **not supported** at n = 10 (6/10, median 2.5 ms, CI [−17, 11], p = 1.0; fresh-seed replication 2/5, −17 ms). Stepping-stone claim: still not supported. M1 beating A0 bruteforce (10/10, p = 0.002) is unaffected.
+
+## 2026-11-09: Literature review 2 and re-aim of the paper
+Phase: post-Phase 4 | Gate: none (direction change approved by the user)
+Question: With parts (a), (b) and stepping stones all negative, which direction is novel and testable with this setup?
+Method: three web literature sweeps (chaos and shooting in optimisation; game time-trial AI, TAS and benchmarks; learned priors for planners), each checked against `docs/paper/references.md`. New sources are listed in `references.md` under "Added 2026-11-09".
+Result:
+- **Prior art on our track:** github.com/nickita-khylkouski/polytrack-tas (MIT, not peer-reviewed) is a CI-verified TAS board for all 17 official 0.6.3 tracks. It uses the same kind of headless replay of the official worker and WASM, and its self-test replays 170/170 in-game top-10 runs frame-exact. Summer 5 record 49.577 s, dated 2026-10-26, described as "input search over the official engine": 114 ms faster than our best (49.691 s). It beats the in-game record on all 17 tracks (2.221 s in total). Its in-game WR column includes entries such as "yf savestate", so some top leaderboard laps may be tool-assisted: "exact human demonstrations" is reworded as "top leaderboard laps" unless shown otherwise.
+- **Known:** chaos breaks long-horizon optimisation and short windows help (Metz21, PIPPS, Suh22, SHAC); horizons adapted to stiffness in gradient methods (AHAC24); learned proposals for sampling MPC (Sacks23, Power & Berenson 24, Brud25); priors matter most at small search budgets (Grill20, Danihelka22, Snell25).
+- **Not found:** a directly measured chaos/predictability horizon in a real game or physics engine shown to decide which gradient-free optimiser wins at equal compute. The name "chaos horizon" is unused. Allocation of gradient-free search compute across time segments by measured sensitivity is not found (partial precedents: AHAC, adaptive-horizon MPC). An online, compute-matched failure of an offline-passing planner proposal is not reported. No compute-matched search vs bruteforce comparison exists for TAS.
+Decision: **pivot** (user, 2026-11-09). New north-star question in CLAUDE.md §1: does a directly measured sensitivity horizon predict where open-loop bruteforce fails and forward search succeeds, across tracks; can compute be allocated by it; why do learned proposals fail at high budget. Plan, in order:
+1. A1: direct sensitivity profile on Summer 5.
+2. Offline gate for sensitivity allocation.
+3. Beat-the-best-TAS demonstration from 49.577 s.
+4. A2: multi-track generalisation using polytrack-tas recordings as base laps and fidelity checks. The user decided to use them with credit and not to contact the author.
+5. Online sensitivity allocation, only if its gate passes.
+6. A budget sweep (c = 16, 32) for the learned prior.
+
+One machine (16 cores). Each step is declared in this log before data. Nothing is submitted anywhere: no leaderboard upload, no PR to polytrack-tas.
+Paper impact: "Best found lap beats the human WR" stays true but is no longer a contribution; the paper never claims fastest or state of the art. The headline becomes the chaos-horizon measurement and its predictive power. Earlier negatives (P4b, SFT, state-free, Component B, stepping stones) stay as declared, measured results. Working title: "The Chaos Horizon: Measuring Where Open-Loop Search Fails in an Exact Game Simulator".
+
+## 2026-11-09: A1 declaration: direct sensitivity profile of Summer 5, written before the profile run
+Phase: chaos-horizon programme, item 9 | Gate: none in critique §7; own rule below
+Question: Measured directly by perturbation, is there a chaos horizon along the lap, and does it predict where open-loop bruteforce (A0) finds its accepted improvements?
+Method: `tools/polysim/sensitivity.mjs` (tests `tests/test_sensitivity.mjs`) on the WR base lap (leaderboard position 1, 49.815 s, the base of every A0 run), seed 1, 16 threads.
+- **Grid:** every 100 ms (t + 1000 + 50 ≤ 49,815, so 488 points).
+- **Perturbations per point:** 64 edits from the Phase 2 operators (`EDIT_PARAMS`, the ones A0 and M1 use) inside [t, t + 1 s); 16 one-tick flips (4 keys × offsets 0–3 ms).
+- **Rollouts:** each perturbed transcript runs to the finish twice. *Open* replays the unchanged remainder at the same frame numbers, as bruteforce does. *Aligned* uses position-aligned replay of the base lap after the perturbation, the continuation M1 uses. Finish limit is base + 2,000 ms; the checkpoint limit is base crossing + 2,000 ms.
+- **Recorded per rollout:** finished, Δfinish, and distance to the base lap at the same frame +0.25/0.5/1/2/3 s after the perturbation ends.
+- **Cost:** about 1×10⁹ ticks, under 1 h.
+- **Second profile, reported only:** same settings on the 49.691 s lap (`runs/research/summer-5/e1/e1-polish-seed5.json`).
+
+Scorer: `tools/score_sensitivity.py` (tests `tests/test_score_sensitivity.py`), written before the run. Definitions are in its docstring:
+- **L_open(t):** share of changed edit rollouts that finish open-loop within ±20 ms.
+- **F_open, F_aligned:** finish rates.
+- **D_d(t):** median flip distance (aborted counts as ∞).
+- **λ(t):** slope of ln D_d per second.
+- **h(t):** first offset with D_d ≥ 1 m.
+
+Events: the window starts of all accepted improvements in the 10 A0 runs (seeds 2–6 `phase3/study/`, 8–12 `seeds10/`), 167 events in total. All 10 runs start from 49,815 with windows of 100–1,500 ms. Counts were read before this entry; locations were not analysed beyond the Phase 2 summary (52/53 after 38 s).
+- **Primary (P1):** AUC of L_open at the event times against A0's own window-start distribution (uniform start, uniform window length, ties half). PASS if AUC ≥ 0.75 AND the lower end of the 95% cluster-bootstrap CI (resampling A0 seeds, 10,000 resamples, seed 0) > 0.5. With ties, an all-controlled event set against a profile that is uncontrolled in sections 1–6 gives about 0.85–0.9, so 0.75 is a strong but reachable bar.
+- **Secondary (S1):** over sections 1–6, F_aligned ≥ 2 × F_open, i.e. feedback continuation rescues edits that the open-loop remainder loses.
+- **Reported, not gated:**
+    - the per-section table (L, F, P_improve for both modes, median λ, median h, share beyond 3 s, A0 events);
+    - Spearman ρ between section L_open and A0's median section gain (lap audit, exploratory);
+    - M1's median section gain against median h;
+    - the 49.691 s profile.
+
+Already known at declaration: the Phase 2 summary (accepted bruteforce improvements start after 38 s), the lap-audit section gains (A0 0 ms in sections 1–6), event counts per seed. Tool checks run before this entry, rows not analysed: a 3-point smoke run at 45.0–45.2 s (4 edits, 4 flips; thread invariance test) and a 16-point timing run at 5.0–6.5 s (2.0×10⁶ ticks per point; only ticks and wall time read).
+Kill rule: if P1 fails, the claim "a directly measured horizon predicts where bruteforce gains" is not supported on Summer 5. Log it, and put the outcome in `NEEDS_USER.md` before A2 starts, since the paper's central claim would change. No rerun with other thresholds, grids or seeds under this declaration.
+Decision: continue; run as declared.
+Paper impact: none yet.

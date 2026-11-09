@@ -1,6 +1,6 @@
 # Draft: The Chaos Horizon in Time-Optimal Game Control
 
-Working draft, updated 2026-11-05. Every number here is traceable to `docs/research/log.md`.
+Working draft, updated 2026-11-09 (re-aimed: see `outline.md` and log 2026-11-09). Every number here is traceable to `docs/research/log.md`.
 Statements marked **[open]** are not yet supported and must not survive into a submission
 unless later evidence supports them. Venue target and framing are revisited after pilot V1b
 and the learned-repair experiment.
@@ -10,12 +10,12 @@ and the learned-repair experiment.
 Speedrun and time-trial problems look ideal for search: physics is deterministic, savestates
 are cheap, and the objective (lap time) is exact and verifiable. We study a commercial
 racing game, PolyTrack, whose physics we run headless from the game's own code. The top 50
-human laps reproduce to the millisecond, giving exact human demonstrations. Tool-assisted-speedrun-style
+leaderboard laps reproduce to the millisecond, giving exact demonstrations. Tool-assisted-speedrun-style
 bruteforce beats the human world record by a median 41 ms at 3×10⁹ simulator ticks, but it gains no time in the first 34 s of
 a 50 s lap: earlier edits desynchronise the replayed remainder, a limit we call the *chaos horizon*.
 Forward receding-horizon search re-optimises everything downstream and removes the limit: it beats compute-matched
 bruteforce on 10/10 seed pairs (median 39 ms faster, bootstrap 95% CI [35, 49], Wilcoxon p = 0.002; best lap of that study 49.723 s against the 49.815 s human
-record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing. The two are complementary: a short bruteforce polish of forward search's final laps gains a median 16 ms more, for a best lap of 49.691 s.
+record, by full headless replay and the game's own verifier). About 60% of that advantage comes from sections where bruteforce gains nothing. The two are complementary: a short bruteforce polish of forward search's final laps gains a median 16 ms more, for a best lap of 49.691 s. These times beat the in-game record but are not the fastest known: a public TAS board (PolyTAS) lists 49.577 s, and lap time is not our contribution.
 A candidate ranker distilled from search logs ranks well offline, but as an edit prior: the car's state adds nothing, even
 at high capacity. Online at equal ticks it does not help: it is slower than plain forward search on 5/5 seeds (median 9 ms, 95% CI [1, 15]). A prior trained only on human laps fails to rank search candidates.
 A line archive of human and search-found lines, sampled into forward search, does not beat plain forward search over 10 seed pairs (faster on 6/10, median 2.5 ms, 95% CI [−17, 11], Wilcoxon p = 1.0); an initial 4/5 result on five seeds did not replicate on five fresh ones (2/5, median −17 ms). Search-found elites add nothing over human ones, and initially slower stepping stones reach 10 ms of the final lap on 1/10 seeds. **[open: Summer 1 replication.]**

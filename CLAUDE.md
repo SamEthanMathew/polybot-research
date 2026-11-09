@@ -7,19 +7,29 @@ Read this file at the start of every session and follow it.
 
 ## 1. North star
 
-The paper's central question (from `docs/research/critique.md` §6):
+The paper's central question (re-aimed 2026-11-09 by the user after the second literature
+review; log entry "Literature review 2 and re-aim"):
 
-> For time-optimal control in a deterministic simulator with exact human
-> demonstrations, how much do (a) diversity-preserving archives and (b)
-> demonstration-trained proposal models improve search efficiency over
-> TAS-style bruteforce, and do initially slower stepping stones contribute to
-> the best solutions?
+> In an exact, chaotic contact simulator, does a directly measured sensitivity
+> horizon predict where open-loop bruteforce fails and forward search succeeds,
+> across tracks? Can search compute be allocated by it? And why do learned
+> proposals fail to help at high search budgets?
+
+The original question (critique §6: do (a) diversity-preserving archives and (b)
+demonstration-trained proposals improve search over bruteforce, and do slower
+stepping stones contribute?) is answered, negatively, by declared experiments.
+Those results stay in the paper as measured negatives.
+
+Prior art to respect: the public polytrack-tas board (github.com/nickita-khylkouski/polytrack-tas,
+MIT) has faster verified TAS laps on all 17 tracks (Summer 5: 49.577 s). Never claim
+"fastest" or "state of the art" lap times; credit it wherever its runs are used.
 
 Secondary contribution: measured game mechanics (air control, key overlaps,
 landing attitude, anomalies) with reproducers.
 
-Primary track: **Summer 5** (world record 49.815 s on 2026-11-03). Summer 1 is
-the generalisation check.
+Primary track: **Summer 5** (leaderboard record 49.815 s on 2026-11-03). Other
+official tracks are the generalisation check, with base laps and fidelity checks
+from the polytrack-tas recordings (user decision 2026-11-09).
 
 Every piece of work must serve this question, the infrastructure it needs, or
 the paper itself. If it doesn't, it goes in the ideas backlog (§4), not into code.
