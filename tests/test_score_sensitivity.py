@@ -112,3 +112,16 @@ def test_mismatched_base_or_window_is_refused():
     bad["params"]["window_ms"] = [100, 1000]
     with pytest.raises(ValueError):
         ss.score(prof, {1: bad})
+
+
+def test_survival_ignores_no_effect_edits_and_locates_the_horizon():
+    prof = profile(cut=7000)
+    for pt in prof["points"]:  # controlled open-loop edits change the lap by -5 ms; add a no-effect edit everywhere
+        pt["rows"].append(row("edit", "open", pt["t"], delta=0))
+    m = ss.point_metrics(prof["points"][0], COLUMNS, FRAMES, OFFSETS)
+    assert m["L_open"] == pytest.approx(0.2) and m["S_open"] == 0
+    # Survival 0.8 from 7.0 s; the 2 s look-ahead window first averages >= 5% when it holds two such points (t = 5.2 s).
+    assert ss.horizon_remaining_s(prof) == pytest.approx((FRAMES - 5200) / 1000)
+    reports = {s: a0(s, [7200 + 100 * k + s for k in range(10)]) for s in range(5)}
+    out = ss.score_survival(prof, reports)
+    assert out["pass"] is True and out["auc"] > 0.85

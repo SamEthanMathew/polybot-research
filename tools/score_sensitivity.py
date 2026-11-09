@@ -38,6 +38,9 @@ AUC_BAR = 0.75
 FINISH_RATIO_BAR = 2.0
 PRE_SECTIONS = 6
 BOOT = 10_000
+# A1b (log "A1b declaration"): survival statistic and horizon location.
+HORIZON_SURVIVAL = 0.05
+HORIZON_WINDOW_MS = 2000
 # Exploratory lap audit (log 2026-11-05), seeds 2-6, median section gain vs the WR, ms.
 A0_SECTION_GAIN = (0, 0, 0, 0, 0, 0, 20, 18, 4)
 M1_SECTION_GAIN = (0, 0, 14, 35, -11, -13, 53, 3, 0)
@@ -55,6 +58,8 @@ def point_metrics(point: dict, columns: list[str], base_frames: int, offsets: li
         out[f"F_{mode}"] = len(fin) / n if n else math.nan
         out[f"L_{mode}"] = sum(abs(r[col["delta_ms"]]) <= CONTROL_MS for r in fin) / n if n else math.nan
         out[f"P_improve_{mode}"] = sum(r[col["delta_ms"]] < 0 for r in fin) / n if n else math.nan
+        # A1b (2026-11-09): an effect that survives = finishes with a non-zero change in lap time.
+        out[f"S_{mode}"] = sum(r[col["delta_ms"]] != 0 for r in fin) / n if n else math.nan
     flips = [r for r in rows if r[col["kind"]] == "flip" and r[col["mode"]] == "open"]
     medians = []
     for d in offsets:
@@ -177,6 +182,46 @@ def score(profile: dict, a0_reports: dict[int, dict], seed: int = 0) -> dict:
             "M1_gain_vs_median_h": list(zip(M1_SECTION_GAIN, [s["median_h_ms"] for s in per_section], strict=True)),
         }
     return report
+
+
+def survival_curve(profile: dict) -> tuple[np.ndarray, np.ndarray]:
+    offsets = profile["params"]["offsetsMs"]
+    metrics = [point_metrics(p, profile["columns"], profile["base_frames"], offsets) for p in profile["points"]]
+    times = np.array([m["t"] for m in metrics])
+    surv = np.array([m["S_open"] for m in metrics])
+    return times, np.where(np.isnan(surv), 0.0, surv)
+
+
+def horizon_remaining_s(profile: dict) -> float | None:
+    """Remaining lap time (s) at the first t whose next 2 s of grid points average S_open >= 5%; None if never."""
+    times, surv = survival_curve(profile)
+    for t in times:
+        window = surv[(times >= t) & (times < t + HORIZON_WINDOW_MS)]
+        if len(window) and window.mean() >= HORIZON_SURVIVAL:
+            return (profile["base_frames"] - int(t)) / 1000
+    return None
+
+
+def score_survival(profile: dict, a0_reports: dict[int, dict], seed: int = 0) -> dict:
+    """A1b: AUC of S_open at A0's accepted window starts against A0's window-start distribution (same bar as P1)."""
+    base_frames = profile["base_frames"]
+    for s, r in a0_reports.items():
+        if r["base_frames"] != base_frames:
+            raise ValueError(f"A0 seed {s} started from {r['base_frames']}, profile base is {base_frames}")
+    times, surv = survival_curve(profile)
+    null_w = null_weights(times, base_frames)
+    events = {s: np.array([surv[nearest_index(times, w)] for w in accepted_windows(r)]) for s, r in a0_reports.items()}
+    pooled = np.concatenate(list(events.values())) if events else np.array([])
+    auc = weighted_auc(pooled, surv, null_w)
+    rng = np.random.default_rng(seed)
+    keys = sorted(events)
+    boots = []
+    for _ in range(BOOT):
+        pick = rng.choice(keys, size=len(keys), replace=True)
+        boots.append(weighted_auc(np.concatenate([events[k] for k in pick]), surv, null_w))
+    lo, hi = (float(x) for x in np.nanpercentile(boots, [2.5, 97.5]))
+    return {"auc": auc, "ci95": [lo, hi], "events": int(len(pooled)), "pass": bool(auc >= AUC_BAR and lo > 0.5),
+            "horizon_remaining_s": horizon_remaining_s(profile)}
 
 
 def main() -> None:

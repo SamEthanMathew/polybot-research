@@ -1238,3 +1238,22 @@ Result (lookahead-score ms per pass at a mean of 64 candidates per position):
 So the A1 profile captures about half the in-sample value. It misses the oracle's 18–24 s block, which lies before the measured horizon: M1's pre-horizon gains (lap audit, section 4) that open-loop rollouts cannot see.
 Decision: **continue**: the gate passes, so item 13 (`m1-σ` online) is built under its own declaration. The margin is small, the proxy is not lap time, and the oracle is in-sample, so the online test decides.
 Paper impact: none yet (offline gate only).
+
+## 2026-11-09: A1b declaration (survival statistic, tested on fresh tracks); A2 secondary amended before any A2 data
+Phase: chaos-horizon programme, items 9 and 12 | Gate: own rule below. User decision 2026-11-09: "New declaration, then A2".
+Question: Does the survival form of the horizon (effective edits that still finish open-loop) predict where bruteforce gains, on tracks whose data does not exist yet? And does the horizon sit at a similar remaining lap time across tracks?
+Statistic, defined post hoc on Summer 5 (log "A1 result"), now fixed:
+- S_open(t) = share of changed edit rollouts that finish open-loop with Δ ≠ 0.
+- Horizon = remaining lap time at the first grid t whose next 2 s of points average S_open ≥ 5% (`score_sensitivity.horizon_remaining_s`).
+- Summer 5 values, already known and not evidence: AUC 0.84; horizon 9.3 s remaining (t* = 40.5 s).
+
+Test data, all not yet generated: the four A2 tracks (winter-3, winter-5, desert-1, summer-7), each with its A1 profile and 5 A0 runs, as in "A2 declaration".
+Rules (`tools/score_multitrack.py`, `score_sensitivity.score_survival`, tests updated):
+- **A1b-1 (replaces A2's secondary):** per track, AUC of S_open at A0's accepted window starts ≥ 0.75 AND 95% cluster-bootstrap CI lower > 0.5; PASS on ≥ 3 of 4 tracks.
+- **A1b-2 (horizon location):** the horizon lies within ±50% of 9.3 s remaining (4.66–13.97 s); PASS on ≥ 3 of 4 tracks. The tracks are 18–34 s long, so this says the horizon is a remaining-time property, not a fraction of the lap. On winter-5 (18.3 s) it predicts a horizon near mid-lap.
+- **Unchanged:** A2's primary (M1 vs A0, ≥ 4/5 on ≥ 3/4 tracks). The old A1 statistic is reported only.
+- **Reported:** horizons of the 49.691 s (M1) and 49.577 s (PolyTAS) Summer 5 profiles. They have no A0 events, so no AUC.
+
+Kill rule: no other threshold, window or statistic under this declaration. If A1b-1 fails, the predictive claim is dropped and the paper reports the horizon descriptively. If A1b-2 fails, the paper does not claim a track-independent horizon.
+Decision: continue. A2 is released; it runs after D.
+Paper impact: none yet.

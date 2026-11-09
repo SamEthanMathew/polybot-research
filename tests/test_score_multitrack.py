@@ -19,7 +19,7 @@ COLUMNS = ["kind", "mode", "changed", "end", "finished", "delta_ms", *[f"dist_{d
 def profile(frames, cut):
     def pt(t):
         ok = t >= cut
-        rows = [["edit", "open", 1, t + 1, int(ok), 0 if ok else None, 1, 1, 1, 1, 1, ""] for _ in range(4)]
+        rows = [["edit", "open", 1, t + 1, int(ok), 5 if ok else None, 1, 1, 1, 1, 1, ""] for _ in range(4)]
         rows += [["edit", "aligned", 1, t + 1, 1, 30, 1, 1, 1, 1, 1, ""] for _ in range(4)]
         return {"t": t, "rows": rows}
     return {"base_frames": frames, "params": {"offsetsMs": OFFSETS}, "columns": COLUMNS,
@@ -60,6 +60,10 @@ def test_primary_needs_three_of_four_tracks(tmp_path):
     out = mt.score(tmp_path, bases)
     assert out["primary"]["tracks_passing"] == 3 and out["primary"]["pass"] is True
     assert out["secondary"]["pass"] is True
+    # Survival 1.0 from 4 s before the finish; one such point in the 2 s look-ahead window reaches 5%, so the horizon
+    # is flagged 1.9 s earlier: 5.9 s remaining, inside the 4.7-14.0 s band.
+    assert all(r["survival"]["horizon_remaining_s"] == pytest.approx(5.9) for r in out["tracks"].values())
+    assert out["horizon_location"]["pass"] is True
 
 
 def test_primary_fails_on_two_tracks(tmp_path):

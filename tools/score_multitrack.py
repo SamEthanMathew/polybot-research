@@ -5,11 +5,13 @@ slowest and fastest PolyTAS run. Base lap: the slowest PolyTAS run of each track
 track B = 3e9 x base frames / 49,815, rounded to 1e7 ticks, equal for A0 and M1.
 
 Primary: per track, M1's final verified lap is faster than A0's in >= 4 of 5 seed pairs AND the median paired
-difference > 0; PASS if that holds on >= 3 of the 4 tracks. Secondary: on each track, the A1 primary statistic (AUC of
-open-loop controllability at A0's accepted edits, tools/score_sensitivity.py, same bar) passes on >= 3 of the 4
-tracks. Reported, not gated: per-track bootstrap CI and Wilcoxon p, and Spearman rho over the four tracks plus
-Summer 5 between the pre-horizon fraction (share of grid points with L_open < 0.05) and M1's median advantage per
-second of lap.
+difference > 0; PASS if that holds on >= 3 of the 4 tracks. Secondary (amended by the A1b declaration before any A2
+data): on each track, the AUC of open-loop survival S_open (effective edits that still finish) at A0's accepted edits
+passes the A1 bar (>= 0.75, CI lower > 0.5) on >= 3 of the 4 tracks. A1b horizon location: the remaining lap time at
+the horizon (score_sensitivity.horizon_remaining_s) lies within +-50% of Summer 5's 9.3 s on >= 3 of the 4 tracks.
+The old A1 statistic is reported only. Reported, not gated: per-track bootstrap CI and Wilcoxon p, and Spearman rho
+over the four tracks plus Summer 5 between the pre-horizon fraction (share of grid points with L_open < 0.05) and
+M1's median advantage per second of lap.
 
 Usage: .venv/bin/python tools/score_multitrack.py [--dir runs/research/multitrack] [--summer5-profile ...]
 """
@@ -40,6 +42,9 @@ TRACKS = ("winter-3", "winter-5", "desert-1", "summer-7")
 SEEDS = (2, 3, 4, 5, 6)
 TRACK_PASS = 3
 PRE_L = 0.05
+# A1b declaration: Summer 5's horizon (post hoc) is 9.3 s of remaining lap; predicted within +-50% on other tracks.
+SUMMER5_HORIZON_S = 9.315
+HORIZON_BAND = (SUMMER5_HORIZON_S * 0.5, SUMMER5_HORIZON_S * 1.5)
 SUMMER5_LAP_MS = 49_815
 
 
@@ -75,7 +80,10 @@ def score_track(track_dir: Path, base_frames: int) -> dict:
     if profile["base_frames"] != base_frames:
         raise ValueError(f"{track_dir.name}: profile base differs")
     p1 = score_sensitivity.score(profile, a0)["P1"]
-    return {"budget": b, "base_frames": base_frames, "m1_vs_a0": cmp, "P1": p1,
+    surv = score_sensitivity.score_survival(profile, a0)
+    h = surv["horizon_remaining_s"]
+    return {"budget": b, "base_frames": base_frames, "m1_vs_a0": cmp, "P1_old_statistic": p1, "survival": surv,
+            "horizon_within_band": h is not None and HORIZON_BAND[0] <= h <= HORIZON_BAND[1],
             "pre_horizon_fraction": pre_horizon_fraction(profile),
             "advantage_ms_per_s": cmp["median_diff_ms"] / (base_frames / 1000)}
 
@@ -83,9 +91,11 @@ def score_track(track_dir: Path, base_frames: int) -> dict:
 def score(directory: Path, bases: dict[str, int], summer5: dict | None = None) -> dict:
     tracks = {t: score_track(directory / t, bases[t]) for t in TRACKS}
     primary = sum(r["m1_vs_a0"]["pass"] for r in tracks.values())
-    secondary = sum(r["P1"]["pass"] for r in tracks.values())
+    secondary = sum(r["survival"]["pass"] for r in tracks.values())
+    band = sum(r["horizon_within_band"] for r in tracks.values())
     out = {"tracks": tracks, "primary": {"tracks_passing": primary, "pass": primary >= TRACK_PASS},
-           "secondary": {"tracks_passing": secondary, "pass": secondary >= TRACK_PASS}}
+           "secondary": {"tracks_passing": secondary, "pass": secondary >= TRACK_PASS},
+           "horizon_location": {"band_s": list(HORIZON_BAND), "tracks_in_band": band, "pass": band >= TRACK_PASS}}
     if summer5 is not None:
         from scipy.stats import spearmanr
 
