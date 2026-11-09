@@ -1148,3 +1148,29 @@ Kill rule: on FAIL, `m1-σ` is not built; log it as a negative. If the oracle pa
 Limits: lookahead scores are not lap times; the logs come from evolving best laps, while the A1 profile is of the WR lap; the oracle is in-sample.
 Decision: continue; score after A1 finishes (A1's own P1 scoring is independent).
 Paper impact: none yet.
+
+## 2026-11-09: All 17 tracks captured; PolyTAS fidelity 37/37; A2 declaration (multi-track generalisation), written before any A2 run
+Phase: chaos-horizon programme, item 12 | Gate: own rule below; runs only if A1's P1 passes (A1 kill rule)
+Tooling (not evidence):
+- `tools/polysim/capture_tracks.py` now covers all 17 official tracks and never overwrites cached files. A re-capture of `init.json` and Summer 1–5 was byte-identical, so earlier provenance hashes stand; Summer 6–7, Winter 1–5 and Desert 1–5 were added.
+- `tools/polysim/tas_fidelity.mjs` on every PolyTAS recording: **37/37 recordings on 17/17 tracks finish at exactly their claimed frame and pass the game's Verify** (`runs/tas/fidelity-*.json`). The simulator is exact on every official track, and track labels are right, since a recording does not finish on the wrong track.
+
+Question: Does the Summer 5 picture hold on other tracks? (a) Does M1 beat compute-matched bruteforce? (b) Does the measured profile predict where bruteforce gains? (c) Does the share of the lap before the horizon go with M1's advantage?
+Tracks, fixed by rule before any A2 data: the four tracks other than Summer 5 with the largest gap between their slowest and fastest PolyTAS run. These are winter-3 (159 ms), winter-5 (158), desert-1 (130) and summer-7 (100). Lap lengths are 18–34 s.
+Base lap: the slowest PolyTAS run of each track, for the most headroom: winter-3 position 2 (34.378 s), winter-5 position 3 (18.306 s), desert-1 position 2 (25.139 s), summer-7 position 3 (31.129 s).
+Arms, seeds 2–6, budget per track B = 3×10⁹ × base / 49,815, rounded to 10⁷:
+- **Budgets:** winter-3 2.07×10⁹; winter-5 1.10×10⁹; desert-1 1.51×10⁹; summer-7 1.87×10⁹.
+- **A0:** `bruteforce.mjs --export runs/tas/<t>.json --track <t> --base <pos> --windows uniform`, unchanged Phase 2 operators.
+- **M1:** `search_m1.mjs` with the same base, c = 128, unchanged `M1_PARAMS` (tuned on Summer 5 and not retuned).
+- **Profile:** an A1 sensitivity profile per base lap, with A1's settings.
+
+Queue: `runs/research/multitrack/` (44 jobs, about 25 h), after D.
+Scorer: `tools/score_multitrack.py` (tests `tests/test_score_multitrack.py`), written before the runs.
+- **Primary:** per track, M1 faster than A0 in ≥ 4/5 pairs AND median > 0; PASS on ≥ 3 of 4 tracks.
+- **Secondary:** A1's P1 (AUC ≥ 0.75, CI lower > 0.5) per track, using that track's A0 accepted edits; PASS on ≥ 3 of 4.
+- **Reported:**
+    - per-track CI and Wilcoxon p;
+    - Spearman ρ over 5 tracks (these 4 plus Summer 5 seeds 2–6) between the pre-horizon fraction (share of grid points with L_open < 0.05) and M1's median advantage per second of lap.
+Kill rule: no rerun with other tracks, budgets, bases or seeds under this declaration. On primary FAIL the headline "forward search beats bruteforce" is limited to Summer 5; that goes to `NEEDS_USER.md` before paper text generalises. Any reported lap must pass replay and Verify.
+Decision: continue; queue after D, only if A1 P1 passes.
+Paper impact: none yet.

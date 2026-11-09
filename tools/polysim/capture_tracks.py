@@ -7,7 +7,9 @@ simulation worker, and saves the non-realtime ``Init`` message plus one
 ``CreateCar`` message per track under the gitignored cache.
 
 A fresh browser profile starts in Summer 1; "Next Track" then advances through
-the official tracks in order. Requires Playwright (see docs/leaderboard-data.md).
+the official tracks in order (Summer 1-7, Winter 1-5, Desert 1-5). Cached files are never overwritten:
+new tracks are written, existing ones are compared, and a differing capture is kept beside them as
+*.recaptured.json. Requires Playwright (see docs/leaderboard-data.md).
 """
 
 from __future__ import annotations
@@ -19,7 +21,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 GAME_URL = "https://app-polytrack.kodub.com/{version}/"
-OFFICIAL_ORDER = ["summer-1", "summer-2", "summer-3", "summer-4", "summer-5", "summer-6", "summer-7"]
+OFFICIAL_ORDER = [*(f"summer-{i}" for i in range(1, 8)), *(f"winter-{i}" for i in range(1, 6)),
+                  *(f"desert-{i}" for i in range(1, 6))]
 
 # Wrap Worker before the game loads; serialise Float32Arrays as base64.
 INIT_SCRIPT = r"""
@@ -79,11 +82,20 @@ def main() -> int:
     cars = [m for m in messages if m.get("messageType") == 3]
     if not inits or len(cars) < args.tracks:
         raise SystemExit(f"capture incomplete: {len(inits)} init, {len(cars)} tracks")
-    (out.parent / "init.json").write_text(json.dumps(inits[0]), encoding="utf-8")
-    for name, message in zip(OFFICIAL_ORDER, cars[: args.tracks], strict=False):
-        (out / f"{name}.json").write_text(json.dumps(message), encoding="utf-8")
-        print(f"{name}: trackData {len(message['trackData'])} chars")
-    return 0
+    # Never overwrite cached files (their hashes are in result provenance): write new ones, compare existing ones.
+    mismatches = 0
+    named = zip(OFFICIAL_ORDER, cars[: args.tracks], strict=False)
+    for path, message in [(out.parent / "init.json", inits[0]), *((out / f"{name}.json", m) for name, m in named)]:
+        if path.exists():
+            same = json.loads(path.read_text(encoding="utf-8")) == message
+            mismatches += not same
+            print(f"{path.name}: cached, {'identical' if same else 'DIFFERENT (kept cached copy)'}")
+            if not same:
+                path.with_suffix(".recaptured.json").write_text(json.dumps(message), encoding="utf-8")
+        else:
+            path.write_text(json.dumps(message), encoding="utf-8")
+            print(f"{path.name}: new, trackData {len(message.get('trackData', ''))} chars")
+    return 1 if mismatches else 0
 
 
 if __name__ == "__main__":
