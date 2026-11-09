@@ -1257,3 +1257,29 @@ Rules (`tools/score_multitrack.py`, `score_sensitivity.score_survival`, tests up
 Kill rule: no other threshold, window or statistic under this declaration. If A1b-1 fails, the predictive claim is dropped and the paper reports the horizon descriptively. If A1b-2 fails, the paper does not claim a track-independent horizon.
 Decision: continue. A2 is released; it runs after D.
 Paper impact: none yet.
+
+## 2026-11-09: m1-σ declaration (item 13): sensitivity-allocated forward search, written before any run
+Phase: chaos-horizon programme, item 13 | Gate: allocation gate passed (log). User decision 2026-11-09: cheap profile, fully charged.
+Question: At equal simulator ticks, including the cost of measuring sensitivity, does allocating M1's candidates across the lap by a measured sensitivity profile beat plain M1?
+Method (code merged as b0360d8 before D's first job, so D, A2 and this study run on the same code):
+- `search_m1.mjs --alloc <file>` sets per-second candidate counts; the default path is identical (seed 78, c = 128, 1.5×10⁷ ticks: same ticks 15,528,346, trajectory, passes, stats and recording).
+- Per seed, the cheap profile is `sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed <s>`, on the base lap; on Summer 5 it costs about 0.086×10⁹ ticks (2.9% of B), measured with seed 99.
+- `tools/make_alloc.py` applies the gate's weight function, w = (wins + 1)/(n + 2), where wins are aligned edits that finish faster than the base. Seconds without profile points get w = 0.5, as in the gate. Counts are proportional and clipped to [32, 256] with mean 128, the gate's [16, 128] at mean 64 scaled.
+- The profile's ticks are added to the run's tick counter at start, so total ticks including the profile equal B.
+- Smoke, not evidence: seed 77, B = 10⁸, arm `m1-c128-sigma`, charged 86,373,320 ticks, verified. The seed-99 allocation is 109–113 in most seconds and 218–256 at seconds 38–39, 41–44 and 49.
+
+Arms:
+- **Summer 5:** `m1-sigma`, seeds 2–6 and 8–12, B = 3×10⁹, base WR position 1.
+- **winter-3** (secondary): seeds 2–6, base PolyTAS position 2, B = 2.07×10⁹, as in A2.
+- **Controls, reused:** plain M1 c = 128, seeds 2–6 `phase3/study/`, 8–12 `phase4/p4b/m1-*` (laps 49.745, .723, .737, .730, .732, .736, .741, .741, .721, .734 s, known), and A2's winter-3 M1 runs (not yet run).
+
+Queue `runs/research/summer-5/m1sigma/` (45 jobs: profile, alloc, search per seed; about 18 h), after A2.
+Scorer `tools/score_m1sigma.py` (tests `tests/test_score_m1sigma.py`):
+- **Primary:** Summer 5, m1-σ faster than M1 in ≥ 8/10 pairs AND median > 0 AND exact Wilcoxon p < 0.05.
+- **Secondary:** winter-3, ≥ 4/5 AND median > 0.
+- **Reported:** CI, profile ticks per run, allocations.
+
+Kill rule: no other weights, bounds, profile size or budget under this declaration. On primary FAIL the method claim is dropped and the paper reports sensitivity-allocated search as a negative (the gate passed offline; the online test did not). Any reported lap must pass replay and Verify.
+Limits: the controls ran at earlier commits (default path shown identical); the profile is of the base lap, not of later best laps.
+Decision: continue; queue after A2.
+Paper impact: none yet.
