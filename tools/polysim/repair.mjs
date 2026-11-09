@@ -168,8 +168,9 @@ export function alignIndex(ref, p, guess, width) {
 export function rollingRepair(sim, car, ref, random, {
   segment = 1500, horizon = 3000, candidates = 16, metrePenaltyMs = 100, speedPenaltyMs = 0, headingPenaltyMs = 0,
   limit, cpLimits, applied, refSelector = null, shouldStop = null, onTicks = null, objective = "track",
-  onSegment = null, proposer = null, editParams = undefined,
+  onSegment = null, proposer = null, editParams = undefined, candidatesAt = null,
 }) {
+  // candidatesAt (optional, item 13 `m1-σ`): s0 -> candidate count for that segment. Unset = ``candidates`` everywhere.
   // proposer (optional, Phase 4 P4b): after the base continuation is known, returns the segment's edited
   // candidates [{keys, ops}] (or null = plain random edits). editParams (optional): edit operator parameters
   // for plain random edits (default: Phase 2 EDIT_PARAMS). Both unset = the original M1 behaviour.
@@ -198,7 +199,8 @@ export function rollingRepair(sim, car, ref, random, {
     const segLog = onSegment ? [] : null;
     const startState = car.state;
     let proposed = null;
-    for (let c = 0; c <= candidates; c++) {
+    const nCand = candidatesAt ? candidatesAt(s0) : candidates;
+    for (let c = 0; c <= nCand; c++) {
       sim.restore(save, car);
       scratch.set(base);
       if (c === 0) {
@@ -206,7 +208,7 @@ export function rollingRepair(sim, car, ref, random, {
         const r = drive(sim, car, r1, scratch, Math.min(s1 + horizon, limit), cpLimits);
         ticks += r.ticks;
         base.set(scratch.subarray(s0, s1), s0); // base segment keys for mutation
-        if (proposer) proposed = proposer({ s0, s1, base, state: startState, ref, random, count: candidates });
+        if (proposer) proposed = proposer({ s0, s1, base, state: startState, ref, random, count: nCand });
       } else {
         let ops;
         if (proposed && proposed[c - 1]) {

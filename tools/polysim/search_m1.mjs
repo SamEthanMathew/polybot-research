@@ -38,7 +38,7 @@ export const ARCHIVE_PARAMS = { switchProb: 1 / 3, switchLimitMs: 3000 };
 
 if (!isMainThread) {
   const { versionDir, trackName, seed, shared, candidates, start, logDir, workerIndex, rankerPath, pool, top,
-    editParamsName, familiesPath, archivePort, switchProb, insert } = workerData;
+    editParamsName, familiesPath, archivePort, switchProb, insert, allocCounts } = workerData;
   // Optional behaviour-neutral candidate logging (distillation data for the proposal policy).
   const logFd = logDir ? openSync(join(logDir, `worker-${workerIndex}.jsonl`), "a") : null;
   const feats = new Float32Array(FEATURE_SIZE);
@@ -109,7 +109,8 @@ if (!isMainThread) {
     const refSelector = target ? (state) => (stateCheckpoint(state) < target.section ? elite : passRef) : null;
     const r = rollingRepair(sim, car, ref, random, { ...M1_PARAMS, candidates, objective: "time",
       limit: ref.frames + (target ? ARCHIVE_PARAMS.switchLimitMs : 300), cpLimits: ref.crossings.map((c) => c + 2000), applied,
-      shouldStop: stopping, onTicks: add, onSegment, proposer, editParams, refSelector });
+      shouldStop: stopping, onTicks: add, onSegment, proposer, editParams, refSelector,
+      candidatesAt: allocCounts ? (s0) => allocCounts[Math.floor(s0 / M1_PARAMS.segment)] ?? candidates : null });
     sim.deleteCar(car);
     const faster = r.finished && r.frames < Atomics.load(meta, 1);
     const lapId = `w${workerIndex}-p${passIndex}`;
@@ -153,6 +154,7 @@ if (!isMainThread) {
     ranker: { type: "string", default: "" }, pool: { type: "string", default: "512" }, top: { type: "string", default: "64" },
     "edit-params": { type: "string", default: "phase2" },
     archive: { type: "string", default: "" }, "archive-human-only": { type: "boolean", default: false },
+    alloc: { type: "string", default: "" },
     "switch-prob": { type: "string", default: String(ARCHIVE_PARAMS.switchProb) },
     threads: { type: "string", default: "16" }, version: { type: "string", default: "0.6.3" },
     cache: { type: "string", default: ".cache/polytrack" }, out: { type: "string" },
@@ -161,6 +163,10 @@ if (!isMainThread) {
   if (values.ranker && values["edit-params"] !== "phase2") throw new Error("--ranker uses the Phase 2 operators");
   if (values.archive && (values.ranker || values["edit-params"] !== "phase2")) throw new Error("--archive is plain M1 plus switch passes");
   if (values["archive-human-only"] && !values.archive) throw new Error("--archive-human-only needs --archive");
+  if (values.alloc && (values.ranker || values.archive || values["edit-params"] !== "phase2")) throw new Error("--alloc is plain M1 plus allocation");
+  // Item 13 (`m1-σ`): per-second candidate counts from a sensitivity profile; the profile's ticks are charged up front.
+  const alloc = values.alloc ? JSON.parse(readFileSync(values.alloc, "utf8")) : null;
+  if (alloc && alloc.segment_ms !== M1_PARAMS.segment) throw new Error("--alloc segment length differs from M1's");
   const versionDir = join(values.cache, values.version);
   const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });
   const entries = JSON.parse(readFileSync(values.export, "utf8")).entries;
@@ -172,6 +178,7 @@ if (!isMainThread) {
   const bestKeys = new Uint8Array(shared.keys);
   const meta = new Int32Array(shared.meta);
   const ticks = new BigInt64Array(shared.ticks);
+  if (alloc) Atomics.store(ticks, 0, BigInt(alloc.profile_ticks));
   bestKeys.set(fromRecording(sim, entry.recording, entry.frames, MAX_FRAMES - entry.frames));
   Atomics.store(meta, 1, entry.frames);
   if (values["log-candidates"]) mkdirSync(values["log-candidates"], { recursive: true });
@@ -210,7 +217,7 @@ if (!isMainThread) {
       candidates: Number(values.candidates), start: values.start, logDir: values["log-candidates"] || null, workerIndex: i,
       rankerPath: values.ranker || null, pool: Number(values.pool), top: Number(values.top),
       editParamsName: values["edit-params"], familiesPath: values.archive || null, archivePort: channels[i]?.port2,
-      switchProb: Number(values["switch-prob"]), insert: !values["archive-human-only"] },
+      switchProb: Number(values["switch-prob"]), insert: !values["archive-human-only"], allocCounts: alloc ? alloc.counts : null },
     transferList: channels[i] ? [channels[i].port2] : [] }));
   const done = workers.map((worker, i) => new Promise((resolve) => {
     worker.on("message", (m) => {
@@ -253,14 +260,17 @@ if (!isMainThread) {
     return acc;
   }, {});
   const armSuffix = values.archive ? (values["archive-human-only"] ? "-b-human" : "-b")
-    : values.ranker ? `-pi-${values.ranker.split("/").at(-2)}` : values["edit-params"] === "small" ? "-small" : "";
+    : values.ranker ? `-pi-${values.ranker.split("/").at(-2)}` : values["edit-params"] === "small" ? "-small"
+      : values.alloc ? "-sigma" : "";
   const report = { schema: "polybot.search-m1.v1", arm: `m1-c${values.candidates}${armSuffix}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
     base_frames: entry.frames, final_frames: finalFrames, improvement_ms: entry.frames - finalFrames,
     params: { ...M1_PARAMS, candidates: Number(values.candidates), start: values.start,
       log_candidates: values["log-candidates"] || null, ranker: values.ranker || null,
       pool: values.ranker ? Number(values.pool) : null, top: values.ranker ? Number(values.top) : null,
-      edit_params: values["edit-params"] }, stats: totals, trajectory, passes,
+      edit_params: values["edit-params"],
+      ...(alloc ? { alloc: values.alloc, alloc_sha256: sha256File(values.alloc), alloc_profile_ticks: alloc.profile_ticks } : {}) },
+    stats: totals, trajectory, passes,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
     final_recording: final.recording, provenance: prov };
   if (archive) {

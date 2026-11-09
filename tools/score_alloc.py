@@ -115,15 +115,15 @@ def greedy(G: dict[int, np.ndarray], total: int) -> dict[int, int]:
     return alloc
 
 
-def proportional(weights: dict[int, float], total: int) -> dict[int, int]:
-    """k_i = clip(scale * w_i, K_MIN, K_MAX); scale by bisection so the sum matches; largest-remainder rounding."""
+def proportional(weights: dict[int, float], total: int, kmin: int = K_MIN, kmax: int = K_MAX) -> dict[int, int]:
+    """k_i = clip(scale * w_i, kmin, kmax); scale by bisection so the sum matches; largest-remainder rounding."""
     keys = sorted(weights)
     w = np.array([weights[i] for i in keys], dtype=float)
 
     def alloc(scale: float) -> np.ndarray:
-        return np.clip(scale * w, K_MIN, K_MAX)
+        return np.clip(scale * w, kmin, kmax)
 
-    lo, hi = 0.0, K_MAX / max(w.min(), 1e-12)
+    lo, hi = 0.0, kmax / max(w.min(), 1e-12)
     for _ in range(200):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if alloc(mid).sum() < total else (lo, mid)
@@ -132,7 +132,7 @@ def proportional(weights: dict[int, float], total: int) -> dict[int, int]:
     for idx in np.argsort(-(raw - k)):
         if k.sum() >= total:
             break
-        if k[idx] < K_MAX:
+        if k[idx] < kmax:
             k[idx] += 1
     return {i: int(x) for i, x in zip(keys, k, strict=True)}
 
