@@ -1296,3 +1296,17 @@ Result (declared outcome):
 Forward search did not improve the best known lap at this budget. The measured horizon is present near the optimum but starts later in absolute terms (about 7 s remaining rather than 9 s) on the faster laps. That is a descriptive observation from three profiles of one track, not a test.
 Decision: continue. D is complete as declared. A2 (`runs/research/multitrack/`, 44 jobs) started 13:37Z per the queue order.
 Paper impact: claim "forward search finds gains beyond the best known TAS lap" → not supported (0/5 at 3.3×10⁹ ticks). Results stay local; PolyTAS is credited for the base lap.
+
+## 2026-11-09: Lap-quality horizon declaration (item 15): does the horizon move with lap quality, and is it a constant divergence budget?
+Phase: chaos-horizon programme, item 15 | Gate: own rules below. User decision 2026-11-09 ("yes do that"), after D showed the horizon moving with lap time on three profiles.
+Question: On one track, does the horizon sit at more remaining lap time on slower laps? And is it explained by a fixed number of divergence e-folds (horizon = constant / λ)? Motivation: the three Summer 5 profiles seen so far (not evidence, reused only as a reported pool) give R = 9.32 / 7.69 / 6.98 s remaining for laps of 49.815 / 49.691 / 49.577 s, with median λ = 0.92 / 0.93 / 1.27 s⁻¹ and E = λR = 8.56 / 7.12 / 8.89.
+Laps, fixed by rule, none profiled before: Summer 5 leaderboard top-50 positions 2, 5, 8, …, 50 (17 laps, 49.872–50.508 s; 50/50 fidelity) and PolyTAS Summer 5 position 2 (49.763 s). 18 laps. They take different lines, so this tests lap quality across lines, not along one line.
+Method: `tools/polysim/sensitivity.mjs` with the A1 settings (grid 100 ms, 64 edits, 16 flips, window 1 s, seed 1) and `--modes open`. A check on WR points t = 41.0–41.1 s (2 threads) gave rows identical to the open rows of `a1/wr.json`, so open-only gives the same horizon and λ inputs at about half the cost. Queue `runs/research/summer-5/lapquality/` (queue.txt sha256 5787e8c2…, 18 jobs, about 12–15 min each, about 4–5 h). Runs after m1-σ and before the C-sweep.
+Statistics (`tools/score_lapquality.py`, tests `tests/test_score_lapquality.py`):
+- R = `score_sensitivity.horizon_remaining_s` (0 if survival never reaches 5%); λ = median per-point divergence rate over the lap (`point_metrics` "lambda"); E = λR.
+- **H1 (primary):** Spearman ρ(lap frames, R) ≥ 0.5 AND one-sided permutation p < 0.05 (100,000 permutations, seed 0), over the 18 new laps.
+- **H2 (mechanism, tested only if H1 passes):** CV(E) < CV(R) AND CV(E) ≤ 0.25, so a fixed divergence budget explains the horizon better than remaining time alone.
+- **Reported:** ρ(frames, λ); the same statistics pooled with the three earlier profiles (n = 21).
+Kill rule: no other laps, settings or statistics under this declaration. If H1 fails, the D trend is not claimed as general, and the paper says the horizon sits at roughly constant remaining time across laps (which A1b-2 tests across tracks). If H1 passes and H2 fails, the paper says the horizon tracks lap quality, with no mechanism claimed.
+Decision: continue; queued after m1-σ.
+Paper impact: none yet.

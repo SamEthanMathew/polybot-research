@@ -57,6 +57,7 @@ Plan: log entry "Literature review 2 and re-aim". Each item is declared in the l
 | 12 | **A2: four further tracks** (PolyTAS base laps; fidelity on every PolyTAS run of the track; A1 profile; A0 vs M1, 5 seeds, budget scaled to lap length) | Generalisation; does the horizon predict the M1 advantage | about 30 h |
 | 13 | **`m1-σ` online**, only if item 10 passes: Summer 5 n = 10, one A2 track | Method contribution | about 12 h |
 | 14 | **Budget sweep:** `m1` vs `m1-pi` at c = 16, 32 (seeds 8–12) | Tests the literature explanation of the P4b failure | about 23 h (cut first) |
+| 15 | **Lap-quality horizon** (declared 2026-11-09): open-loop A1 profiles of 18 Summer 5 laps (leaderboard positions 2, 5, …, 50 and PolyTAS position 2); does the horizon move with lap time, and is it a constant divergence budget (λR)? | Turns the horizon from a description into a predictive model | about 4–5 h; runs after item 13, before item 14 |
 
 ## Reporting
 
