@@ -1174,3 +1174,20 @@ Scorer: `tools/score_multitrack.py` (tests `tests/test_score_multitrack.py`), wr
 Kill rule: no rerun with other tracks, budgets, bases or seeds under this declaration. On primary FAIL the headline "forward search beats bruteforce" is limited to Summer 5; that goes to `NEEDS_USER.md` before paper text generalises. Any reported lap must pass replay and Verify.
 Decision: continue; queue after D, only if A1 P1 passes.
 Paper impact: none yet.
+
+## 2026-11-09: C-sweep declaration (item 14): does the learned prior help at small search budgets? Written before any run
+Phase: chaos-horizon programme, item 14 (cut first if compute runs short) | Gate: own rule below
+Question: The literature (Grill20, Danihelka22, Snell25) predicts priors matter most when search is small. P4b tested the distilled ranker only at c = 128, where it lost (0/5, median −9 ms). Does it help at c = 16 or 32?
+Arms: seeds 8–12, B = 3×10⁹ ticks, 16 threads, base WR position 1, 20 runs, queue `runs/research/summer-5/csweep/` (about 23 h, after A2 and any `m1-σ` run).
+- `m1-c16` / `m1-c32`: `search_m1.mjs --candidates <c>`.
+- `m1-pi-c16` / `m1-pi-c32`: the same plus `--ranker runs/research/summer-5/phase4/ranker_v1/ranker.json --pool 512 --top <c/2>`. This keeps P4b's 50% ranked / 50% random mixture; the ranker is unchanged and not retrained.
+- c = 128 is P4b (`phase4/p4b/m1-*`, `m1-pi-*`), already known.
+
+Scorer: `tools/score_csweep.py` (tests `tests/test_score_csweep.py`).
+- **Primary:** `m1-pi-c16` faster than `m1-c16` in ≥ 4/5 pairs AND median > 0.
+- **Secondary:** the same at c = 32.
+- **Reported:** CI, Wilcoxon p, the trend of the median difference over c = 16, 32, 128, and plain M1's lap at each c (M1's own budget scaling).
+
+Kill rule: no rerun with other mixtures, pools or seeds. A PASS supports "the prior helps only at small budgets". A FAIL at both c strengthens the P4b negative: the distilled prior does not help at any tested budget.
+Decision: continue; queue as above.
+Paper impact: none yet.
