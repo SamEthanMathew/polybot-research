@@ -1114,3 +1114,18 @@ Already known at declaration: the Phase 2 summary (accepted bruteforce improveme
 Kill rule: if P1 fails, the claim "a directly measured horizon predicts where bruteforce gains" is not supported on Summer 5. Log it, and put the outcome in `NEEDS_USER.md` before A2 starts, since the paper's central claim would change. No rerun with other thresholds, grids or seeds under this declaration.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-09: PolyTAS import and fidelity; D declaration (start from the best known TAS lap), written before any D run
+Phase: chaos-horizon programme, item 11 | Gate: none (demonstration, not a comparison)
+Import and fidelity (tooling, not evidence):
+- `tools/import_tas_runs.py` (tests `tests/test_import_tas_runs.py`) converts the polytrack-tas run files into export-format JSONs. Source: clone of github.com/nickita-khylkouski/polytrack-tas, MIT, cited as PolyTAS. Output in gitignored `runs/tas/<track>.json`, position 1 = fastest. Only its run files (recording strings and claimed frames) are used, not its tools or game copies.
+- The repo's first commit is 2026-10-25, before our programme began (2026-11-02). It holds 2–3 accepted runs per track on all 17 tracks, all faster than the in-game record.
+- `tools/polysim/tas_fidelity.mjs` replays each recording from t = 0 without savestates and runs the game's Verify. Result: **11/11 recordings on Summer 1–5 finish at exactly their claimed frame and pass Verify** (`runs/tas/fidelity-summer-{1..5}.json`), including Summer 5 at 49,577 and 49,763.
+- Smoke, not evidence: M1 (c = 8, 2×10⁶ ticks, 1 thread, seed 99) and bruteforce polish load the 49.577 s lap from `runs/tas/summer-5.json` and re-verify it unchanged.
+
+Question: Starting from the best known TAS lap (PolyTAS, 49.577 s), can forward search plus end-of-lap polish find a verified faster lap at our standard budget? And does the chaos horizon still show near the optimum?
+Arms: `m1` = `tools/polysim/search_m1.mjs --export runs/tas/summer-5.json --base 1 --candidates 128 --budget 3e9 --threads 16`, seeds 2–6. Then `polish` = `tools/polysim/bruteforce.mjs --base-json <that seed's m1 JSON> --budget 3e8 --windows uniform`, as in E1. Queue `runs/research/summer-5/tas-start/` (10 jobs, about 6.5 h), plus a reported A1 profile of the 49.577 s lap (A1 settings, seed 1). The queue starts when A1 ends.
+Declared outcome (no pass/fail; a demonstration, not a paired comparison): the number of seeds whose verified lap at 3.3×10⁹ ticks is faster than 49,577, the best such lap, the M1-only number at 3×10⁹, and the section gains against 49.577 s (`lap_audit.mjs --export runs/tas/summer-5.json`). Zero improving seeds is reported as such: forward search did not improve the best known lap at this budget.
+Rules: any faster lap must pass a fresh-process replay and game Verify before it is mentioned. Results stay local. Nothing is submitted to the leaderboard or to polytrack-tas.
+Decision: continue; run as declared.
+Paper impact: none yet.
