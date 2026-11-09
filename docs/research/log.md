@@ -1191,3 +1191,35 @@ Scorer: `tools/score_csweep.py` (tests `tests/test_score_csweep.py`).
 Kill rule: no rerun with other mixtures, pools or seeds. A PASS supports "the prior helps only at small budgets". A FAIL at both c strengthens the P4b negative: the distilled prior does not help at any tested budget.
 Decision: continue; queue as above.
 Paper impact: none yet.
+
+## 2026-11-09: A1 result: declared primary and secondary FAIL; the profile itself shows a sharp horizon (exploratory)
+Phase: chaos-horizon programme, item 9 | Gate: A1 declaration (P1, S1)
+Question: as declared ("A1 declaration").
+Method: as declared. `node tools/polysim/sensitivity.mjs --seed 1 --threads 16 --out runs/research/summer-5/a1/wr.json`, commit 0e51505: 488 points, 0.95×10⁹ ticks, 1,777 s. Scored once: `tools/score_sensitivity.py` → `runs/research/summer-5/a1/score.json`, events = 167 accepted A0 edits from 10 seeds.
+Result (declared):
+- **P1 FAIL:** AUC 0.665, 95% cluster-bootstrap CI [0.642, 0.684] (bar 0.75 AND CI lower > 0.5; the CI part holds, the AUC part fails).
+- **S1 FAIL:** over sections 1–6, F_open 0.092 and F_aligned 0.092 (ratio 1.00, bar 2). Position-aligned replay of the base lap rescues no edit that the open-loop remainder loses. This agrees with V1, where only rolling repair rescued pre-horizon edits.
+- **Reported:** Spearman ρ between section L_open and A0 section gain = 0.44. λ is about 0.8–1.0 s⁻¹ in sections 1–8 (1.2 in 7, 1.8 in 9, which has 5 points). h(t), the first flip offset where the median distance reaches 1 m, is mostly beyond 3 s. The 1 m bar is too coarse for one-tick flips.
+
+| Section | Points | L_open | F_open | F_aligned | P_improve (open) | Median λ (s⁻¹) | A0 events |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 77 | 0.094 | 0.094 | 0.094 | 0 | 0.84 | 0 |
+| 2 | 56 | 0.005 | 0.005 | 0.005 | 0 | 0.96 | 0 |
+| 3 | 41 | 0.005 | 0.005 | 0.005 | 0 | 0.90 | 0 |
+| 4 | 59 | 0.179 | 0.178 | 0.178 | 0 | 0.82 | 0 |
+| 5 | 32 | 0.030 | 0.030 | 0.030 | 0 | 1.02 | 0 |
+| 6 | 78 | 0.160 | 0.161 | 0.160 | 0.001 | 0.91 | 6 |
+| 7 | 102 | 0.036 | 0.051 | 0.063 | 0.009 | 1.20 | 121 |
+| 8 | 38 | 0.321 | 0.640 | 0.671 | 0.001 | 0.81 | 40 |
+| 9 | 5 | 0.812 | 0.997 | 0.994 | 0 | 1.76 | 0 |
+
+Why P1 failed: L_open counts edits with no physical effect (Δ = 0, e.g. a key change that does nothing at that moment) as "controlled". Those are 9–18% of edits in sections 1, 4 and 6, and they inflate L_open exactly where A0 finds nothing. The declared statistic measured "no effect or small effect", not "an effect that survives".
+**Exploratory, defined after seeing the data, not a test:** open-loop edits that change the outcome (Δ ≠ 0) and still finish:
+
+| Section | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Finish with Δ ≠ 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.2% | 3.6% | 49% | 65% |
+
+There are about 16,800 changed edits in sections 1–5, and none whose effect survives to the finish. With that statistic, the AUC at A0's accepted edits is 0.84. Because local λ is roughly flat, the horizon looks set by the remaining lap time over which a perturbation grows, rather than by locally higher chaos. That is a hypothesis for a new declaration, not a finding.
+Decision: per the kill rule, the declared claim "a directly measured horizon predicts where bruteforce gains" is **not supported as declared** on Summer 5, with no rerun under this declaration. A2 is held and the outcome goes to `NEEDS_USER.md`. D runs as declared (independent of P1). The allocation gate (item 10) uses the profile as declared and is scored as declared.
+Paper impact: the claim row "directly measured sensitivity horizon predicts where open-loop bruteforce gains" → declared test failed. The profile is strong descriptive evidence for the chaos horizon (0/16,800 surviving effective edits before section 6), reported as exploratory. Any predictive claim needs a new declaration with the survival statistic, tested on fresh data (other tracks or the 49.691 / 49.577 s laps).
