@@ -40,16 +40,31 @@ GATE_MS = 8.2
 SHARE = 0.5
 
 
-def expected_best(improvements: np.ndarray, k: int) -> float:
-    """E[max of k draws without replacement] from the given values."""
+def best_of_k_weights(n: int) -> np.ndarray:
+    """W[k - 1, j - 1] = P(the j-th largest of n values is the best of k draws without replacement)."""
+    W = np.zeros((n, n))
+    for k in range(1, n + 1):
+        logc = math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+        for jj in range(1, n - k + 2):
+            W[k - 1, jj - 1] = math.exp(math.lgamma(n - jj + 1) - math.lgamma(k) - math.lgamma(n - jj - k + 2) - logc)
+    return W
+
+
+_WEIGHTS: dict[int, np.ndarray] = {}
+
+
+def expected_best_all(improvements: np.ndarray) -> np.ndarray:
+    """E[max of k draws without replacement] for every k = 1..n."""
     x = np.sort(np.asarray(improvements, dtype=float))[::-1]
     n = len(x)
-    if k >= n:
-        return float(x[0])
-    j = np.arange(1, n - k + 2)  # ranks that can be the best of k draws
-    logw = np.array([math.lgamma(n - jj + 1) - math.lgamma(k) - math.lgamma(n - jj - k + 2) for jj in j])
-    logw -= math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
-    return float(np.dot(x[: len(j)], np.exp(logw)))
+    if n not in _WEIGHTS:
+        _WEIGHTS[n] = best_of_k_weights(n)
+    return _WEIGHTS[n] @ x
+
+
+def expected_best(improvements: np.ndarray, k: int) -> float:
+    """E[max of k draws without replacement] from the given values."""
+    return float(expected_best_all(improvements)[k - 1])
 
 
 def curves(log_dirs: list[Path], ks: range) -> tuple[dict[int, np.ndarray], dict[int, int]]:
@@ -68,7 +83,7 @@ def curves(log_dirs: list[Path], ks: range) -> tuple[dict[int, np.ndarray], dict
                         continue
                     imp = np.array([max(0.0, base - s) if s is not None else 0.0 for _, s in cands[1:]])
                     i = seg["s0"] // SEGMENT_MS
-                    sums[i] += np.array([expected_best(imp, k) for k in ks])
+                    sums[i] += expected_best_all(imp)[[k - 1 for k in ks]]
                     counts[i] += 1
     return {i: sums[i] / counts[i] for i in sums}, dict(counts)
 

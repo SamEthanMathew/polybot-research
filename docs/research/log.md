@@ -1223,3 +1223,18 @@ Why P1 failed: L_open counts edits with no physical effect (Δ = 0, e.g. a key c
 There are about 16,800 changed edits in sections 1–5, and none whose effect survives to the finish. With that statistic, the AUC at A0's accepted edits is 0.84. Because local λ is roughly flat, the horizon looks set by the remaining lap time over which a perturbation grows, rather than by locally higher chaos. That is a hypothesis for a new declaration, not a finding.
 Decision: per the kill rule, the declared claim "a directly measured horizon predicts where bruteforce gains" is **not supported as declared** on Summer 5, with no rerun under this declaration. A2 is held and the outcome goes to `NEEDS_USER.md`. D runs as declared (independent of P1). The allocation gate (item 10) uses the profile as declared and is scored as declared.
 Paper impact: the claim row "directly measured sensitivity horizon predicts where open-loop bruteforce gains" → declared test failed. The profile is strong descriptive evidence for the chaos horizon (0/16,800 surviving effective edits before section 6), reported as exploratory. Any predictive claim needs a new declaration with the survival statistic, tested on fresh data (other tracks or the 49.691 / 49.577 s laps).
+
+## 2026-11-09: Allocation gate result (item 10): PASS, narrowly
+Phase: chaos-horizon programme, item 10 | Gate: "Allocation gate declaration"
+Question: as declared.
+Method: as declared. `tools/score_alloc.py --profile runs/research/summer-5/a1/wr.json` on `phase4/p4b/logs/m1-seed{8..12}` and `phase4/m1_candidates_seed7` → `runs/research/summer-5/a1/alloc_score.json`. That covers 51 positions (0–50 s) and 133–785 segments per position. Before the run, `expected_best` was vectorised (precomputed best-of-k weight matrix; identical maths, enumeration test unchanged and passing).
+Result (lookahead-score ms per pass at a mean of 64 candidates per position):
+- **Values:** uniform 3,145.8, oracle 3,572.9, σ 3,364.7.
+- **Oracle gain** = 427.1 (bar ≥ 8.2): passes. Reallocating candidates across the lap is worth a lot in this proxy. The proxy includes the 100 ms/m line penalty, so its scale is not lap time.
+- **σ gain** = 218.9 = **51.3% of the oracle** (bar ≥ 50%): passes, by 1.3 points.
+- **Reported:** Spearman ρ(w_i, G_i(128)) = 0.29.
+- **Where the budget goes:** σ puts the maximum (128) at seconds 32, 38–44 and 49–50, 94 at second 34, and about 47 elsewhere. The oracle puts the maximum at seconds 18–24 and 41–44, high values over 31–40, and the minimum (16) over 0–12 and at 49–50.
+
+So the A1 profile captures about half the in-sample value. It misses the oracle's 18–24 s block, which lies before the measured horizon: M1's pre-horizon gains (lap audit, section 4) that open-loop rollouts cannot see.
+Decision: **continue**: the gate passes, so item 13 (`m1-σ` online) is built under its own declaration. The margin is small, the proxy is not lap time, and the oracle is in-sample, so the online test decides.
+Paper impact: none yet (offline gate only).
