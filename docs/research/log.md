@@ -1129,3 +1129,22 @@ Declared outcome (no pass/fail; a demonstration, not a paired comparison): the n
 Rules: any faster lap must pass a fresh-process replay and game Verify before it is mentioned. Results stay local. Nothing is submitted to the leaderboard or to polytrack-tas.
 Decision: continue; run as declared.
 Paper impact: none yet.
+
+## 2026-11-09: Allocation gate declaration (item 10, offline), written before the A1 profile is read
+Phase: chaos-horizon programme, item 10 | Gate: decides whether `m1-σ` (item 13) is built
+Question: Is there value in reallocating M1's candidates across the lap, and does the measured sensitivity profile capture it?
+Method: `tools/score_alloc.py` (tests `tests/test_score_alloc.py`), offline and CPU-only.
+- **Data:** M1 candidate logs of P4b `m1` seeds 8–12 (`phase4/p4b/logs/m1-seed{8..12}`) and the seed 7 logged run (`phase4/m1_candidates_seed7`). These are the logs used in P4a, P4b and the held-out repeat; their per-position gains were not analysed before this entry. Only 1 s segments starting on whole seconds with 128 candidates plus the base are used.
+- **Per segment:** improvement of each candidate = max(0, base lookahead score − candidate score). E_k is the exact expected best improvement of k of the 128 candidates, drawn without replacement. G_i(k) is the mean over segments at position i (s0 = 1000·i).
+- **Budget:** fixed at a mean of k = 64 per position, each k_i in [16, 128]. The logs give 128 candidates, so no extrapolation is needed.
+- **Three allocations:**
+    - *uniform:* k_i = 64;
+    - *oracle:* greedy on G, in-sample, an upper bound;
+    - *σ:* k_i ∝ w_i = (wins + 1)/(n + 2), where wins are A1 aligned edit rollouts in that second that finish faster than the WR and n those that changed the transcript, clipped and rescaled by bisection.
+- Values are per-pass sums of G_i(k_i), in lookahead-score ms, a proxy for lap time.
+
+**Gate:** PASS if oracle − uniform ≥ 8.2 ms (M1 seed SD, seeds 2–6) AND σ − uniform ≥ 0.5 × (oracle − uniform). Reported: Spearman ρ between w_i and G_i(128), both allocations, and segments per position.
+Kill rule: on FAIL, `m1-σ` is not built; log it as a negative. If the oracle part fails, reallocating candidates across the lap is not worth it at this budget. If only σ fails, the sensitivity profile does not locate the value. No other weight function, budget or bound is tried under this declaration.
+Limits: lookahead scores are not lap times; the logs come from evolving best laps, while the A1 profile is of the WR lap; the oracle is in-sample.
+Decision: continue; score after A1 finishes (A1's own P1 scoring is independent).
+Paper impact: none yet.
