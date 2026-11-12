@@ -37,7 +37,7 @@ A line archive of human and search-found lines, sampled into forward search, doe
      bruteforce at matched compute (Section 6).
   5. Forward receding-horizon search beats matched bruteforce and gains where bruteforce cannot (Section 7).
   6. Measured limits of learned proposals on this task: search-distilled proposals are edit priors, and human-only
-     priors fail to rank candidates (Section 8). **[open: online result]**
+     priors fail to rank candidates (Section 8). Online, the distilled prior does not help at any tested search budget (c = 16, 32, 128).
   7. A declared test of a line archive and of slower stepping stones at n = 10: no gain over forward search, and no stepping-stone contribution (Section 9).
 
 ## 2. Related work
@@ -165,6 +165,7 @@ Keys refer to `references.md`, which records how each was checked.
 - **Online (P4b, declared rules, seeds 8–12, 3×10⁹ ticks each):** the offline gain does not transfer. Median final laps: M1 49.736 s, M1+π 49.745 s, M1+π-statefree 49.733 s, M1-small 49.734 s. The primary rule fails: M1+π is faster than M1 on 0/5 seeds
   (median −9 ms, 95% CI [−15, −1], Wilcoxon p = 0.0625, the n = 5 floor), and reaches 49.765 s at 0.68× M1's rate. All four secondary rules fail: statefree vs M1 2/5, −1 ms; hand-set small edits vs M1 3/5, +6 ms; π vs statefree 1/5, −3 ms; π vs small 1/5, −8 ms.
   Proposer inference is negligible, about 30 ms per segment. Why the offline gain fails to transfer is untested. No harm rule was declared, so the 0/5 is a direction, not a test of harm.
+- **Budget sweep (declared, log 2026-11-12 "C-sweep result"):** the literature predicts priors matter most when search is small. With the same ranker and mixture at c = 16 and c = 32 candidates per segment (seeds 8–12, 3×10⁹ ticks), M1+π is faster than M1 on 2/5 seeds at each (median −5 ms, CI [−26, 25]; median −10 ms, CI [−31, 8]). Both declared rules fail, and the median difference does not move toward the prior as c shrinks (−5, −10, −9 ms at c = 16, 32, 128). Plain M1's median lap is 49.757 s at c = 16 and 49.735–49.736 s at c = 32 and 128, so at equal ticks a small candidate set hurts M1 itself, and the prior does not recover the loss.
 
 ## 9. Archives and stepping stones
 

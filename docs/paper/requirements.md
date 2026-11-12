@@ -56,7 +56,7 @@ Plan: log entry "Literature review 2 and re-aim". Each item is declared in the l
 | 11 | **D: beat-the-best-TAS demonstration** from PolyTAS 49.577 s (fidelity first) | Is there still a horizon, and gain, near the best known lap | about 7 h |
 | 12 | **A2: four further tracks** (PolyTAS base laps; fidelity on every PolyTAS run of the track; A1 profile; A0 vs M1, 5 seeds, budget scaled to lap length) | Generalisation; does the horizon predict the M1 advantage. **Done: primary fails 1/4, A1b-1 fails 1/4, A1b-2 passes 4/4** (log 2026-11-10 "A2 and A1b result") | about 30 h |
 | 13 | **`m1-σ` online**, only if item 10 passes: Summer 5 n = 10, one A2 track | Method contribution. **Done: primary fails 2/10 (median −8.5 ms, m1-σ slower), secondary fails 0/5** (log 2026-11-11 "m1-σ result") | about 12 h |
-| 14 | **Budget sweep:** `m1` vs `m1-pi` at c = 16, 32 (seeds 8–12) | Tests the literature explanation of the P4b failure | about 23 h (cut first) |
+| 14 | **Budget sweep:** `m1` vs `m1-pi` at c = 16, 32 (seeds 8–12) | Tests the literature explanation of the P4b failure. **Done: primary fails (c = 16: 2/5, median −5 ms), secondary fails (c = 32: 2/5, median −10 ms)** (log 2026-11-12 "C-sweep result") | about 23 h (cut first) |
 | 15 | **Lap-quality horizon** (declared 2026-11-09): open-loop A1 profiles of 18 Summer 5 laps (leaderboard positions 2, 5, …, 50 and PolyTAS position 2); does the horizon move with lap time, and is it a constant divergence budget (λR)? | Turns the horizon from a description into a predictive model. **Done: H1 fails (ρ = 0.27, p = 0.14), H2 not tested; horizon at 7.0–11.8 s remaining on all 18 laps** (log 2026-11-11 "Lap-quality horizon result") | about 4–5 h; runs after item 13, before item 14 |
 
 ## Reporting

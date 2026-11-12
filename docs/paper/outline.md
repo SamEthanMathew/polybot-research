@@ -10,8 +10,8 @@ trajectory after a *chaos horizon*: earlier edits are amplified until they break
 (1) measures that horizon directly, by perturbation, along the lap and on several tracks; (2) tests whether it predicts
 where bruteforce fails and where forward receding-horizon search (M1) wins at equal simulator ticks; (3) tests whether
 search compute can be allocated by it; and (4) reports, as declared negatives, that learned proposals, demonstration
-priors, line archives and stepping stones do not improve on plain forward search, with a budget sweep that tests the
-literature's explanation (priors help only at small budgets).
+priors, line archives and stepping stones do not improve on plain forward search, and a budget sweep finds no support
+for the literature's explanation (priors help only at small budgets) at c = 16, 32 or 128.
 
 Not a contribution: beating the human record. A public TAS board (PolyTAS, `references.md`) has faster verified laps
 on all 17 tracks. Never claim fastest or state of the art.
@@ -85,5 +85,5 @@ Update whenever a result changes support for a claim.
 | The horizon sits at a similar remaining lap time across tracks | A1b-2 (log 2026-11-10): survival horizon within 4.66–13.97 s remaining on **4/4** tracks (winter-3 7.98, winter-5 6.21, desert-1 6.24, summer-7 5.43 s); Summer 5 profiles 9.32 / 7.69 / 6.98 s. Laps 18–50 s | **supported** (declared, 4/4) |
 | The horizon moves with lap quality (earlier on slower laps; constant divergence budget) | Lap-quality test (log 2026-11-11 "Lap-quality horizon result"): 18 Summer 5 laps (leaderboard positions 2–50, PolyTAS pos 2; 49.76–50.51 s): ρ(lap time, R) = 0.27, p = 0.136 (bar ρ ≥ 0.5, p < 0.05); H2 not tested. R median 9.42 s (6.96–11.83 s); λ nearly constant (0.87–1.01 s⁻¹). Pooled n = 21: ρ = 0.43 | **not supported** (H1 fails; no mechanism claimed). Within-track support for a roughly constant remaining-time horizon |
 | Search compute can be allocated by measured sensitivity | Offline gate passes narrowly (log 2026-11-09): σ recovers 51.3% of an in-sample oracle reallocation gain (bar 50%) in lookahead-score units. Online `m1-σ` (log 2026-11-11 "m1-σ result"; n = 10, profile ticks charged, 2.9% of B): m1-σ faster in **2/10** pairs, median −8.5 ms (slower), CI [−17, 0]; winter-3 0/5. Declared primary and secondary **fail** | **not supported** (offline gate passed; online allocation hurts) |
-| Learned priors help only at small search budgets | Planned: c = 16 and 32 sweep, `m1` vs `m1-pi` | **open** |
+| Learned priors help only at small search budgets | C-sweep (log 2026-11-12 "C-sweep result"), seeds 8–12, 3×10⁹ ticks: M1+π vs M1 at c = 16: 2/5 faster, median −5 ms, CI [−26, 25]; c = 32: 2/5, median −10 ms, CI [−31, 8]; c = 128 (P4b): 0/5, −9 ms. Declared primary and secondary **fail**; no trend toward small c. M1's own median lap: 49.757 / 49.735 / 49.736 s at c = 16 / 32 / 128 | **not supported** (the prior does not help at any tested budget) |
 | Forward search can improve the best known TAS lap | D (log 2026-11-09 "D result"): M1 + polish from PolyTAS 49.577 s, seeds 2–6, 3.3×10⁹ ticks: 0/5 seeds faster, every final lap 49.577 s (replay + Verify). Horizon of that lap 6.98 s remaining (reported) | **not supported** (demonstration, negative) |
