@@ -1438,3 +1438,18 @@ Result (declared; effective perturbations, edits and flips pooled):
 Observation (not a test): on the Summer 5 record lap the tracker turned 22 early perturbations (19 of them one-tick flips) into faster finishes where open-loop replay gave 2. So closed-loop continuation does expose some early gains on a human-limit lap. On the TAS lap (winter-3) it exposes none, and its rescues cost hundreds of milliseconds.
 Decision: continue, per the kill rule. The paper reports that closed-loop tracking of this form does not extend the horizon usefully. The tracker is not used in S1. S1 (gated beam search with pulse-pattern proposals) is built (`tools/polysim/search_g1.mjs`, `pulse.mjs`, with tests) and moves to development tuning on a track outside the benchmark (summer-4), then its declaration.
 Paper impact: new declared negative: "a feedback tracker does not make pre-horizon perturbations survive at low cost (F ratio 1.4–1.5, cost 60–437 ms)". Supports the reading that the horizon is a property of laps run at the limit, not only of open-loop replay.
+
+## 2026-11-16: S1 development round 1 (exploratory): summer-4 at 5×10⁸ ticks does not discriminate
+Phase: horizon-gated search, S1 development | Gate: none (development, not declared)
+Method: `runs/research/s1/dev/`, summer-4 PolyTAS position 2 (34.044 s; the faster run is 33.992 s), seed 1, B = 5×10⁸, 16 threads, code f15caf6.
+Result (gain in ms; passes finished / total):
+- M1 c = 128: 0 (11/32)
+- G1 beam 1 pulse: **3** (16/35; verified)
+- G1 beam 1 random: 0 (11/32)
+- G1 beam 8 pulse: 0 (16/32)
+- G1 beam 8 random: 0 (16/32)
+- G1 beam 16 pulse: 0 (16/32)
+
+Every final lap verifies.
+Reading: M1 also finds nothing here, so this setting cannot rank the arms. The only gain came from pulse proposals with beam 1 (one seed; a hint only).
+Next: round 2 on the Summer 5 record lap (M1 gains reliably there), at the same budget: M1, G1 beam 1/4/8 pulse and beam 1 random (`runs/research/s1/dev2/`).
