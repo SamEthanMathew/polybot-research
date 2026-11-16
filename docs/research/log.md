@@ -1364,3 +1364,17 @@ Result (declared outcomes; diff = M1 lap − M1+π lap, positive means the prior
 - No lap improves on the best found lap (49.691 s, E1) or on PolyTAS's 49.577 s. The best C-sweep lap is 49.728 s.
 Decision: continue, per the kill rule. FAIL at both c strengthens the P4b negative: **the distilled prior does not help at any tested budget (c = 16, 32 or 128)**. The literature's explanation (priors help only at small budgets) is not supported here. No rerun with other mixtures, pools or seeds. This was the last declared item in the chaos-horizon programme. Nothing else is declared, so the orchestrator stops.
 Paper impact: "Learned priors help only at small search budgets" → **not supported** (0 of 2 budgets; median −5 and −10 ms). The learned-proposals negative now covers c = 16 to 128.
+
+## 2026-11-16: Programme complete; literature review 3 and direction options
+Phase: after the chaos-horizon programme | Gate: none (planning)
+Question: Our added methods do not beat plain forward search, and PolyTAS beats all of them. What direction gives a novel paper?
+Method:
+- Four parallel literature surveys (`docs/research/lit-review-3.md`): tree search, trajectory optimisation, RL with search and demonstrations, TAS practice.
+- A scratch diagnostic comparing PolyTAS slow and fast laps on five tracks (`tools/polysim/diagnostics/`).
+Result:
+- PolyTAS's faster laps follow the same line as its slower ones (median 0.2–0.7 m apart) but rewrite 22–47% of the input frames.
+- Their gain builds up about linearly, from 20–40% into the lap, mostly before the horizon. That is where open-loop search fails, and where M1 found 0 ms on three tracks.
+- The literature and TAS practice point to four things we lack: a closed loop, short state-based gate targets, a population of states with dominance pruning, and correlated perturbations.
+- The full scoreboard, the candidate directions (A: horizon-gated closed-loop search, B: write up now, C: RL-first, D: TAS-heuristics study) and a staged plan with kill rules are in `docs/research/direction-2026-11-16.md`.
+Decision: pending the user's choice of direction. Nothing is declared or running.
+Paper impact: none yet. If A is chosen, the paper becomes "measure the horizon, then design search around it", evaluated on a known-gap benchmark.
