@@ -24,6 +24,7 @@ import { EDIT_PARAMS, editWindow, rng } from "./edits.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
 import { provenance } from "./provenance.mjs";
 import { alignedReplay, referenceTrace, stateCheckpoint, statePosition } from "./repair.mjs";
+import { trackerPolicy } from "./tracker.mjs";
 import { CONTROLS, DOWN, LEFT, RIGHT, UP, fromRecording } from "./transcript.mjs";
 
 export const SENSITIVITY_PARAMS = { gridMs: 100, edits: 64, flips: 16, windowMs: 1000, offsetsMs: [250, 500, 1000, 2000, 3000],
@@ -114,7 +115,7 @@ if (!isMainThread) {
       const marks = params.offsetsMs.map((d) => end + d);
       for (const mode of params.modes) {
         sim.restore(save, car);
-        const follow = mode === "aligned" ? alignedReplay(ref) : null;
+        const follow = mode === "aligned" ? alignedReplay(ref) : mode === "tracker" ? trackerPolicy(ref, params.tracker) : null;
         const policy = mode === "open" ? (f) => keys[f] ?? 0 : (f, s) => (f < end ? keys[f] : follow(f, s));
         const r = rollout(sim, car, policy, ref, limit, cpLimits, marks);
         ticks += r.ticks;
@@ -135,13 +136,15 @@ if (!isMainThread) {
     edits: { type: "string", default: String(SENSITIVITY_PARAMS.edits) }, flips: { type: "string", default: String(SENSITIVITY_PARAMS.flips) },
     "window-ms": { type: "string", default: String(SENSITIVITY_PARAMS.windowMs) },
     modes: { type: "string", default: "open,aligned" },
+    tracker: { type: "string", default: "" },
     from: { type: "string", default: "0" }, to: { type: "string", default: "" },
     threads: { type: "string", default: "16" }, version: { type: "string", default: "0.6.3" },
     cache: { type: "string", default: ".cache/polytrack" }, out: { type: "string" },
   } });
   const params = { ...SENSITIVITY_PARAMS, gridMs: Number(values["grid-ms"]), edits: Number(values.edits), flips: Number(values.flips),
     windowMs: Number(values["window-ms"]), modes: values.modes.split(",") };
-  if (!params.modes.length || params.modes.some((m) => !["open", "aligned"].includes(m))) throw new Error("--modes: open and/or aligned");
+  if (values.tracker) params.tracker = JSON.parse(values.tracker);
+  if (!params.modes.length || params.modes.some((m) => !["open", "aligned", "tracker"].includes(m))) throw new Error("--modes: open, aligned and/or tracker");
   if (params.flips % FLIP_KEYS.length !== 0) throw new Error("--flips must be a multiple of 4");
   const versionDir = join(values.cache, values.version);
   const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });

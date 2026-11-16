@@ -1386,3 +1386,19 @@ Decision (user, 2026-11-16):
 - Draft the measurement paper (direction B) in parallel, as the first half or a fallback.
 - Pause the watchdog until new runs start.
 Next: the S0 declaration (feedback tracker; edit survival under closed-loop vs open-loop continuation), written and committed before any S0 data.
+
+## 2026-11-16: S0 development (exploratory, not declared): a steering feedback tracker does not rescue early edits
+Phase: horizon-gated search, S0 development | Gate: none. These are development runs on a dev lap that no test uses, written before any S0 declaration.
+Question: Can a simple closed-loop tracker keep the car finishing after early-lap edits, where open-loop and index-aligned replay fail?
+Method:
+- `tools/polysim/tracker.mjs`: feedforward is the position-aligned reference keys (R1). Feedback is a bang-bang steering override from e = lateral offset − g · heading error, with deadband d. Signs come from a probe: LEFT moves the car to negative offset and raises its heading.
+- `sensitivity.mjs --modes tracker` adds the tracker continuation. The default modes are unchanged (end-to-end thread-equivalence test passes).
+- Dev lap: Summer 5 leaderboard position 3; grid 500 ms, t = 2–20 s, seed 1. Runs in `runs/research/s0/dev/`.
+Result (dev lap, exploratory):
+- **Random edits** (16 per point, A1 operators; 568 effective edits): finish rate F is 0.067 aligned vs 0.067–0.095 tracker over g ∈ {0, 0.05, 0.15, 0.3, 0.6, 1.2} and d ∈ {0.05, 0.1, 0.15, 0.4, 0.5}. 0 improvements in every setting.
+- **One-tick flips** (16 per point; 576 effective): F is 0.128 open, 0.130 aligned and 0.238 tracker. The tracker gets 63 effective flips (Δ ≠ 0) to the finish where open-loop gets 0, but every one is slower, by Δ 22 to 1,908 ms (median 343 ms). 0 improvements.
+- **Failure traces:** a 15 ms steering pulse leaves the car 1–3 m off the line and 2–20 ms behind. A few seconds later it hits something and its speed collapses to about 0, with or without the tracker.
+- **Reference inputs:** they leave room to steer (neither steering key is held 35–56% of the time). TAS laps steer by pulsing, with 34–63 steering changes per second (human lap: 5.8).
+Interpretation (untested): the lap runs at the limit with a tolerance far below what a binary-input feedback tracker can hold. The tracker turns crashes into slow recoveries (about 0.3 s lost), so it does not make early edits measurable. Per the plan's S0 kill rule, the closed-loop tracker pillar is dropped unless a declared test says otherwise. Gains before the horizon need re-planning from savestates (search), not tracking.
+Decision: pending the user. Option 1: declare S0 as a cheap confirmatory test on fresh laps (the WR lap and winter-3) so the negative is paper-grade. Option 2: go straight to S1 open-loop gated beam search.
+Paper impact: candidate negative: "closed-loop tracking does not extend the horizon; even one-tick flips crash or cost about 0.3 s". Not yet a claim (exploratory).
