@@ -1453,3 +1453,42 @@ Result (gain in ms; passes finished / total):
 Every final lap verifies.
 Reading: M1 also finds nothing here, so this setting cannot rank the arms. The only gain came from pulse proposals with beam 1 (one seed; a hint only).
 Next: round 2 on the Summer 5 record lap (M1 gains reliably there), at the same budget: M1, G1 beam 1/4/8 pulse and beam 1 random (`runs/research/s1/dev2/`).
+
+## 2026-11-16: S1 development round 2 (exploratory): beam width does not help; beam 1 frozen
+Phase: horizon-gated search, S1 development | Gate: none (development, not declared)
+Method: `runs/research/s1/dev2/`, Summer 5 leaderboard record (49.815 s, not in the S1 benchmark), seed 1, B = 5×10⁸, 16 threads, code 9449c10.
+Result (gain in ms; every final lap verifies):
+- M1 c = 128: 31 (11/32 passes finished)
+- G1 beam 1 pulse: **34** (16/32)
+- G1 beam 1 random: 31 (11/32)
+- G1 beam 4 pulse: 31 (16/32)
+- G1 beam 8 pulse: 20 (16/32)
+
+Reading: on one seed every arm is within M1's seed SD (8.2 ms) of M1. A wider beam does not help and beam 8 is the worst, so the beam is dropped from the tested arm (simplest arm, CLAUDE.md §4). The beam stays a backlog item. Pulse proposals finish more passes (16 vs 11 of 32) but do not show a clear gain here.
+Decision: freeze G1 at beam 1 with pulse proposals and declare S1 on the known-gap benchmark.
+
+## 2026-11-16: S1 declaration: do pulse-pattern proposals beat M1 on the known-gap benchmark? Written before any benchmark data
+Phase: horizon-gated search, S1 | Gate: S1 (direction-2026-11-16.md)
+Question: does forward search with pulse-pattern proposals (G1, beam 1, `tools/polysim/pulse.mjs`) close more of the known gap to the fastest PolyTAS lap than M1 at equal ticks?
+Benchmark (known gap): per track, start from a slower PolyTAS lap; the fastest PolyTAS lap on that track shows how much is reachable (PolyTAS: github.com/nickita-khylkouski/polytrack-tas, MIT, credited):
+
+| track | base (PolyTAS position) | base ms | fastest PolyTAS ms | gap ms | budget ticks |
+| --- | --- | --- | --- | --- | --- |
+| summer-5 | 2 | 49,763 | 49,577 | 186 | 3.00e9 |
+| winter-3 | 2 | 34,378 | 34,219 | 159 | 2.07e9 |
+| winter-5 | 3 | 18,306 | 18,148 | 158 | 1.10e9 |
+| desert-1 | 2 | 25,139 | 25,009 | 130 | 1.51e9 |
+| summer-7 | 3 | 31,129 | 31,029 | 100 | 1.87e9 |
+
+Budget per track: `score_multitrack.budget` (3×10⁹ × base frames / 49,815, rounded to 1e7), equal for every arm. Seeds 2–6. 16 threads.
+Arms:
+- **g1-pulse** (tested): `search_g1.mjs --beam 1 --proposals pulse --candidates 128`, parameters frozen in G1_PARAMS and PULSE_PARAMS at this commit.
+- **m1** (control): `search_m1.mjs --candidates 128`. The four A2 tracks reuse the A2 M1 runs (same base, budget, seeds and code path); summer-5 position 2 gets 5 new runs.
+- **g1-random** (ablation, pulse vs the existing edit operators inside the same search): run only if the primary passes.
+
+Primary rule: over the 25 (track, seed) pairs, g1-pulse's verified final lap is faster than m1's in ≥ 15 pairs AND median paired difference > 0 AND exact Wilcoxon p < 0.05 (ties count as not faster). PASS or FAIL as written.
+Ablation (only if run): the same rule for g1-pulse vs g1-random. Reported, not gated: per-track paired comparisons with bootstrap CI, and the fraction of the known gap recovered per arm, (base − lap) / (base − fastest PolyTAS).
+Note before data: in A2, M1 found 0 ms on three of the four tracks (winter-3, winter-5, summer-7), so passing needs g1-pulse to find gains where M1 found none.
+Kill rule: if the primary fails, S1 stops; no beam or S2 work follows from it. Log the negative and report the gap-recovered table in the paper.
+Scorer: `tools/score_s1.py`, tests `tests/test_score_s1.py`. Queue: `runs/research/s1/bench/queue.txt` (30 jobs, about 35 h at the dev2 throughput); the ablation queue is written only after a pass.
+Every reported lap: full headless replay from t=0 plus game Verify. Nothing is submitted anywhere.
