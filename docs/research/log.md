@@ -1422,3 +1422,19 @@ Kill rule: no other tracker parameters, laps or windows under this declaration.
 - **PASS:** S1 gets a tracker-continuation arm.
 Decision: run now. S1 (gated beam search with pulse-pattern proposals) is designed in parallel and declared separately.
 Paper impact: none yet.
+
+## 2026-11-16: S0 result: closed-loop tracking does not extend the horizon usefully. FAIL on both laps
+Phase: horizon-gated search, S0 | Gate: S0 rule as declared ("S0 declaration")
+Question: as declared.
+Method: queue `runs/research/s0/confirm/` (2 jobs, 20:16–20:30Z), code 265889d, `tools/score_s0.py` unchanged since the declaration; output `runs/research/s0/confirm/score.json`. Game 0.6.3. No lap times are produced, so no replay or Verify applies.
+Result (declared; effective perturbations, edits and flips pooled):
+- **Summer 5 record lap** (t = 2–40 s, n = 4,834): finish share F open 0.146 / aligned 0.146 / tracker 0.202 (ratio 1.39, bar 2). Cost: median Δ of tracker finishers with Δ ≠ 0 is +59.5 ms (bar ≤ 20 ms). Improvements I: open 2, aligned 8, tracker 22 (check passes). **FAIL** (2 of 3 checks fail).
+- **winter-3 slow lap** (t = 2–26 s, n = 3,054): F open 0.041 / aligned 0.039 / tracker 0.063 (ratio 1.51). Cost +437 ms. I: 0 / 0 / 0. **FAIL** (all 3 checks fail).
+- **Overall: FAIL.**
+- **Reported by kind:**
+    - Summer 5 flips: F 0.202 open → 0.278 tracker; cost +22 ms; I 2 → 19.
+    - Summer 5 edits: F 0.089 → 0.125; cost +335 ms; I 0 → 3.
+    - winter-3 edits: F 0.009 → 0.022; cost +461 ms.
+Observation (not a test): on the Summer 5 record lap the tracker turned 22 early perturbations (19 of them one-tick flips) into faster finishes where open-loop replay gave 2. So closed-loop continuation does expose some early gains on a human-limit lap. On the TAS lap (winter-3) it exposes none, and its rescues cost hundreds of milliseconds.
+Decision: continue, per the kill rule. The paper reports that closed-loop tracking of this form does not extend the horizon usefully. The tracker is not used in S1. S1 (gated beam search with pulse-pattern proposals) is built (`tools/polysim/search_g1.mjs`, `pulse.mjs`, with tests) and moves to development tuning on a track outside the benchmark (summer-4), then its declaration.
+Paper impact: new declared negative: "a feedback tracker does not make pre-horizon perturbations survive at low cost (F ratio 1.4–1.5, cost 60–437 ms)". Supports the reading that the horizon is a property of laps run at the limit, not only of open-loop replay.
