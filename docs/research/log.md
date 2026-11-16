@@ -1378,3 +1378,11 @@ Result:
 - The full scoreboard, the candidate directions (A: horizon-gated closed-loop search, B: write up now, C: RL-first, D: TAS-heuristics study) and a staged plan with kill rules are in `docs/research/direction-2026-11-16.md`.
 Decision: pending the user's choice of direction. Nothing is declared or running.
 Paper impact: none yet. If A is chosen, the paper becomes "measure the horizon, then design search around it", evaluated on a known-gap benchmark.
+
+## 2026-11-16: User decision: direction A (horizon-gated closed-loop search), paper draft in parallel
+Phase: new programme "horizon-gated search" | Gate: S0 (tracker), to be declared before any data
+Decision (user, 2026-11-16):
+- Take direction A from `docs/research/direction-2026-11-16.md` as declared stages S0 → S3, each with its own declaration and kill rule, evaluated on the known-gap benchmark.
+- Draft the measurement paper (direction B) in parallel, as the first half or a fallback.
+- Pause the watchdog until new runs start.
+Next: the S0 declaration (feedback tracker; edit survival under closed-loop vs open-loop continuation), written and committed before any S0 data.
