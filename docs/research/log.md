@@ -1402,3 +1402,23 @@ Result (dev lap, exploratory):
 Interpretation (untested): the lap runs at the limit with a tolerance far below what a binary-input feedback tracker can hold. The tracker turns crashes into slow recoveries (about 0.3 s lost), so it does not make early edits measurable. Per the plan's S0 kill rule, the closed-loop tracker pillar is dropped unless a declared test says otherwise. Gains before the horizon need re-planning from savestates (search), not tracking.
 Decision: pending the user. Option 1: declare S0 as a cheap confirmatory test on fresh laps (the WR lap and winter-3) so the negative is paper-grade. Option 2: go straight to S1 open-loop gated beam search.
 Paper impact: candidate negative: "closed-loop tracking does not extend the horizon; even one-tick flips crash or cost about 0.3 s". Not yet a claim (exploratory).
+
+## 2026-11-16: S0 declaration: does closed-loop tracking extend the horizon usefully? Written before any S0 test data
+Phase: horizon-gated search, S0 | Gate: S0 rule below. User decision 2026-11-16: "Declare S0 confirmatory, then S1"; S1 proposals will be pulse-pattern edits.
+Question: On laps that no S0 development run used, does the frozen feedback tracker make early-lap perturbations finish more often, at a small cost, and produce improvements that open-loop replay cannot?
+Data:
+- **Laps:** the Summer 5 leaderboard record (position 1, 49.815 s), grid t ∈ [2, 40) s; the slower PolyTAS winter-3 lap (position 2, 34.378 s), t ∈ [2, 26) s. Both windows end before each lap's measured horizon (40.5 s and 26.4 s).
+- **Profile settings:** `sensitivity.mjs --modes open,aligned,tracker`, seed 1, grid 250 ms, 16 edits (A1 operators) + 16 one-tick flips per point.
+- **Tracker:** frozen from development at headingGain 0.3, deadband 0.5 (best dev finish rate; log "S0 development").
+- **Queue:** `runs/research/s0/confirm/`, queue.txt sha256 aceb29364e13c90b…, 2 jobs, about 1 h.
+Rule (`tools/score_s0.py`, tests `tests/test_score_s0.py`): per lap, over effective perturbations (edits and flips pooled):
+- F = finish share;
+- I = number of finishes faster than the base lap;
+- cost = median Δ of tracker finishers with Δ ≠ 0.
+
+**PASS** iff on both laps: F_tracker ≥ 2 F_open AND cost ≤ 20 ms AND I_tracker > I_open. Otherwise FAIL. Reported: the aligned mode; edits and flips separately; S per mode.
+Kill rule: no other tracker parameters, laps or windows under this declaration.
+- **FAIL:** the paper reports that closed-loop tracking of this form does not extend the horizon, and the tracker is not used in S1.
+- **PASS:** S1 gets a tracker-continuation arm.
+Decision: run now. S1 (gated beam search with pulse-pattern proposals) is designed in parallel and declared separately.
+Paper impact: none yet.
