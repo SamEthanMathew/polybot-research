@@ -1492,3 +1492,41 @@ Note before data: in A2, M1 found 0 ms on three of the four tracks (winter-3, wi
 Kill rule: if the primary fails, S1 stops; no beam or S2 work follows from it. Log the negative and report the gap-recovered table in the paper.
 Scorer: `tools/score_s1.py`, tests `tests/test_score_s1.py`. Queue: `runs/research/s1/bench/queue.txt` (30 jobs, about 35 h at the dev2 throughput); the ablation queue is written only after a pass.
 Every reported lap: full headless replay from t=0 plus game Verify. Nothing is submitted anywhere.
+
+## 2026-11-19: S1 result: PASS. Pulse-pattern forward search (G1) beats M1 on the known-gap benchmark (17/25, p = 7.6×10⁻⁵)
+Phase: horizon-gated search, S1 | Gate: S1 primary rule as declared ("S1 declaration", 2026-11-16)
+Question: as declared. At equal ticks, does G1 (beam 1, pulse proposals) close more of the known gap to the fastest PolyTAS lap than M1?
+Method:
+- Queue `runs/research/s1/bench/` (30 jobs, done 2026-11-19 19:18Z; a reboot stall was resumed 11-19) at code 628f635. The four non-summer-5 tracks reuse the A2 M1 runs, as declared.
+- Integrity check (`runs/research/s1/eval/integrity.json`): 50/50 runs verified, as declared, clean commits, one game-file hash set, game 0.6.3.
+- Independent audit: `lap_audit.mjs` in fresh processes re-replayed **all 50** final laps from t = 0. 50/50 finish at their reported frame and pass the game's Verify (`eval/audit.json`).
+- Scorer: `tools/score_s1.py`, unchanged since the declaration (`eval/score.json`). Full write-up: `docs/research/s1-eval-report.md`.
+- Base laps and gaps: PolyTAS (github.com/nickita-khylkouski/polytrack-tas, MIT).
+Result (declared):
+- **Primary:** g1-pulse faster in **17/25** pairs (bar 15). Median paired difference **+8 ms**, bootstrap CI [0, 14]. Exact Wilcoxon on the 18 non-zero pairs, **p = 7.6×10⁻⁵**. **PASS.**
+- **Per track (m1 − g1, ms):**
+    - summer-5: 40, 13, 6, 14, 42 (5/5);
+    - winter-3: 39, 8, −7, 33, 60 (4/5);
+    - winter-5: 0, 3, 5, 1, 0 (3/5);
+    - desert-1: 13, 41, 14, 24, 13 (5/5);
+    - summer-7: all 0 (neither arm gains).
+- **Gap recovered, median g1 / m1:**
+    - summer-5 0.22 / 0.15;
+    - winter-3 0.24 / 0.00;
+    - winter-5 0.006 / 0;
+    - desert-1 0.48 / 0.28;
+    - summer-7 0 / 0;
+    - pooled 0.18 / 0.00.
+- **Best laps** (headless replay from t = 0 plus game Verify; context only, PolyTAS is faster on every track):
+    - summer-5 49.689 s from the PolyTAS 49.763 s base;
+    - winter-3 34.318 s;
+    - winter-5 18.301 s;
+    - desert-1 25.047 s.
+Exploratory (not declared, gates nothing; `eval/4*.json`):
+- **Gain vs ticks:** G1 gains sooner. Median at 50% of budget: summer-5 25 vs 14 ms, desert-1 32 vs 11, winter-3 15 vs 0. Both arms are still improving at the budget's end.
+- **Search health:** G1 finishes 72–87% of passes (no abort rule), M1 55–88%. G1's edge is in faster passes, not finished ones (winter-3: 25 vs 2 faster passes).
+- **Gain location vs the horizon** (new `tools/polysim/diagnostics/gainsplit.mjs`): both arms make their gains before the measured horizon and give a little back after it. Cumulative gain at the horizon ÷ total gain, pooled: g1 1.14, m1 1.35. G1 gains **more** before the horizon (827 vs 493 ms summed), not somewhere else. The task's premise that M1 never gains before the horizon does not hold on these bases (it did not hold on Summer 5 either; lap audit 2026-11-05). Exception: G1's 1–5 ms winter-5 gains come after the horizon.
+- **Edits** (`diagnostics/editdiff.mjs`; operator types are not logged): the first edit is at 4–13 s for both arms, and 83–98% of changed frames involve steering.
+- **Compute:** equal ticks. Same-queue throughput is equal (summer-5: 486k vs 481k ticks/s).
+Decision: **continue.** The primary passed, so the declared ablation (g1-pulse vs g1-random, same rule) is launched as authorised (queue `runs/research/s1/ablation/`, about 26 h). S2 (safe-set terminal value) design starts in a separate worktree while it runs.
+Paper impact: new declared positive, "forward search with pulse-pattern proposals recovers more of a known gap than M1 at equal ticks (17/25, p = 7.6×10⁻⁵)". The claim is bounded: the pass rests on 3 of 5 tracks, the pooled median recovery is 18% of the gap, and summer-7 is unmoved. Whether the pulse operators or the G1 loop cause the gain awaits the ablation. Draft §X now reports S0 and S1. Claims table updated.
