@@ -1556,3 +1556,14 @@ Exploratory (not declared, gates nothing; `eval/ablation/`):
 - **Compute:** 49.3 h wall for the 25 runs; 255–443k ticks/s per track on the shared machine; every run reached its declared tick budget.
 Decision: **continue to S2** (tasks 9–11), built on g1-pulse as declared. The ablation passed, so the paper wording is the declared one: "pulse-pattern proposals are why G1 beats M1". The S1 bounds still hold: 3 of 5 tracks carry the effect, the pooled median recovery is 18% of the known gap, and summer-7 is unmoved.
 Paper impact: the S1 claim gains its attribution. Forward search with pulse-pattern proposals beats both M1 and the same loop with random edits (each 17/25). The identity check (exploratory) shows the G1 loop with random edits is M1 in effect. Draft §X.3 and the claims table are updated.
+
+## 2026-11-21: S2 dev round 1 (exploratory): safe-set value at r = 2 m, heading tol 20°
+Phase: horizon-gated search, S2 development (task 9d) | Gate: none (exploratory, at most 3 dev rounds, laps outside the benchmark)
+Question: with the default knobs, does `--value safeset` behave sensibly, and is any knob clearly wrong before freezing?
+Method: queue `runs/research/s2/dev1/` at 4823e1e, `search_g1.mjs --beam 1 --proposals pulse --value safeset`, seed 1, 5e8 ticks, 16 threads. Bases: the Summer 5 leaderboard record (`--base 1`, default export) and summer-4 PolyTAS position 2. References for `--value none` (same code path, proven unchanged by the 4823e1e golden test): `runs/research/s1/dev2/g1-b1-pulse.json` and `runs/research/s1/dev/g1-b1-pulse.json`.
+Result (single seed, dev only; the Summer 5 M1 seed SD is 8.2 ms):
+- **Summer 5 record:** +97 ms (49.815 → 49.718 s, headless replay plus Verify). The `none` reference is +34 ms. Passes 32, finished 12 (none: 16), faster 1 (none: 3). Safe set: 41 laps, 2.04 M rows, **48.5%** of 129,774 lookups missed (fallback score).
+- **summer-4 pos 2:** +0 ms (`none`: +3 ms). Passes 45, finished 8 (none: 16 of 35), faster 0. Safe set: 24 laps, 0.82 M rows, **57.8%** of 130,032 lookups missed.
+- Both runs used their full budget (5.09e8 / 5.08e8 ticks) and verified from t = 0.
+Decision: **continue to dev round 2** with one knob changed: radius 2 → 4 m (heading tol stays 20°). Half the lookups fall back to M1's score, so the value is off for half the candidates. Lower finished shares mean the safe-set score sometimes prefers windows that do not finish. That is worth watching, but it is not yet a reason to change the scoring rule. The +97 ms is one seed and does not count as evidence.
+Paper impact: none (exploratory development).

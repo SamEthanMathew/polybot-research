@@ -10,7 +10,7 @@
 
 import { stateHeading, statePosition, stateSpeed } from "./repair.mjs";
 
-export const SAFESET_PARAMS = { radius: 2, headingTolDeg: 20 };
+export const SAFESET_PARAMS = { radius: 4, headingTolDeg: 20 }; // S2 dev round 2 (round 1: radius 2)
 
 const angleDiff = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 
