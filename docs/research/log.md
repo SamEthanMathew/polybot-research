@@ -1567,3 +1567,14 @@ Result (single seed, dev only; the Summer 5 M1 seed SD is 8.2 ms):
 - Both runs used their full budget (5.09e8 / 5.08e8 ticks) and verified from t = 0.
 Decision: **continue to dev round 2** with one knob changed: radius 2 → 4 m (heading tol stays 20°). Half the lookups fall back to M1's score, so the value is off for half the candidates. Lower finished shares mean the safe-set score sometimes prefers windows that do not finish. That is worth watching, but it is not yet a reason to change the scoring rule. The +97 ms is one seed and does not count as evidence.
 Paper impact: none (exploratory development).
+
+## 2026-11-21: S2 dev round 2 (exploratory): safe-set value at r = 4 m, heading tol 20°
+Phase: horizon-gated search, S2 development (task 9d) | Gate: none (exploratory, at most 3 dev rounds, laps outside the benchmark)
+Question: does doubling the lookup radius (2 → 4 m) cut the ~50% lookup misses from round 1 without hurting the result?
+Method: queue `runs/research/s2/dev2/` at 3de1624, otherwise identical to round 1 (seed 1, 5e8 ticks, 16 threads, Summer 5 record `--base 1` and summer-4 PolyTAS position 2, `--beam 1 --proposals pulse --value safeset`).
+Result (single seed, dev only):
+- **Summer 5 record:** +0 ms (round 1: +97; `none`: +34). Passes 41, **finished 2** (round 1: 12 of 32; none: 16 of 32), faster 0. Safe set 18 laps, 0.90 M rows, misses **47.4%** of 129,258 (round 1: 48.5%).
+- **summer-4 pos 2:** +0 ms (round 1: 0; none: +3). Passes 40, finished 10, faster 0. Safe set 26 laps, 0.89 M rows, misses **51.0%** of 130,548 (round 1: 57.8%).
+- Both runs used their full budget (5.09e8 ticks) and verified from t = 0.
+Decision: **r = 4 is rejected.** It is no better on either lap, and misses barely fall (−1 and −7 points), so radius is not what drives the misses. **Last dev round (3):** r = 2 m, heading tol 20° → 30°, to test whether heading drives the misses. **Freeze rule, stated before round 3 data:** freeze the setting from rounds 1 and 3 with the larger summed dev improvement over the two laps; on a tie, round 1 (r 2, tol 20°). These are single seeds with differences inside seed noise, so the choice is a convenience, not evidence. The low finished shares under safeset (2 of 41 and 10 of 40, against 16 of 32 and 16 of 35 for `none`) are a real warning: on these laps the safe-set score often prefers windows that do not finish. That goes into the declaration as a known risk. The scoring rule is unchanged, because S2 tests the value as designed.
+Paper impact: none (exploratory development).
