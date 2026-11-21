@@ -22,6 +22,7 @@ import { editWindow, rng } from "./edits.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
 import { provenance } from "./provenance.mjs";
 import { PULSE_PARAMS, pulseWindow } from "./pulse.mjs";
+import { SAFESET_PARAMS, SafeSet, safeSetScore } from "./safeset.mjs";
 import { alignIndex, alignedReplay, drive, referenceTrace, stateHeading, statePosition, stateSpeed } from "./repair.mjs";
 import { CONTROLS, fromRecording, verifyTranscript } from "./transcript.mjs";
 
@@ -63,8 +64,10 @@ export function splitCandidates(candidates, members) {
   return Array.from({ length: members }, (_, i) => Math.floor(candidates / members) + (i < candidates % members ? 1 : 0));
 }
 
-/** One beam sweep from frame 0. Returns the best finishing lap of the sweep, or null. */
-function beamSweep(sim, track, ref, random, { beam, candidates, segment, horizon, opts, propose, limit, cpLimits, onTicks, shouldStop }) {
+/** One beam sweep from frame 0. Returns the best finishing lap of the sweep, or null. `score(car, end, p)` scores a
+ * rollout's end state; the default is M1's endScore against `ref` (S2 passes the safe-set score). */
+export function beamSweep(sim, track, ref, random, { beam, candidates, segment, horizon, opts, propose, limit, cpLimits, onTicks, shouldStop,
+  score = (car, end, p) => endScore(car, ref, end, opts, p) }) {
   const p = new Float64Array(3);
   let ticks = 0;
   let reported = 0;
@@ -86,7 +89,7 @@ function beamSweep(sim, track, ref, random, { beam, candidates, segment, horizon
       let r = drive(sim, car, alignedReplay(ref), scratch, end, cpLimits);
       ticks += r.ticks;
       const base = scratch.slice(s0, s1);
-      pool.push({ parent: mi, keys: base, score: endScore(car, ref, end, opts, p) });
+      pool.push({ parent: mi, keys: base, score: score(car, end, p) });
       m.applied.set(base, s0);
       for (let c = 0; c < counts[mi]; c++) {
         sim.restore(m.save, car);
@@ -96,7 +99,7 @@ function beamSweep(sim, track, ref, random, { beam, candidates, segment, horizon
         const r1 = alignedReplay(ref);
         r = drive(sim, car, (frame, state) => (frame < s1 ? segKeys[frame - s0] : r1(frame, state)), scratch, end, cpLimits);
         ticks += r.ticks;
-        pool.push({ parent: mi, keys: segKeys, score: endScore(car, ref, end, opts, p) });
+        pool.push({ parent: mi, keys: segKeys, score: score(car, end, p) });
       }
     });
     const chosen = selectBeam(pool, beam);
@@ -119,7 +122,7 @@ function beamSweep(sim, track, ref, random, { beam, candidates, segment, horizon
 }
 
 if (!isMainThread) {
-  const { versionDir, trackName, seed, shared, beam, candidates, proposals } = workerData;
+  const { versionDir, trackName, seed, shared, beam, candidates, proposals, value } = workerData;
   const random = rng(seed);
   const sim = await loadSim(versionDir);
   sim.init(loadMessage(join(versionDir, "init.json")));
@@ -132,6 +135,15 @@ if (!isMainThread) {
   const propose = proposals === "pulse" ? (r, keys, a, b) => pulseWindow(r, keys, a, b, PULSE_PARAMS)
     : (r, keys, a, b) => editWindow(r, keys, a, b);
   const stats = { passes: 0, finished: 0, faster: 0 };
+  if (value === "safeset") Object.assign(stats, { safeset_laps: 0, safeset_rows: 0, safeset_lookups: 0, safeset_misses: 0 });
+  // S2: the worker's safe set holds the base lap, every shared best lap and every lap this worker finished.
+  const safe = value === "safeset" ? new SafeSet(SAFESET_PARAMS) : null;
+  const addLap = (trace) => {
+    if (safe.addLap(trace, `${trace.frames}:${Buffer.from(trace.keys.subarray(0, trace.frames)).toString("base64")}`)) {
+      stats.safeset_laps += 1;
+      stats.safeset_rows = safe.size;
+    }
+  };
   let version = -1;
   let ref = null;
   while (!stopping()) {
@@ -139,13 +151,27 @@ if (!isMainThread) {
       version = Atomics.load(meta, 0);
       ref = referenceTrace(sim, track, bestKeys.slice(), Atomics.load(meta, 1));
       add(ref.frames);
+      if (safe) addLap(ref);
     }
     stats.passes += 1;
+    const sweepRef = ref;
+    const score = safe ? (car, end, p) => (stats.safeset_lookups += 1, safeSetScore(car, sweepRef, end, G1_PARAMS, p, safe, (c) => {
+      stats.safeset_misses += 1;
+      return endScore(c, sweepRef, end, G1_PARAMS, p);
+    })) : undefined;
     const r = beamSweep(sim, track, ref, random, { beam, candidates, segment: G1_PARAMS.segment, horizon: G1_PARAMS.horizon,
       opts: G1_PARAMS, propose, limit: ref.frames + 300, cpLimits: ref.crossings.map((c) => c + 2000), onTicks: add,
-      shouldStop: stopping });
+      shouldStop: stopping, ...(score ? { score } : {}) });
     if (r) {
       stats.finished += 1;
+      if (safe && !stopping()) {
+        // The finished lap's trace (charged to the budget) joins this worker's safe set.
+        try {
+          const trace = referenceTrace(sim, track, Uint8Array.from(r.keys), r.frames);
+          add(r.frames);
+          addLap(trace);
+        } catch { /* a lap that does not replay to its frame count is not added */ }
+      }
       if (r.frames < Atomics.load(meta, 1)) {
         stats.faster += 1;
         parentPort.postMessage({ type: "improvement", frames: r.frames, keys: r.keys, ref_frames: ref.frames, stats });
@@ -159,11 +185,12 @@ if (!isMainThread) {
     export: { type: "string", default: "runs/leaderboard/summer-5-top50.json" }, track: { type: "string", default: "summer-5" },
     base: { type: "string", default: "1" }, seed: { type: "string", default: "1" }, budget: { type: "string", default: "3e9" },
     candidates: { type: "string", default: "128" }, beam: { type: "string", default: String(G1_PARAMS.beam) },
-    proposals: { type: "string", default: G1_PARAMS.proposals },
+    proposals: { type: "string", default: G1_PARAMS.proposals }, value: { type: "string", default: "none" },
     threads: { type: "string", default: "16" }, version: { type: "string", default: "0.6.3" },
     cache: { type: "string", default: ".cache/polytrack" }, out: { type: "string" },
   } });
   if (!["pulse", "random"].includes(values.proposals)) throw new Error("--proposals must be pulse or random");
+  if (!["none", "safeset"].includes(values.value)) throw new Error("--value must be none or safeset");
   const versionDir = join(values.cache, values.version);
   const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });
   const entry = JSON.parse(readFileSync(values.export, "utf8")).entries.find((e) => e.position === Number(values.base));
@@ -184,7 +211,7 @@ if (!isMainThread) {
   const workerStats = {};
   const workers = Array.from({ length: threads }, (_, i) => new Worker(new URL(import.meta.url), {
     workerData: { versionDir, trackName: values.track, seed: Number(values.seed) * 1000 + i, shared,
-      beam: Number(values.beam), candidates: Number(values.candidates), proposals: values.proposals } }));
+      beam: Number(values.beam), candidates: Number(values.candidates), proposals: values.proposals, value: values.value } }));
   const done = workers.map((worker, i) => new Promise((resolve) => {
     worker.on("message", (m) => {
       workerStats[i] = m.stats;
@@ -219,11 +246,12 @@ if (!isMainThread) {
     for (const [k, v] of Object.entries(s)) acc[k] = (acc[k] ?? 0) + v;
     return acc;
   }, {});
-  const report = { schema: "polybot.search-g1.v1", arm: `g1-b${values.beam}-${values.proposals}`, seed: Number(values.seed), threads,
+  const report = { schema: "polybot.search-g1.v1", arm: `g1-b${values.beam}-${values.proposals}${values.value === "safeset" ? "-ss" : ""}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
     base_frames: entry.frames, final_frames: finalFrames, improvement_ms: entry.frames - finalFrames,
     params: { ...G1_PARAMS, beam: Number(values.beam), proposals: values.proposals, candidates: Number(values.candidates),
-      pulse: values.proposals === "pulse" ? PULSE_PARAMS : null },
+      pulse: values.proposals === "pulse" ? PULSE_PARAMS : null,
+      ...(values.value === "safeset" ? { value: "safeset", safeset: SAFESET_PARAMS } : {}) },
     stats: totals, trajectory, passes,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
     final_recording: final.recording, provenance: prov };
