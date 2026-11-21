@@ -1,6 +1,6 @@
 # S1 evaluation report: pulse-pattern forward search (G1) vs M1 on the known-gap benchmark
 
-Written 2026-11-19 by the detached evaluator (`runs/research/s1/evaluator/`). Declaration: log "S1 declaration"
+Written 2026-11-19 (S1 primary) and 2026-11-21 (ablation, §6) by the detached evaluator (`runs/research/s1/evaluator/`). Declaration: log "S1 declaration"
 (2026-11-16, commit 628f635). Base laps and known gaps come from PolyTAS (github.com/nickita-khylkouski/polytrack-tas,
 MIT), credited. Every lap below is a full headless replay from t = 0 plus the game's own Verify (game 0.6.3). None is
 in-browser verified, and none is a record: PolyTAS has the faster lap on every track.
@@ -153,3 +153,92 @@ times are not comparable. The comparison is at equal simulator ticks, as declare
   nothing to either arm. The paper should say so: G1 recovers 18% of the known gap pooled (median), not the gap.
 - S2 (safe-set terminal value) is next in the remit. Its design and build may start during the ablation, in a
   separate git worktree, because the queue runs the code in the main checkout and dirty provenance would void its runs.
+
+## 6. S1 ablation: pulse vs random proposals inside the same G1 loop (task 8, 2026-11-21)
+
+Declared with S1 (log "S1 declaration", 2026-11-16, commit 628f635): g1-random = `search_g1.mjs --beam 1 --proposals
+random` (M1's random edits), the same five tracks, bases, budgets and seeds 2–6, and the same rule as the primary
+(≥ 15/25 pairs faster AND median paired difference > 0 AND exact Wilcoxon p < 0.05) for g1-pulse vs g1-random. Queue
+`runs/research/s1/ablation/` (25 jobs, 2026-11-19 19:26Z to 2026-11-21 21:45Z, two reboot resumes) at commit 826b894. The
+search code is identical to 628f635 (`git diff 628f635 826b894 -- tools/polysim ':!tools/polysim/diagnostics'` is
+empty). Data: `runs/research/s1/eval/ablation/` (gitignored).
+
+### 6.1 Integrity: PASS, 25/25 (`ablation/integrity.json`)
+
+Every run has `final_verification.ok`, game Verify, replay frames = reported frames, declared budget, seed, base,
+export and track, candidates 128, beam 1 / random, ticks ≥ budget, game 0.6.3, a clean commit (826b894), and the same
+game-file hash set as the g1-pulse bench.
+
+### 6.2 Independent audit: 25/25 OK (`ablation/audit.json`, `ablation/audit/`)
+
+`lap_audit.mjs` re-replayed every g1-random final lap from t = 0 in a fresh process per track. All 25 finish at exactly
+the reported frame and pass the game's Verify.
+
+### 6.3 Declared score: ablation PASS (`score_ablation.json`)
+
+`tools/score_s1.py` (unchanged) rerun with the g1-random runs present. The primary result is unchanged (identical
+`primary_g1_pulse_vs_m1` block).
+
+| | value |
+| --- | --- |
+| g1-pulse faster than g1-random | **17/25** (bar 15) |
+| median paired difference (random − pulse) | **+5 ms**, bootstrap 95% CI [0, 18] |
+| exact Wilcoxon (18 non-zero pairs) | **p = 1.4×10⁻⁴** |
+| rule | **PASS** |
+
+Per track, random − pulse in ms (seeds 2–6):
+
+| track | diffs | pulse faster | median |
+| --- | --- | --- | --- |
+| summer-5 | 46, 17, 6, 2, 34 | 5/5 | 17 |
+| winter-3 | 39, 8, −7, 33, 60 | 4/5 | 33 |
+| winter-5 | 0, 3, 5, 1, 0 | 3/5 | 1 |
+| desert-1 | 19, 14, 5, 18, 47 | 5/5 | 18 |
+| summer-7 | 0, 0, 0, 0, 0 | 0/5 | 0 |
+
+Best g1-random laps (context only): summer-5 49.724 s, winter-3 34.370 s, desert-1 25.081 s; winter-5 and summer-7 stay
+at the base lap.
+
+### 6.4 Exploratory analyses (not declared; they gate nothing)
+
+**4a. Gap recovered**, median [min, max] (`ablation/4a_gap.json`):
+
+| track | g1-pulse | g1-random | m1 |
+| --- | --- | --- | --- |
+| summer-5 | 0.220 [0.183, 0.398] | 0.151 [0.124, 0.210] | 0.145 [0.091, 0.183] |
+| winter-3 | 0.239 [0.006, 0.377] | 0.000 [0.000, 0.050] | 0.000 [0.000, 0.050] |
+| winter-5 | 0.006 [0.000, 0.032] | 0 | 0 |
+| desert-1 | 0.485 [0.338, 0.708] | 0.346 [0.192, 0.446] | 0.277 [0.185, 0.608] |
+| summer-7 | 0 | 0 | 0 |
+| pooled median | 0.18 | 0.00 | 0.00 |
+
+**4b. Gain vs ticks**, g1-random medians in ms (`ablation/4b_gain_vs_ticks.json`): summer-5 first gain at 26% of the
+budget, 0/14/21/28 at 25/50/75/100% (g1-pulse: 13%, 7/25/33/41); desert-1 13%, 2/22/29/45; winter-3 gains on 2/5 seeds
+only, median 0 throughout (g1-pulse 15 ms at 50%); winter-5 and summer-7 never gain.
+
+**4c. Search health**, summed over 5 seeds (`ablation/4c_health.json`): faster passes summer-5 19 (pulse 36),
+winter-3 2 (pulse 25), winter-5 0, desert-1 35, summer-7 0. Finished share 59–87%, no aborts (G1 has no abort rule).
+
+**4d. Gain location vs the horizon** (`ablation/4d_gain_location.json`, `ablation/gainsplit/`): summed over tracks and
+seeds, total / before-horizon gain is g1-pulse 727 / 827 ms, g1-random 377 / 516 ms, m1 365 / 493 ms. All three arms
+gain before the horizon and give some back after it. Random edits in the G1 loop gain almost exactly what M1 gains, in
+the same place.
+
+**Identity with M1** (`ablation/identity_vs_m1.json`). `search_g1.mjs` documents that "beam = 1 with random edits is
+M1's sweep". On 16/25 (track, seed) pairs the g1-random final recording is byte-identical to the M1 lap of the same
+seed. 13 of these are pairs where neither arm left the base lap (winter-3 seeds 2, 3, 6; all of winter-5 and summer-7).
+3 are identical improved laps (summer-5 seed 4, winter-3 seeds 4 and 5). On the 9 differing pairs g1-random is faster
+in 5, M1 in 4. The two loop changes G1 adds to M1 (the unedited continuation always competes; no abort rule) therefore
+make no visible difference with random edits on this benchmark. This comparison was not declared.
+
+**4f. Compute** (`ablation/4f_compute.json`): 49.3 h wall for the 25 runs; mean throughput 255–443k ticks/s per track
+(machine shared, two reboots), all at ≥ the declared tick budget.
+
+### 6.5 Decision and wording
+
+- **Ablation PASS → the paper's wording (per the instructions): "pulse-pattern proposals are why G1 beats M1".** The
+  exploratory identity check supports this: with random edits, the G1 loop reproduces M1 (same lap on 16/25 pairs,
+  5 vs 4 on the rest).
+- The bounds of S1 still apply. The effect rests on three tracks (summer-5, winter-3, desert-1), winter-5 gives
+  ≤ 5 ms, summer-7 gives nothing, and pulse recovers a median 18% of the known gap.
+- The ablation does not gate S2. S2 builds on g1-pulse, as declared (tasks 9–11).

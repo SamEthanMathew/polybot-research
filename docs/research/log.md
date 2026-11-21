@@ -1530,3 +1530,29 @@ Exploratory (not declared, gates nothing; `eval/4*.json`):
 - **Compute:** equal ticks. Same-queue throughput is equal (summer-5: 486k vs 481k ticks/s).
 Decision: **continue.** The primary passed, so the declared ablation (g1-pulse vs g1-random, same rule) is launched as authorised (queue `runs/research/s1/ablation/`, about 26 h). S2 (safe-set terminal value) design starts in a separate worktree while it runs.
 Paper impact: new declared positive, "forward search with pulse-pattern proposals recovers more of a known gap than M1 at equal ticks (17/25, p = 7.6×10⁻⁵)". The claim is bounded: the pass rests on 3 of 5 tracks, the pooled median recovery is 18% of the gap, and summer-7 is unmoved. Whether the pulse operators or the G1 loop cause the gain awaits the ablation. Draft §X now reports S0 and S1. Claims table updated.
+
+## 2026-11-21: S1 ablation result: PASS. Pulse proposals, not the G1 loop, are why G1 beats M1 (pulse vs random 17/25, p = 1.4×10⁻⁴)
+Phase: horizon-gated search, S1 ablation | Gate: S1 ablation rule as declared ("S1 declaration", 2026-11-16): same rule as the primary, g1-pulse vs g1-random. Does not gate S2.
+Question: inside the same G1 loop (beam 1), do pulse-pattern proposals beat M1's random edits at equal ticks?
+Method:
+- Queue `runs/research/s1/ablation/` (25 g1-random jobs, `search_g1.mjs --beam 1 --proposals random`, everything else as the bench). Ran 2026-11-19 19:26Z to 2026-11-21 21:45Z at commit 826b894 (two reboot resumes). The search code is identical to the declared 628f635.
+- Integrity (`runs/research/s1/eval/ablation/integrity.json`): 25/25 verified, as declared, clean commit, same game-file hash set as the g1-pulse bench, game 0.6.3.
+- Audit: `lap_audit.mjs` in fresh processes re-replayed all 25 final laps from t = 0. 25/25 finish at the reported frame and pass the game's Verify (`eval/ablation/audit.json`).
+- Scorer: `tools/score_s1.py`, unchanged (`eval/score_ablation.json`). The primary block is identical to the 2026-11-19 score. Full write-up: `docs/research/s1-eval-report.md` §6.
+- Base laps and gaps: PolyTAS (github.com/nickita-khylkouski/polytrack-tas, MIT).
+Result (declared):
+- **Ablation:** g1-pulse faster than g1-random in **17/25** pairs (bar 15). Median paired difference **+5 ms**, bootstrap CI [0, 18]. Exact Wilcoxon on the 18 non-zero pairs, **p = 1.4×10⁻⁴**. **PASS.**
+- **Per track (random − pulse, ms):**
+    - summer-5: 46, 17, 6, 2, 34 (5/5);
+    - winter-3: 39, 8, −7, 33, 60 (4/5);
+    - winter-5: 0, 3, 5, 1, 0 (3/5);
+    - desert-1: 19, 14, 5, 18, 47 (5/5);
+    - summer-7: all 0.
+- **Gap recovered, median g1-random:** summer-5 0.15, winter-3 0, winter-5 0, desert-1 0.35, summer-7 0, pooled 0.00 (g1-pulse 0.18, m1 0.00).
+Exploratory (not declared, gates nothing; `eval/ablation/`):
+- **Identity with M1:** "beam = 1 with random edits is M1's sweep" (`search_g1.mjs` header). 16/25 g1-random final recordings are byte-identical to the same-seed M1 lap. 13 of these stay at the base lap; 3 are identical improved laps (summer-5 s4, winter-3 s4, s5). On the other 9 pairs g1-random is faster in 5 and M1 in 4. With random edits, the two other G1 loop changes (the unedited continuation always competes; no aborts) make no visible difference.
+- **Gain location vs the horizon:** total / before-horizon gain summed over tracks and seeds: g1-pulse 727 / 827 ms, g1-random 377 / 516, m1 365 / 493. All arms gain before the horizon, and random edits gain what M1 gains, in the same place.
+- **Gain vs ticks / health:** g1-random first gains later than pulse (summer-5 at 26% vs 13% of the budget). It has fewer faster passes (summer-5 19 vs 36, winter-3 2 vs 25) and never gains on winter-5 or summer-7.
+- **Compute:** 49.3 h wall for the 25 runs; 255–443k ticks/s per track on the shared machine; every run reached its declared tick budget.
+Decision: **continue to S2** (tasks 9–11), built on g1-pulse as declared. The ablation passed, so the paper wording is the declared one: "pulse-pattern proposals are why G1 beats M1". The S1 bounds still hold: 3 of 5 tracks carry the effect, the pooled median recovery is 18% of the known gap, and summer-7 is unmoved.
+Paper impact: the S1 claim gains its attribution. Forward search with pulse-pattern proposals beats both M1 and the same loop with random edits (each 17/25). The identity check (exploratory) shows the G1 loop with random edits is M1 in effect. Draft §X.3 and the claims table are updated.

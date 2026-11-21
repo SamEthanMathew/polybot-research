@@ -4,8 +4,8 @@ First full draft, 2026-11-16 (measurement half). Every number comes from `docs/r
 in brackets where a number first appears. Analyses marked **(exploratory)** or **(post hoc)** were not declared before
 the data was seen. Citations marked **[verify]** come from `docs/research/lit-review-3.md` and have not yet been
 checked to the standard of `references.md`. Items marked **[open]** are unresolved and must be settled before submission.
-Section X holds the method half (direction A, log 2026-11-16). S0 (failed) and S1 (passed) are reported there; the S1
-ablation and S2 are in progress.
+Section X holds the method half (direction A, log 2026-11-16). S0 (failed), S1 (passed) and the S1 ablation (passed)
+are reported there; S2 is in progress.
 
 Wording rules for this document (CLAUDE.md §1, §5, §6):
 - Lap times are not a contribution. PolyTAS (github.com/nickita-khylkouski/polytrack-tas) has faster laps on every track.
@@ -636,9 +636,9 @@ no savestates. We do not know how its laps were found and make no claim about it
 
 ## X. Horizon-gated search: closed-loop tracking fails, pulse-pattern forward search helps (in progress)
 
-> **Status (2026-11-19).** Two stages have been declared and run: S0 (tracker) failed and S1 (pulse-pattern search)
-> passed. The S1 ablation (pulse vs random proposals inside the same loop) is running. S2 (safe-set terminal value)
-> is not yet declared. Every number below comes from the log entries named in brackets. Laps are full headless replays
+> **Status (2026-11-21).** Two stages have been declared and run: S0 (tracker) failed and S1 (pulse-pattern search)
+> passed. The declared S1 ablation (pulse vs random proposals inside the same loop) also passed. S2 (safe-set terminal
+> value) is not yet declared. Every number below comes from the log entries named in brackets. Laps are full headless replays
 > from t = 0 plus the game's own Verify, not in-browser verified. Base laps and known gaps come from PolyTAS
 > (github.com/nickita-khylkouski/polytrack-tas, MIT); PolyTAS has the faster lap on every track.
 
@@ -721,8 +721,18 @@ Budgets scale with lap length. Seeds 2–6. Arms are compared at equal simulator
   other.
 - **Why G1 wins (exploratory).** G1 gains sooner (median gain at half budget: summer-5 25 vs 14 ms, desert-1 32 vs
   11 ms, winter-3 15 vs 0 ms) and finds more faster passes (winter-3: 25 vs 2).
-- **Not yet known.** Whether this comes from the pulse operators or from the other two loop changes is the question of
-  the declared ablation (G1 with M1's random edits), now running.
+- **The pulse operators are the cause (declared ablation)** [S1 ablation result, 2026-11-21]. The same G1 loop with
+  M1's random edits (g1-random) was run on the same tracks, bases, budgets and seeds, and all 25 final laps were
+  re-replayed in fresh processes and passed Verify. Under the same rule, g1-pulse beats g1-random in **17/25** pairs,
+  median **+5 ms**, CI [0, 18], exact Wilcoxon **p = 1.4×10⁻⁴**. **PASS.** Per track, pulse is faster in 5/5
+  (summer-5), 4/5 (winter-3), 3/5 (winter-5), 5/5 (desert-1) and 0/5 (summer-7). The pooled median gap recovered by
+  g1-random is 0.00, as for M1.
+- **The rest of the loop does nothing measurable here (exploratory).** With random edits and beam 1, G1 is M1's sweep
+  plus two changes: the unedited continuation always competes, and passes are not aborted. On 16/25 pairs the g1-random
+  final lap is byte-identical to the same-seed M1 lap: 13 of them stay at the base lap, and 3 are identical improved
+  laps. On the other 9 pairs g1-random is faster in 5 and M1 in 4. Its gains sit where M1's do (377 vs 365 ms total,
+  516 vs 493 ms before the horizon). So the gain G1 adds over M1 comes from the proposals: steering re-planned as pulse
+  patterns.
 
 ### X.4 Remaining stages
 
