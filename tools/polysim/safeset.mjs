@@ -10,7 +10,7 @@
 
 import { stateHeading, statePosition, stateSpeed } from "./repair.mjs";
 
-export const SAFESET_PARAMS = { radius: 2, headingTolDeg: 30 }; // S2 dev round 3 (round 1: r 2, tol 20; round 2: r 4, tol 20)
+export const SAFESET_PARAMS = { radius: 2, headingTolDeg: 30 }; // frozen for S2 (dev round 3 won the freeze rule: +101 vs +97 ms summed; round 1: r 2, tol 20; round 2: r 4, tol 20)
 
 const angleDiff = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 

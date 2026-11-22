@@ -1578,3 +1578,29 @@ Result (single seed, dev only):
 - Both runs used their full budget (5.09e8 ticks) and verified from t = 0.
 Decision: **r = 4 is rejected.** It is no better on either lap, and misses barely fall (−1 and −7 points), so radius is not what drives the misses. **Last dev round (3):** r = 2 m, heading tol 20° → 30°, to test whether heading drives the misses. **Freeze rule, stated before round 3 data:** freeze the setting from rounds 1 and 3 with the larger summed dev improvement over the two laps; on a tie, round 1 (r 2, tol 20°). These are single seeds with differences inside seed noise, so the choice is a convenience, not evidence. The low finished shares under safeset (2 of 41 and 10 of 40, against 16 of 32 and 16 of 35 for `none`) are a real warning: on these laps the safe-set score often prefers windows that do not finish. That goes into the declaration as a known risk. The scoring rule is unchanged, because S2 tests the value as designed.
 Paper impact: none (exploratory development).
+
+## 2026-11-22: S2 dev round 3 (exploratory, last): safe-set value at r = 2 m, heading tol 30°; knobs frozen
+Phase: horizon-gated search, S2 development (task 9d) | Gate: none (exploratory, at most 3 dev rounds, laps outside the benchmark)
+Question: does widening the heading tolerance (20° → 30°) cut the lookup misses, and which setting does the pre-stated freeze rule pick?
+Method: queue `runs/research/s2/dev3/` at a273194, otherwise identical to rounds 1–2 (seed 1, 5e8 ticks, 16 threads, Summer 5 record `--base 1` and summer-4 PolyTAS position 2, `--beam 1 --proposals pulse --value safeset`).
+Result (single seed, dev only):
+- **Summer 5 record:** +101 ms (49.815 → 49.714 s, headless replay plus Verify; round 1: +97; `none`: +34). Passes 32, finished 13 (round 1: 12; none: 16), faster 4. Safe set 35 laps, 1.74 M rows, misses **47.3%** of 129,774 (round 1: 48.5%).
+- **summer-4 pos 2:** +0 ms (round 1: 0; none: +3). Passes 45, finished 7 (round 1: 8 of 45; none: 16 of 35), faster 0. Safe set 23 laps, 0.78 M rows, misses **57.6%** of 129,645 (round 1: 57.8%).
+- Both runs used their full budget (5.09e8 / 5.08e8 ticks) and verified from t = 0; provenance clean.
+Decision: **freeze r = 2 m, heading tol 30°** (round 3). By the freeze rule written before this data, round 3 sums to +101 ms over the two laps and round 1 to +97 ms. The 4 ms difference is far inside seed noise, so the choice is a convenience, not evidence. Heading tolerance barely moves the misses (−1.2 and −0.2 points). About half the lookups fall outside every stored lap's 2 m tube whichever knob is used, so the misses come from the candidates leaving the tube, not from the knob settings. `SAFESET_PARAMS` gets a "frozen for S2" comment, and `tests/test_safeset.mjs` now asserts the frozen values. Development is closed; next is the S2 declaration.
+Paper impact: none (exploratory development).
+
+## 2026-11-22: S2 declaration: does a sampled safe-set terminal value improve G1 on the known-gap benchmark? Written before any benchmark data
+Phase: horizon-gated search, S2 | Gate: S2 (direction-2026-11-16.md, "Gate value"; evaluator task 10)
+Question: at equal ticks, does scoring G1's candidate windows by a sampled safe set (LMPC, arXiv 1610.06534 / 1901.08184) instead of M1's projected-finish score give faster verified laps?
+Benchmark: the S1 known-gap benchmark unchanged (same five tracks, PolyTAS base positions, budgets and seeds 2–6; table in "S1 declaration", 2026-11-16; PolyTAS: github.com/nickita-khylkouski/polytrack-tas, MIT, credited). 16 threads.
+Arms:
+- **g1-pulse-ss** (tested): `search_g1.mjs --beam 1 --proposals pulse --candidates 128 --value safeset`, with `SAFESET_PARAMS` frozen at r = 2 m and heading tol 30° (dev rounds 1–3 on the Summer 5 record and summer-4 PolyTAS position 2, both outside the benchmark).
+- **g1-pulse** (control): the 25 S1 bench runs (`runs/research/s1/bench/<track>/g1-pulse-seed*.json`, 826b894 code). They are reused only because `tests/test_search_g1.mjs` proves that `--value none` reproduces the S1 code exactly (ticks, lap and per-step input hash). No other code path changed since. If one had, the control would be rerun.
+Safe-set content (fixed): per worker, the rows (position, speed, heading, time-to-go) of the base lap, every shared best lap and every lap that worker itself finished during the run. It never contains the faster PolyTAS lap or any lap from outside the run, since that would leak the benchmark's answer. Tracing a worker's own finished laps is charged to the tick budget; lookups cost no ticks. Score = elapsed ms at window end + nearest in-range row's time-to-go + the speed-deficit penalty. When no row is in range, the score falls back to M1's projected finish.
+Primary rule (identical to S1): over the 25 (track, seed) pairs, g1-pulse-ss's verified final lap is faster than g1-pulse's in ≥ 15 pairs AND median paired difference > 0 AND exact Wilcoxon p < 0.05 (ties count as not faster). PASS or FAIL as written.
+Reported, not gated: per-track paired comparisons, gap recovered per arm, the finished share of passes per arm, the lookup-miss rate, and gain location vs the measured horizon (gainsplit, as S1 task 4d).
+Known risk, stated before data: on all three dev rounds, safeset finished fewer passes than `none` (7–13 of 32–45 against 16 of 32–35), and about half the lookups missed. The value can prefer windows that do not finish. A FAIL from this cause is still a FAIL.
+Kill rule: if the primary fails, S2 stops and S3 does not follow from it (S3 is outside the evaluator's remit in any case). Log the negative and report it in the paper.
+Scorer: `tools/score_s2.py` (reuses score_s1), tests `tests/test_score_s2.py`. Queue: `runs/research/s2/bench/queue.txt` (25 jobs, about 30 h at the dev throughput), output root `runs/research/s2/bench`.
+Every reported lap: full headless replay from t = 0 plus game Verify. Nothing is submitted anywhere.

@@ -1,7 +1,7 @@
 // S2 safe set (tools/polysim/safeset.mjs): deterministic fixtures, no game access.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SafeSet, safeSetScore } from "../tools/polysim/safeset.mjs";
+import { SAFESET_PARAMS, SafeSet, safeSetScore } from "../tools/polysim/safeset.mjs";
 
 /** A straight lap along +x at `v` m/s, 1 ms per frame, heading `h` degrees. */
 function lap(frames, { v = 30, y = 0, h = 90 } = {}) {
@@ -63,4 +63,8 @@ test("safeSetScore: finished and unfinished branches", () => {
   assert.equal(safeSetScore({ hasFinished: true, frames: 980 }, ref, 900, opts, p, s, () => 0), 980 - 1e6);
   assert.equal(safeSetScore({ hasFinished: false, state: null, frames: 950 }, ref, 900, opts, p, s, () => 0), Infinity);
   assert.equal(safeSetScore({ hasFinished: false, state: new ArrayBuffer(64), frames: 800 }, ref, 900, opts, p, s, () => 0), Infinity);
+});
+
+test("S2 knobs are frozen as declared (r 2 m, heading tol 30 deg)", () => {
+  assert.deepEqual(SAFESET_PARAMS, { radius: 2, headingTolDeg: 30 });
 });
