@@ -741,7 +741,7 @@ Budgets scale with lap length. Seeds 2–6. Arms are compared at equal simulator
   by elapsed time plus the time-to-go of the nearest stored state of a finished lap (within 2 m and 30° of heading), plus
   a speed-deficit penalty. It falls back to M1's score when nothing is in range. The stored laps are the base lap, the
   run's shared best laps and the laps that worker finished itself. They never include the faster PolyTAS lap. Both knobs
-  were frozen on laps outside the benchmark (three single-seed development rounds, differences inside seed noise).
+  were frozen on laps outside the benchmark (three single-seed development rounds; the 4 ms between the two best is inside seed noise).
 - **Declared result** [S2 result, 2026-11-23]. Same benchmark, seeds and rule as S1. The safe-set arm is faster than G1
   in **18/25** pairs (5 losses, 2 ties), median **+11 ms**, bootstrap 95% CI [3, 37], exact Wilcoxon **p = 0.030**.
   **PASS.** All 25 final laps were re-replayed in fresh processes and pass Verify.
