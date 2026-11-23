@@ -1604,3 +1604,32 @@ Known risk, stated before data: on all three dev rounds, safeset finished fewer 
 Kill rule: if the primary fails, S2 stops and S3 does not follow from it (S3 is outside the evaluator's remit in any case). Log the negative and report it in the paper.
 Scorer: `tools/score_s2.py` (reuses score_s1), tests `tests/test_score_s2.py`. Queue: `runs/research/s2/bench/queue.txt` (25 jobs, about 30 h at the dev throughput), output root `runs/research/s2/bench`.
 Every reported lap: full headless replay from t = 0 plus game Verify. Nothing is submitted anywhere.
+
+## 2026-11-23: S2 result: PASS. A sampled safe-set terminal value improves G1 on the known-gap benchmark (18/25, p = 0.030), unevenly by track
+Phase: horizon-gated search, S2 | Gate: S2 primary rule as declared ("S2 declaration", 2026-11-22)
+Question: as declared. At equal ticks, does scoring G1's windows by a sampled safe set give faster verified laps than M1's projected-finish score?
+Method:
+- Queue `runs/research/s2/bench/` (25 g1-pulse-ss jobs, 2026-11-22 00:31Z to 2026-11-23 11:27Z) at commit 3f2bba8. Control: the 25 S1 g1-pulse runs (provenance commit 628f635, clean; the declaration wrote "826b894 code", whose search code is identical). The default path is unchanged (`tests/test_search_g1.mjs`, rerun today: 5/5).
+- Integrity (`runs/research/s2/eval/integrity.json`): 25/25 verified and as declared (budget, seed, base, frozen safe-set knobs, clean commit 3f2bba8), same game-file hashes as the control, game 0.6.3.
+- Audit: `lap_audit.mjs` in a fresh process per track re-replayed all 25 final laps from t = 0. 25/25 finish at the reported frame and pass the game's Verify (`eval/audit.json`).
+- Scorer: `tools/score_s2.py`, unchanged since the declaration (`eval/score.json`). Full write-up: `docs/research/s2-eval-report.md`.
+- Base laps and gaps: PolyTAS (github.com/nickita-khylkouski/polytrack-tas, MIT).
+Result (declared):
+- **Primary:** g1-pulse-ss faster than g1-pulse in **18/25** pairs (bar 15; 5 losses, 2 ties). Median paired difference **+11 ms**, bootstrap CI [3, 37]. Exact Wilcoxon on the 23 non-zero pairs, **p = 0.030**. **PASS.**
+- **Per track (control − ss, ms):**
+    - summer-5: −29, −11, −10, 11, 0 (1/5, median −10);
+    - winter-3: 45, 50, 81, 39, 37 (5/5);
+    - winter-5: 11, 15, 6, 10, 0 (4/5);
+    - desert-1: 47, 3, 8, −60, −61 (3/5; seed 5 stays at the base lap);
+    - summer-7: 37, 38, 21, 24, 35 (5/5; the control never gains here).
+- **Gap recovered, median ss / control:** summer-5 0.24 / 0.22; winter-3 0.52 / 0.24; winter-5 0.07 / 0.006; desert-1 0.52 / 0.48; summer-7 0.35 / 0. Pooled 0.28 / 0.18 (the pooled median is from the exploratory script).
+- **Finished share of passes, median ss / control:** summer-5 0.54 / 0.85; winter-3 0.74 / 0.71; winter-5 0.11 / 0.79; desert-1 0.29 / 0.88; summer-7 0.40 / 0.71. The risk stated in the declaration is real: the value often prefers windows that do not finish.
+- **Best laps** (headless replay from t = 0 plus game Verify; context only, PolyTAS is faster on every track): summer-5 49.704 s, winter-3 34.281 s, winter-5 18.288 s, desert-1 25.048 s, summer-7 31.091 s.
+Exploratory or reported, not gated (`runs/research/s2/eval/4*.json`):
+- **Lookup misses** (declared as reported): 42–64% per track (summer-5 42%, winter-3 46%, winter-5 64%, desert-1 61%, summer-7 48%).
+- **Gain location vs the horizon** (declared as reported): total / before-horizon gain summed over tracks and seeds is 1074 / 1281 ms for ss and 727 / 827 ms for the control. On summer-5 and desert-1 ss has more pre-horizon gain (397 vs 310; 306 vs 292) but less total (209 vs 248; 261 vs 324). On summer-5 it gives back 188 ms after the horizon, against 62.
+- **Gain vs ticks:** first gain at 13% of budget on summer-7 and winter-3; the control first gains later (winter-3) or never (summer-7). On summer-5 and desert-1 ss first gains later (26% vs 13%), and on winter-5 too (63% vs 39%).
+- **Compute:** equal ticks (max overshoot under 0.8%); 34.9 h wall against 31.6 h (the machine is shared, so wall times are not a fair comparison).
+Erratum to the S2 declaration: its risk note gives the dev safeset finished counts as "7–13 of 32–45" on all three rounds. Round 2 was 2 of 41 and 10 of 40, so the range was 2–13. This does not touch the arms, rule or scorer.
+Decision: **continue is allowed by the rule; the evaluator stops here.** S2 passes as declared. S3 (learned policy or value) is outside the remit and needs the user's approval.
+Paper impact: new declared positive, "a sampled safe-set value makes G1 faster on the known-gap benchmark (18/25, p = 0.030)". Bounds: it rests on winter-3, summer-7 and winter-5; desert-1 is 3/5 with two large losses, summer-5 (the primary track) is 1/5 with median −10 ms (CI [−29, 11], p = 0.625), so no improvement is shown there. Per-track n = 5 comparisons cannot be significant (floor p = 0.0625). Why S2 helps some tracks is untested. Safe-set finishes fewer passes on four of five tracks. Draft §X, abstract, conclusion and claims table updated.

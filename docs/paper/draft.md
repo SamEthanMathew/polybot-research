@@ -5,7 +5,7 @@ in brackets where a number first appears. Analyses marked **(exploratory)** or *
 the data was seen. Citations marked **[verify]** come from `docs/research/lit-review-3.md` and have not yet been
 checked to the standard of `references.md`. Items marked **[open]** are unresolved and must be settled before submission.
 Section X holds the method half (direction A, log 2026-11-16). S0 (failed), S1 (passed) and the S1 ablation (passed)
-are reported there; S2 is in progress.
+are reported there; S2 (safe-set value, passed, uneven across tracks) is reported there too.
 
 Wording rules for this document (CLAUDE.md §1, §5, §6):
 - Lap times are not a contribution. PolyTAS (github.com/nickita-khylkouski/polytrack-tas) has faster laps on every track.
@@ -49,7 +49,8 @@ A diagnostic of the public TAS board's faster laps shows they gain mostly *befor
 rewriting 22–47% of the inputs. Our forward search reaches that region only partly, which motivates closed-loop search
 designed around the measured horizon. A closed-loop tracker does not extend the horizon (declared negative), but
 forward search with pulse-pattern proposals recovers more of a known gap than plain forward search on 17 of 25
-track-seed pairs (Section X).
+track-seed pairs, and a sampled safe-set terminal value (S2) improves that search on 18 of 25, with no improvement
+shown on the primary track (Section X).
 
 ---
 
@@ -634,11 +635,11 @@ no savestates. We do not know how its laps were found and make no claim about it
 
 ---
 
-## X. Horizon-gated search: closed-loop tracking fails, pulse-pattern forward search helps (in progress)
+## X. Horizon-gated search: closed-loop tracking fails, pulse-pattern forward search helps, a safe-set value helps unevenly
 
-> **Status (2026-11-21).** Two stages have been declared and run: S0 (tracker) failed and S1 (pulse-pattern search)
-> passed. The declared S1 ablation (pulse vs random proposals inside the same loop) also passed. S2 (safe-set terminal
-> value) is not yet declared. Every number below comes from the log entries named in brackets. Laps are full headless replays
+> **Status (2026-11-23).** Three stages have been declared and run: S0 (tracker) failed, S1 (pulse-pattern search) passed
+> and its ablation (pulse vs random proposals inside the same loop) passed, and S2 (safe-set terminal value) passed.
+> S3 (learned policy) has not been started. Every number below comes from the log entries named in brackets. Laps are full headless replays
 > from t = 0 plus the game's own Verify, not in-browser verified. Base laps and known gaps come from PolyTAS
 > (github.com/nickita-khylkouski/polytrack-tas, MIT); PolyTAS has the faster lap on every track.
 
@@ -734,11 +735,40 @@ Budgets scale with lap length. Seeds 2–6. Arms are compared at equal simulator
   516 vs 493 ms before the horizon). So the gain G1 adds over M1 comes from the proposals: steering re-planned as pulse
   patterns.
 
-### X.4 Remaining stages
+### X.4 S2: safe-set terminal value (declared positive, uneven)
 
-- **S2, safe-set terminal value** (in the spirit of LMPC: arXiv 1610.06534, 1901.08184 [verify]). Score a rollout's end
-  state by the exact time-to-go of the nearest stored lap state, using only finished laps the run itself has found
-  (never the faster PolyTAS lap). Declared against G1 with the same rule.
+- **The value.** In the spirit of LMPC (arXiv 1610.06534, 1901.08184 [verify]), a candidate window's end state is scored
+  by elapsed time plus the time-to-go of the nearest stored state of a finished lap (within 2 m and 30° of heading), plus
+  a speed-deficit penalty. It falls back to M1's score when nothing is in range. The stored laps are the base lap, the
+  run's shared best laps and the laps that worker finished itself. They never include the faster PolyTAS lap. Both knobs
+  were frozen on laps outside the benchmark (three single-seed development rounds, differences inside seed noise).
+- **Declared result** [S2 result, 2026-11-23]. Same benchmark, seeds and rule as S1. The safe-set arm is faster than G1
+  in **18/25** pairs (5 losses, 2 ties), median **+11 ms**, bootstrap 95% CI [3, 37], exact Wilcoxon **p = 0.030**.
+  **PASS.** All 25 final laps were re-replayed in fresh processes and pass Verify.
+
+| track | safe-set faster | median control − ss | gap recovered, median ss | gap recovered, median G1 | finished share of passes, ss / G1 |
+| --- | --- | --- | --- | --- | --- |
+| summer-5 | 1/5 | −10 ms | 0.24 | 0.22 | 0.54 / 0.85 |
+| winter-3 | 5/5 | 45 ms | 0.52 | 0.24 | 0.74 / 0.71 |
+| winter-5 | 4/5 | 10 ms | 0.07 | 0.006 | 0.11 / 0.79 |
+| desert-1 | 3/5 | 3 ms | 0.52 | 0.48 | 0.29 / 0.88 |
+| summer-7 | 5/5 | 35 ms | 0.35 | 0 | 0.40 / 0.71 |
+| pooled (exploratory for gap) | 18/25 | 11 ms | 0.28 | 0.18 | |
+
+**What the result does and does not show.**
+- **Uneven.** It is clear on winter-3 (5/5, 37–81 ms) and summer-7 (5/5; G1 never gains there), smaller on winter-5. On
+  the primary track, summer-5, it is 1/5 with median −10 ms (CI [−29, 11]), so no improvement is shown. On desert-1 it is 3/5 with two losses of about 60 ms.
+- **It finishes fewer passes** on four of five tracks (winter-5: 11% against 79%), a risk stated before the data. The
+  lookup misses on 42–64% of candidate windows, so the value is inactive for many of them.
+- **Location of gain (exploratory).** Total / before-horizon gain summed over tracks and seeds is 1074 / 1281 ms against
+  727 / 827 ms for G1. On summer-5 the value gains more before the horizon (397 vs 310 ms) but gives back 188 ms
+  after it (G1: 62). Desert-1 shows the same pattern more weakly (306 vs 292 before; 261 vs 324 total).
+- **Not shown.** S2 tests this value inside this loop on this benchmark. Which part of the score matters is not
+  ablated, and why it helps some tracks and not others is untested. One development lap was also on summer-5 (the
+  leaderboard record, not the benchmark base).
+
+### X.5 Remaining stages
+
 - **S3, learned policy or value.** Not started. It needs a separate decision.
 
 **Risk.** PolyTAS's "staged re-planner" may already resemble G1. The contribution would then be the controlled study,
@@ -809,7 +839,9 @@ These are declared negatives, and we report them as such.
 Faster public TAS laps on the same lines gain mostly before the horizon, through many small coordinated input changes.
 The measured horizon therefore points to what is missing: a closed loop whose segments are short relative to the
 horizon. Section X tests that: tracking fails, and pulse-pattern re-planning from savestates recovers a median 18% of
-the known gap where plain forward search recovers 0% (pooled median; 17/25 pairs faster, p = 7.6×10⁻⁵).
+the known gap where plain forward search recovers 0% (pooled median; 17/25 pairs faster, p = 7.6×10⁻⁵). A safe-set
+terminal value raises this to 28% (18/25 pairs faster, p = 0.030), but unevenly, with no improvement
+shown on the primary track.
 
 ---
 
