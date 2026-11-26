@@ -18,7 +18,7 @@ reference to the paper without checking it this way.
 | Lowrey18 | Lowrey et al. Plan Online, Learn Offline. | arxiv.org/abs/1811.01848 | partial | Planning with a learned value |
 | Hansen23 | Hansen, Su, Wang. TD-MPC2. 2023 | arxiv.org/abs/2310.16828 | yes | MPC with learned value (component C) |
 | Liniger14 | Liniger, Domahidi, Morari. Optimization-Based Autonomous Racing of 1:43 Scale RC Cars | arxiv.org/abs/1711.07300 | yes | Receding-horizon racing |
-| Brown16 | Brown, Borrelli. Autonomous Racing using Learning MPC | arxiv.org/abs/1610.06534 | partial | Lap-time MPC |
+| Rosolia17 | Rosolia, Carvalho, Borrelli. Autonomous Racing using Learning Model Predictive Control. ACC 2017 (arXiv extended version) | arxiv.org/abs/1610.06534 | yes (arXiv page read 2026-11-26; authors corrected, formerly mis-keyed Brown16 "Brown, Borrelli") | LMPC for racing; S2 positioning |
 | Jain25 | Jain et al. A Smooth Sea Never Made a Skilled SAILOR. 2025 | arxiv.org/abs/2506.05294 | yes | Imitation plus search beats BC |
 | Mhammedi26 | Mhammedi, Cohan. Uncertainty Guided Tree Search. 2026 | arxiv.org/abs/2603.22273 | yes | Explore by search, then distil |
 | Ecoffet21 | Ecoffet et al. First return, then explore. Nature 2021 | arxiv.org/abs/2004.12919 | yes | Archive of states |
@@ -79,6 +79,34 @@ Found by the three sweeps in the log entry "Literature review 2 and re-aim". "ye
 Cautions from this sweep: "beats the human WR" is not a contribution (PolyTAS). Never claim fastest or state of the art. Sensitivity-allocated search is
 partly anticipated by Georgiev24 and Krener16; claim only the gradient-free, measured, across-segment version, and only if it passes its tests. Before
 submission, search Google Scholar for "Lyapunov" with "MPPI" or "sampling-based MPC".
+
+## Added 2026-11-26 (critique Novelty section)
+
+From `docs/research/critique-2026-11-26.md` (critic 2). "yes" means the arXiv or publisher page was read on 2026-11-26 and
+title and authors match; "partial" means search results only; [verify] marks a detail not confirmed.
+
+| Key | Reference | Link | Check | Use |
+| --- | --- | --- | --- | --- |
+| Machado18 | Machado, Bellemare, Talvitie, Veness, Hausknecht, Bowling. Revisiting the Arcade Learning Environment: Evaluation Protocols and Open Problems for General Agents. JAIR 2018 [verify venue/volume; arXiv page lists none] | arxiv.org/abs/1709.06009 | yes (arXiv page) | Open-loop exploitation of determinism ("Brute"); sticky actions. Horizon positioning |
+| Gaina20 | Gaina, Devlin, Lucas, Perez-Liebana. Rolling Horizon Evolutionary Algorithms for General Video Game Playing. 2020 [verify journal: likely IEEE Trans. Games] | arxiv.org/abs/2003.12331 | yes (arXiv page) | RHEA survey; G1/M1 belong to the rolling-horizon family |
+| PerezLiebana13 | Perez, Samothrakis, Lucas, Rohlfshagen. Rolling Horizon Evolution versus Tree Search for Navigation in Single-Player Real-Time Games. GECCO 2013, pp. 351–358 | researchr.org/publication/PerezSLR13 | partial (bibliographic record; abstract not read) | First RHEA; G1 positioning |
+| Eberhard23 | Eberhard, Hollenstein, Pinneri, Martius. Pink Noise Is All You Need: Colored Noise Exploration in Deep RL. ICLR 2023 (spotlight) | is.mpg.de/en/publications/eberhardetal2023-pinknoise | yes (venue and authors from author page; arXiv ID [verify]) | Coloured-noise objection to pulse proposals |
+| Kim22 | Kim, Park, Kwak, Bae, Lee. Smooth Model Predictive Path Integral Control without Smoothing (SMPPI). IEEE RA-L 2022, DOI 10.1109/LRA.2022.3192800 | arxiv.org/abs/2112.09988 | yes (arXiv page) | Contrast: smoothing the control sequence vs structured sampling |
+| Sager12 | Sager, Bock, Diehl. The integer approximation error in mixed-integer optimal control. Math. Programming 133(1–2):1–23, 2012, DOI 10.1007/s10107-010-0405-3 | optimization-online.org/2009/02/2224/ | partial (abstract and bibliographic records; full text not read) | Sum-up rounding: binary PWM tracking a relaxed control; pulse positioning |
+| ZelikinBorisov94 | Zelikin, Borisov. Theory of Chattering Control with Applications to Astronautics, Robotics, Economics, and Engineering. Birkhäuser, 1994. Fuller's original example: Fuller, 1960 IFAC proceedings, printed 1961 [verify exact Fuller citation] | rd.springer.com/chapter/10.1007/978-1-4757-2135-5_22 | partial (book record; Fuller date from secondary sources) | Fuller phenomenon (chattering); why binary optimal controls may pulse |
+| Rosolia18 | Rosolia, Borrelli. Learning Model Predictive Control for Iterative Tasks. A Data-Driven Control Framework. IEEE TAC 2018 [verify venue; arXiv page lists none] | arxiv.org/abs/1609.01387 | yes (arXiv page) | LMPC: sampled safe set and time-to-go; S2 positioning |
+| Rosolia20 | Rosolia, Borrelli. Learning How to Autonomously Race a Car: a Predictive Control Approach. [verify venue: likely IEEE TCST 2020] | arxiv.org/abs/1901.08184 | yes (arXiv page; previously [verify] in lit-review-3) | LMPC racing; S2 positioning |
+| Stolle06 | Stolle, Atkeson. Policies Based on Trajectory Libraries. ICRA 2006, pp. 3344–3349, DOI 10.1109/ROBOT.2006.1642212 | ri.cmu.edu/publications/policies-based-on-trajectory-libraries | yes (CMU RI record and abstract) | Trajectory libraries; S2 positioning |
+| Antonova22 | Antonova, Yang, Jatavallabhula, Bohg. Rethinking Optimization with Differentiable Simulation from a Global Perspective. CoRL 2022 [verify venue; arXiv page lists none] | arxiv.org/abs/2207.00167 | yes (arXiv page) | Rugged landscapes in simulation-based optimisation |
+| Gross22 | Groß, Zühlke, Naujoks. Automating Speedrun Routing: Overview and Vision. EvoApplications 2022, LNCS 13224, DOI 10.1007/978-3-031-02462-7_30 | arxiv.org/abs/2106.01182 | yes (arXiv page with journal ref) | Speedrunning as optimisation; TAS context |
+| SaiMoen-simplifier | SaiMoen. Explaining Input Simplification (blog, TMInterface AngelScript plugins). 2024 | sai-moen.github.io/TMInterface-AS-SaiMoen/blog/simplifier | yes (page read) | Randomised bruteforce fills inputs with small redundant changes, so TAS pulsing may partly be a search artefact |
+| Strogatz15 | Strogatz. Nonlinear Dynamics and Chaos, 2nd ed. Westview Press, 2015 [verify edition, publisher and section: predictability horizon in the Lorenz chapter, §9.3] | (book) | no (not checked; standard textbook) | Lyapunov predictability time T ≈ (1/λ) ln(tol/δ) |
+| Boffetta02 | Boffetta, Cencini, Falcioni, Vulpiani. Predictability: a way to characterize complexity. Physics Reports 356:367–474, 2002 | arxiv.org/abs/nlin/0101029 | yes (arXiv page with journal ref) | Predictability time review; horizon positioning |
+
+Also confirmed on 2026-11-26: Pinneri20 (iCEM) is the coloured-noise sampler cited for the pulse comparison (still "partial";
+read before citing). Positioning summary (used in draft §2, §4.5, §7.5, §8.1): G1/M1 against RHEA and rolling-horizon
+planning; pulse against coloured noise (iCEM, Eberhard23), SMPPI and sum-up rounding; S2 against LMPC and trajectory
+libraries; the horizon against Lyapunov predictability time and Machado18.
 
 ## Open gaps and cautions
 
