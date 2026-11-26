@@ -106,3 +106,16 @@ test("safe-set score: on-lap hit, fallback, every tick charged, stop at budget",
   const segmentCost = 5 * (G1_PARAMS.segment + G1_PARAMS.horizon) + G1_PARAMS.segment;
   assert.ok(ticks >= budget && ticks < budget + 2 * segmentCost, String(ticks));
 });
+
+// Mechanism round (2026-11-26): the CLI now builds proposals through mechanism.proposalFor; "pulse" and "random" must still
+// reproduce the 826b894 golden sweeps exactly, so the S1/S2 controls stay valid.
+import { proposalFor } from "../tools/polysim/mechanism.mjs";
+test("proposalFor(pulse|random) reproduces the S1 golden sweeps", { skip: !haveGame && "game cache not present", timeout: 300000 }, async () => {
+  const { sim, track, ref, probe } = await winter5();
+  for (const name of ["pulse", "random"]) {
+    probe.reset();
+    let ticks = 0;
+    const best = beamSweep(sim, track, ref, rng(7), sweepOpts(ref, proposalFor(name), { onTicks: (n) => { ticks += n; } }));
+    assert.deepEqual({ ticks, frames: best.frames, steps: probe.digest() }, GOLDEN_826B894[name], name);
+  }
+});

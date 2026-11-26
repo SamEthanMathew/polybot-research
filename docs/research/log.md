@@ -1648,3 +1648,38 @@ Decision: **no S3 now** (all five critics agree). Re-frame the paper as an exact
   - "the pulse operator distribution beats the random-edit operators on these five tracks";
   - "an end score that drops line and heading penalties near stored laps helps on three tracks; the sampled-value mechanism is untested".
 Paper impact: S1 claim narrowed (result kept, attribution pending). S2 explanation withdrawn pending the tube control. Statistics are to be reported per track and with the track as the unit. Draft fixes listed in the critique file (§6.9, §X title, conclusion, horizon wording). Citations to add are listed there too.
+
+## 2026-11-26: Mechanism round declaration: what in S1 and S2 actually helps? Written before any mechanism-round data
+Phase: horizon-gated search, mechanism round | Gate: attribution of the S1 and S2 positives (critique 2026-11-26; user chose the full round, 2026-11-26)
+Question: (F1) does the *structure* of pulse proposals matter, beyond changing fewer frames and leaving the throttle alone? (F2) does S2's gain replicate on fresh seeds, and does it come from the multi-lap sampled safe set or only from dropping M1's line and heading penalties near the reference lap?
+Benchmark: the S1 known-gap benchmark, unchanged (five tracks, PolyTAS base positions, `score_multitrack.budget` budgets; PolyTAS: github.com/nickita-khylkouski/polytrack-tas, MIT, credited). **Fresh seeds 7–11.** 16 threads. All arms: `search_g1.mjs --beam 1 --candidates 128`, at the commit of this declaration.
+Arms (new operators in `tools/polysim/mechanism.mjs`, `--value tube` in `search_g1.mjs`):
+- **g1-pulse**: `--proposals pulse` (the S1 tested arm, rerun on the fresh seeds).
+- **g1-colored**: iCEM-style coloured noise. Unit-variance Brownian (1/f²) noise × σ is added to the per-frame steering value or pedal and quantised back. Window lengths, op count and op mix (steer 0.7 / brake 0.15 / throttle 0.15) are as pulse. **σ = 0.43**, set offline before any search run so that mean frames changed per candidate matches pulse: 74.0 vs 73.0 over one-segment windows on the five base laps (`tools/polysim/diagnostics/calibrate_colored.mjs`).
+- **g1-keymix**: M1's Phase 2 random edits with the key mix matched to pulse (LEFT 0.35, RIGHT 0.35, DOWN 0.15, UP 0.15). A "remove" drawn on UP becomes a flip, so held throttle is never deleted.
+- **g1-solid**: pulse with the PWM period equal to the window, so each op writes one block. Mean frames changed 72.8 vs 73.0.
+- **g1-pulse-ss**: `--proposals pulse --value safeset` (the S2 tested arm, knobs frozen as in the S2 declaration).
+- **g1-pulse-tube**: `--proposals pulse --value tube`. The same safe-set score (`safeSetScore`, r = 2 m, heading 30°), but the set holds only the current reference lap and is rebuilt when it changes. No multi-lap content.
+Offline key-mix facts, measured before data (mean changed frames per candidate, five-lap average): pulse 73.0 (steer 62.5, UP 5.1, DOWN 5.9); random 114 (UP 36, DOWN 28); keymix 88 (UP 13, DOWN 15); colored 74 (steer 58, UP 9, DOWN 9); solid 72.8.
+Rules (per comparison: tested arm faster in ≥ 15/25 (track, seed) pairs AND median paired difference > 0 AND Holm-adjusted exact Wilcoxon p < 0.05; ties count as not faster):
+- **Family F1** (Holm over 3): g1-pulse vs g1-colored; g1-pulse vs g1-keymix; g1-pulse vs g1-solid.
+- **Family F2** (Holm over 2): g1-pulse-ss vs g1-pulse (S2 replication on fresh seeds); g1-pulse-ss vs g1-pulse-tube (does multi-lap content matter?).
+Interpretation, fixed now:
+- **vs colored passes:** pulse structure beats frames-matched coloured noise. Fails: "pulse = coloured noise" cannot be rejected.
+- **vs keymix passes:** the S1 gain is more than key mix. Fails: the S1 attribution is narrowed to key mix and edit size.
+- **vs solid passes:** the pulse train itself matters. Fails: duty and window changes suffice.
+- **F2 replication fails:** S2 is "passed once, not replicated".
+- **F2 replication passes and ss vs tube fails:** S2's gain is attributed to penalty removal near the reference, not the sampled multi-lap value.
+- **Both F2 comparisons pass:** the multi-lap value matters.
+Reported, not gated:
+- g1-pulse-tube vs g1-pulse;
+- per-track paired comparisons in absolute ms (primary presentation);
+- exact sign-flip over the five track means (track as the unit);
+- leave-one-track-out p;
+- gap recovered (descriptive; floor tracks flagged);
+- finished share and lookup misses;
+- **fixed-seed replicate SD**: g1-pulse seeds 2–6 rerun on summer-5 and winter-3, against the S1 bench runs, and how many are identical (16-thread runs are not pinned by the seed).
+Kill rules: no rerun with other parameters, seeds or budgets under this declaration. A failed comparison is reported as written. S3 stays outside scope.
+Scorer: `tools/score_mech.py` (Holm, track sign-flip, leave-one-out, replicate SD; asserts each run's arm parameters, budget, seed, base, verification and clean provenance), tests `tests/test_score_mech.py`. Operator tests: `tests/test_mechanism.mjs`. The default path is unchanged: `tests/test_search_g1.mjs` golden sweeps pass for pulse and random through the new `proposalFor`.
+Queue: `runs/research/mech/queue.txt`, 160 jobs (150 bench + 10 replicate), interleaved seed → track → arm so a partial queue still pairs. Output root `runs/research/mech`. About 224 h (~9.3 days) at the S2 bench throughput.
+Every reported lap: full headless replay from t=0 plus game Verify. Nothing is submitted anywhere.

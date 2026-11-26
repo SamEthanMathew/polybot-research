@@ -7,7 +7,9 @@
 //              edited rollouts per segment are split equally over the beam members (plus one unedited continuation
 //              per member), so a segment costs the same as M1's. beam = 1 with random edits is M1's sweep.
 //   proposals  "pulse" (pulse.mjs: duty-cycle and phase changes of steering, brake and throttle) or "random" (M1's Phase 2
-//              edit operators).
+//              edit operators); mechanism-round controls "colored", "keymix", "solid" (mechanism.mjs).
+//   value      "none" (M1's end score), "safeset" (S2, safeset.mjs) or "tube" (mechanism round: safe-set score against the
+//              current reference lap only).
 // A pass whose best finishing member beats the shared best lap is re-verified by the main thread (full replay from t=0
 // and game Verify) and becomes the new best, exactly as in M1.
 //
@@ -18,10 +20,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
-import { editWindow, rng } from "./edits.mjs";
+import { rng } from "./edits.mjs";
+import { COLORED_PARAMS, KEYMIX_PARAMS, PROPOSALS, SOLID_PARAMS, proposalFor } from "./mechanism.mjs";
 import { loadMessage, loadSim } from "./polysim.mjs";
 import { provenance } from "./provenance.mjs";
-import { PULSE_PARAMS, pulseWindow } from "./pulse.mjs";
+import { PULSE_PARAMS } from "./pulse.mjs";
 import { SAFESET_PARAMS, SafeSet, safeSetScore } from "./safeset.mjs";
 import { alignIndex, alignedReplay, drive, referenceTrace, stateHeading, statePosition, stateSpeed } from "./repair.mjs";
 import { CONTROLS, fromRecording, verifyTranscript } from "./transcript.mjs";
@@ -132,12 +135,13 @@ if (!isMainThread) {
   const ticks = new BigInt64Array(shared.ticks);
   const add = (n) => Atomics.add(ticks, 0, BigInt(n));
   const stopping = () => Atomics.load(meta, 2) !== 0;
-  const propose = proposals === "pulse" ? (r, keys, a, b) => pulseWindow(r, keys, a, b, PULSE_PARAMS)
-    : (r, keys, a, b) => editWindow(r, keys, a, b);
+  const propose = proposalFor(proposals);
   const stats = { passes: 0, finished: 0, faster: 0 };
-  if (value === "safeset") Object.assign(stats, { safeset_laps: 0, safeset_rows: 0, safeset_lookups: 0, safeset_misses: 0 });
-  // S2: the worker's safe set holds the base lap, every shared best lap and every lap this worker finished.
-  const safe = value === "safeset" ? new SafeSet(SAFESET_PARAMS) : null;
+  if (value !== "none") Object.assign(stats, { safeset_laps: 0, safeset_rows: 0, safeset_lookups: 0, safeset_misses: 0 });
+  // S2 "safeset": the worker's safe set holds the base lap, every shared best lap and every lap this worker finished.
+  // Mechanism round "tube": the same score, but the set holds only the current reference lap (rebuilt when it changes),
+  // so it removes M1's line/heading penalties within the tube without any multi-lap value.
+  let safe = value === "none" ? null : new SafeSet(SAFESET_PARAMS);
   const addLap = (trace) => {
     if (safe.addLap(trace, `${trace.frames}:${Buffer.from(trace.keys.subarray(0, trace.frames)).toString("base64")}`)) {
       stats.safeset_laps += 1;
@@ -151,6 +155,7 @@ if (!isMainThread) {
       version = Atomics.load(meta, 0);
       ref = referenceTrace(sim, track, bestKeys.slice(), Atomics.load(meta, 1));
       add(ref.frames);
+      if (value === "tube") safe = new SafeSet(SAFESET_PARAMS);
       if (safe) addLap(ref);
     }
     stats.passes += 1;
@@ -164,7 +169,7 @@ if (!isMainThread) {
       shouldStop: stopping, ...(score ? { score } : {}) });
     if (r) {
       stats.finished += 1;
-      if (safe && !stopping()) {
+      if (value === "safeset" && !stopping()) {
         // The finished lap's trace (charged to the budget) joins this worker's safe set.
         try {
           const trace = referenceTrace(sim, track, Uint8Array.from(r.keys), r.frames);
@@ -189,8 +194,8 @@ if (!isMainThread) {
     threads: { type: "string", default: "16" }, version: { type: "string", default: "0.6.3" },
     cache: { type: "string", default: ".cache/polytrack" }, out: { type: "string" },
   } });
-  if (!["pulse", "random"].includes(values.proposals)) throw new Error("--proposals must be pulse or random");
-  if (!["none", "safeset"].includes(values.value)) throw new Error("--value must be none or safeset");
+  if (!PROPOSALS.includes(values.proposals)) throw new Error(`--proposals must be one of ${PROPOSALS.join(", ")}`);
+  if (!["none", "safeset", "tube"].includes(values.value)) throw new Error("--value must be none, safeset or tube");
   const versionDir = join(values.cache, values.version);
   const prov = provenance({ versionDir, trackName: values.track, gameVersion: values.version, seed: Number(values.seed), config: values });
   const entry = JSON.parse(readFileSync(values.export, "utf8")).entries.find((e) => e.position === Number(values.base));
@@ -246,12 +251,13 @@ if (!isMainThread) {
     for (const [k, v] of Object.entries(s)) acc[k] = (acc[k] ?? 0) + v;
     return acc;
   }, {});
-  const report = { schema: "polybot.search-g1.v1", arm: `g1-b${values.beam}-${values.proposals}${values.value === "safeset" ? "-ss" : ""}`, seed: Number(values.seed), threads,
+  const report = { schema: "polybot.search-g1.v1", arm: `g1-b${values.beam}-${values.proposals}${{ none: "", safeset: "-ss", tube: "-tube" }[values.value]}`, seed: Number(values.seed), threads,
     budget_ticks: budget, ticks: Number(Atomics.load(ticks, 0)), wall_s: (performance.now() - started) / 1000,
     base_frames: entry.frames, final_frames: finalFrames, improvement_ms: entry.frames - finalFrames,
     params: { ...G1_PARAMS, beam: Number(values.beam), proposals: values.proposals, candidates: Number(values.candidates),
       pulse: values.proposals === "pulse" ? PULSE_PARAMS : null,
-      ...(values.value === "safeset" ? { value: "safeset", safeset: SAFESET_PARAMS } : {}) },
+      ...({ colored: { colored: COLORED_PARAMS }, keymix: { keymix: KEYMIX_PARAMS }, solid: { solid: SOLID_PARAMS } }[values.proposals] ?? {}),
+      ...(values.value !== "none" ? { value: values.value, safeset: SAFESET_PARAMS } : {}) },
     stats: totals, trajectory, passes,
     final_verification: { replay_frames: final.replay_frames, game_verify: final.game_verify, ok: final.ok },
     final_recording: final.recording, provenance: prov };

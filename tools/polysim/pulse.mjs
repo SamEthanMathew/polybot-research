@@ -64,7 +64,8 @@ export function pulseOp(random, keys, w0, w1, params = PULSE_PARAMS) {
   const len = Math.min(uniformInt(random, params.windowMs[0], params.windowMs[1]), w1 - w0);
   const a = w0 + Math.floor(random() * Math.max(1, w1 - w0 - len + 1));
   const b = a + len;
-  const period = uniformInt(random, params.periodMs[0], params.periodMs[1]);
+  const drawn = uniformInt(random, params.periodMs[0], params.periodMs[1]);
+  const period = params.solid ? len : drawn; // mechanism round "solid": one block per op (mechanism.mjs)
   if (op === "phase") {
     const shift = uniformInt(random, 1, params.phaseMs) * (random() < 0.5 ? -1 : 1);
     shiftPattern(keys, LEFT | RIGHT, a, b, shift);

@@ -77,7 +77,7 @@ export function edit(random, keys, w0, w1, params = EDIT_PARAMS) {
       return `shift:${bit}@${f}${delta > 0 ? "+" : ""}${delta}`;
     }
   }
-  if (op === "remove") {
+  if (op === "remove" && !(params.no_remove_bits && (bit & params.no_remove_bits))) {
     const presses = [];
     for (let f = w0; f < w1; f++) if (has(f) && (f === w0 || !has(f - 1))) presses.push(f);
     if (presses.length) {
