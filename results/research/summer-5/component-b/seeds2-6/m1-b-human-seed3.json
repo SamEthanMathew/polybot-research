@@ -1,0 +1,4546 @@
+{
+  "schema": "polybot.search-m1.v1",
+  "arm": "m1-c128-b-human",
+  "seed": 3,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3008338893,
+  "wall_s": 4736.384969029,
+  "base_frames": 49815,
+  "final_frames": 49735,
+  "improvement_ms": 80,
+  "params": {
+    "segment": 1000,
+    "horizon": 3000,
+    "metrePenaltyMs": 100,
+    "speedPenaltyMs": 20,
+    "headingPenaltyMs": 5,
+    "start": "frame0",
+    "candidates": 128,
+    "log_candidates": null,
+    "ranker": null,
+    "pool": null,
+    "top": null,
+    "edit_params": "phase2"
+  },
+  "stats": {
+    "passes": 163,
+    "finished": 123,
+    "faster": 9,
+    "aborted": 40,
+    "switch_passes": 53,
+    "switch_finished": 49,
+    "switch_faster": 1,
+    "switch_ticks": 555958708,
+    "ordinary_ticks": 2442035306,
+    "trace_ticks": 2208237
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 392628646,
+      "wall_s": 639.3332192749999,
+      "frames": 49813,
+      "worker": 0,
+      "from": 0,
+      "ref_frames": 49815,
+      "lap_id": "w0-p1",
+      "parent": "human-1",
+      "pass": {
+        "lap_id": "w0-p1",
+        "kind": "ordinary",
+        "ticks": 24925277
+      }
+    },
+    {
+      "ticks": 395362701,
+      "wall_s": 642.3667196309999,
+      "frames": 49797,
+      "worker": 1,
+      "from": 0,
+      "ref_frames": 49815,
+      "lap_id": "w1-p1",
+      "parent": "human-1",
+      "pass": {
+        "lap_id": "w1-p1",
+        "kind": "ordinary",
+        "ticks": 24927867
+      }
+    },
+    {
+      "ticks": 396786182,
+      "wall_s": 646.373251452,
+      "frames": 49795,
+      "worker": 11,
+      "from": 0,
+      "ref_frames": 49815,
+      "lap_id": "w11-p1",
+      "parent": "human-1",
+      "pass": {
+        "lap_id": "w11-p1",
+        "kind": "ordinary",
+        "ticks": 24907385
+      }
+    },
+    {
+      "ticks": 956807659,
+      "wall_s": 1530.1552454829998,
+      "frames": 49791,
+      "worker": 8,
+      "from": 0,
+      "ref_frames": 49795,
+      "lap_id": "w8-p3",
+      "parent": "w11-p1",
+      "pass": {
+        "lap_id": "w8-p3",
+        "kind": "ordinary",
+        "ticks": 24908852
+      }
+    },
+    {
+      "ticks": 1208030667,
+      "wall_s": 1929.2787767979999,
+      "frames": 49788,
+      "worker": 6,
+      "from": 44413,
+      "ref_frames": 49791,
+      "lap_id": "w6-p4",
+      "parent": "w8-p3",
+      "pass": {
+        "lap_id": "w6-p4",
+        "kind": "switch",
+        "ticks": 2086936,
+        "section": 8,
+        "family": 1,
+        "elite_id": "human-3",
+        "elite_frames": 49894,
+        "elite_source": "human"
+      }
+    },
+    {
+      "ticks": 1602629999,
+      "wall_s": 2545.486588537,
+      "frames": 49758,
+      "worker": 6,
+      "from": 0,
+      "ref_frames": 49791,
+      "lap_id": "w6-p5",
+      "parent": "w8-p3",
+      "pass": {
+        "lap_id": "w6-p5",
+        "kind": "ordinary",
+        "ticks": 24882760
+      }
+    },
+    {
+      "ticks": 1780010302,
+      "wall_s": 2826.55718766,
+      "frames": 49754,
+      "worker": 8,
+      "from": 0,
+      "ref_frames": 49788,
+      "lap_id": "w8-p6",
+      "parent": "w6-p4",
+      "pass": {
+        "lap_id": "w8-p6",
+        "kind": "ordinary",
+        "ticks": 24908853
+      }
+    },
+    {
+      "ticks": 2112723308,
+      "wall_s": 3341.568148525,
+      "frames": 49748,
+      "worker": 0,
+      "from": 0,
+      "ref_frames": 49758,
+      "lap_id": "w0-p8",
+      "parent": "w6-p5",
+      "pass": {
+        "lap_id": "w0-p8",
+        "kind": "ordinary",
+        "ticks": 24888112
+      }
+    },
+    {
+      "ticks": 2317560726,
+      "wall_s": 3663.621329759,
+      "frames": 49735,
+      "worker": 5,
+      "from": 0,
+      "ref_frames": 49754,
+      "lap_id": "w5-p7",
+      "parent": "w8-p6",
+      "pass": {
+        "lap_id": "w5-p7",
+        "kind": "ordinary",
+        "ticks": 24892463
+      }
+    }
+  ],
+  "passes": [
+    {
+      "worker": 13,
+      "from": 26441,
+      "finished": true,
+      "frames": 49820,
+      "ref_frames": 49815,
+      "ticks": 175755108,
+      "pass": {
+        "lap_id": "w13-p1",
+        "kind": "switch",
+        "ticks": 11329504,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 8,
+      "from": 23225,
+      "finished": true,
+      "frames": 49898,
+      "ref_frames": 49815,
+      "ticks": 197966617,
+      "pass": {
+        "lap_id": "w8-p1",
+        "kind": "switch",
+        "ticks": 13024273,
+        "section": 5,
+        "family": 1,
+        "elite_id": "human-35",
+        "elite_frames": 50349,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 12,
+      "from": 7623,
+      "finished": true,
+      "frames": 49820,
+      "ref_frames": 49815,
+      "ticks": 339343351,
+      "pass": {
+        "lap_id": "w12-p1",
+        "kind": "switch",
+        "ticks": 20986697,
+        "section": 2,
+        "family": 1,
+        "elite_id": "human-14",
+        "elite_frames": 50140,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 391702783,
+      "pass": {
+        "lap_id": "w5-p1",
+        "kind": "ordinary",
+        "ticks": 24638452
+      }
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49813,
+      "ref_frames": 49815,
+      "ticks": 392628646,
+      "pass": {
+        "lap_id": "w0-p1",
+        "kind": "ordinary",
+        "ticks": 24925277
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49797,
+      "ref_frames": 49815,
+      "ticks": 395362701,
+      "pass": {
+        "lap_id": "w1-p1",
+        "kind": "ordinary",
+        "ticks": 24927867
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 395362701,
+      "pass": {
+        "lap_id": "w6-p1",
+        "kind": "ordinary",
+        "ticks": 24941106
+      }
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49812,
+      "ref_frames": 49815,
+      "ticks": 395792639,
+      "pass": {
+        "lap_id": "w4-p1",
+        "kind": "ordinary",
+        "ticks": 24920041
+      }
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49815,
+      "ticks": 396786182,
+      "pass": {
+        "lap_id": "w11-p1",
+        "kind": "ordinary",
+        "ticks": 24907385
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49828,
+      "ref_frames": 49815,
+      "ticks": 396786182,
+      "pass": {
+        "lap_id": "w7-p1",
+        "kind": "ordinary",
+        "ticks": 24918685
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 397230463,
+      "pass": {
+        "lap_id": "w14-p1",
+        "kind": "ordinary",
+        "ticks": 24972365
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49811,
+      "ref_frames": 49815,
+      "ticks": 398714280,
+      "pass": {
+        "lap_id": "w3-p1",
+        "kind": "ordinary",
+        "ticks": 24925301
+      }
+    },
+    {
+      "worker": 1,
+      "from": 48233,
+      "finished": true,
+      "frames": 49815,
+      "ref_frames": 49815,
+      "ticks": 399063623,
+      "pass": {
+        "lap_id": "w1-p2",
+        "kind": "switch",
+        "ticks": 335337,
+        "section": 9,
+        "family": 1,
+        "elite_id": "human-12",
+        "elite_frames": 50115,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49846,
+      "ref_frames": 49815,
+      "ticks": 399272353,
+      "pass": {
+        "lap_id": "w10-p1",
+        "kind": "ordinary",
+        "ticks": 24961900
+      }
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 50101,
+      "ref_frames": 49815,
+      "ticks": 400906958,
+      "pass": {
+        "lap_id": "w2-p1",
+        "kind": "ordinary",
+        "ticks": 24998113
+      }
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49808,
+      "ref_frames": 49815,
+      "ticks": 401012651,
+      "pass": {
+        "lap_id": "w9-p1",
+        "kind": "ordinary",
+        "ticks": 24930735
+      }
+    },
+    {
+      "worker": 14,
+      "from": 48212,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 403531504,
+      "pass": {
+        "lap_id": "w14-p2",
+        "kind": "switch",
+        "ticks": 331867,
+        "section": 9,
+        "family": 0,
+        "elite_id": "human-13",
+        "elite_frames": 50123,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49848,
+      "ref_frames": 49815,
+      "ticks": 434751418,
+      "pass": {
+        "lap_id": "w15-p1",
+        "kind": "ordinary",
+        "ticks": 24924924
+      }
+    },
+    {
+      "worker": 2,
+      "from": 17382,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 488621753,
+      "pass": {
+        "lap_id": "w2-p2",
+        "kind": "switch",
+        "ticks": 4384635,
+        "section": 4,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 560501373,
+      "pass": {
+        "lap_id": "w8-p2",
+        "kind": "ordinary",
+        "ticks": 22506041
+      }
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49824,
+      "ref_frames": 49815,
+      "ticks": 574115652,
+      "pass": {
+        "lap_id": "w13-p2",
+        "kind": "ordinary",
+        "ticks": 24929418
+      }
+    },
+    {
+      "worker": 12,
+      "from": 17382,
+      "finished": true,
+      "frames": 50479,
+      "ref_frames": 49815,
+      "ticks": 592839434,
+      "pass": {
+        "lap_id": "w12-p2",
+        "kind": "switch",
+        "ticks": 16170255,
+        "section": 4,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 7,
+      "from": 23176,
+      "finished": true,
+      "frames": 49883,
+      "ref_frames": 49797,
+      "ticks": 594847797,
+      "pass": {
+        "lap_id": "w7-p2",
+        "kind": "switch",
+        "ticks": 13054836,
+        "section": 5,
+        "family": 1,
+        "elite_id": "human-35",
+        "elite_frames": 50349,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 12,
+      "from": 48212,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 599130396,
+      "pass": {
+        "lap_id": "w12-p3",
+        "kind": "switch",
+        "ticks": 332609,
+        "section": 9,
+        "family": 0,
+        "elite_id": "human-13",
+        "elite_frames": 50123,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 10,
+      "from": 23216,
+      "finished": true,
+      "frames": 49840,
+      "ref_frames": 49795,
+      "ticks": 602076070,
+      "pass": {
+        "lap_id": "w10-p2",
+        "kind": "switch",
+        "ticks": 13015536,
+        "section": 5,
+        "family": 1,
+        "elite_id": "human-35",
+        "elite_frames": 50349,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 5,
+      "from": 17382,
+      "finished": true,
+      "frames": 50882,
+      "ref_frames": 49815,
+      "ticks": 657625981,
+      "pass": {
+        "lap_id": "w5-p2",
+        "kind": "switch",
+        "ticks": 16318979,
+        "section": 4,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 11,
+      "from": 13235,
+      "finished": true,
+      "frames": 50194,
+      "ref_frames": 49797,
+      "ticks": 685045818,
+      "pass": {
+        "lap_id": "w11-p2",
+        "kind": "switch",
+        "ticks": 18269894,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 768467469,
+      "pass": {
+        "lap_id": "w3-p2",
+        "kind": "ordinary",
+        "ticks": 22501530
+      }
+    },
+    {
+      "worker": 15,
+      "from": 13235,
+      "finished": true,
+      "frames": 50177,
+      "ref_frames": 49795,
+      "ticks": 769614766,
+      "pass": {
+        "lap_id": "w15-p2",
+        "kind": "switch",
+        "ticks": 18284810,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49946,
+      "ref_frames": 49815,
+      "ticks": 781319497,
+      "pass": {
+        "lap_id": "w0-p2",
+        "kind": "ordinary",
+        "ticks": 24974679
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49862,
+      "ref_frames": 49813,
+      "ticks": 782941198,
+      "pass": {
+        "lap_id": "w6-p2",
+        "kind": "ordinary",
+        "ticks": 24943830
+      }
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49796,
+      "ref_frames": 49797,
+      "ticks": 788102209,
+      "pass": {
+        "lap_id": "w4-p2",
+        "kind": "ordinary",
+        "ticks": 24917483
+      }
+    },
+    {
+      "worker": 0,
+      "from": 48212,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 788758368,
+      "pass": {
+        "lap_id": "w0-p3",
+        "kind": "switch",
+        "ticks": 332973,
+        "section": 9,
+        "family": 0,
+        "elite_id": "human-13",
+        "elite_frames": 50123,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49796,
+      "ref_frames": 49795,
+      "ticks": 790655756,
+      "pass": {
+        "lap_id": "w1-p3",
+        "kind": "ordinary",
+        "ticks": 24916270
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 795666543,
+      "pass": {
+        "lap_id": "w14-p3",
+        "kind": "ordinary",
+        "ticks": 24889427
+      }
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 802090504,
+      "pass": {
+        "lap_id": "w9-p2",
+        "kind": "ordinary",
+        "ticks": 24910820
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 825214547,
+      "pass": {
+        "lap_id": "w7-p3",
+        "kind": "ordinary",
+        "ticks": 13206572
+      }
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 881728495,
+      "pass": {
+        "lap_id": "w2-p3",
+        "kind": "ordinary",
+        "ticks": 24914014
+      }
+    },
+    {
+      "worker": 12,
+      "from": 13235,
+      "finished": true,
+      "frames": 49893,
+      "ref_frames": 49795,
+      "ticks": 887271167,
+      "pass": {
+        "lap_id": "w12-p4",
+        "kind": "switch",
+        "ticks": 18157181,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 2,
+      "from": 44417,
+      "finished": true,
+      "frames": 49801,
+      "ref_frames": 49795,
+      "ticks": 915879826,
+      "pass": {
+        "lap_id": "w2-p4",
+        "kind": "switch",
+        "ticks": 2095228,
+        "section": 8,
+        "family": 1,
+        "elite_id": "human-3",
+        "elite_frames": 49894,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 0,
+      "from": 34241,
+      "finished": true,
+      "frames": 51938,
+      "ref_frames": 49795,
+      "ticks": 921752777,
+      "pass": {
+        "lap_id": "w0-p4",
+        "kind": "switch",
+        "ticks": 8212331,
+        "section": 7,
+        "family": 0,
+        "elite_id": "human-12",
+        "elite_frames": 50115,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 0,
+      "from": 48212,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 927807367,
+      "pass": {
+        "lap_id": "w0-p5",
+        "kind": "switch",
+        "ticks": 333904,
+        "section": 9,
+        "family": 1,
+        "elite_id": "human-12",
+        "elite_frames": 50115,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 11,
+      "from": 17382,
+      "finished": true,
+      "frames": 50919,
+      "ref_frames": 49795,
+      "ticks": 942109353,
+      "pass": {
+        "lap_id": "w11-p3",
+        "kind": "switch",
+        "ticks": 16362409,
+        "section": 4,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49791,
+      "ref_frames": 49795,
+      "ticks": 956807659,
+      "pass": {
+        "lap_id": "w8-p3",
+        "kind": "ordinary",
+        "ticks": 24908852
+      }
+    },
+    {
+      "worker": 1,
+      "from": 26433,
+      "finished": true,
+      "frames": 49870,
+      "ref_frames": 49795,
+      "ticks": 963391306,
+      "pass": {
+        "lap_id": "w1-p4",
+        "kind": "switch",
+        "ticks": 11346600,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 970063553,
+      "pass": {
+        "lap_id": "w13-p3",
+        "kind": "ordinary",
+        "ticks": 24965809
+      }
+    },
+    {
+      "worker": 8,
+      "from": 44417,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 988656896,
+      "pass": {
+        "lap_id": "w8-p4",
+        "kind": "switch",
+        "ticks": 2087115,
+        "section": 8,
+        "family": 1,
+        "elite_id": "human-3",
+        "elite_frames": 49894,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49793,
+      "ref_frames": 49795,
+      "ticks": 1000211151,
+      "pass": {
+        "lap_id": "w10-p3",
+        "kind": "ordinary",
+        "ticks": 24912709
+      }
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 1020219350,
+      "pass": {
+        "lap_id": "w15-p3",
+        "kind": "ordinary",
+        "ticks": 13311091
+      }
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49799,
+      "ref_frames": 49795,
+      "ticks": 1050335231,
+      "pass": {
+        "lap_id": "w5-p3",
+        "kind": "ordinary",
+        "ticks": 24919070
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 1052379008,
+      "pass": {
+        "lap_id": "w7-p4",
+        "kind": "ordinary",
+        "ticks": 13253392
+      }
+    },
+    {
+      "worker": 4,
+      "from": 13235,
+      "finished": true,
+      "frames": 50034,
+      "ref_frames": 49795,
+      "ticks": 1074845066,
+      "pass": {
+        "lap_id": "w4-p3",
+        "kind": "switch",
+        "ticks": 18200193,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49814,
+      "ref_frames": 49795,
+      "ticks": 1162014738,
+      "pass": {
+        "lap_id": "w3-p3",
+        "kind": "ordinary",
+        "ticks": 24909116
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49805,
+      "ref_frames": 49795,
+      "ticks": 1169904559,
+      "pass": {
+        "lap_id": "w6-p3",
+        "kind": "ordinary",
+        "ticks": 24920583
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49791,
+      "ticks": 1181211227,
+      "pass": {
+        "lap_id": "w1-p5",
+        "kind": "ordinary",
+        "ticks": 13235649
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 1188088571,
+      "pass": {
+        "lap_id": "w14-p4",
+        "kind": "ordinary",
+        "ticks": 24991692
+      }
+    },
+    {
+      "worker": 1,
+      "from": 48208,
+      "finished": true,
+      "frames": 49791,
+      "ref_frames": 49791,
+      "ticks": 1188165044,
+      "pass": {
+        "lap_id": "w1-p6",
+        "kind": "switch",
+        "ticks": 334049,
+        "section": 9,
+        "family": 1,
+        "elite_id": "human-12",
+        "elite_frames": 50115,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49795,
+      "ticks": 1195623658,
+      "pass": {
+        "lap_id": "w9-p3",
+        "kind": "ordinary",
+        "ticks": 24908665
+      }
+    },
+    {
+      "worker": 6,
+      "from": 44413,
+      "finished": true,
+      "frames": 49788,
+      "ref_frames": 49791,
+      "ticks": 1208030667,
+      "pass": {
+        "lap_id": "w6-p4",
+        "kind": "switch",
+        "ticks": 2086936,
+        "section": 8,
+        "family": 1,
+        "elite_id": "human-3",
+        "elite_frames": 49894,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 2,
+      "from": 7623,
+      "finished": true,
+      "frames": 49890,
+      "ref_frames": 49795,
+      "ticks": 1251589833,
+      "pass": {
+        "lap_id": "w2-p5",
+        "kind": "switch",
+        "ticks": 21034114,
+        "section": 2,
+        "family": 1,
+        "elite_id": "human-14",
+        "elite_frames": 50140,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49791,
+      "ticks": 1257765224,
+      "pass": {
+        "lap_id": "w15-p4",
+        "kind": "ordinary",
+        "ticks": 13308978
+      }
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 1281244350,
+      "pass": {
+        "lap_id": "w12-p5",
+        "kind": "ordinary",
+        "ticks": 24968097
+      }
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49790,
+      "ref_frames": 49795,
+      "ticks": 1321625076,
+      "pass": {
+        "lap_id": "w0-p6",
+        "kind": "ordinary",
+        "ticks": 24919062
+      }
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49791,
+      "ticks": 1329225069,
+      "pass": {
+        "lap_id": "w13-p4",
+        "kind": "ordinary",
+        "ticks": 22535777
+      }
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49795,
+      "ticks": 1336694253,
+      "pass": {
+        "lap_id": "w11-p4",
+        "kind": "ordinary",
+        "ticks": 24979239
+      }
+    },
+    {
+      "worker": 5,
+      "from": 13235,
+      "finished": true,
+      "frames": 49955,
+      "ref_frames": 49791,
+      "ticks": 1340696108,
+      "pass": {
+        "lap_id": "w5-p4",
+        "kind": "switch",
+        "ticks": 18181948,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 4,
+      "from": 13235,
+      "finished": true,
+      "frames": 49824,
+      "ref_frames": 49791,
+      "ticks": 1364054664,
+      "pass": {
+        "lap_id": "w4-p4",
+        "kind": "switch",
+        "ticks": 18129727,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49791,
+      "ticks": 1379890715,
+      "pass": {
+        "lap_id": "w8-p5",
+        "kind": "ordinary",
+        "ticks": 24998207
+      }
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49815,
+      "ref_frames": 49791,
+      "ticks": 1395073468,
+      "pass": {
+        "lap_id": "w10-p4",
+        "kind": "ordinary",
+        "ticks": 24917427
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49791,
+      "ticks": 1446424513,
+      "pass": {
+        "lap_id": "w7-p5",
+        "kind": "ordinary",
+        "ticks": 24959856
+      }
+    },
+    {
+      "worker": 5,
+      "from": 26434,
+      "finished": true,
+      "frames": 49860,
+      "ref_frames": 49788,
+      "ticks": 1521099484,
+      "pass": {
+        "lap_id": "w5-p5",
+        "kind": "switch",
+        "ticks": 11366939,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49807,
+      "ref_frames": 49791,
+      "ticks": 1558899535,
+      "pass": {
+        "lap_id": "w3-p4",
+        "kind": "ordinary",
+        "ticks": 24928983
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49788,
+      "ref_frames": 49791,
+      "ticks": 1585964034,
+      "pass": {
+        "lap_id": "w1-p7",
+        "kind": "ordinary",
+        "ticks": 24903014
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49797,
+      "ref_frames": 49791,
+      "ticks": 1586118286,
+      "pass": {
+        "lap_id": "w14-p5",
+        "kind": "ordinary",
+        "ticks": 24916146
+      }
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49810,
+      "ref_frames": 49791,
+      "ticks": 1599747994,
+      "pass": {
+        "lap_id": "w9-p4",
+        "kind": "ordinary",
+        "ticks": 24937787
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49758,
+      "ref_frames": 49791,
+      "ticks": 1602629999,
+      "pass": {
+        "lap_id": "w6-p5",
+        "kind": "ordinary",
+        "ticks": 24882760
+      }
+    },
+    {
+      "worker": 9,
+      "from": 48206,
+      "finished": true,
+      "frames": 49788,
+      "ref_frames": 49788,
+      "ticks": 1605945747,
+      "pass": {
+        "lap_id": "w9-p5",
+        "kind": "switch",
+        "ticks": 331802,
+        "section": 9,
+        "family": 0,
+        "elite_id": "human-13",
+        "elite_frames": 50123,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 12,
+      "from": 7623,
+      "finished": true,
+      "frames": 49979,
+      "ref_frames": 49788,
+      "ticks": 1614814301,
+      "pass": {
+        "lap_id": "w12-p6",
+        "kind": "switch",
+        "ticks": 21090377,
+        "section": 2,
+        "family": 1,
+        "elite_id": "human-14",
+        "elite_frames": 50140,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 11,
+      "from": 13235,
+      "finished": true,
+      "frames": 50302,
+      "ref_frames": 49788,
+      "ticks": 1628102991,
+      "pass": {
+        "lap_id": "w11-p5",
+        "kind": "switch",
+        "ticks": 18208337,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49811,
+      "ref_frames": 49788,
+      "ticks": 1649490054,
+      "pass": {
+        "lap_id": "w2-p6",
+        "kind": "ordinary",
+        "ticks": 24918513
+      }
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49844,
+      "ref_frames": 49788,
+      "ticks": 1695560169,
+      "pass": {
+        "lap_id": "w15-p5",
+        "kind": "ordinary",
+        "ticks": 24924742
+      }
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49788,
+      "ticks": 1717443610,
+      "pass": {
+        "lap_id": "w0-p7",
+        "kind": "ordinary",
+        "ticks": 24912326
+      }
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49806,
+      "ref_frames": 49788,
+      "ticks": 1728510210,
+      "pass": {
+        "lap_id": "w13-p5",
+        "kind": "ordinary",
+        "ticks": 24920770
+      }
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49786,
+      "ref_frames": 49788,
+      "ticks": 1763289714,
+      "pass": {
+        "lap_id": "w4-p5",
+        "kind": "ordinary",
+        "ticks": 24921339
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49754,
+      "ref_frames": 49788,
+      "ticks": 1780010302,
+      "pass": {
+        "lap_id": "w8-p6",
+        "kind": "ordinary",
+        "ticks": 24908853
+      }
+    },
+    {
+      "worker": 9,
+      "from": 26419,
+      "finished": true,
+      "frames": 49840,
+      "ref_frames": 49758,
+      "ticks": 1784675679,
+      "pass": {
+        "lap_id": "w9-p6",
+        "kind": "switch",
+        "ticks": 11350250,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49850,
+      "ref_frames": 49788,
+      "ticks": 1793713035,
+      "pass": {
+        "lap_id": "w10-p5",
+        "kind": "ordinary",
+        "ticks": 24948880
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49844,
+      "ref_frames": 49788,
+      "ticks": 1843956135,
+      "pass": {
+        "lap_id": "w7-p6",
+        "kind": "ordinary",
+        "ticks": 24928844
+      }
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49788,
+      "ref_frames": 49788,
+      "ticks": 1920392305,
+      "pass": {
+        "lap_id": "w5-p6",
+        "kind": "ordinary",
+        "ticks": 24921139
+      }
+    },
+    {
+      "worker": 12,
+      "from": 7623,
+      "finished": true,
+      "frames": 49834,
+      "ref_frames": 49758,
+      "ticks": 1953272513,
+      "pass": {
+        "lap_id": "w12-p7",
+        "kind": "switch",
+        "ticks": 20967367,
+        "section": 2,
+        "family": 1,
+        "elite_id": "human-14",
+        "elite_frames": 50140,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49856,
+      "ref_frames": 49788,
+      "ticks": 1962288797,
+      "pass": {
+        "lap_id": "w3-p5",
+        "kind": "ordinary",
+        "ticks": 24936692
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49802,
+      "ref_frames": 49788,
+      "ticks": 1980437519,
+      "pass": {
+        "lap_id": "w1-p8",
+        "kind": "ordinary",
+        "ticks": 24926829
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49788,
+      "ref_frames": 49788,
+      "ticks": 1986948778,
+      "pass": {
+        "lap_id": "w14-p6",
+        "kind": "ordinary",
+        "ticks": 24912672
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49810,
+      "ref_frames": 49788,
+      "ticks": 1994947208,
+      "pass": {
+        "lap_id": "w6-p6",
+        "kind": "ordinary",
+        "ticks": 24915680
+      }
+    },
+    {
+      "worker": 13,
+      "from": 13238,
+      "finished": true,
+      "frames": 49862,
+      "ref_frames": 49758,
+      "ticks": 2021921271,
+      "pass": {
+        "lap_id": "w13-p6",
+        "kind": "switch",
+        "ticks": 18120492,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49793,
+      "ref_frames": 49758,
+      "ticks": 2028433107,
+      "pass": {
+        "lap_id": "w11-p6",
+        "kind": "ordinary",
+        "ticks": 24898140
+      }
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49816,
+      "ref_frames": 49758,
+      "ticks": 2048758798,
+      "pass": {
+        "lap_id": "w2-p7",
+        "kind": "ordinary",
+        "ticks": 24912514
+      }
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49758,
+      "ticks": 2109426003,
+      "pass": {
+        "lap_id": "w15-p6",
+        "kind": "ordinary",
+        "ticks": 24916914
+      }
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49748,
+      "ref_frames": 49758,
+      "ticks": 2112723308,
+      "pass": {
+        "lap_id": "w0-p8",
+        "kind": "ordinary",
+        "ticks": 24888112
+      }
+    },
+    {
+      "worker": 14,
+      "from": 26398,
+      "finished": true,
+      "frames": 49818,
+      "ref_frames": 49754,
+      "ticks": 2164746469,
+      "pass": {
+        "lap_id": "w14-p7",
+        "kind": "switch",
+        "ticks": 11340716,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49750,
+      "ref_frames": 49758,
+      "ticks": 2165920867,
+      "pass": {
+        "lap_id": "w4-p6",
+        "kind": "ordinary",
+        "ticks": 24897966
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49793,
+      "ref_frames": 49758,
+      "ticks": 2174871547,
+      "pass": {
+        "lap_id": "w8-p7",
+        "kind": "ordinary",
+        "ticks": 24899448
+      }
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49754,
+      "ref_frames": 49754,
+      "ticks": 2189016419,
+      "pass": {
+        "lap_id": "w9-p7",
+        "kind": "ordinary",
+        "ticks": 24890730
+      }
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49754,
+      "ticks": 2199555844,
+      "pass": {
+        "lap_id": "w10-p6",
+        "kind": "ordinary",
+        "ticks": 24910675
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49765,
+      "ref_frames": 49754,
+      "ticks": 2241538199,
+      "pass": {
+        "lap_id": "w7-p7",
+        "kind": "ordinary",
+        "ticks": 24902718
+      }
+    },
+    {
+      "worker": 2,
+      "from": 23163,
+      "finished": true,
+      "frames": 49805,
+      "ref_frames": 49754,
+      "ticks": 2252410540,
+      "pass": {
+        "lap_id": "w2-p8",
+        "kind": "switch",
+        "ticks": 13023447,
+        "section": 5,
+        "family": 1,
+        "elite_id": "human-35",
+        "elite_frames": 50349,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 13,
+      "from": 17365,
+      "finished": true,
+      "frames": 50609,
+      "ref_frames": 49754,
+      "ticks": 2283777121,
+      "pass": {
+        "lap_id": "w13-p7",
+        "kind": "switch",
+        "ticks": 16248300,
+        "section": 4,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49754,
+      "ticks": 2306517406,
+      "pass": {
+        "lap_id": "w11-p7",
+        "kind": "ordinary",
+        "ticks": 17333831
+      }
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49754,
+      "ticks": 2317560726,
+      "pass": {
+        "lap_id": "w5-p7",
+        "kind": "ordinary",
+        "ticks": 24892463
+      }
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49754,
+      "ref_frames": 49754,
+      "ticks": 2347641008,
+      "pass": {
+        "lap_id": "w12-p8",
+        "kind": "ordinary",
+        "ticks": 24892731
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49753,
+      "ref_frames": 49754,
+      "ticks": 2363300555,
+      "pass": {
+        "lap_id": "w3-p6",
+        "kind": "ordinary",
+        "ticks": 24910339
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49754,
+      "ticks": 2379056195,
+      "pass": {
+        "lap_id": "w1-p9",
+        "kind": "ordinary",
+        "ticks": 24902746
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49754,
+      "ref_frames": 49754,
+      "ticks": 2389084712,
+      "pass": {
+        "lap_id": "w6-p7",
+        "kind": "ordinary",
+        "ticks": 24907532
+      }
+    },
+    {
+      "worker": 2,
+      "from": 26419,
+      "finished": true,
+      "frames": 49838,
+      "ref_frames": 49748,
+      "ticks": 2430399157,
+      "pass": {
+        "lap_id": "w2-p9",
+        "kind": "switch",
+        "ticks": 11358822,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 13,
+      "from": 23201,
+      "finished": true,
+      "frames": 49800,
+      "ref_frames": 49748,
+      "ticks": 2489184532,
+      "pass": {
+        "lap_id": "w13-p8",
+        "kind": "switch",
+        "ticks": 13005910,
+        "section": 5,
+        "family": 1,
+        "elite_id": "human-35",
+        "elite_frames": 50349,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 3,
+      "from": 34218,
+      "finished": true,
+      "frames": 49878,
+      "ref_frames": 49735,
+      "ticks": 2490304799,
+      "pass": {
+        "lap_id": "w3-p7",
+        "kind": "switch",
+        "ticks": 7379827,
+        "section": 7,
+        "family": 0,
+        "elite_id": "human-12",
+        "elite_frames": 50115,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49754,
+      "ref_frames": 49754,
+      "ticks": 2508009781,
+      "pass": {
+        "lap_id": "w0-p9",
+        "kind": "ordinary",
+        "ticks": 24895006
+      }
+    },
+    {
+      "worker": 0,
+      "from": 48154,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2516195430,
+      "pass": {
+        "lap_id": "w0-p10",
+        "kind": "switch",
+        "ticks": 331099,
+        "section": 9,
+        "family": 2,
+        "elite_id": "human-1",
+        "elite_frames": 49815,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 50031,
+      "ref_frames": 49754,
+      "ticks": 2524288732,
+      "pass": {
+        "lap_id": "w15-p7",
+        "kind": "ordinary",
+        "ticks": 24994123
+      }
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49745,
+      "ref_frames": 49748,
+      "ticks": 2563645169,
+      "pass": {
+        "lap_id": "w4-p7",
+        "kind": "ordinary",
+        "ticks": 24892039
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49738,
+      "ref_frames": 49748,
+      "ticks": 2564744975,
+      "pass": {
+        "lap_id": "w14-p8",
+        "kind": "ordinary",
+        "ticks": 24889134
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49736,
+      "ref_frames": 49748,
+      "ticks": 2573242723,
+      "pass": {
+        "lap_id": "w8-p8",
+        "kind": "ordinary",
+        "ticks": 24883893
+      }
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49748,
+      "ticks": 2594513188,
+      "pass": {
+        "lap_id": "w9-p8",
+        "kind": "ordinary",
+        "ticks": 24940104
+      }
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49745,
+      "ref_frames": 49748,
+      "ticks": 2598979840,
+      "pass": {
+        "lap_id": "w10-p7",
+        "kind": "ordinary",
+        "ticks": 24913173
+      }
+    },
+    {
+      "worker": 5,
+      "from": 13238,
+      "finished": true,
+      "frames": 50018,
+      "ref_frames": 49748,
+      "ticks": 2610575471,
+      "pass": {
+        "lap_id": "w5-p8",
+        "kind": "switch",
+        "ticks": 18207483,
+        "section": 3,
+        "family": 1,
+        "elite_id": "human-40",
+        "elite_frames": 50399,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 2625596180,
+      "pass": {
+        "lap_id": "w12-p9",
+        "kind": "ordinary",
+        "ticks": 17368943
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 50001,
+      "ref_frames": 49748,
+      "ticks": 2640755703,
+      "pass": {
+        "lap_id": "w7-p8",
+        "kind": "ordinary",
+        "ticks": 24994083
+      }
+    },
+    {
+      "worker": 5,
+      "from": 44369,
+      "finished": true,
+      "frames": 49736,
+      "ref_frames": 49735,
+      "ticks": 2646068517,
+      "pass": {
+        "lap_id": "w5-p9",
+        "kind": "switch",
+        "ticks": 2083812,
+        "section": 8,
+        "family": 0,
+        "elite_id": "human-2",
+        "elite_frames": 49872,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49843,
+      "ref_frames": 49748,
+      "ticks": 2702413443,
+      "pass": {
+        "lap_id": "w11-p8",
+        "kind": "ordinary",
+        "ticks": 24922097
+      }
+    },
+    {
+      "worker": 0,
+      "from": 23159,
+      "finished": true,
+      "frames": 49803,
+      "ref_frames": 49735,
+      "ticks": 2714938410,
+      "pass": {
+        "lap_id": "w0-p11",
+        "kind": "switch",
+        "ticks": 13005479,
+        "section": 5,
+        "family": 1,
+        "elite_id": "human-35",
+        "elite_frames": 50349,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 9,
+      "from": 26394,
+      "finished": true,
+      "frames": 49857,
+      "ref_frames": 49735,
+      "ticks": 2772952750,
+      "pass": {
+        "lap_id": "w9-p9",
+        "kind": "switch",
+        "ticks": 11371829,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2775429663,
+      "pass": {
+        "lap_id": "w1-p10",
+        "kind": "ordinary",
+        "ticks": 24878909
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2781273176,
+      "pass": {
+        "lap_id": "w6-p8",
+        "kind": "ordinary",
+        "ticks": 24876230
+      }
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49752,
+      "ref_frames": 49735,
+      "ticks": 2828917205,
+      "pass": {
+        "lap_id": "w2-p10",
+        "kind": "ordinary",
+        "ticks": 24904134
+      }
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 2880796033,
+      "pass": {
+        "lap_id": "w10-p8",
+        "kind": "ordinary",
+        "ticks": 17373006
+      }
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2888519607,
+      "pass": {
+        "lap_id": "w13-p9",
+        "kind": "ordinary",
+        "ticks": 24894153
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49750,
+      "ref_frames": 49735,
+      "ticks": 2890911663,
+      "pass": {
+        "lap_id": "w3-p8",
+        "kind": "ordinary",
+        "ticks": 24876331
+      }
+    },
+    {
+      "worker": 7,
+      "from": 17365,
+      "finished": true,
+      "frames": 49784,
+      "ref_frames": 49735,
+      "ticks": 2896993310,
+      "pass": {
+        "lap_id": "w7-p9",
+        "kind": "switch",
+        "ticks": 15982416,
+        "section": 4,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 9,
+      "from": 34218,
+      "finished": true,
+      "frames": 50886,
+      "ref_frames": 49735,
+      "ticks": 2900371689,
+      "pass": {
+        "lap_id": "w9-p10",
+        "kind": "switch",
+        "ticks": 7841745,
+        "section": 7,
+        "family": 0,
+        "elite_id": "human-12",
+        "elite_frames": 50115,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 2923994182,
+      "pass": {
+        "lap_id": "w11-p9",
+        "kind": "ordinary",
+        "ticks": 13310557
+      }
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49767,
+      "ref_frames": 49735,
+      "ticks": 2939577218,
+      "pass": {
+        "lap_id": "w15-p8",
+        "kind": "ordinary",
+        "ticks": 24899952
+      }
+    },
+    {
+      "worker": 6,
+      "from": 26394,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49735,
+      "ticks": 2960152360,
+      "pass": {
+        "lap_id": "w6-p9",
+        "kind": "switch",
+        "ticks": 11340580,
+        "section": 6,
+        "family": 1,
+        "elite_id": "human-20",
+        "elite_frames": 50226,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2961782137,
+      "pass": {
+        "lap_id": "w4-p8",
+        "kind": "ordinary",
+        "ticks": 24879635
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49785,
+      "ref_frames": 49735,
+      "ticks": 2965715615,
+      "pass": {
+        "lap_id": "w14-p9",
+        "kind": "ordinary",
+        "ticks": 24917121
+      }
+    },
+    {
+      "worker": 14,
+      "from": 48154,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2970546490,
+      "pass": {
+        "lap_id": "w14-p10",
+        "kind": "switch",
+        "ticks": 331614,
+        "section": 9,
+        "family": 0,
+        "elite_id": "human-13",
+        "elite_frames": 50123,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2973943601,
+      "pass": {
+        "lap_id": "w8-p9",
+        "kind": "ordinary",
+        "ticks": 24898751
+      }
+    },
+    {
+      "worker": 8,
+      "from": 48154,
+      "finished": true,
+      "frames": 49735,
+      "ref_frames": 49735,
+      "ticks": 2979486889,
+      "pass": {
+        "lap_id": "w8-p10",
+        "kind": "switch",
+        "ticks": 330993,
+        "section": 9,
+        "family": 2,
+        "elite_id": "human-1",
+        "elite_frames": 49815,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3000615419,
+      "pass": {
+        "lap_id": "w14-p11",
+        "kind": "ordinary",
+        "ticks": 2068000
+      }
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3001132419,
+      "pass": {
+        "lap_id": "w0-p12",
+        "kind": "ordinary",
+        "ticks": 18040877
+      }
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3001649419,
+      "pass": {
+        "lap_id": "w1-p11",
+        "kind": "ordinary",
+        "ticks": 13925146
+      }
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3002158779,
+      "pass": {
+        "lap_id": "w7-p10",
+        "kind": "ordinary",
+        "ticks": 6703960
+      }
+    },
+    {
+      "worker": 15,
+      "from": 7623,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3002675779,
+      "pass": {
+        "lap_id": "w15-p9",
+        "kind": "switch",
+        "ticks": 3618109,
+        "section": 2,
+        "family": 1,
+        "elite_id": "human-14",
+        "elite_frames": 50140,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3003192779,
+      "pass": {
+        "lap_id": "w12-p10",
+        "kind": "ordinary",
+        "ticks": 23699322
+      }
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3003709779,
+      "pass": {
+        "lap_id": "w8-p11",
+        "kind": "ordinary",
+        "ticks": 1551000
+      }
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3004226779,
+      "pass": {
+        "lap_id": "w11-p10",
+        "kind": "ordinary",
+        "ticks": 5162480
+      }
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3004743779,
+      "pass": {
+        "lap_id": "w2-p11",
+        "kind": "ordinary",
+        "ticks": 10832576
+      }
+    },
+    {
+      "worker": 13,
+      "from": 7623,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3005260779,
+      "pass": {
+        "lap_id": "w13-p10",
+        "kind": "switch",
+        "ticks": 6714424,
+        "section": 2,
+        "family": 1,
+        "elite_id": "human-14",
+        "elite_frames": 50140,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3005770903,
+      "pass": {
+        "lap_id": "w9-p11",
+        "kind": "ordinary",
+        "ticks": 6705100
+      }
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3006287903,
+      "pass": {
+        "lap_id": "w6-p10",
+        "kind": "ordinary",
+        "ticks": 3102000
+      }
+    },
+    {
+      "worker": 10,
+      "from": 23159,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3006804903,
+      "pass": {
+        "lap_id": "w10-p9",
+        "kind": "switch",
+        "ticks": 8272599,
+        "section": 5,
+        "family": 1,
+        "elite_id": "human-35",
+        "elite_frames": 50349,
+        "elite_source": "human"
+      }
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3007321903,
+      "pass": {
+        "lap_id": "w4-p9",
+        "kind": "ordinary",
+        "ticks": 3102000
+      }
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3007821893,
+      "pass": {
+        "lap_id": "w5-p10",
+        "kind": "ordinary",
+        "ticks": 22674117
+      }
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49735,
+      "ticks": 3008338893,
+      "pass": {
+        "lap_id": "w3-p9",
+        "kind": "ordinary",
+        "ticks": 7219020
+      }
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49735,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1lElszVEUxn_3P_R52ipqqqqxJWqqmVafqrYUHVDzUGKeEjRBSEgszBFEQkIsJMRCIsSwsZFIREgshNiIjUTCioXEzjkfffnn5t77zvCd73znjsJ_2SoKAxOhBxQkFMEvaMtwDXrB-cB86MoyJnAsYTOchUEwL8N0eDuQpfCqgGLYmGFSxAYoDlyBkfAmJh8ul1AZOAO3etIGC2ARrMPDWrQWPEInVMF6qIcVFhym2JpHNWzVZQc0w0rt18t3GUyFynJGwJMsKfSBUlgF42VcDhVWHeQihplv8NKeR4yD1sQzTg0U5FGpgJNhBiyEJmWx416YLTCj4GjEaNiP-_aPGAKFBV7I3dT3P4w3GJCSgwOxV_fNzGxfSAIfAzEsSRywFbUTJsA2pauBsTAYJ79Nn4E5qOMhvK7tMrabjGXpQYMhiX1_I-t5n6vAFbK5rqofiMb7ur8ZnIGrMBP2qDTjcK64rVJp41SsZTfYF4pYnVJRyj6ozuNIzI7ASXgXKDFUkWvjXpZpcE409oUXkbfGNNA_eF0G1Vp_KqIO3vdjTmCguvAy0BsiOKHyS5X9qTi_g6czkK_zvVhj-HRw8GZTLZ2YzZPgubqMkJjfpq5iJ7NPvmN7mBLgK_yMPanxsBhWS1HLVdpySatZG-vpLNgtDEb-JK394HsRrUq0WGbNEmeT1NXSLbMGuTfqvqNbvaa9n8GP8-ReKwALFaRBXjX852etXDYpwhacQ_Oqk-ZniLR_ehiumxEaClv_aIKKYqdxaUohPI4dZL2y5LTO6T5aOYcjF-qm2FV0NmaoMJcrtd2v0b5FwsgJsCmtK3Wb3dKkKdZm5G7kI59IY7fzKYNHiUvlopRTEhhj4IPbjI-93o2ShD0FFv8z_m9j5LVbv63LzwKX8B4Nlw73pT6kVxM_miZLpBnD0y4R9sR1MkX8LNAANknS9bqplYv925S4PGwK7KY9uG-zIjSI3nZ9HdJYTfCOd4rqXQq4Us3aICVs7W7TFlFhD5c9FPZMGfN1GUc4Wi5lmqY8wxB8_ZI6D8cj736nsDXqa1EL1mimdojqnGj_YM8CfNLNkOCNtt9fiUaOnw",
+  "provenance": {
+    "commit": "33a622a48beff1c8824ed7f0b2e1e953a30dd79d",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--seed",
+      "3",
+      "--candidates",
+      "128",
+      "--budget",
+      "3e9",
+      "--threads",
+      "16",
+      "--archive",
+      "runs/research/summer-5/component-b/families.json",
+      "--archive-human-only",
+      "--out",
+      "runs/research/summer-5/component-b/seeds2-6/m1-b-human-seed3.json"
+    ],
+    "seed": 3,
+    "config": {
+      "seed": "3",
+      "candidates": "128",
+      "budget": "3e9",
+      "threads": "16",
+      "archive": "runs/research/summer-5/component-b/families.json",
+      "archive-human-only": true,
+      "out": "runs/research/summer-5/component-b/seeds2-6/m1-b-human-seed3.json",
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "track": "summer-5",
+      "base": "1",
+      "start": "frame0",
+      "log-candidates": "",
+      "ranker": "",
+      "pool": "512",
+      "top": "64",
+      "edit-params": "phase2",
+      "switch-prob": "0.3333333333333333",
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  },
+  "archive": {
+    "families": "runs/research/summer-5/component-b/families.json",
+    "families_sha256": "97cdcda7e613bb1fa158570ef33875d36dac520b1060561ca67905a5519e1a94",
+    "switch_prob": 0.3333333333333333,
+    "switch_limit_ms": 3000,
+    "insert": false,
+    "insertions": [
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "1:0",
+        "section": 1,
+        "family": 0,
+        "score": 13235
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "2:0",
+        "section": 2,
+        "family": 0,
+        "score": 9759
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "3:0",
+        "section": 3,
+        "family": 0,
+        "score": 9990
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "4:0",
+        "section": 4,
+        "family": 0,
+        "score": 9059
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "5:0",
+        "section": 5,
+        "family": 0,
+        "score": 11020
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "6:0",
+        "section": 6,
+        "family": 0,
+        "score": 17999
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "7:1",
+        "section": 7,
+        "family": 1,
+        "score": 13988
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "8:0",
+        "section": 8,
+        "family": 0,
+        "score": 5375
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "9:2",
+        "section": 9,
+        "family": 2,
+        "score": 1582
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "2:1",
+        "section": 2,
+        "family": 1,
+        "score": 9863
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "5:1",
+        "section": 5,
+        "family": 1,
+        "score": 11083
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "6:0",
+        "section": 6,
+        "family": 0,
+        "score": 17917
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "7:1",
+        "section": 7,
+        "family": 1,
+        "score": 13868
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "8:0",
+        "section": 8,
+        "family": 0,
+        "score": 5374
+      },
+      {
+        "id": "human-3",
+        "source": "human",
+        "frames": 49894,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "splits": [
+          7631,
+          5628,
+          4214,
+          5863,
+          3256,
+          7851,
+          10078,
+          3791,
+          1582
+        ],
+        "parent": null,
+        "tick": 149581,
+        "key": "8:1",
+        "section": 8,
+        "family": 1,
+        "score": 5373
+      },
+      {
+        "id": "human-4",
+        "source": "human",
+        "frames": 49933,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7765,
+          5576,
+          4139,
+          5832,
+          3213,
+          7810,
+          10188,
+          3821,
+          1589
+        ],
+        "parent": null,
+        "tick": 199514,
+        "key": "2:0",
+        "section": 2,
+        "family": 0,
+        "score": 9715
+      },
+      {
+        "id": "human-4",
+        "source": "human",
+        "frames": 49933,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7765,
+          5576,
+          4139,
+          5832,
+          3213,
+          7810,
+          10188,
+          3821,
+          1589
+        ],
+        "parent": null,
+        "tick": 199514,
+        "key": "3:0",
+        "section": 3,
+        "family": 0,
+        "score": 9971
+      },
+      {
+        "id": "human-4",
+        "source": "human",
+        "frames": 49933,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7765,
+          5576,
+          4139,
+          5832,
+          3213,
+          7810,
+          10188,
+          3821,
+          1589
+        ],
+        "parent": null,
+        "tick": 199514,
+        "key": "4:0",
+        "section": 4,
+        "family": 0,
+        "score": 9045
+      },
+      {
+        "id": "human-4",
+        "source": "human",
+        "frames": 49933,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7765,
+          5576,
+          4139,
+          5832,
+          3213,
+          7810,
+          10188,
+          3821,
+          1589
+        ],
+        "parent": null,
+        "tick": 199514,
+        "key": "9:1",
+        "section": 9,
+        "family": 1,
+        "score": 1589
+      },
+      {
+        "id": "human-5",
+        "source": "human",
+        "frames": 49949,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "splits": [
+          7631,
+          5655,
+          4220,
+          5788,
+          3237,
+          7841,
+          10191,
+          3801,
+          1585
+        ],
+        "parent": null,
+        "tick": 249463,
+        "key": "4:0",
+        "section": 4,
+        "family": 0,
+        "score": 9025
+      },
+      {
+        "id": "human-6",
+        "source": "human",
+        "frames": 49999,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "splits": [
+          7630,
+          5640,
+          4155,
+          5798,
+          3225,
+          7817,
+          10294,
+          3845,
+          1595
+        ],
+        "parent": null,
+        "tick": 299462,
+        "key": "3:1",
+        "section": 3,
+        "family": 1,
+        "score": 9953
+      },
+      {
+        "id": "human-6",
+        "source": "human",
+        "frames": 49999,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "splits": [
+          7630,
+          5640,
+          4155,
+          5798,
+          3225,
+          7817,
+          10294,
+          3845,
+          1595
+        ],
+        "parent": null,
+        "tick": 299462,
+        "key": "4:0",
+        "section": 4,
+        "family": 0,
+        "score": 9023
+      },
+      {
+        "id": "human-6",
+        "source": "human",
+        "frames": 49999,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "splits": [
+          7630,
+          5640,
+          4155,
+          5798,
+          3225,
+          7817,
+          10294,
+          3845,
+          1595
+        ],
+        "parent": null,
+        "tick": 299462,
+        "key": "7:0",
+        "section": 7,
+        "family": 0,
+        "score": 14139
+      },
+      {
+        "id": "human-7",
+        "source": "human",
+        "frames": 50004,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7644,
+          5639,
+          4129,
+          5795,
+          3298,
+          7858,
+          10219,
+          3831,
+          1591
+        ],
+        "parent": null,
+        "tick": 349466,
+        "key": "3:0",
+        "section": 3,
+        "family": 0,
+        "score": 9924
+      },
+      {
+        "id": "human-7",
+        "source": "human",
+        "frames": 50004,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7644,
+          5639,
+          4129,
+          5795,
+          3298,
+          7858,
+          10219,
+          3831,
+          1591
+        ],
+        "parent": null,
+        "tick": 349466,
+        "key": "6:1",
+        "section": 6,
+        "family": 1,
+        "score": 18077
+      },
+      {
+        "id": "human-8",
+        "source": "human",
+        "frames": 50013,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          2
+        ],
+        "splits": [
+          7626,
+          5665,
+          4148,
+          5778,
+          3269,
+          7847,
+          10222,
+          3859,
+          1599
+        ],
+        "parent": null,
+        "tick": 399479,
+        "key": "2:1",
+        "section": 2,
+        "family": 1,
+        "score": 9813
+      },
+      {
+        "id": "human-8",
+        "source": "human",
+        "frames": 50013,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          2
+        ],
+        "splits": [
+          7626,
+          5665,
+          4148,
+          5778,
+          3269,
+          7847,
+          10222,
+          3859,
+          1599
+        ],
+        "parent": null,
+        "tick": 399479,
+        "key": "6:1",
+        "section": 6,
+        "family": 1,
+        "score": 18069
+      },
+      {
+        "id": "human-8",
+        "source": "human",
+        "frames": 50013,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          2
+        ],
+        "splits": [
+          7626,
+          5665,
+          4148,
+          5778,
+          3269,
+          7847,
+          10222,
+          3859,
+          1599
+        ],
+        "parent": null,
+        "tick": 399479,
+        "key": "7:0",
+        "section": 7,
+        "family": 0,
+        "score": 14081
+      },
+      {
+        "id": "human-10",
+        "source": "human",
+        "frames": 50092,
+        "labels": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        "splits": [
+          7642,
+          5656,
+          4207,
+          5779,
+          3243,
+          7844,
+          10301,
+          3829,
+          1591
+        ],
+        "parent": null,
+        "tick": 499618,
+        "key": "4:0",
+        "section": 4,
+        "family": 0,
+        "score": 9022
+      },
+      {
+        "id": "human-12",
+        "source": "human",
+        "frames": 50115,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "splits": [
+          7651,
+          5705,
+          4174,
+          5866,
+          3260,
+          7832,
+          10243,
+          3799,
+          1585
+        ],
+        "parent": null,
+        "tick": 599826,
+        "key": "7:0",
+        "section": 7,
+        "family": 0,
+        "score": 14042
+      },
+      {
+        "id": "human-12",
+        "source": "human",
+        "frames": 50115,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "splits": [
+          7651,
+          5705,
+          4174,
+          5866,
+          3260,
+          7832,
+          10243,
+          3799,
+          1585
+        ],
+        "parent": null,
+        "tick": 599826,
+        "key": "9:1",
+        "section": 9,
+        "family": 1,
+        "score": 1585
+      },
+      {
+        "id": "human-13",
+        "source": "human",
+        "frames": 50123,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "splits": [
+          7630,
+          5629,
+          4342,
+          5752,
+          3277,
+          7858,
+          10245,
+          3805,
+          1585
+        ],
+        "parent": null,
+        "tick": 649949,
+        "key": "9:0",
+        "section": 9,
+        "family": 0,
+        "score": 1585
+      },
+      {
+        "id": "human-14",
+        "source": "human",
+        "frames": 50140,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "splits": [
+          7646,
+          5668,
+          4144,
+          5861,
+          3252,
+          7832,
+          10287,
+          3853,
+          1597
+        ],
+        "parent": null,
+        "tick": 700089,
+        "key": "2:1",
+        "section": 2,
+        "family": 1,
+        "score": 9812
+      },
+      {
+        "id": "human-15",
+        "source": "human",
+        "frames": 50154,
+        "labels": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        "splits": [
+          7624,
+          5673,
+          4218,
+          5859,
+          3232,
+          7813,
+          10293,
+          3846,
+          1596
+        ],
+        "parent": null,
+        "tick": 750243,
+        "key": "5:1",
+        "section": 5,
+        "family": 1,
+        "score": 11045
+      },
+      {
+        "id": "human-18",
+        "source": "human",
+        "frames": 50188,
+        "labels": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "splits": [
+          7634,
+          5631,
+          4181,
+          5906,
+          3216,
+          7838,
+          10324,
+          3860,
+          1598
+        ],
+        "parent": null,
+        "tick": 900782,
+        "key": "4:1",
+        "section": 4,
+        "family": 1,
+        "score": 9122
+      },
+      {
+        "id": "human-20",
+        "source": "human",
+        "frames": 50226,
+        "labels": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "splits": [
+          7641,
+          5654,
+          4309,
+          5776,
+          3249,
+          7851,
+          10182,
+          3946,
+          1618
+        ],
+        "parent": null,
+        "tick": 1001216,
+        "key": "4:1",
+        "section": 4,
+        "family": 1,
+        "score": 9025
+      },
+      {
+        "id": "human-20",
+        "source": "human",
+        "frames": 50226,
+        "labels": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "splits": [
+          7641,
+          5654,
+          4309,
+          5776,
+          3249,
+          7851,
+          10182,
+          3946,
+          1618
+        ],
+        "parent": null,
+        "tick": 1001216,
+        "key": "6:1",
+        "section": 6,
+        "family": 1,
+        "score": 18033
+      },
+      {
+        "id": "human-35",
+        "source": "human",
+        "frames": 50349,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        "splits": [
+          7630,
+          5669,
+          4190,
+          5869,
+          3229,
+          7808,
+          10290,
+          4029,
+          1635
+        ],
+        "parent": null,
+        "tick": 1755453,
+        "key": "5:1",
+        "section": 5,
+        "family": 1,
+        "score": 11037
+      },
+      {
+        "id": "human-40",
+        "source": "human",
+        "frames": 50399,
+        "labels": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "splits": [
+          7654,
+          5677,
+          4159,
+          5787,
+          3356,
+          7924,
+          10339,
+          3896,
+          1607
+        ],
+        "parent": null,
+        "tick": 2007341,
+        "key": "3:1",
+        "section": 3,
+        "family": 1,
+        "score": 9946
+      }
+    ],
+    "cells": [
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "1:0",
+        "section": 1,
+        "family": 0,
+        "score": 13235
+      },
+      {
+        "id": "human-4",
+        "source": "human",
+        "frames": 49933,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7765,
+          5576,
+          4139,
+          5832,
+          3213,
+          7810,
+          10188,
+          3821,
+          1589
+        ],
+        "parent": null,
+        "tick": 199514,
+        "key": "2:0",
+        "section": 2,
+        "family": 0,
+        "score": 9715
+      },
+      {
+        "id": "human-7",
+        "source": "human",
+        "frames": 50004,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "splits": [
+          7644,
+          5639,
+          4129,
+          5795,
+          3298,
+          7858,
+          10219,
+          3831,
+          1591
+        ],
+        "parent": null,
+        "tick": 349466,
+        "key": "3:0",
+        "section": 3,
+        "family": 0,
+        "score": 9924
+      },
+      {
+        "id": "human-10",
+        "source": "human",
+        "frames": 50092,
+        "labels": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        "splits": [
+          7642,
+          5656,
+          4207,
+          5779,
+          3243,
+          7844,
+          10301,
+          3829,
+          1591
+        ],
+        "parent": null,
+        "tick": 499618,
+        "key": "4:0",
+        "section": 4,
+        "family": 0,
+        "score": 9022
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "5:0",
+        "section": 5,
+        "family": 0,
+        "score": 11020
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "6:0",
+        "section": 6,
+        "family": 0,
+        "score": 17917
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "7:1",
+        "section": 7,
+        "family": 1,
+        "score": 13868
+      },
+      {
+        "id": "human-2",
+        "source": "human",
+        "frames": 49872,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7622,
+          5622,
+          4241,
+          5853,
+          3243,
+          7840,
+          10077,
+          3791,
+          1583
+        ],
+        "parent": null,
+        "tick": 99687,
+        "key": "8:0",
+        "section": 8,
+        "family": 0,
+        "score": 5374
+      },
+      {
+        "id": "human-1",
+        "source": "human",
+        "frames": 49815,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "splits": [
+          7623,
+          5612,
+          4147,
+          5843,
+          3216,
+          7804,
+          10195,
+          3793,
+          1582
+        ],
+        "parent": null,
+        "tick": 49815,
+        "key": "9:2",
+        "section": 9,
+        "family": 2,
+        "score": 1582
+      },
+      {
+        "id": "human-14",
+        "source": "human",
+        "frames": 50140,
+        "labels": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "splits": [
+          7646,
+          5668,
+          4144,
+          5861,
+          3252,
+          7832,
+          10287,
+          3853,
+          1597
+        ],
+        "parent": null,
+        "tick": 700089,
+        "key": "2:1",
+        "section": 2,
+        "family": 1,
+        "score": 9812
+      },
+      {
+        "id": "human-35",
+        "source": "human",
+        "frames": 50349,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        "splits": [
+          7630,
+          5669,
+          4190,
+          5869,
+          3229,
+          7808,
+          10290,
+          4029,
+          1635
+        ],
+        "parent": null,
+        "tick": 1755453,
+        "key": "5:1",
+        "section": 5,
+        "family": 1,
+        "score": 11037
+      },
+      {
+        "id": "human-3",
+        "source": "human",
+        "frames": 49894,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "splits": [
+          7631,
+          5628,
+          4214,
+          5863,
+          3256,
+          7851,
+          10078,
+          3791,
+          1582
+        ],
+        "parent": null,
+        "tick": 149581,
+        "key": "8:1",
+        "section": 8,
+        "family": 1,
+        "score": 5373
+      },
+      {
+        "id": "human-12",
+        "source": "human",
+        "frames": 50115,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "splits": [
+          7651,
+          5705,
+          4174,
+          5866,
+          3260,
+          7832,
+          10243,
+          3799,
+          1585
+        ],
+        "parent": null,
+        "tick": 599826,
+        "key": "9:1",
+        "section": 9,
+        "family": 1,
+        "score": 1585
+      },
+      {
+        "id": "human-40",
+        "source": "human",
+        "frames": 50399,
+        "labels": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "splits": [
+          7654,
+          5677,
+          4159,
+          5787,
+          3356,
+          7924,
+          10339,
+          3896,
+          1607
+        ],
+        "parent": null,
+        "tick": 2007341,
+        "key": "3:1",
+        "section": 3,
+        "family": 1,
+        "score": 9946
+      },
+      {
+        "id": "human-12",
+        "source": "human",
+        "frames": 50115,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "splits": [
+          7651,
+          5705,
+          4174,
+          5866,
+          3260,
+          7832,
+          10243,
+          3799,
+          1585
+        ],
+        "parent": null,
+        "tick": 599826,
+        "key": "7:0",
+        "section": 7,
+        "family": 0,
+        "score": 14042
+      },
+      {
+        "id": "human-20",
+        "source": "human",
+        "frames": 50226,
+        "labels": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "splits": [
+          7641,
+          5654,
+          4309,
+          5776,
+          3249,
+          7851,
+          10182,
+          3946,
+          1618
+        ],
+        "parent": null,
+        "tick": 1001216,
+        "key": "6:1",
+        "section": 6,
+        "family": 1,
+        "score": 18033
+      },
+      {
+        "id": "human-13",
+        "source": "human",
+        "frames": 50123,
+        "labels": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "splits": [
+          7630,
+          5629,
+          4342,
+          5752,
+          3277,
+          7858,
+          10245,
+          3805,
+          1585
+        ],
+        "parent": null,
+        "tick": 649949,
+        "key": "9:0",
+        "section": 9,
+        "family": 0,
+        "score": 1585
+      },
+      {
+        "id": "human-20",
+        "source": "human",
+        "frames": 50226,
+        "labels": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "splits": [
+          7641,
+          5654,
+          4309,
+          5776,
+          3249,
+          7851,
+          10182,
+          3946,
+          1618
+        ],
+        "parent": null,
+        "tick": 1001216,
+        "key": "4:1",
+        "section": 4,
+        "family": 1,
+        "score": 9025
+      }
+    ],
+    "final_lap_id": "w5-p7",
+    "final_labels": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "base_labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2
+    ]
+  }
+}

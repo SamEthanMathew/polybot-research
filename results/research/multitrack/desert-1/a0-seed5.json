@@ -1,0 +1,123 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform",
+  "seed": 5,
+  "threads": 16,
+  "budget_ticks": 1510000000,
+  "ticks": 1510170291,
+  "wall_s": 2142.279385142,
+  "base_position": 2,
+  "base_json": null,
+  "base_frames": 25139,
+  "final_frames": 25139,
+  "improvement_ms": 0,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 20,
+    "flip_ms": [
+      5,
+      100
+    ],
+    "op_probs": {
+      "shift": 0.5,
+      "flip": 0.35,
+      "remove": 0.15
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 1,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 246877,
+    "finished": 0,
+    "improved": 0,
+    "aborted": 145859
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 25139
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 25139,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNqNlclrFEEUxn9V3TOdSTIZJ-IWwQUxroi7JrhrcI3iiglRg7iLiieXg3j0EBC9edK7_5GIB_EgguBFj2LV16mmenoCDkXx5vVbvlf16nsJ_vdjhJmU74bRAQ7Db8NQSrNN07ADxuEkbIFLsAuOwSkYgTHYCydgAvbBTTgg5Rm4AVdhA9QM22A_DGXshHuwUvZb4RpshI8pmwyb4bL2z6kPPgz34RU8TriI108ryHElckkfKMJ0gyFILA18kAyOQL9WDdZAD7TwX5eCwRu7fR5YwTNaVgbe0novE61UcRLtVpq6hJ7w1zDr0gjGuXJtiJxIWBhZ5vol2lOtunYTxYx9E31tRJ-cJgtfbdnRRhpbrqXr6lUcG_Y4exZOoCg8CZit_pqyfQeSelRFI4pTGMdhi7pMBXaj7FgLZmm3GqvnYObAmUZl2jKq-GZtuPGO4HHANAJvKo1huoFMugHr2JO5b61WxplWXKq3-T_nY7tVZ-Y44YHoopPolIrCbfRwkkreJBKySq6OQjpgFL3XDtn7wzlk4Xk2tRcn0xtQtSqXNV9mbRnkZmnlBk3UJ_XwyXVmn9xN1FH9ZZyt8HJrUZxRhcrB18pnUpOBI6tn0jR1zjnaPrHlciVaqUQr4KtccsyfRsgSrvbwwvLX8XDiSfsQnBZ7nxVzjotIc-G8aNyR9nq4IHa9K_tpIXSsuwCe4Nn7HSyCh3LMyf-oqNhR_XM8qz8xTBiepgyYWd-Dijkm4yvCcFZh39hZ5t8Nt5TuuuSHCnhOqKY0RxzCSU2KcaW7gx9MF-TlIP0U1X8T0-7q8_Enleiwgq-CP5oa15V6D8zAavi1yBf7Ftbp03bNEYf_i_UZb0ue0kRzJbxUtEeqesx4eMO6i2H1iYn4Oe75djQm5peZcEC35oTF4UJtmFauT5bJIA29lHf-MrVxztKbZOmiDUqZyctTYjJLU3m_FaPqrvHyhwDGya-VYolSv1e0TIBbEhar345qPi4ss30aveK6jGvlR5RG7BETZjtq7wNh-BrhL44u02qUX309ZMxhDEroFfJW9LSb0uea4jrc7x-MkEwp",
+  "provenance": {
+    "commit": "943105b7a21aff4e4bb62643c9d785cf0b914a95",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--export",
+      "runs/tas/desert-1.json",
+      "--track",
+      "desert-1",
+      "--base",
+      "2",
+      "--seed",
+      "5",
+      "--budget",
+      "1510000000",
+      "--threads",
+      "16",
+      "--windows",
+      "uniform",
+      "--out",
+      "runs/research/multitrack/desert-1/a0-seed5.json"
+    ],
+    "seed": 5,
+    "config": {
+      "export": "runs/tas/desert-1.json",
+      "track": "desert-1",
+      "base": "2",
+      "seed": "5",
+      "budget": "1510000000",
+      "threads": "16",
+      "windows": "uniform",
+      "out": "runs/research/multitrack/desert-1/a0-seed5.json",
+      "edit-params": "phase2",
+      "prune-lag-ms": "0",
+      "log-lag": false,
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "desert-1",
+      "sha256": "e54de99235f969217895b9712c844d56bd5af09bfacbbdea0d82477ae9312fe8"
+    }
+  }
+}

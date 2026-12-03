@@ -1,0 +1,291 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform-small",
+  "seed": 4,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3000449863,
+  "wall_s": 4124.115333523,
+  "base_position": 1,
+  "base_json": null,
+  "base_frames": 49815,
+  "final_frames": 49792,
+  "improvement_ms": 23,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 5,
+    "flip_ms": [
+      5,
+      20
+    ],
+    "op_probs": {
+      "shift": 0.55,
+      "flip": 0.4,
+      "remove": 0.05
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 0.3,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 248909,
+    "finished": 14,
+    "improved": 14,
+    "aborted": 191883
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 4337878,
+      "wall_s": 6.159610333,
+      "frames": 49806,
+      "worker": 0,
+      "window": [
+        40866,
+        41153
+      ],
+      "ops": [
+        "flip:8@40947+13"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 11412144,
+      "wall_s": 17.999218695,
+      "frames": 49805,
+      "worker": 9,
+      "window": [
+        42060,
+        42926
+      ],
+      "ops": [
+        "flip:8@42616+19"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 13182854,
+      "wall_s": 21.329440779000002,
+      "frames": 49804,
+      "worker": 7,
+      "window": [
+        44344,
+        45706
+      ],
+      "ops": [
+        "flip:8@44352+15"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 16531008,
+      "wall_s": 27.365264703999998,
+      "frames": 49803,
+      "worker": 13,
+      "window": [
+        43756,
+        44777
+      ],
+      "ops": [
+        "shift:8@44367+5",
+        "flip:8@44446+7"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 29175464,
+      "wall_s": 50.024970915000004,
+      "frames": 49802,
+      "worker": 7,
+      "window": [
+        44588,
+        45454
+      ],
+      "ops": [
+        "flip:8@44622+12"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 36237792,
+      "wall_s": 62.434825811,
+      "frames": 49801,
+      "worker": 14,
+      "window": [
+        34063,
+        35502
+      ],
+      "ops": [
+        "flip:8@35032+11"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 40332925,
+      "wall_s": 69.820468883,
+      "frames": 49800,
+      "worker": 8,
+      "window": [
+        46127,
+        46844
+      ],
+      "ops": [
+        "flip:8@46427+17"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 42070736,
+      "wall_s": 72.95136373700001,
+      "frames": 49796,
+      "worker": 12,
+      "window": [
+        41982,
+        43162
+      ],
+      "ops": [
+        "flip:2@42361+19",
+        "flip:8@42128+16"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 45699866,
+      "wall_s": 79.387969621,
+      "frames": 49795,
+      "worker": 0,
+      "window": [
+        44263,
+        44665
+      ],
+      "ops": [
+        "shift:8@44622-4"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 271554790,
+      "wall_s": 387.62520674900003,
+      "frames": 49794,
+      "worker": 4,
+      "window": [
+        44019,
+        44926
+      ],
+      "ops": [
+        "flip:2@44528+17"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 277297092,
+      "wall_s": 395.21179982200005,
+      "frames": 49793,
+      "worker": 8,
+      "window": [
+        44409,
+        44761
+      ],
+      "ops": [
+        "flip:8@44426+7"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 353355957,
+      "wall_s": 492.962352359,
+      "frames": 49792,
+      "worker": 4,
+      "window": [
+        46542,
+        46989
+      ],
+      "ops": [
+        "flip:2@46888+14"
+      ],
+      "max_lag_ms": null
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49792,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k8trU2EQxX83lyR9JK0vanwkWk191Kp9xFpNq33EmlqrTVKlakMU2yKtD6qiUlCkiCs3QgUXIgq6cCsiglvxHxDRhX-BKyu4cKXznXIvl-H75s6cOXNmbhz3VLcS9xgIU47yo5Zmj2icDKRb-OCTTjnPJXhew0k4CsfgHAzABRiBAlSgFSagH05BH7SbjXAQJuUcgyE4rfOEcovQAYt7aIEr0ATzkITDMf6FaVYJw-wWWk6wdp2FHTAFW-FWiG1wDRrhVztncZynYbcC9qt0HsfZam2HOVytO4qfUtgNWAWJGKstuIqV8DLkmDzxXLx9XQ83YVNgb8NauC-cy-JmvWSlQwLqoEHnDpVOK6ZB76N6xsM0bXCddkWY95n1eACf447hgseiz8d17vDF412IUow3Ya77_A7xNMUCfIIln17pMAzjUr4Eg7IFyVuSwl0wI_2tx72ya-BnPSfEdlhhQxrioJQZCcaRU_oR-ceCKVsvS5679im9RwTyAskpK6tm9-H0t5TzQrioWVhWr3ajE8rBXDbL0yihzP6FLVDvO2ELYTbCK9-R7FeVQ7LdwdXauRtywl71GYWHPinxSau04ZzRYhzHLUaPCO-EP0kO2Ey1EglNNlvn_Jm4U-m9x2N4a0x8ai0x4hgWtYpDWstRYRZ1tuVvU1NtopQRw06pXal2kXnFL2tY0O4t723UIw67JFRFCDMCWf4jypraZCDppACN8wp4UeXGZyWiOASzr-X_FiA_q3EIcwKfVuSocOxPMTHvifxX7e13CZX03CDs-Q_x82vt",
+  "provenance": {
+    "commit": "51693be86b5e443f0b6e0bf7b2398d3deaceade9",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--export",
+      "runs/leaderboard/summer-5-top50.json",
+      "--edit-params",
+      "small",
+      "--seed",
+      "4",
+      "--budget",
+      "3e9",
+      "--threads",
+      "16",
+      "--windows",
+      "uniform",
+      "--out",
+      "runs/research/summer-5/e2/e2-small-seed4.json"
+    ],
+    "seed": 4,
+    "config": {
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "edit-params": "small",
+      "seed": "4",
+      "budget": "3e9",
+      "threads": "16",
+      "windows": "uniform",
+      "out": "runs/research/summer-5/e2/e2-small-seed4.json",
+      "track": "summer-5",
+      "base": "1",
+      "prune-lag-ms": "0",
+      "log-lag": false,
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}

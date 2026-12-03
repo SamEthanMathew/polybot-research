@@ -1,0 +1,352 @@
+{
+  "schema": "polybot.search-g1.v1",
+  "arm": "g1-b1-pulse-ss",
+  "seed": 1,
+  "threads": 16,
+  "budget_ticks": 500000000,
+  "ticks": 508644297,
+  "wall_s": 1219.508834125,
+  "base_frames": 49815,
+  "final_frames": 49718,
+  "improvement_ms": 97,
+  "params": {
+    "segment": 1000,
+    "horizon": 3000,
+    "metrePenaltyMs": 100,
+    "speedPenaltyMs": 20,
+    "headingPenaltyMs": 5,
+    "beam": 1,
+    "proposals": "pulse",
+    "candidates": 128,
+    "pulse": {
+      "windowMs": [
+        50,
+        500
+      ],
+      "periodMs": [
+        4,
+        40
+      ],
+      "dutyDelta": 0.3,
+      "phaseMs": 5,
+      "opProbs": {
+        "steer": 0.5,
+        "phase": 0.2,
+        "down": 0.15,
+        "up": 0.15
+      },
+      "extraOpsPoissonMean": 0.5
+    },
+    "value": "safeset",
+    "safeset": {
+      "radius": 2,
+      "headingTolDeg": 20
+    }
+  },
+  "stats": {
+    "passes": 32,
+    "finished": 12,
+    "faster": 1,
+    "safeset_laps": 41,
+    "safeset_rows": 2041328,
+    "safeset_lookups": 129774,
+    "safeset_misses": 62961
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 388446634,
+      "wall_s": 942.929642853,
+      "frames": 49718,
+      "worker": 0,
+      "ref_frames": 49815
+    }
+  ],
+  "passes": [
+    {
+      "worker": 5,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 181492871
+    },
+    {
+      "worker": 1,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 186045025
+    },
+    {
+      "worker": 0,
+      "finished": true,
+      "frames": 49718,
+      "ref_frames": 49815,
+      "ticks": 388446634
+    },
+    {
+      "worker": 14,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49815,
+      "ticks": 388496416
+    },
+    {
+      "worker": 12,
+      "finished": true,
+      "frames": 49825,
+      "ref_frames": 49815,
+      "ticks": 389061359
+    },
+    {
+      "worker": 9,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 389593309
+    },
+    {
+      "worker": 2,
+      "finished": true,
+      "frames": 49839,
+      "ref_frames": 49815,
+      "ticks": 392527119
+    },
+    {
+      "worker": 15,
+      "finished": true,
+      "frames": 49928,
+      "ref_frames": 49815,
+      "ticks": 394115506
+    },
+    {
+      "worker": 6,
+      "finished": true,
+      "frames": 49805,
+      "ref_frames": 49815,
+      "ticks": 394529863
+    },
+    {
+      "worker": 8,
+      "finished": true,
+      "frames": 49778,
+      "ref_frames": 49815,
+      "ticks": 394820534
+    },
+    {
+      "worker": 10,
+      "finished": true,
+      "frames": 49983,
+      "ref_frames": 49815,
+      "ticks": 395437235
+    },
+    {
+      "worker": 13,
+      "finished": true,
+      "frames": 49853,
+      "ref_frames": 49815,
+      "ticks": 396781234
+    },
+    {
+      "worker": 11,
+      "finished": true,
+      "frames": 49789,
+      "ref_frames": 49815,
+      "ticks": 400204289
+    },
+    {
+      "worker": 4,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 410343986
+    },
+    {
+      "worker": 7,
+      "finished": true,
+      "frames": 49837,
+      "ref_frames": 49815,
+      "ticks": 416332370
+    },
+    {
+      "worker": 3,
+      "finished": true,
+      "frames": 49817,
+      "ref_frames": 49815,
+      "ticks": 422978405
+    },
+    {
+      "worker": 13,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 500893917
+    },
+    {
+      "worker": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 501410917
+    },
+    {
+      "worker": 14,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 501927917
+    },
+    {
+      "worker": 10,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 502444147
+    },
+    {
+      "worker": 8,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 502960377
+    },
+    {
+      "worker": 6,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 503475067
+    },
+    {
+      "worker": 12,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 503992067
+    },
+    {
+      "worker": 9,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 504509067
+    },
+    {
+      "worker": 4,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 505026067
+    },
+    {
+      "worker": 7,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 505543067
+    },
+    {
+      "worker": 2,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 506060067
+    },
+    {
+      "worker": 1,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 506577067
+    },
+    {
+      "worker": 3,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 507094067
+    },
+    {
+      "worker": 11,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 507610297
+    },
+    {
+      "worker": 5,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 508127297
+    },
+    {
+      "worker": 15,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49718,
+      "ticks": 508644297
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49718,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNrNl11vVFUUhp99zpyZtkM7gIW2dobiB0Wl5WtQGy2B2opF0lBaaiCCirXED7xAiRIvROXKGGP8D_4C4kdMTPwB3nBDwr2JxltNTDCEuPZ75jCnnc5xatukTfNmZe01a6-99lrr3ecU_i_cT6fjjxAHj9AqnoeZApNF2mArddwC7Ys12RjbF-A63NjEU3BpiO9Dzjq_Sz8EUNaOMaY12atpzYOx3M-QY4fjq8ArS1JuZhl5PVYNf8lzEl6AF-FlGIcLMAWnlM_9cE7KORiDg4Z5noFZ5arzvzAPEeyBl-C5xNUMVOHaXobgXdgFH0EFfityI_AhPaAgu6nLO0Lv5LwCOCxXx2BQBu3CXIOc1lgYw9rrcbioavlWBsXl0ALuWE5vfj6X0COD3tXJVma9VX8Fh-ANhTePr7Q3dRcnlf-H4T18lq7CQ4rczN5Xbvf28ISlxTpFrtKYU-k26ldqE-p_Db2tKLZAt9au81qnXIGBBD9UGj9RZi7BqOrqWdXtqLCqlD6q1e2mdHxR4kzEzn5fAyN5rob8rAtt00aFRG7UZK-ulQenf-u-nzr97c_q4H0JxgWT1jTqQwl2rnuuJueSlP4P2fBL54Ms6xYqLCNna6yJpru57LymSB3N5lXnB2yBGm7VT9KaVlY3S4_L6v0c67u60Xa0tNwpMice6dcllmlVXgi4EvJXwM1KbWg3w4K2y7ZZjYdIqzvhz6BGkTF_da2p_HfgScRI7QScEc6KU2Y1eI9LMM4agbdFOguwT7PFWOmbkvewnTpW5OFc4mdSZHpMTDeVUN6Etnte4_10wrZVMVH8JFiCv8vVmNwe1m8npZmQtyFlKVyMkQ7YqG-GG8c-tuxUWl5TlubFjJaoo8rAk2L_YV2E1cbrIsQLwjsiyrtJCyzBUhN9NpY2mP3qdwmFC6LO64Ef9d0a-NtkEMvNcFvSs3ZHvzqv-TH0pX5ExXxElTmqV9mk2uSDwJPvJg3nMe27h7qcxsecf-pcC_1LZk6UfUK3eVbylCZe1ICBfjuswrAX3e6yr5w-atglWkxrVqo3_5_B0yY7dsM_zp-9l0UYyjKWzb6v3Yc0oMB6UjjQRG59ddD5M94K_Hgs0RJGCT-W1gdDvcris0eKtlHOXs2w_DTv5-0Pjq_F9bnkOVFO5PsamwP79NrpkjIObD3kvC7iu4LPapdeMkcVw3F9vEzrg2JGsrXDAa0eUDscSp79URPM6xUXZdq0gqv3Y4cdbPP8En99TGgIT6ujT-sg9oo2fEX9_pZ9gKhhJ9SDIxrX46LOedHlwVytCJdgXEKN-kaMPxPGoxo7xA-GJfJ97FiM6ZxkYyuWzWwsjGqHv-XLmm8X9fk2rZy8o3L9WIVxS4V9WwOt4vzUsr9_AYO1j5M",
+  "provenance": {
+    "commit": "4823e1e39db0cb53867e6859cc9a7ad50c95f47b",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--base",
+      "1",
+      "--seed",
+      "1",
+      "--budget",
+      "5e8",
+      "--threads",
+      "16",
+      "--beam",
+      "1",
+      "--proposals",
+      "pulse",
+      "--value",
+      "safeset",
+      "--out",
+      "runs/research/s2/dev1/s5rec-g1-b1-pulse-ss.json"
+    ],
+    "seed": 1,
+    "config": {
+      "base": "1",
+      "seed": "1",
+      "budget": "5e8",
+      "threads": "16",
+      "beam": "1",
+      "proposals": "pulse",
+      "value": "safeset",
+      "out": "runs/research/s2/dev1/s5rec-g1-b1-pulse-ss.json",
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "track": "summer-5",
+      "candidates": "128",
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}

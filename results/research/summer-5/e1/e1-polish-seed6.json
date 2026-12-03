@@ -1,0 +1,194 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform",
+  "seed": 6,
+  "threads": 16,
+  "budget_ticks": 300000000,
+  "ticks": 300390191,
+  "wall_s": 385.060789151,
+  "base_position": null,
+  "base_json": "runs/research/summer-5/phase3/study/m1-c128-seed6.json",
+  "base_frames": 49732,
+  "final_frames": 49722,
+  "improvement_ms": 10,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 20,
+    "flip_ms": [
+      5,
+      100
+    ],
+    "op_probs": {
+      "shift": 0.5,
+      "flip": 0.35,
+      "remove": 0.15
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 1,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 31292,
+    "finished": 5,
+    "improved": 5,
+    "aborted": 26149
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49732
+    },
+    {
+      "ticks": 5404490,
+      "wall_s": 7.603519249,
+      "frames": 49730,
+      "worker": 9,
+      "window": [
+        44211,
+        45332
+      ],
+      "ops": [
+        "flip:2@44268+34",
+        "shift:2@44268+16"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 84505773,
+      "wall_s": 108.980451206,
+      "frames": 49729,
+      "worker": 4,
+      "window": [
+        46398,
+        47884
+      ],
+      "ops": [
+        "flip:8@46750+17",
+        "shift:2@46477+8"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 106969331,
+      "wall_s": 138.46117923100002,
+      "frames": 49724,
+      "worker": 14,
+      "window": [
+        40878,
+        42068
+      ],
+      "ops": [
+        "shift:8@41152+10"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 255087529,
+      "wall_s": 325.94954637499995,
+      "frames": 49723,
+      "worker": 8,
+      "window": [
+        43422,
+        43607
+      ],
+      "ops": [
+        "shift:2@43505+5"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 276054646,
+      "wall_s": 353.068396855,
+      "frames": 49722,
+      "worker": 15,
+      "window": [
+        42793,
+        42977
+      ],
+      "ops": [
+        "flip:2@42951+35",
+        "shift:2@42951+18"
+      ],
+      "max_lag_ms": null
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49722,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1lElszVEYxX_3f9__tapVQ2OqGls1T6VotdRQr-anrZhnjRhiqlnEhlgISUNIF-xqy8aKNRE2ImIjBInEio1pIb7vSF9ebv7_--493_nOOd8bgn_6zKAkMD_lFgyDF1newyK4V8T4wKti5sDnagZCa4aHkXvDKbPnyKRAQcIQuAp3i1gLy2EFbIElsAtWQx52wAzYCouhHZpglq1Z6mCvNtugBTboeavurocauF1OMXwayFQ4DOPhHFRAd4YxVquA-5EM7E-YrItWpVEgS4Vmr4dggpiMhYsJ1XAEv_sr65jXMs65MTAaiiMFJgWkMK2vN7g3cRp_I4Os_QwlcDrr5b5l2CR6--0k7IO5WnM4Wite5RhMgTOqZT9ZrRO4gI1ZstAvMM_oZaiElwmFVjShP2Sjn8lFquBmcJzjMBw6YZQQbD2NC35J-J2iYY3XqccGrTVStVK9D1bj10rZmFJV7ho-S7zBw5HzkX2BK_C4xPl3BzqCE3sH5QK5NYwLgeeBJwllxS7jOHga2J64gw8yfE14E5xq1wgOwgf4Hj02ZvFK2Cj3TY1mrXlZ3CpfrPcDyoApM12rqf21lDXqZaWOtShIzUrC6t5I_Ld1mfbbepNmVL8Hf23S9QYRyAlkqW7VSxDL8GZd2SmEPTBbIIuUz1rYJpuMzGjtjJGYtv6WhqXRZc-njICe6CSXqMpCrQuUupzaOZu4-Huit3M5MlJ8KlV6rDiYjKtw3RpUdKJyYrkqS92vk4WO2RE9in9SJ_MzZT4-m2bT0OBenzKn4I6SeVuYtdFhu6HI4hc8yR8TJsEPJaondbbN0TV_FOjCAzxRmhxVsG-k3ul6DVdO3PLimddzs8wyoWaqzdmaslptxkJHHhn8pM3-Gmlr33VyrV2C2Ktl-4vKbZOzOwXVLrRNykO9sl3Ua_RuXLdUI1Of-v711M_bRNcUMEB_Pk2aMhv8DpFZJ7stV2bQRZF_rUl5K_Ergptrn3_zQIUX",
+  "provenance": {
+    "commit": "5a05eeeecbe9157287b4d0ec96acdd6973e54643",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--export",
+      "runs/leaderboard/summer-5-top50.json",
+      "--base-json",
+      "runs/research/summer-5/phase3/study/m1-c128-seed6.json",
+      "--seed",
+      "6",
+      "--budget",
+      "3e8",
+      "--threads",
+      "16",
+      "--windows",
+      "uniform",
+      "--out",
+      "runs/research/summer-5/e1/e1-polish-seed6.json"
+    ],
+    "seed": 6,
+    "config": {
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "base-json": "runs/research/summer-5/phase3/study/m1-c128-seed6.json",
+      "seed": "6",
+      "budget": "3e8",
+      "threads": "16",
+      "windows": "uniform",
+      "out": "runs/research/summer-5/e1/e1-polish-seed6.json",
+      "track": "summer-5",
+      "base": "1",
+      "prune-lag-ms": "0",
+      "log-lag": false,
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}

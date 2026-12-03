@@ -1,0 +1,307 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform-small",
+  "seed": 2,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3000433458,
+  "wall_s": 4064.5228363280003,
+  "base_position": 1,
+  "base_json": null,
+  "base_frames": 49815,
+  "final_frames": 49775,
+  "improvement_ms": 40,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 5,
+    "flip_ms": [
+      5,
+      20
+    ],
+    "op_probs": {
+      "shift": 0.55,
+      "flip": 0.4,
+      "remove": 0.05
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 0.3,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 257314,
+    "finished": 13,
+    "improved": 13,
+    "aborted": 199303
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 3715528,
+      "wall_s": 5.32426228,
+      "frames": 49807,
+      "worker": 14,
+      "window": [
+        39106,
+        40130
+      ],
+      "ops": [
+        "flip:8@39862+17"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 41831398,
+      "wall_s": 54.352345516999996,
+      "frames": 49806,
+      "worker": 2,
+      "window": [
+        38849,
+        40009
+      ],
+      "ops": [
+        "shift:8@39879-3"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 45388731,
+      "wall_s": 58.840929104,
+      "frames": 49804,
+      "worker": 5,
+      "window": [
+        43597,
+        44413
+      ],
+      "ops": [
+        "flip:2@43891+8",
+        "flip:8@44360+8",
+        "flip:8@44327+13"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 55315096,
+      "wall_s": 71.733142886,
+      "frames": 49803,
+      "worker": 0,
+      "window": [
+        39493,
+        40856
+      ],
+      "ops": [
+        "flip:8@39771+15"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 65280567,
+      "wall_s": 84.60662722,
+      "frames": 49801,
+      "worker": 15,
+      "window": [
+        41753,
+        43112
+      ],
+      "ops": [
+        "shift:4@42617-4"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 77836573,
+      "wall_s": 100.723790478,
+      "frames": 49794,
+      "worker": 14,
+      "window": [
+        38460,
+        38777
+      ],
+      "ops": [
+        "flip:8@38757+17"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 117147164,
+      "wall_s": 151.83542158,
+      "frames": 49793,
+      "worker": 4,
+      "window": [
+        44361,
+        45038
+      ],
+      "ops": [
+        "flip:8@44606+16"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 180482243,
+      "wall_s": 238.040955399,
+      "frames": 49780,
+      "worker": 11,
+      "window": [
+        39944,
+        41289
+      ],
+      "ops": [
+        "flip:8@40920+14"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 303077405,
+      "wall_s": 407.91214245500004,
+      "frames": 49779,
+      "worker": 3,
+      "window": [
+        42447,
+        42785
+      ],
+      "ops": [
+        "flip:8@42455+10"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 764850746,
+      "wall_s": 1090.471391147,
+      "frames": 49778,
+      "worker": 9,
+      "window": [
+        43996,
+        45268
+      ],
+      "ops": [
+        "flip:2@44676+12",
+        "flip:8@45224+6"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 774895513,
+      "wall_s": 1105.511100046,
+      "frames": 49777,
+      "worker": 5,
+      "window": [
+        40318,
+        41773
+      ],
+      "ops": [
+        "flip:8@41102+7"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 2424145780,
+      "wall_s": 3327.439991772,
+      "frames": 49776,
+      "worker": 12,
+      "window": [
+        43814,
+        44859
+      ],
+      "ops": [
+        "shift:8@44360+5",
+        "flip:8@44789+15"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 2920293705,
+      "wall_s": 3960.462478387,
+      "frames": 49775,
+      "worker": 15,
+      "window": [
+        41788,
+        43137
+      ],
+      "ops": [
+        "flip:8@43119+9"
+      ],
+      "max_lag_ms": null
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49775,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k19si1EYxn9fv7XVWlcWwdAyOn9qm3WrGu3otm5aM9Z2ZFiD6FyY_wRZYllEXImQTOLKlURcSURE4t6lG5G4cOtGRGyJC1ec8yzfl5M355zv_fO8z_ucCPYLdRFxGPRTC_JtOUmHYIQ0JNp575KI25vz8DzMUTgIh-AUDMJZGIUynIYumIQBOAb90G1sgH1Q1-U4lOC49pOKrUAPzHfSDpegDWYgBgca-ecnqRImZ07ZCkprjtOwHaZgC9zysRWuQCv87uYkFrPB2SGHPSpdxGI2tbbBNWytO_KfktsNaDarmWWGBJdGs_dZJE8d62_-roObsNGzt2ENzCnPRWEzvWTFQ062R0UT-rta62GUCT9t622PvQFmXKYd7sPHiMV2z2He5UOL3Xx2eOuj2sgrP9ddFn08izMLn2DBJS8GRmBCnFdhWLYsYqvithcuiHnT3S7ZVfAjyhHhHJFbSeMbFiej3iAKCh_S_bg3X9PLgmOP_QrvE4CikhQUlVWzu7HMm5AzynBOUzBReakiAzVvIpt00yqijP0LmyHqWkrLfjbAC9eCHFCV_bI572jaueuzxF52GYMHLnHhSai0yXNCkjiMlUSfAO-APzH2mmlKDGs102yTvU9HLEvvHJ7AG0iGLbaK5FeSFMeUraK9EXxK7aQEJi1sGfF8tYGV8N0lqtJN8FixRdklPstS4JJ6f8pnSKR1QhCr87ymlvJeR01zrHsk11VoziEMj3yE4HUDEWgBF37BCniJBdDhVVmEgCEzZLMZze_Uo8gIUkEvyFA9qwa_SM9fRWPMsRnM9x9P2m7u",
+  "provenance": {
+    "commit": "8a06f6132a283406bdde698769bef7d0375455a2",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--export",
+      "runs/leaderboard/summer-5-top50.json",
+      "--edit-params",
+      "small",
+      "--seed",
+      "2",
+      "--budget",
+      "3e9",
+      "--threads",
+      "16",
+      "--windows",
+      "uniform",
+      "--out",
+      "runs/research/summer-5/e2/e2-small-seed2.json"
+    ],
+    "seed": 2,
+    "config": {
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "edit-params": "small",
+      "seed": "2",
+      "budget": "3e9",
+      "threads": "16",
+      "windows": "uniform",
+      "out": "runs/research/summer-5/e2/e2-small-seed2.json",
+      "track": "summer-5",
+      "base": "1",
+      "prune-lag-ms": "0",
+      "log-lag": false,
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}

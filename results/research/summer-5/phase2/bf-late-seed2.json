@@ -1,0 +1,216 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-late",
+  "seed": 2,
+  "threads": 16,
+  "budget_ticks": 300000000,
+  "ticks": 300322186,
+  "wall_s": 544.664656647,
+  "base_position": 1,
+  "base_frames": 49815,
+  "final_frames": 49790,
+  "improvement_ms": 25,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 20,
+    "flip_ms": [
+      5,
+      100
+    ],
+    "op_probs": {
+      "shift": 0.5,
+      "flip": 0.35,
+      "remove": 0.15
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 1,
+    "checkpoint_slack_ms": 200
+  },
+  "candidate_stats": {
+    "candidates": 41381,
+    "finished": 16,
+    "improved": 16,
+    "aborted": 31523
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 3201634,
+      "wall_s": 6.576638312,
+      "frames": 49809,
+      "worker": 4,
+      "window": [
+        42076,
+        42683
+      ],
+      "ops": [
+        "flip:4@42488+5"
+      ]
+    },
+    {
+      "ticks": 16674011,
+      "wall_s": 30.980351656,
+      "frames": 49804,
+      "worker": 5,
+      "window": [
+        32596,
+        33673
+      ],
+      "ops": [
+        "shift:4@33019-17"
+      ]
+    },
+    {
+      "ticks": 27825313,
+      "wall_s": 50.219544938000006,
+      "frames": 49800,
+      "worker": 9,
+      "window": [
+        43834,
+        45277
+      ],
+      "ops": [
+        "shift:2@45218+20",
+        "flip:8@44142+28"
+      ]
+    },
+    {
+      "ticks": 31737512,
+      "wall_s": 57.270635145,
+      "frames": 49799,
+      "worker": 15,
+      "window": [
+        43572,
+        44219
+      ],
+      "ops": [
+        "flip:8@44160+27"
+      ]
+    },
+    {
+      "ticks": 35047134,
+      "wall_s": 64.042281993,
+      "frames": 49798,
+      "worker": 5,
+      "window": [
+        45392,
+        46784
+      ],
+      "ops": [
+        "flip:8@46757+90"
+      ]
+    },
+    {
+      "ticks": 60841495,
+      "wall_s": 112.10796483499999,
+      "frames": 49797,
+      "worker": 8,
+      "window": [
+        40875,
+        42083
+      ],
+      "ops": [
+        "flip:2@41561+30"
+      ]
+    },
+    {
+      "ticks": 64563756,
+      "wall_s": 119.090795198,
+      "frames": 49796,
+      "worker": 2,
+      "window": [
+        44732,
+        44833
+      ],
+      "ops": [
+        "flip:2@44796+14"
+      ]
+    },
+    {
+      "ticks": 75404741,
+      "wall_s": 138.87991982,
+      "frames": 49795,
+      "worker": 4,
+      "window": [
+        42888,
+        44339
+      ],
+      "ops": [
+        "flip:4@43695+13",
+        "flip:2@44036+8",
+        "shift:4@43708-14"
+      ]
+    },
+    {
+      "ticks": 164906376,
+      "wall_s": 299.39093813899996,
+      "frames": 49792,
+      "worker": 5,
+      "window": [
+        43076,
+        44315
+      ],
+      "ops": [
+        "shift:8@44160-3",
+        "flip:8@43133+18"
+      ]
+    },
+    {
+      "ticks": 169988430,
+      "wall_s": 308.452205477,
+      "frames": 49791,
+      "worker": 2,
+      "window": [
+        43563,
+        44707
+      ],
+      "ops": [
+        "shift:8@44187+6"
+      ]
+    },
+    {
+      "ticks": 186509355,
+      "wall_s": 338.635603727,
+      "frames": 49790,
+      "worker": 0,
+      "window": [
+        42644,
+        43567
+      ],
+      "ops": [
+        "flip:8@43125+17"
+      ]
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49790,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k99vS3EYxj_nHO3WWdcQYUzL6PyoYT-qRjv7VdNuxtpuMqwp0YlsfkQIsiCCuCJBJtmVK5euRETixpV_QCQuJO7dMImEK77fp85J8-Z7vn3f533e531OGPuEOgg7DAUo1_FlOQmHujBJiLfz1iMeszfn4HkDR-EQjMBJGILTMAYFqEAHTMMgTMIAdJkYZD9UdTkBeTim87Rqi9ANC7tohwvQBvMQhb5G_gZIqIXBzAgtK1jzOgfbYAY2wzWXLXAJWuFHFyewnM_CTiXsVesclrPptRUuY3vdUP6M0q7ASvhdTwwehag3OC5N8NJhBTxzbJXJWQdXYYMfr8MauCO082JoJkpLjYxit1rH9e9qaIaHEaYCtLXYSXuCzHvMOdyHD2HL8K7Dgse7tfbw0eG1S6mRxQD3PH66LMZwIAA34T0sefRLjVGYkv4lGFYsSOSSdO6BWW3BTLpbcRV8i3BEbEeVltcqh6XPmL-UrMoP6n7C37WZaMmxrwMq7xWBnECyqkpr5D3YLZiSU0I4o42Yqn45JAVlfzsbddMquUz8A5sg4llhCwHWwwvPkhxUlwOKGf_VjHPLtfJe9BiHB55d36QEHxHOcdnjMNYevSK8HX5F2Wd2KmM0a7PpJnufDFuV3jg8gVeQaLDcirJiXrYcF1pRZ2P-To3TKTJJcUtJ50rIZuaUX1OvIO_VfNvnWHEqqp1Vee1bKGtTVV_GqqBiy6wVQ_p99YhAWJZ77P5H-x6kBZ56FsG4eodsn1LrrL4RI-Bt0f6kws8SJ-pY8c3zD41vbOo"
+}

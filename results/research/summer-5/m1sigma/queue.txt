@@ -1,0 +1,45 @@
+profile-seed2|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 2 --threads 16
+alloc-seed2|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed2.json
+m1-sigma-seed2|node tools/polysim/search_m1.mjs --seed 2 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed2.json
+profile-seed3|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 3 --threads 16
+alloc-seed3|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed3.json
+m1-sigma-seed3|node tools/polysim/search_m1.mjs --seed 3 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed3.json
+profile-seed4|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 4 --threads 16
+alloc-seed4|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed4.json
+m1-sigma-seed4|node tools/polysim/search_m1.mjs --seed 4 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed4.json
+profile-seed5|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 5 --threads 16
+alloc-seed5|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed5.json
+m1-sigma-seed5|node tools/polysim/search_m1.mjs --seed 5 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed5.json
+profile-seed6|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 6 --threads 16
+alloc-seed6|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed6.json
+m1-sigma-seed6|node tools/polysim/search_m1.mjs --seed 6 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed6.json
+profile-seed8|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 8 --threads 16
+alloc-seed8|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed8.json
+m1-sigma-seed8|node tools/polysim/search_m1.mjs --seed 8 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed8.json
+profile-seed9|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 9 --threads 16
+alloc-seed9|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed9.json
+m1-sigma-seed9|node tools/polysim/search_m1.mjs --seed 9 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed9.json
+profile-seed10|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 10 --threads 16
+alloc-seed10|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed10.json
+m1-sigma-seed10|node tools/polysim/search_m1.mjs --seed 10 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed10.json
+profile-seed11|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 11 --threads 16
+alloc-seed11|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed11.json
+m1-sigma-seed11|node tools/polysim/search_m1.mjs --seed 11 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed11.json
+profile-seed12|node tools/polysim/sensitivity.mjs --modes aligned --edits 16 --flips 0 --seed 12 --threads 16
+alloc-seed12|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/profile-seed12.json
+m1-sigma-seed12|node tools/polysim/search_m1.mjs --seed 12 --candidates 128 --budget 3e9 --threads 16 --alloc runs/research/summer-5/m1sigma/alloc-seed12.json
+winter-3/profile-seed2|node tools/polysim/sensitivity.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --modes aligned --edits 16 --flips 0 --seed 2 --threads 16
+winter-3/alloc-seed2|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/winter-3/profile-seed2.json
+winter-3/m1-sigma-seed2|node tools/polysim/search_m1.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --seed 2 --candidates 128 --budget 2070000000 --threads 16 --alloc runs/research/summer-5/m1sigma/winter-3/alloc-seed2.json
+winter-3/profile-seed3|node tools/polysim/sensitivity.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --modes aligned --edits 16 --flips 0 --seed 3 --threads 16
+winter-3/alloc-seed3|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/winter-3/profile-seed3.json
+winter-3/m1-sigma-seed3|node tools/polysim/search_m1.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --seed 3 --candidates 128 --budget 2070000000 --threads 16 --alloc runs/research/summer-5/m1sigma/winter-3/alloc-seed3.json
+winter-3/profile-seed4|node tools/polysim/sensitivity.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --modes aligned --edits 16 --flips 0 --seed 4 --threads 16
+winter-3/alloc-seed4|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/winter-3/profile-seed4.json
+winter-3/m1-sigma-seed4|node tools/polysim/search_m1.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --seed 4 --candidates 128 --budget 2070000000 --threads 16 --alloc runs/research/summer-5/m1sigma/winter-3/alloc-seed4.json
+winter-3/profile-seed5|node tools/polysim/sensitivity.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --modes aligned --edits 16 --flips 0 --seed 5 --threads 16
+winter-3/alloc-seed5|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/winter-3/profile-seed5.json
+winter-3/m1-sigma-seed5|node tools/polysim/search_m1.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --seed 5 --candidates 128 --budget 2070000000 --threads 16 --alloc runs/research/summer-5/m1sigma/winter-3/alloc-seed5.json
+winter-3/profile-seed6|node tools/polysim/sensitivity.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --modes aligned --edits 16 --flips 0 --seed 6 --threads 16
+winter-3/alloc-seed6|.venv/bin/python tools/make_alloc.py --profile runs/research/summer-5/m1sigma/winter-3/profile-seed6.json
+winter-3/m1-sigma-seed6|node tools/polysim/search_m1.mjs --export runs/tas/winter-3.json --track winter-3 --base 2 --seed 6 --candidates 128 --budget 2070000000 --threads 16 --alloc runs/research/summer-5/m1sigma/winter-3/alloc-seed6.json

@@ -1,0 +1,4003 @@
+{
+  "schema": "polybot.search-m1.v1",
+  "arm": "m1-c32-pi-ranker_v1",
+  "seed": 12,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3002229591,
+  "wall_s": 4880.6665508119995,
+  "base_frames": 49815,
+  "final_frames": 49761,
+  "improvement_ms": 54,
+  "params": {
+    "segment": 1000,
+    "horizon": 3000,
+    "metrePenaltyMs": 100,
+    "speedPenaltyMs": 20,
+    "headingPenaltyMs": 5,
+    "start": "frame0",
+    "candidates": 32,
+    "log_candidates": null,
+    "ranker": "runs/research/summer-5/phase4/ranker_v1/ranker.json",
+    "pool": 512,
+    "top": 16,
+    "edit_params": "phase2"
+  },
+  "stats": {
+    "passes": 477,
+    "finished": 430,
+    "faster": 10,
+    "aborted": 47,
+    "proposer_ms": 753545.3675219786,
+    "proposer_segments": 22849
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 103424940,
+      "wall_s": 169.048380933,
+      "frames": 49808,
+      "worker": 14,
+      "from": 0,
+      "ref_frames": 49815
+    },
+    {
+      "ticks": 114306556,
+      "wall_s": 185.07391370899998,
+      "frames": 49805,
+      "worker": 15,
+      "from": 0,
+      "ref_frames": 49815
+    },
+    {
+      "ticks": 222978051,
+      "wall_s": 361.527999582,
+      "frames": 49792,
+      "worker": 15,
+      "from": 0,
+      "ref_frames": 49808
+    },
+    {
+      "ticks": 714896585,
+      "wall_s": 1157.5277090379998,
+      "frames": 49782,
+      "worker": 13,
+      "from": 0,
+      "ref_frames": 49792
+    },
+    {
+      "ticks": 928252919,
+      "wall_s": 1503.894669979,
+      "frames": 49773,
+      "worker": 4,
+      "from": 0,
+      "ref_frames": 49782
+    },
+    {
+      "ticks": 1040103019,
+      "wall_s": 1685.927489874,
+      "frames": 49772,
+      "worker": 10,
+      "from": 0,
+      "ref_frames": 49773
+    },
+    {
+      "ticks": 1222045526,
+      "wall_s": 1985.521777388,
+      "frames": 49769,
+      "worker": 7,
+      "from": 0,
+      "ref_frames": 49772
+    },
+    {
+      "ticks": 1635203816,
+      "wall_s": 2656.3707922060003,
+      "frames": 49768,
+      "worker": 8,
+      "from": 0,
+      "ref_frames": 49769
+    },
+    {
+      "ticks": 1796867143,
+      "wall_s": 2918.4507201130004,
+      "frames": 49766,
+      "worker": 14,
+      "from": 0,
+      "ref_frames": 49768
+    },
+    {
+      "ticks": 2472906645,
+      "wall_s": 4021.312367334,
+      "frames": 49761,
+      "worker": 10,
+      "from": 0,
+      "ref_frames": 49766
+    }
+  ],
+  "passes": [
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49879,
+      "ref_frames": 49815,
+      "ticks": 100867684
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49848,
+      "ref_frames": 49815,
+      "ticks": 100967401
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 101656153
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49837,
+      "ref_frames": 49815,
+      "ticks": 101781496
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49879,
+      "ref_frames": 49815,
+      "ticks": 101944548
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49818,
+      "ref_frames": 49815,
+      "ticks": 101972422
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49842,
+      "ref_frames": 49815,
+      "ticks": 102261908
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49808,
+      "ref_frames": 49815,
+      "ticks": 103424940
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 103424940
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 103424940
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49824,
+      "ref_frames": 49815,
+      "ticks": 103424940
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 103424940
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49877,
+      "ref_frames": 49815,
+      "ticks": 103424940
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49812,
+      "ref_frames": 49815,
+      "ticks": 104506864
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49840,
+      "ref_frames": 49815,
+      "ticks": 104535506
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49805,
+      "ref_frames": 49815,
+      "ticks": 114306556
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 157564062
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49878,
+      "ref_frames": 49815,
+      "ticks": 201393234
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49858,
+      "ref_frames": 49815,
+      "ticks": 201843762
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49836,
+      "ref_frames": 49815,
+      "ticks": 202317778
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49858,
+      "ref_frames": 49815,
+      "ticks": 203167456
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49820,
+      "ref_frames": 49815,
+      "ticks": 203927739
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49867,
+      "ref_frames": 49815,
+      "ticks": 204191779
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49926,
+      "ref_frames": 49815,
+      "ticks": 204223415
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 204227325
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49872,
+      "ref_frames": 49815,
+      "ticks": 204741497
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49808,
+      "ref_frames": 49815,
+      "ticks": 204951909
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49828,
+      "ref_frames": 49815,
+      "ticks": 205162971
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49838,
+      "ref_frames": 49815,
+      "ticks": 205897753
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49805,
+      "ref_frames": 49808,
+      "ticks": 209015357
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49838,
+      "ref_frames": 49808,
+      "ticks": 210485954
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49808,
+      "ticks": 222978051
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49906,
+      "ref_frames": 49805,
+      "ticks": 262477284
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49819,
+      "ref_frames": 49805,
+      "ticks": 302442595
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49858,
+      "ref_frames": 49805,
+      "ticks": 304457245
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49879,
+      "ref_frames": 49805,
+      "ticks": 304618298
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49822,
+      "ref_frames": 49805,
+      "ticks": 306559930
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49856,
+      "ref_frames": 49805,
+      "ticks": 306589146
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49848,
+      "ref_frames": 49805,
+      "ticks": 306618128
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49849,
+      "ref_frames": 49805,
+      "ticks": 306647105
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49805,
+      "ticks": 306688140
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49904,
+      "ref_frames": 49805,
+      "ticks": 308118692
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49825,
+      "ref_frames": 49805,
+      "ticks": 308454142
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49863,
+      "ref_frames": 49805,
+      "ticks": 308545820
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49832,
+      "ref_frames": 49805,
+      "ticks": 309372257
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49813,
+      "ref_frames": 49805,
+      "ticks": 314449823
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49850,
+      "ref_frames": 49805,
+      "ticks": 315204050
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49855,
+      "ref_frames": 49805,
+      "ticks": 331560171
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 364463815
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 403101072
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49848,
+      "ref_frames": 49792,
+      "ticks": 404876283
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49806,
+      "ref_frames": 49792,
+      "ticks": 408110791
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 409166467
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 409459452
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 409549814
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49876,
+      "ref_frames": 49792,
+      "ticks": 409993038
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 410247263
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49816,
+      "ref_frames": 49792,
+      "ticks": 410957795
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 411725945
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 411752940
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49796,
+      "ref_frames": 49792,
+      "ticks": 412372872
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49821,
+      "ref_frames": 49792,
+      "ticks": 421480466
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49843,
+      "ref_frames": 49792,
+      "ticks": 421642304
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 442523359
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 467269253
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 505043985
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 508628181
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 509210744
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 509237832
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49803,
+      "ref_frames": 49792,
+      "ticks": 510526502
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49845,
+      "ref_frames": 49792,
+      "ticks": 510791362
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 511011988
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 511571051
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49792,
+      "ticks": 512299644
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49799,
+      "ref_frames": 49792,
+      "ticks": 513412987
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 514256857
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 515674468
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 522627060
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49815,
+      "ref_frames": 49792,
+      "ticks": 526124769
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 552065490
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 570039169
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49809,
+      "ref_frames": 49792,
+      "ticks": 606405729
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 609712462
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 610351269
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49812,
+      "ref_frames": 49792,
+      "ticks": 611725431
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 611752549
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49842,
+      "ref_frames": 49792,
+      "ticks": 612113498
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49960,
+      "ref_frames": 49792,
+      "ticks": 612146209
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49926,
+      "ref_frames": 49792,
+      "ticks": 614197815
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49977,
+      "ref_frames": 49792,
+      "ticks": 615711273
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49864,
+      "ref_frames": 49792,
+      "ticks": 616468227
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49844,
+      "ref_frames": 49792,
+      "ticks": 616497117
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 618940132
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 625493655
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 629922189
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 662365344
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 673706931
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49868,
+      "ref_frames": 49792,
+      "ticks": 707716840
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 710762497
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 711999591
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49792,
+      "ticks": 714896585
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49824,
+      "ref_frames": 49792,
+      "ticks": 715053438
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 715080457
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 715373507
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 716084497
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 717355111
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 718157562
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49850,
+      "ref_frames": 49792,
+      "ticks": 718925567
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 720380616
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49792,
+      "ticks": 729539595
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 735343582
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49932,
+      "ref_frames": 49792,
+      "ticks": 773156779
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 775117113
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49838,
+      "ref_frames": 49792,
+      "ticks": 807319624
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49802,
+      "ref_frames": 49792,
+      "ticks": 812704428
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 814669233
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49792,
+      "ref_frames": 49792,
+      "ticks": 815223274
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 817666376
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 817826068
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 817852724
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49800,
+      "ref_frames": 49782,
+      "ticks": 819390354
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49889,
+      "ref_frames": 49782,
+      "ticks": 820341972
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49827,
+      "ref_frames": 49782,
+      "ticks": 822634023
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 822853902
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 823013559
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49796,
+      "ref_frames": 49782,
+      "ticks": 829438029
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 841167425
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 877316250
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49782,
+      "ticks": 885626680
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 909553242
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49835,
+      "ref_frames": 49782,
+      "ticks": 915913110
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 915939757
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49801,
+      "ref_frames": 49782,
+      "ticks": 916687938
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 918838366
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 919264007
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 920118839
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49782,
+      "ticks": 921816029
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49803,
+      "ref_frames": 49782,
+      "ticks": 924239111
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49814,
+      "ref_frames": 49782,
+      "ticks": 924855407
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49847,
+      "ref_frames": 49782,
+      "ticks": 925244551
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49773,
+      "ref_frames": 49782,
+      "ticks": 928252919
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49863,
+      "ref_frames": 49782,
+      "ticks": 934019829
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 945001747
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49805,
+      "ref_frames": 49782,
+      "ticks": 978162184
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 996026732
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1010981668
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1016397655
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1016811524
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1019841460
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1020061260
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1020137703
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1021877896
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1025621675
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1026167532
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1026327229
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49776,
+      "ref_frames": 49782,
+      "ticks": 1026403420
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49782,
+      "ticks": 1030313546
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1040103019
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1050240697
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1083534451
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49832,
+      "ref_frames": 49773,
+      "ticks": 1109511598
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1113169952
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49773,
+      "ticks": 1115052900
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49773,
+      "ref_frames": 49773,
+      "ticks": 1118749867
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1119042290
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49930,
+      "ref_frames": 49773,
+      "ticks": 1121042821
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49802,
+      "ref_frames": 49773,
+      "ticks": 1123161179
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1123453558
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49773,
+      "ref_frames": 49773,
+      "ticks": 1127521707
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49773,
+      "ref_frames": 49773,
+      "ticks": 1128774403
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1129053565
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49773,
+      "ticks": 1129345922
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49773,
+      "ref_frames": 49773,
+      "ticks": 1133122881
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49773,
+      "ticks": 1141226590
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1156721598
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1186377539
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1216104354
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49853,
+      "ref_frames": 49772,
+      "ticks": 1218674862
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49772,
+      "ticks": 1222045526
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49944,
+      "ref_frames": 49772,
+      "ticks": 1222137584
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1222296975
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1222585162
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1224633899
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1226983542
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1229884175
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1229910533
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1231249724
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1233342834
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49926,
+      "ref_frames": 49772,
+      "ticks": 1238763816
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1244701272
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1260458310
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1289102401
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1296554808
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1314905207
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1320829868
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49772,
+      "ref_frames": 49772,
+      "ticks": 1323167187
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1325002409
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1325523666
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1326668289
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49794,
+      "ref_frames": 49769,
+      "ticks": 1329325875
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1330031222
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49769,
+      "ticks": 1331803955
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1333447125
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1334195371
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1338358108
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1348760473
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1364869557
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1391301632
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1395786949
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49868,
+      "ref_frames": 49769,
+      "ticks": 1400741593
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1415151242
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1423399278
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49866,
+      "ref_frames": 49769,
+      "ticks": 1425137853
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1426416477
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1430635540
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1430661816
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1430783134
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1432459206
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1435298845
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1438794318
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49816,
+      "ref_frames": 49769,
+      "ticks": 1443484911
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1450965988
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1472512125
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1496437112
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1498608707
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1505283307
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1515951518
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1526114009
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1527192587
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49864,
+      "ref_frames": 49769,
+      "ticks": 1527754089
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1532205777
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1532460845
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1532487123
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1533103448
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1538323856
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1541295556
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1552627056
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1552786237
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1574866078
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1590197736
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1595356418
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1598445534
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1600214726
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1607294298
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49796,
+      "ref_frames": 49769,
+      "ticks": 1616771090
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49805,
+      "ref_frames": 49769,
+      "ticks": 1629194483
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1630000670
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1630292915
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1632537755
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49769,
+      "ticks": 1635203816
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49853,
+      "ref_frames": 49769,
+      "ticks": 1635203816
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49806,
+      "ref_frames": 49769,
+      "ticks": 1641898518
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1652997599
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1662941579
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49836,
+      "ref_frames": 49769,
+      "ticks": 1677645059
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1692193639
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1696963251
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1700115440
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1702731025
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1711052772
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49818,
+      "ref_frames": 49769,
+      "ticks": 1716862881
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1731674088
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1731841091
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1733085908
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1734340659
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49769,
+      "ref_frames": 49769,
+      "ticks": 1735225112
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49769,
+      "ticks": 1736861815
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1744659252
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49791,
+      "ref_frames": 49768,
+      "ticks": 1757047633
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1774075960
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1783156645
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49768,
+      "ticks": 1796867143
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1801978572
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1802137778
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1806385187
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1816033823
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1819313968
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1833350924
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1833638180
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1836056660
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1836310708
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49807,
+      "ref_frames": 49768,
+      "ticks": 1838085916
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1839645509
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1847179371
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49778,
+      "ref_frames": 49768,
+      "ticks": 1858944125
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1882144609
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1886881128
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49768,
+      "ref_frames": 49768,
+      "ticks": 1895730605
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49901,
+      "ref_frames": 49766,
+      "ticks": 1905567483
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49945,
+      "ref_frames": 49766,
+      "ticks": 1905599741
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1910016651
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1919083302
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1923513566
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1935624284
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1937086484
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1938595280
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1939341053
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1941375814
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1943550513
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1949576852
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1960634715
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1991098902
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49830,
+      "ref_frames": 49766,
+      "ticks": 1991524732
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 1998460451
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49766,
+      "ticks": 2007850194
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2008140823
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2012686621
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2022150159
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49784,
+      "ref_frames": 49766,
+      "ticks": 2024592684
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2038649732
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2039624485
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2040503506
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2042106460
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2043380181
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2045686417
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2050915061
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2064108187
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49766,
+      "ticks": 2078427072
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2095715210
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2100553785
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2100845361
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2108284111
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2109301482
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49766,
+      "ticks": 2111136617
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2117539633
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2124230854
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2141338955
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2142145111
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2143754065
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2143780246
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2147005689
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2156075498
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2166616622
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2181785120
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2198949238
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2201119572
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2209482175
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2210853928
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2211829210
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2213102545
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49798,
+      "ref_frames": 49766,
+      "ticks": 2221506287
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2225934640
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2242039353
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49766,
+      "ticks": 2244423165
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49773,
+      "ref_frames": 49766,
+      "ticks": 2245368161
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49782,
+      "ref_frames": 49766,
+      "ticks": 2245394840
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2248760383
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2259422319
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49766,
+      "ticks": 2267037973
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49872,
+      "ref_frames": 49766,
+      "ticks": 2284998604
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2301725118
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2302343023
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2313668144
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49766,
+      "ticks": 2314031148
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2314057328
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49827,
+      "ref_frames": 49766,
+      "ticks": 2322458302
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2323964804
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2326273595
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2344884046
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2346350851
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2347458612
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2348874948
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2349987060
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2362376802
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2367730701
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2389811998
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49836,
+      "ref_frames": 49766,
+      "ticks": 2404807341
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2405691227
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49803,
+      "ref_frames": 49766,
+      "ticks": 2414195909
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2415340658
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2416452228
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2425901099
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2427678524
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49818,
+      "ref_frames": 49766,
+      "ticks": 2432109561
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2445414855
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49795,
+      "ref_frames": 49766,
+      "ticks": 2447719991
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2450703982
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2450861271
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2452904027
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2462638514
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49766,
+      "ticks": 2472906645
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2493931840
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49985,
+      "ref_frames": 49766,
+      "ticks": 2507316229
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2510724133
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2516321391
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49781,
+      "ref_frames": 49766,
+      "ticks": 2516910174
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49876,
+      "ref_frames": 49766,
+      "ticks": 2517339008
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49830,
+      "ref_frames": 49766,
+      "ticks": 2526244087
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2528735948
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49863,
+      "ref_frames": 49766,
+      "ticks": 2544110206
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2547515109
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49770,
+      "ref_frames": 49766,
+      "ticks": 2550133730
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2551423368
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49779,
+      "ref_frames": 49766,
+      "ticks": 2553776382
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2555337553
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2565257049
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49766,
+      "ref_frames": 49766,
+      "ticks": 2574507488
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2596763431
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2608876613
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2614765083
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49781,
+      "ref_frames": 49761,
+      "ticks": 2618511422
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2620112957
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2620996630
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2628155933
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2629698200
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2648720786
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2651020911
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49827,
+      "ref_frames": 49761,
+      "ticks": 2655052425
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49873,
+      "ref_frames": 49761,
+      "ticks": 2657090807
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2658617885
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2658905769
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2666919712
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2678239940
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2699646027
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49858,
+      "ref_frames": 49761,
+      "ticks": 2711116521
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2719868621
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2720712221
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2722087524
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49846,
+      "ref_frames": 49761,
+      "ticks": 2722843909
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2727269719
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2732615485
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2749746060
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49913,
+      "ref_frames": 49761,
+      "ticks": 2751562211
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2756647639
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2759343814
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2761912388
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2768688258
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2769704603
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49878,
+      "ref_frames": 49761,
+      "ticks": 2780378228
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2802575011
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2811657935
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2821638845
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2825449682
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2825668376
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 2826798963
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2827815272
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2832100094
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2851359622
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49903,
+      "ref_frames": 49761,
+      "ticks": 2853041506
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": true,
+      "frames": 49824,
+      "ref_frames": 49761,
+      "ticks": 2859595056
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2861900994
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2865794179
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2871947210
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2879814059
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2882517451
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2905487724
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 2913142545
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2923400297
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2928056196
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2928481228
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2928927255
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2930337888
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2932509251
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2954601133
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2954760067
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2963954972
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": true,
+      "frames": 49837,
+      "ref_frames": 49761,
+      "ticks": 2967060637
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 2967303792
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2972929221
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": true,
+      "frames": 49761,
+      "ref_frames": 49761,
+      "ticks": 2983718448
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": true,
+      "frames": 49855,
+      "ref_frames": 49761,
+      "ticks": 2992411274
+    },
+    {
+      "worker": 8,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3000239942
+    },
+    {
+      "worker": 7,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3000372942
+    },
+    {
+      "worker": 15,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3000505942
+    },
+    {
+      "worker": 6,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3000638942
+    },
+    {
+      "worker": 13,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3000771942
+    },
+    {
+      "worker": 5,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3000904942
+    },
+    {
+      "worker": 9,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001037942
+    },
+    {
+      "worker": 2,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001170942
+    },
+    {
+      "worker": 1,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001434659
+    },
+    {
+      "worker": 3,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001434659
+    },
+    {
+      "worker": 10,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001567659
+    },
+    {
+      "worker": 12,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001833043
+    },
+    {
+      "worker": 4,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001833043
+    },
+    {
+      "worker": 11,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3001966043
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3002099043
+    },
+    {
+      "worker": 14,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49761,
+      "ticks": 3002229591
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49761,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k0tsTGEUx3937p2ZzrRVRHQYVa8pUtqiGqov1NBWmWpLaVH1rGcaJERTJGJlI1hIxMZC7EVYEEs2VjZ2HjsSSSWViESc8096F1_u_e455_u_vkr8SdVRGpCH2fAjoj_J12KqAqYS1EEUoxVGQjbDvBRxSKbZAD8zvA9ZnySC8ZAUZGf434Vx6gPu4u8T8DjNbtgOnTAIW-EIdEMPHMbnD8EW6Mfnr7U1QSMc02YfdMBevQ-pdw-sg5k5imDKkMDniBDuhcyCZVALLZCDq1BhkEr4G6da7XZWk0Zt00z7PAE1WpfClRhVcAGWwMnIpXgac1KjMcrgaIpiuJZkAG6K5ssEpfAmxgGoh1MadRxX5phgG-teWA5jsMrmw2IVWFlr0vF_izvm2shPaUw45geB11-E-XDZlIRLUCkuGbghRikJe1ZcjFSj9GzSWiMYJsI5mAsr4E4ZA3FyWd-xI66EnA24BR9KaYbXKt5ntqp3IsbbgJ1GLcM9SwJ0wcOAysAJtgf0l_AqTjIkKyN-xSjOOJGRiAT8C1y955EL9Q4mQ9pkqw0ZkOOmRl5rj_TplQsm12n5flze2ToHvpexS-y6VNah8OR1aPd0DNrVvk37fdPpsmxMBv65We3NArBDQ9rVtUnurMdds5ZhTTgqB62rTZlsgIOwWmAWaWex5LX1j-JRFlJuLOJux5PQQW7RKS1am6Y_ayWpKXw-pAC3Qze0X5p3as5-Bc8ErxJUw7_SGhPu-Fg5Gy0P0iejVGyK3KbJlNe0hZ6B95CG-6HHezjuGr4IeATPzP20DzG-C6TeMmmekSY5XcY1-KVeI6j1Qt4gF34nHXZb4Ok1CgUV5BXmgmS0v19wiwtqOSTRRnWb9sqaQWEekeB90tbYZWMe6WdFTt8qs5HjH0_4cLsd1bqDDZppXWcE-7rE-YhL_UkUKgI3xZ7_I-99rA",
+  "provenance": {
+    "commit": "ee4bdb6f492c2e86e8c2ab95c301ea866b61c1a8",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--seed",
+      "12",
+      "--candidates",
+      "32",
+      "--budget",
+      "3e9",
+      "--threads",
+      "16",
+      "--ranker",
+      "runs/research/summer-5/phase4/ranker_v1/ranker.json",
+      "--pool",
+      "512",
+      "--top",
+      "16",
+      "--out",
+      "runs/research/summer-5/csweep/m1-pi-c32-seed12.json"
+    ],
+    "seed": 12,
+    "config": {
+      "seed": "12",
+      "candidates": "32",
+      "budget": "3e9",
+      "threads": "16",
+      "ranker": "runs/research/summer-5/phase4/ranker_v1/ranker.json",
+      "pool": "512",
+      "top": "16",
+      "out": "runs/research/summer-5/csweep/m1-pi-c32-seed12.json",
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "track": "summer-5",
+      "base": "1",
+      "start": "frame0",
+      "log-candidates": "",
+      "edit-params": "phase2",
+      "archive": "",
+      "archive-human-only": false,
+      "alloc": "",
+      "switch-prob": "0.3333333333333333",
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}

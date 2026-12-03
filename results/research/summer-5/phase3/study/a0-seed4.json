@@ -1,0 +1,273 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform",
+  "seed": 4,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3000369125,
+  "wall_s": 3870.426431126,
+  "base_position": 1,
+  "base_frames": 49815,
+  "final_frames": 49772,
+  "improvement_ms": 43,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 20,
+    "flip_ms": [
+      5,
+      100
+    ],
+    "op_probs": {
+      "shift": 0.5,
+      "flip": 0.35,
+      "remove": 0.15
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 1,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 338202,
+    "finished": 16,
+    "improved": 16,
+    "aborted": 283242
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 9439758,
+      "wall_s": 12.720409082,
+      "frames": 49805,
+      "worker": 0,
+      "window": [
+        40866,
+        41153
+      ],
+      "ops": [
+        "flip:8@41039+38",
+        "shift:8@41056-4"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 16448604,
+      "wall_s": 21.750482278,
+      "frames": 49804,
+      "worker": 2,
+      "window": [
+        42818,
+        43606
+      ],
+      "ops": [
+        "flip:8@43592+92"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 20287849,
+      "wall_s": 26.770090247999995,
+      "frames": 49803,
+      "worker": 8,
+      "window": [
+        44643,
+        45599
+      ],
+      "ops": [
+        "shift:8@44934-7",
+        "shift:2@45255+14"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 24512823,
+      "wall_s": 32.351590352,
+      "frames": 49801,
+      "worker": 10,
+      "window": [
+        44019,
+        44349
+      ],
+      "ops": [
+        "flip:2@44168+11",
+        "shift:2@44179+8"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 28397622,
+      "wall_s": 37.433126525,
+      "frames": 49800,
+      "worker": 3,
+      "window": [
+        44085,
+        45128
+      ],
+      "ops": [
+        "flip:8@44652+13"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 36960929,
+      "wall_s": 48.667206273000005,
+      "frames": 49799,
+      "worker": 5,
+      "window": [
+        40964,
+        41774
+      ],
+      "ops": [
+        "flip:8@41714+7"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 74940121,
+      "wall_s": 97.48689863,
+      "frames": 49795,
+      "worker": 11,
+      "window": [
+        41134,
+        41672
+      ],
+      "ops": [
+        "flip:8@41205+24"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 78455001,
+      "wall_s": 102.042387851,
+      "frames": 49792,
+      "worker": 2,
+      "window": [
+        41870,
+        43057
+      ],
+      "ops": [
+        "shift:4@42487+7"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 81526489,
+      "wall_s": 106.151691112,
+      "frames": 49791,
+      "worker": 8,
+      "window": [
+        43533,
+        44833
+      ],
+      "ops": [
+        "flip:2@44655+27",
+        "shift:2@44682-14"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 88994256,
+      "wall_s": 115.695654369,
+      "frames": 49787,
+      "worker": 10,
+      "window": [
+        42526,
+        43463
+      ],
+      "ops": [
+        "flip:8@42674+6",
+        "shift:4@42617-11"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 110041855,
+      "wall_s": 143.06329370199998,
+      "frames": 49784,
+      "worker": 15,
+      "window": [
+        38346,
+        39832
+      ],
+      "ops": [
+        "flip:8@39736+16"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 127729687,
+      "wall_s": 166.123432051,
+      "frames": 49777,
+      "worker": 10,
+      "window": [
+        39586,
+        39796
+      ],
+      "ops": [
+        "flip:8@39634+36"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 244848124,
+      "wall_s": 316.51934543699997,
+      "frames": 49773,
+      "worker": 10,
+      "window": [
+        42552,
+        43247
+      ],
+      "ops": [
+        "shift:8@42680+18"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 874817419,
+      "wall_s": 1130.767658332,
+      "frames": 49772,
+      "worker": 15,
+      "window": [
+        43532,
+        45003
+      ],
+      "ops": [
+        "flip:2@44717+9",
+        "flip:2@44592+5"
+      ],
+      "max_lag_ms": null
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49772,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k81vTGEUxn_vXNOJMdOKSrXoUKY-RtFOi9KvaTvaqSrzUVLaBtF2ob6KIE00IsLGRlI7YWNjKyJN7P0DIrHgHxALlVhY8Z5nMjc3J-977nnOec5zzo1jz9pW4o7BMNMRvq0j5YjE6YBkCysByYR5rsCrKKdhGE7AJAzCJRiDAlyAVpiCATgD_ZD2topjMCPnOIzAWZ2nhC1COywfoAWuQTMsQiP0xfgXJqUSPme3smWV1l_nYQ_Mwk64G2IX3IAm-JXmPMZ5DvYr4IhK5zDOvtZuWMBq3Vf8rMJuwwb_qZZaeOEIY4Tj0OY1gZ_OGD51hvWRm-EObKvYe7AJHirnVfH0fXVJk27ZdhFI6mud3mc1TIRp3mL9dlaxGDDveAyf4sbzkWM54GODHT473ocoxXgb5lbA7xCvE9z0kbAakJEaozAh_UswJFuQyCXp3ImNLK1OD8puhB81nBLPUYWNaJRD0mesMpSs4MflH6_M2vey6uzaL3iPCOSUJCtUl5o9hE3BQy4qw2VNxKMy2pDDMF2ZznZ5miSUt39hB9QEJmkhzFZ4ExjJAVXple2uXH07D0Im7PWAPDwJSIhPUqV9nnNaj5PYevSI8F7408hRP2UtRr1m2lVt_o64qfTB8RzeQSpq3IpaxRGtZV7ZijoPazcysgPqrld9-QzfI0bAO9dDzBkqJ2xZyYL2sLzDfc4i_Zo1iLCHR6FaPNsq_8i0JrgPIkpeFnlG58kQ9bAUGKRujeVZwcbq-3oZNeyCgHPKnBfW_zVe0iU18kV7-1VyNTobh3_-A-wta-Y"
+}

@@ -1,0 +1,350 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform",
+  "seed": 8,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3000370292,
+  "wall_s": 3899.281223247,
+  "base_position": 1,
+  "base_json": null,
+  "base_frames": 49815,
+  "final_frames": 49774,
+  "improvement_ms": 41,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 20,
+    "flip_ms": [
+      5,
+      100
+    ],
+    "op_probs": {
+      "shift": 0.5,
+      "flip": 0.35,
+      "remove": 0.15
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 1,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 338611,
+    "finished": 20,
+    "improved": 20,
+    "aborted": 288839
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 13675610,
+      "wall_s": 18.300190235000002,
+      "frames": 49812,
+      "worker": 5,
+      "window": [
+        39189,
+        39529
+      ],
+      "ops": [
+        "flip:8@39250+17"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 54877829,
+      "wall_s": 71.743615192,
+      "frames": 49811,
+      "worker": 12,
+      "window": [
+        43248,
+        44709
+      ],
+      "ops": [
+        "flip:2@44557+15"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 58528023,
+      "wall_s": 76.46866476,
+      "frames": 49810,
+      "worker": 6,
+      "window": [
+        46313,
+        47391
+      ],
+      "ops": [
+        "flip:8@47167+30"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 59982599,
+      "wall_s": 78.51637573400001,
+      "frames": 49800,
+      "worker": 13,
+      "window": [
+        41264,
+        42582
+      ],
+      "ops": [
+        "shift:4@42487+16"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 74249796,
+      "wall_s": 97.200396163,
+      "frames": 49788,
+      "worker": 13,
+      "window": [
+        30866,
+        31381
+      ],
+      "ops": [
+        "flip:1@31374+39"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 80135530,
+      "wall_s": 104.76206815699999,
+      "frames": 49787,
+      "worker": 14,
+      "window": [
+        44049,
+        45058
+      ],
+      "ops": [
+        "flip:2@44521+15"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 83604053,
+      "wall_s": 109.271050612,
+      "frames": 49786,
+      "worker": 2,
+      "window": [
+        47054,
+        48224
+      ],
+      "ops": [
+        "remove:8@47877+43",
+        "shift:2@47072-18"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 136218103,
+      "wall_s": 176.468641784,
+      "frames": 49783,
+      "worker": 11,
+      "window": [
+        27183,
+        28321
+      ],
+      "ops": [
+        "flip:8@27314+30",
+        "shift:4@27723-1",
+        "shift:4@27722+2",
+        "flip:4@27378+41"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 147530142,
+      "wall_s": 191.112402429,
+      "frames": 49782,
+      "worker": 15,
+      "window": [
+        41709,
+        43168
+      ],
+      "ops": [
+        "flip:2@42496+12"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 285060913,
+      "wall_s": 366.31585709999996,
+      "frames": 49781,
+      "worker": 10,
+      "window": [
+        44527,
+        45390
+      ],
+      "ops": [
+        "shift:2@44572+7",
+        "flip:8@45311+5"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 320998877,
+      "wall_s": 413.837334136,
+      "frames": 49780,
+      "worker": 10,
+      "window": [
+        42446,
+        43923
+      ],
+      "ops": [
+        "shift:2@42496+2"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 468394356,
+      "wall_s": 604.339260501,
+      "frames": 49779,
+      "worker": 1,
+      "window": [
+        47214,
+        47878
+      ],
+      "ops": [
+        "flip:8@47262+38"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 1512641117,
+      "wall_s": 1951.484920243,
+      "frames": 49778,
+      "worker": 2,
+      "window": [
+        39882,
+        41289
+      ],
+      "ops": [
+        "shift:8@40551-10",
+        "flip:8@40977+20"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 1938568099,
+      "wall_s": 2513.990001868,
+      "frames": 49777,
+      "worker": 14,
+      "window": [
+        42342,
+        42465
+      ],
+      "ops": [
+        "flip:2@42416+16"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 2294587880,
+      "wall_s": 2973.8564302110003,
+      "frames": 49776,
+      "worker": 9,
+      "window": [
+        41737,
+        42535
+      ],
+      "ops": [
+        "flip:8@42297+24",
+        "shift:2@42416+11"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 2829392355,
+      "wall_s": 3672.538500021,
+      "frames": 49774,
+      "worker": 11,
+      "window": [
+        42188,
+        42703
+      ],
+      "ops": [
+        "shift:8@42297+17"
+      ],
+      "max_lag_ms": null
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49774,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k8tvjGEUxn_v95mZTM1kQlzq0qE1dWlc2lFVOqU31VGl05ZUdVKitWhdoqSkiUtE2IhEUiQWVha6JRGJjZX_QGJBYm2lxMKK9zz1fYuT932_c3nO85yTwb5kPWlHZ4xygi9LqXMk0jTCsxoScD_Ju5Bc1t4n4UUFx-EwHIHT0AlnoQ9KMAb1MAodcALaIe9tnP0wrschKMJJnUcVOwC7YW4n2-Ei1MIsVMHBFH9j1KmEz1lQti6l9dcp2AoTsAlmAjbDZaiGH3lGMOTnYYcc9qp0D4bZ19oCV7BaN-Q_IbersBxGUsQErAK-JsjASlgFtwND9cRZrPdcC9dgQ2Svw2q4o5wXhNP31SJOCrK-ygzk9Ndnq4SHGYZj1K6zfpvjzIZMOe7Bx7ThvOuYC3m_xg6eim3Q4HgTMJhiPsZ0yM-AV1mm4QMshLSJk14YlgqD0C1bEtWDYrsZEy6vfnfJroDvGY4Jba_cihK0Wyz1RdJ0KfyQ3ocixb1eC86u7QpvFYAeJelSVIs434Np4UPOKMM56eKj2jQnTVCONNqol-qIrj9QA5nQiC3FWA8vQwPZoSoHZAvR1bdzMzB6L4X0-1kNyQpPTqV9nlMakqPYkLQKsKf0dxX7vKYaj0op-3SJBT5I2t_GtHH11vEYXkNdhSEc0FgWNaL9yjmgs1-EBjXVIEiNQtgktstxlnmuAvPvUdQikyUdFpel1pkWcdE1pjyTSrW4I2VpNx4RO660v7Ct_Jb8vwtFZ3P7PGENPnIWFTgD0K8ovymewFsC_Emz-lnkVDkj33__AOeJbe0",
+  "provenance": {
+    "commit": "ac24f35555c41e07da2356e74f09b3ddf6bf91c1",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--export",
+      "runs/leaderboard/summer-5-top50.json",
+      "--seed",
+      "8",
+      "--budget",
+      "3e9",
+      "--threads",
+      "16",
+      "--windows",
+      "uniform",
+      "--out",
+      "runs/research/summer-5/seeds10/a0-seed8.json"
+    ],
+    "seed": 8,
+    "config": {
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "seed": "8",
+      "budget": "3e9",
+      "threads": "16",
+      "windows": "uniform",
+      "out": "runs/research/summer-5/seeds10/a0-seed8.json",
+      "track": "summer-5",
+      "base": "1",
+      "edit-params": "phase2",
+      "prune-lag-ms": "0",
+      "log-lag": false,
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}

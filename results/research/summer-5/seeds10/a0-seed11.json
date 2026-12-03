@@ -1,0 +1,363 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform",
+  "seed": 11,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3000323791,
+  "wall_s": 4307.022263142,
+  "base_position": 1,
+  "base_json": null,
+  "base_frames": 49815,
+  "final_frames": 49783,
+  "improvement_ms": 32,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 20,
+    "flip_ms": [
+      5,
+      100
+    ],
+    "op_probs": {
+      "shift": 0.5,
+      "flip": 0.35,
+      "remove": 0.15
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 1,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 326292,
+    "finished": 20,
+    "improved": 20,
+    "aborted": 276560
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 3567541,
+      "wall_s": 5.490456576000001,
+      "frames": 49814,
+      "worker": 3,
+      "window": [
+        42495,
+        43792
+      ],
+      "ops": [
+        "flip:8@43625+13"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 7143408,
+      "wall_s": 10.446421432000001,
+      "frames": 49807,
+      "worker": 2,
+      "window": [
+        35257,
+        35867
+      ],
+      "ops": [
+        "flip:2@35604+5"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 10599352,
+      "wall_s": 15.425926847000001,
+      "frames": 49806,
+      "worker": 3,
+      "window": [
+        45446,
+        46269
+      ],
+      "ops": [
+        "shift:2@45814+3"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 24657268,
+      "wall_s": 34.739818497,
+      "frames": 49803,
+      "worker": 9,
+      "window": [
+        41943,
+        43288
+      ],
+      "ops": [
+        "shift:4@42617-16"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 46638185,
+      "wall_s": 65.231372814,
+      "frames": 49802,
+      "worker": 6,
+      "window": [
+        40785,
+        41036
+      ],
+      "ops": [
+        "shift:8@41003-2"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 50722330,
+      "wall_s": 70.967225489,
+      "frames": 49801,
+      "worker": 12,
+      "window": [
+        42711,
+        44210
+      ],
+      "ops": [
+        "shift:8@43638-1",
+        "flip:8@44137+15"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 57075926,
+      "wall_s": 79.865872818,
+      "frames": 49800,
+      "worker": 12,
+      "window": [
+        46797,
+        47855
+      ],
+      "ops": [
+        "shift:2@47338+1",
+        "shift:2@47021+20"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 58753221,
+      "wall_s": 82.31210871100001,
+      "frames": 49798,
+      "worker": 4,
+      "window": [
+        42056,
+        42327
+      ],
+      "ops": [
+        "flip:2@42296+58",
+        "flip:2@42175+7"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 93391299,
+      "wall_s": 129.399826028,
+      "frames": 49794,
+      "worker": 4,
+      "window": [
+        42300,
+        43045
+      ],
+      "ops": [
+        "flip:8@42691+9"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 101206522,
+      "wall_s": 140.216679546,
+      "frames": 49793,
+      "worker": 15,
+      "window": [
+        43180,
+        44453
+      ],
+      "ops": [
+        "shift:8@44152+5"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 104805078,
+      "wall_s": 145.20647828399999,
+      "frames": 49792,
+      "worker": 2,
+      "window": [
+        46027,
+        46155
+      ],
+      "ops": [
+        "flip:8@46097+33"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 136430991,
+      "wall_s": 188.604498096,
+      "frames": 49791,
+      "worker": 14,
+      "window": [
+        44302,
+        45247
+      ],
+      "ops": [
+        "flip:8@44768+12"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 232665467,
+      "wall_s": 322.38772983300004,
+      "frames": 49788,
+      "worker": 8,
+      "window": [
+        44631,
+        44921
+      ],
+      "ops": [
+        "flip:2@44797+41",
+        "shift:8@44849+20"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 236204229,
+      "wall_s": 327.78066236800004,
+      "frames": 49787,
+      "worker": 4,
+      "window": [
+        43351,
+        43671
+      ],
+      "ops": [
+        "flip:2@43469+30"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 243209612,
+      "wall_s": 338.32245081300005,
+      "frames": 49785,
+      "worker": 14,
+      "window": [
+        44657,
+        45923
+      ],
+      "ops": [
+        "flip:8@44720+18"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 553525191,
+      "wall_s": 815.7476795239999,
+      "frames": 49784,
+      "worker": 13,
+      "window": [
+        44582,
+        45881
+      ],
+      "ops": [
+        "shift:8@44738+14",
+        "flip:2@45336+27",
+        "shift:2@44838-15"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 983676503,
+      "wall_s": 1456.6453861060002,
+      "frames": 49783,
+      "worker": 2,
+      "window": [
+        42412,
+        43178
+      ],
+      "ops": [
+        "shift:8@42691-13"
+      ],
+      "max_lag_ms": null
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49783,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k81vTGEUxn93bu9U2xkjIr5qqmWKjqLVMcpM6ceomVbp9ENa7SjRWrRUlJQ0ISJiw0ZSiQ0rG1sRkdhZWNiKxMJfYFdhYcV7nsnc3Jy899z3PO9znue8UeypaSPq0RdQquZHHUmP6igpSLTywSfRYJlFeFXLOTgNAzAFfXAZhqAIM9AG09AL49ADh10McxxmlRyDApzXelq1I9ABqwdphevQDCsQh5MR_gUkdYTDzAotJ1j3uQD7YA52w3KIPXADmtybJIAv67iAMb8KB7TtqAjkMebuxL1wEzvxrqrmtO0WbISLdVTDEux0yFU0uGTAdnjiGTfXYz20eIawDFvgtnaW4x1lHgj5mji7HjPSJ6vYIRoJ_d2s92mMiYDmeuu9M8yKz4LHI_gcNbYPPVZ9Pm6zxVePdyFGI7wJWPL5FeJFg_H8BGs-3VJmECbkxSj0KxYl-Kg074R5OeL6PaS4CX7GOCueg9pWkK39UmmoYlBO5aeUH6v47npZ8-yzR-VdIpAXSE5VGTV7BPPClVwSwhX54qq6NS1pKFU8alSmSUK5-Bd2Qcw3SYsBO-C1byR7dcoJxWzl07VzL2TCLvoMw2PfjBuX1APCmdSonMFGpUuEW-BPnGPwXOOxVZ5m1ls-FTWV3ns8g7eQrDVuIxrLgkZ0WGgjWruL0K522kUmJW5p6TxTYzvz2l9Wr6gJLM9wl2fnzqh2XuXle1GSU7MVGWfLUCGblpc-EfjtmXEdIWO1ActMygWHOVVl0jWGDcdN-H5dgbQI5HRrnIz3Rf6bZvW7JIp7ZoF7_gPMwmvh",
+  "provenance": {
+    "commit": "ac24f35555c41e07da2356e74f09b3ddf6bf91c1",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--export",
+      "runs/leaderboard/summer-5-top50.json",
+      "--seed",
+      "11",
+      "--budget",
+      "3e9",
+      "--threads",
+      "16",
+      "--windows",
+      "uniform",
+      "--out",
+      "runs/research/summer-5/seeds10/a0-seed11.json"
+    ],
+    "seed": 11,
+    "config": {
+      "export": "runs/leaderboard/summer-5-top50.json",
+      "seed": "11",
+      "budget": "3e9",
+      "threads": "16",
+      "windows": "uniform",
+      "out": "runs/research/summer-5/seeds10/a0-seed11.json",
+      "track": "summer-5",
+      "base": "1",
+      "edit-params": "phase2",
+      "prune-lag-ms": "0",
+      "log-lag": false,
+      "version": "0.6.3",
+      "cache": ".cache/polytrack"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}

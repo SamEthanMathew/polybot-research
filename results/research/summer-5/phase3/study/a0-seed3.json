@@ -1,0 +1,300 @@
+{
+  "schema": "polybot.bruteforce-run.v1",
+  "arm": "bf-uniform",
+  "seed": 3,
+  "threads": 16,
+  "budget_ticks": 3000000000,
+  "ticks": 3000333842,
+  "wall_s": 3870.3396365560006,
+  "base_position": 1,
+  "base_frames": 49815,
+  "final_frames": 49777,
+  "improvement_ms": 38,
+  "params": {
+    "window_ms": [
+      100,
+      1500
+    ],
+    "candidates_per_window": 300,
+    "shift_ms": 20,
+    "flip_ms": [
+      5,
+      100
+    ],
+    "op_probs": {
+      "shift": 0.5,
+      "flip": 0.35,
+      "remove": 0.15
+    },
+    "key_probs": [
+      [
+        8,
+        0.3
+      ],
+      [
+        2,
+        0.3
+      ],
+      [
+        4,
+        0.3
+      ],
+      [
+        1,
+        0.1
+      ]
+    ],
+    "extra_edits_poisson_mean": 1,
+    "checkpoint_slack_ms": 200,
+    "prune_lag_ms": 0,
+    "log_lag": false
+  },
+  "candidate_stats": {
+    "candidates": 338212,
+    "finished": 18,
+    "improved": 18,
+    "aborted": 289008
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    },
+    {
+      "ticks": 3306773,
+      "wall_s": 4.734366003,
+      "frames": 49814,
+      "worker": 6,
+      "window": [
+        42521,
+        43529
+      ],
+      "ops": [
+        "shift:4@42617-4"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 6705047,
+      "wall_s": 9.279599022000001,
+      "frames": 49813,
+      "worker": 5,
+      "window": [
+        45272,
+        45971
+      ],
+      "ops": [
+        "shift:2@45660+6"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 8202148,
+      "wall_s": 11.313579785,
+      "frames": 49811,
+      "worker": 10,
+      "window": [
+        42249,
+        42808
+      ],
+      "ops": [
+        "flip:1@42624+63"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 15046249,
+      "wall_s": 20.113323697,
+      "frames": 49806,
+      "worker": 0,
+      "window": [
+        39148,
+        39926
+      ],
+      "ops": [
+        "shift:2@39265-13",
+        "flip:8@39482+18"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 27844164,
+      "wall_s": 36.92400988,
+      "frames": 49802,
+      "worker": 7,
+      "window": [
+        44753,
+        45331
+      ],
+      "ops": [
+        "flip:2@44792+38",
+        "shift:8@44849+14"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 91142799,
+      "wall_s": 117.507765134,
+      "frames": 49800,
+      "worker": 1,
+      "window": [
+        34299,
+        35734
+      ],
+      "ops": [
+        "flip:8@35122+26"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 92707738,
+      "wall_s": 119.565868206,
+      "frames": 49797,
+      "worker": 0,
+      "window": [
+        35473,
+        35746
+      ],
+      "ops": [
+        "flip:8@35626+9"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 142810306,
+      "wall_s": 183.755380967,
+      "frames": 49790,
+      "worker": 10,
+      "window": [
+        39258,
+        39526
+      ],
+      "ops": [
+        "shift:8@39500+20"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 158782211,
+      "wall_s": 204.764501356,
+      "frames": 49789,
+      "worker": 7,
+      "window": [
+        42700,
+        43405
+      ],
+      "ops": [
+        "flip:2@42825+24"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 172378912,
+      "wall_s": 222.548873414,
+      "frames": 49788,
+      "worker": 12,
+      "window": [
+        43321,
+        43794
+      ],
+      "ops": [
+        "flip:2@43780+93"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 181614591,
+      "wall_s": 234.548915203,
+      "frames": 49785,
+      "worker": 1,
+      "window": [
+        42226,
+        43417
+      ],
+      "ops": [
+        "shift:4@42487+15",
+        "shift:4@42613+12"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 201256821,
+      "wall_s": 260.35615575500003,
+      "frames": 49783,
+      "worker": 5,
+      "window": [
+        41957,
+        43013
+      ],
+      "ops": [
+        "flip:8@42778+27",
+        "shift:8@42071-7"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 205338248,
+      "wall_s": 265.565521336,
+      "frames": 49781,
+      "worker": 3,
+      "window": [
+        42866,
+        43050
+      ],
+      "ops": [
+        "flip:2@43048+13"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 211167075,
+      "wall_s": 273.33571654,
+      "frames": 49779,
+      "worker": 4,
+      "window": [
+        44308,
+        45633
+      ],
+      "ops": [
+        "flip:2@44751+94"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 391036294,
+      "wall_s": 505.78966472,
+      "frames": 49778,
+      "worker": 3,
+      "window": [
+        43964,
+        45291
+      ],
+      "ops": [
+        "flip:2@44722+95",
+        "shift:2@44817-2"
+      ],
+      "max_lag_ms": null
+    },
+    {
+      "ticks": 548330827,
+      "wall_s": 707.1948419979999,
+      "frames": 49777,
+      "worker": 9,
+      "window": [
+        45052,
+        45873
+      ],
+      "ops": [
+        "shift:2@45699-19"
+      ],
+      "max_lag_ms": null
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49777,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1k8tLVVEUxn_7HK6meb2TKMu0rGsPs_KVWWq-TTPLqxZWij3UgZZhb4wiIoKgSWCziAZBNI2IoMYFTaOI6C9olJGDRrXWJ_ewWey9z3p86_vWTuFfXhXJQEeCsVx-rKQikJukDtKVvI1Jl_IAWuAszMLTfI7CQTgEp6ADzkA_ZGAcqmAU2uEYtEGN2Rz2w4Quh6EXjms_qthBqIWFXVTCBSiHeSixcgX8S1ChEpazSdk6ldaOM7ANJmEzXIvYAhehDH7VcBJHPgU75bBXpXtwzFZrK8zhtW7If1JulyEBS0mK4CNE8D2iEJ7FjmQ7rIGU1tXgCB8HVsF9WAdXYEPWXpfnHeU_L8zWY6P4aZKtFZi0_q7WephiJEF5sffekMN8zEzgHnxIOua7gYWYd2t98znwOmKogJcJLsX8jnhRyk14D4sxrWKmD0akxRB0y2ZE-JA4b4BpKWJd75a1Ln6mOCKcfXLrlazd4qo_K1Cnwrt0P5zV3XpZDH5sU3izAPQoSaeiGtXsHlwRCzmtDOekjkW1alrqYSyr1EbdlIkos39hk3EeO6WZBOvheewg21XlgGxT9mjt3Iqc2NmYAZMmplR40ipteU5oVA7jo9IswCbrUgn7TE0NSVHw2Wgs9Pu6pLP0JvAIXhkzOeTB19gRDmo4ezWoA8o5qL09h2o1VS1IdUJYL7a7cr3on-D-PYpaZjKjmVye55bgRI0rw7SSLL-RMak2kaXUNjvgU0Qx5K_wohb7JN895_RrSkUH5G9vxEi7LZBfNJnfREhJcMLt-w8TaW7y"
+}

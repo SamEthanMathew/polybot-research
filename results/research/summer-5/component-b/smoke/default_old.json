@@ -1,0 +1,123 @@
+{
+  "schema": "polybot.search-m1.v1",
+  "arm": "m1-c4",
+  "seed": 78,
+  "threads": 1,
+  "budget_ticks": 3000000,
+  "ticks": 3038374,
+  "wall_s": 68.418856512,
+  "base_frames": 49815,
+  "final_frames": 49815,
+  "improvement_ms": 0,
+  "params": {
+    "segment": 1000,
+    "horizon": 3000,
+    "metrePenaltyMs": 100,
+    "speedPenaltyMs": 20,
+    "headingPenaltyMs": 5,
+    "start": "frame0",
+    "candidates": 4,
+    "log_candidates": null,
+    "ranker": null,
+    "pool": null,
+    "top": null,
+    "edit_params": "phase2"
+  },
+  "stats": {
+    "passes": 3,
+    "finished": 2,
+    "faster": 0,
+    "aborted": 1
+  },
+  "trajectory": [
+    {
+      "ticks": 0,
+      "wall_s": 0,
+      "frames": 49815
+    }
+  ],
+  "passes": [
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49815,
+      "ref_frames": 49815,
+      "ticks": 1064064
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": true,
+      "frames": 49815,
+      "ref_frames": 49815,
+      "ticks": 2076333
+    },
+    {
+      "worker": 0,
+      "from": 0,
+      "finished": false,
+      "frames": null,
+      "ref_frames": 49815,
+      "ticks": 3038374
+    }
+  ],
+  "final_verification": {
+    "replay_frames": 49815,
+    "game_verify": true,
+    "ok": true
+  },
+  "final_recording": "eNo1kslrU1EUxn8vj7Q0Ng2IWKdEq6lDrNohxmpSO6U1sVabpErVhjikLloHHFApKFLElRuhggtx5catSBHc-w-IIOJf4MoKXbjSe774Lo_Dveed4Tvf-aLYaekm6jEaptrMj3WkPJqjpCHZxUefZMI8V-BNhDNwAk7CRRiFyzAJJahBN8zCCJyFYeh1toljUJdzGopwTvdZ5ZahD5YP0gU3oBMWIQ6DrfwNk1ILVzOnanmVdc8F2AtzsAvuh9gNt6ADfvVyAcN8DQ4o4IhaFzDMrtceuI31eqj4OYXdhfWufrt1f-lZjPNsgXuwPbAPoB2eKPe68Dj8Wc2ek-1To6T-btT3PMZMmM6tNld_E4s-Cx5P4XPU8Cx5LPt82myXLx4fQlRaeRfmjs_vEK8SLMEKrPoMaeoJmBHPFRiXLYnMivjsh3mx7SY6JLsBfsY4LZwTCitqZePiYTIgP6_0Mfmng526WVY9ew4rfUAACiqSV1ZWwx7G2HYpl1Thqph3WUNSQgaqwRZ2yNMhopz9Azsh5hulpTDb4K1vIEfU5bhsLni6cR6FjNibPlPwzCchPEm1dnXOSwanMBkMCPA-WItz1G1TAtiknWbbzJ-OGksrHi_gPaQihq0syRUlvylVK-vuRN6jcXoEJi1sGfFca7HIguIb7JWksYY-Bz0jp6bceaU3NF_VpuoBjXWV-h75n_U6YjFOn_sl4IyK56V2R9FjAfsqHX7T-HHP6HXnH7pYZ90",
+  "provenance": {
+    "commit": "2e3d819561b4c7245744a33bf43944f454e9391b",
+    "dirty": false,
+    "node": "v24.11.1",
+    "argv": [
+      "--export",
+      "/usr1/home/semathew/poly-bot/runs/leaderboard/summer-5-top50.json",
+      "--cache",
+      "/usr1/home/semathew/poly-bot/.cache/polytrack",
+      "--seed",
+      "78",
+      "--candidates",
+      "4",
+      "--budget",
+      "3e6",
+      "--threads",
+      "1",
+      "--out",
+      "/usr1/home/semathew/poly-bot/runs/research/summer-5/component-b/smoke/default_old.json"
+    ],
+    "seed": 78,
+    "config": {
+      "export": "/usr1/home/semathew/poly-bot/runs/leaderboard/summer-5-top50.json",
+      "cache": "/usr1/home/semathew/poly-bot/.cache/polytrack",
+      "seed": "78",
+      "candidates": "4",
+      "budget": "3e6",
+      "threads": "1",
+      "out": "/usr1/home/semathew/poly-bot/runs/research/summer-5/component-b/smoke/default_old.json",
+      "track": "summer-5",
+      "base": "1",
+      "start": "frame0",
+      "log-candidates": "",
+      "ranker": "",
+      "pool": "512",
+      "top": "64",
+      "edit-params": "phase2",
+      "version": "0.6.3"
+    },
+    "game_version": "0.6.3",
+    "game_files": {
+      "init.json": "babed1568b8755838b6fc1c600accb9c5e638f41aa7d5d840a25843be6936d9f",
+      "manifest.json": "a1701a496d9f5c5dabba6ebe0cf517da56e971bc3619d6e845740e13d85d37af",
+      "polytrack_physics.js": "42815d83ab6929d7eafd7e98835905f40e147e031fc5f87dfb90c35f002df54a",
+      "polytrack_physics.wasm": "d4ef02676973d41afc34b23b5248f6950b35dc4cc7e3047e3a9c6bd88e4c180e",
+      "simulation_worker.bundle.js": "f9b0d88dd006e75d3dce7306487ed1db7f21ac252263d77fed50b10cbf5a90f2"
+    },
+    "track": {
+      "name": "summer-5",
+      "sha256": "6bcbb91e6e70710b6974287bb57a617b4093b887ac1bd3bf58d9ac8d1141dde7"
+    }
+  }
+}
