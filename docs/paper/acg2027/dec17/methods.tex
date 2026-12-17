@@ -1,0 +1,90 @@
+\section{Experimental Design}\label{sec:methods}
+
+\paragraph{Task.}
+In PolyTrack 0.6.3 a car must clear all checkpoints and finish as
+fast as possible. Every millisecond we set four binary controls
+(left, right, brake, throttle) with reset disabled. We run the game
+worker and WebAssembly physics in Node.js, saving linear memory
+and the car record to branch. Every gain requires replay from tick
+zero without saved states and game verification of the serialised inputs.
+
+\paragraph{Starts.}
+The fastest Summer~5 lap in our leaderboard snapshot took
+49\,815\,ms. How it was driven is unknown. From 37 frozen TAS
+laps on 17 tracks~\cite{polytas} we take Summer~5 and the four
+other tracks with the largest gaps. We start at each slowest TAS
+lap. Summer~5 (49\,763\,ms) shares the first 31\,570 inputs with
+the leaderboard start. Faster laps informed selection and earlier
+development but supply no controls, states or stopping rule here.
+
+\paragraph{Fixed continuation (A0).}
+A worker draws a uniform 100--1499\,ms length and a uniform start
+leaving over 50\,ms after the window. It tries up to 300 mutations,
+replaying the incumbent's suffix at unchanged times. Trials stop
+when a checkpoint is over 200\,ms late or a gain is impossible.
+A new incumbent ends the batch.
+
+An edit selects left, right, brake or throttle with probabilities
+$(.3,.3,.3,.1)$. It shifts a transition by 1--20\,ms either way
+(50\%), inverts the key for 5--100\,ms (35\%) or removes a press
+(15\%). Edits stay in the window and revert to inversion if unavailable.
+A0 continues after edit $k$ if a fresh Poisson$(1)$ draw is at least
+$k$. M1 draws $1+\mathrm{Poisson}(1)$ edits once per candidate.
+
+\paragraph{Forward search (M1).}
+Each pass fixes the incumbent as reference. From tick zero we
+replan every second, trying a position-aligned segment and 128
+mutations, each followed by up to 3\,s of aligned replay. Alignment takes the
+input following the nearest reference position in three dimensions,
+initially within $\pm4$\,s of elapsed time and then within $\pm60$\,ms
+of the previous match advanced one tick. It restarts after each edit
+segment. Checkpoint slack is 2\,s. The pass ends by reference
+time $R$ plus 300\,ms.
+
+Finishes rank first by time. For an unfinished rollout at $t$ we minimise
+\[
+  J=t-u+100d+20\max(0,v_u-v)+5\theta .
+\]
+Here $u$ is the time of the nearest reference position within $\pm4$\,s
+of $t$ (times in ms), $d$ the distance in metres, $v_u$ and $v$ the
+reference and current speeds in m/s, and $\theta$ the absolute wrapped
+heading difference in degrees. We discard truncated rollouts, abandon
+the pass if none remain and otherwise commit only the winning segment.
+Ties favour earlier candidates, unedited first.
+Trials on Summer~4 TAS and the Summer~5 leaderboard lap led us
+to beam width one for all variants below.
+
+\paragraph{Proposals.}
+\emph{Pulse} draws $1+\mathrm{Poisson}(0.5)$ operations on uniform
+50--500\,ms subwindows. With probabilities $(.5,.15,.15)$ it adds a
+uniform $[-.3,.3]$ increment to steering, brake or throttle duty
+(fraction pressed, left minus right for steering), clipping to range.
+A uniform 4--40\,ms pulse period carries rounding error forward.
+Otherwise it shifts steering by 1--5\,ms either way.
+\emph{Solid} uses one block per duty update and retains shifts.
+\emph{Coloured} keeps Pulse's count and window laws, sampling
+steering, brake or throttle with probabilities $(.7,.15,.15)$.
+It adds standardised Brownian noise (scale .43) before requantising.
+\emph{Key mix} uses M1 edits with probabilities $(.35,.35,.15,.15)$
+and inverts throttle instead of removing it.
+These changed about 73, 73, 74 and 88 ticks per proposal against 114
+for M1 (4000 samples per start and variant).
+
+\paragraph{Terminal scores.}
+Tracking already estimates finish time. $J+R$ equals $t+(R-u)$ plus
+three penalties. With Pulse fixed, \emph{Single} stores the current
+reference and \emph{Multi} all references seen by the worker and its
+own replayable finishes. Both search all stored times for the
+nearest position within 2\,m and $30^\circ$, preferring shorter
+time to go $q$ on ties.
+A hit scores $t+q+20\max(0,v_{\rm match}-v)$, a miss $J+R+1$.
+On a common row Single removes $100d+5\theta$ from $J+R$.
+We tried three settings on the two development starts.
+
+\paragraph{Cost.}
+For start time $T$ in ms, 16 workers asynchronously share an incumbent
+and $3\cdot10^9 T/49\,815$ ticks rounded to the nearest $10^7$.
+We charge simulation of references, prefixes, rollouts and commitments,
+excluding snapshot copies, scoring and coordinator verification.
+Workers report in batches. Worker $i=0,\ldots,15$ on seed $s$ uses
+stream $1000s+i$.

@@ -1,0 +1,27 @@
+\section{Discussion and Limitations}
+On the initial passes, waiving two penalties often recovered the
+choices of a more elaborate score. Their effects need not persist
+once the reference changes. The five tracks were selected for
+available improvements and the same random streams recur across
+tracks. We have no estimate of typical performance on a new track. Completion alone can reward copying the
+start. Nor do fewer finishes imply a better result, as Desert~1
+shows. Without a reference-free control we cannot establish the
+benefit over planning from scratch.
+
+\paragraph{Verification and availability.}
+All 50 leaderboard and 37 TAS starts, 300 main outputs and 30 other
+development outputs passed both checks in Node.js 24.11.1. A browser
+bridge diverged, limiting verification to the headless engine. We
+reconstructed provenance for 15 main jobs. The two fresh revisions
+used identical search code. Our private numerical archive rebuilds
+tables and figures. Simulation needs the excluded game files and
+recordings. No automated runs were uploaded.
+
+\paragraph{Conclusion.}
+A close match can suggest a fast finish without supplying the inputs
+to reach it. A single match preserved 58 leads to the next checkpoint
+but yielded no finish. Even with 401 timing shifts only one leader
+kept a gain. On these five tracks, changing two penalties altered
+the first or second decision on every initial pass. Test continuation
+reuse directly, report completion and improvement separately, and
+compare a memory of past solutions with a single reference.

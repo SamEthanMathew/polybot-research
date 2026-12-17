@@ -1,0 +1,55 @@
+% ACG 2027. Use the original LNCS class and BibTeX style supplied with this source.
+\documentclass[runningheads,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\urlstyle{rm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Can Search Reuse a Fast Racing Replay?},
+            pdfauthor={Sam Ethan Mathew},
+            pdfsubject={Search for improved action sequences in PolyTrack},
+            pdfkeywords={game search, trajectory optimisation, tool-assisted speedrunning}}
+\begin{document}
+\title{When Can Search Reuse a Fast Racing Replay?}
+\titlerunning{When Can Search Reuse a Fast Racing Replay?}
+\input{authors}
+\maketitle
+
+\begin{abstract}
+Can a planner use a fast racing replay both to score a partial lap
+and to finish it? We tested these uses in PolyTrack. Among 300
+searches, improved laps from forward search yielded 161 distinct
+prefixes ahead of the starting lap at a checkpoint near halfway.
+A score based on a nearby state projected a gain in 157 cases.
+Playing the remaining controls from each match left 58 cars
+ahead at the next checkpoint. None finished by the starting lap's
+time plus two seconds. Trying 401 timing
+shifts per prefix preserved a gain only once, saving 29 of the
+original 91\,ms.
+At matched simulation budgets on five tracks, a score that searches
+several laps and waives two tracking penalties on a match beat
+tracking in 19 of 25 fresh pairs. The median difference was
+27\,ms across all pairs. We found no clear benefit over using one lap.
+With matching held fixed, removing distance and heading penalties
+inside a tolerance region changed the first or second decision on
+all 400 initial passes. Finishes fell from 360 to 187, yet verified
+improvements rose from 21 to 32. A planner can use a replay to
+score progress even when the same inputs cannot complete the lap.
+\keywords{Game search \and Trajectory optimisation \and Tool-assisted speedrunning}
+\end{abstract}
+
+\input{motivation}
+\input{methods}
+\input{design}
+\input{continuation}
+\input{scoring}
+\input{penalties}
+\input{discussion}
+\input{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}
