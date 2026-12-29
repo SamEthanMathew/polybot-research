@@ -130,10 +130,17 @@ def check_typesetting(source):
         contents = "\n".join(source[s].decode() for s in tex.sources(doc) if s.endswith(".tex"))
         figures = re.findall(r"\\begin\{figure\}(.*?)\\end\{figure\}", contents, re.S)
         descriptions = source["generated/" + alt].decode().splitlines()
-        require(len(figures) == len(descriptions) == contents.count(r"\includegraphics"), doc + " figure inventory")
+        require(len(figures) == len(descriptions), doc + " figure inventory")
+        require(
+            sum(fig.count(r"\includegraphics") for fig in figures) == contents.count(r"\includegraphics"),
+            doc + " image inventory",
+        )
         for fig in figures:
             require(fig.count(r"\Description{") == 1 and fig.count(r"\caption{") == 1, doc + " figure text")
-            require("Codex" in fig.split(r"\caption{")[-1], doc + " missing plotting code credit")
+            if r"\includegraphics" in fig:
+                require("Codex" in fig.split(r"\caption{")[-1], doc + " missing plotting code credit")
+            else:
+                require(r"\begin{tabular}" in fig, doc + " unknown figure construction")
         require(all(len(t) > 50 for t in descriptions), doc + " short description")
     audit = (DRAFT / "reference-audit.md").read_text()
     citations = set(re.findall(r"\\bibitem\{([^}]+)\}", source["generated/paper.bbl"].decode()))

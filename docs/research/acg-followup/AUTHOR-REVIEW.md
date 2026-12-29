@@ -5,6 +5,8 @@ Sam Ethan Mathew, Carnegie Mellon University, Pittsburgh, PA, USA
 
 This is a local candidate for Advances in Computer Games 2027. The conference has received no submission from this work. The author has yet to approve the evidence, interpretation and text.
 
+The current rebuild is 13 pages after the introduction revisions. Shorten it to the 12-page conference limit before submission.
+
 ## Start with the paper
 
 Read `paper.pdf` as the complete initial submission. The [ACG call](https://easychair.org/cfp/acg2027) specifies English, LNCS style, the author identified and a maximum of twelve pages including references. It calls for a PDF uploaded through [EasyChair](https://easychair.org/conferences/?conf=acg2027). The call gives no extra page allowance for an appendix. Keep the review bundle and separate numerical companion out of the initial PDF.
