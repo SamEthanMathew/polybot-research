@@ -1,8 +1,10 @@
 \section{Introduction}
 
 A planner exploring alternative futures may wish to reuse parts of
-an existing action sequence rather than search for every continuation
-independently. However, actions that succeed from one state may fail
+an existing action sequence. Sharing controls could reduce redundant
+search or represent several solutions more compactly, provided the
+shared actions preserve useful outcomes. However, actions that
+succeed from one state may fail
 from another, even when the states appear similar. If two branches
 must share some future controls, does it matter where they agree?
 
@@ -26,7 +28,29 @@ eight seconds into two four-second blocks. We require both branches
 to share either the first or the last block, allowing the other
 block to differ. Each branch then replans independently from the
 same tick. In the example above, each car needs its own first
-block but either ending works for both.
+block but either ending works for both. Figure~\ref{fig:sharing-intro}
+illustrates the two constraints.
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\small
+\begin{tabular}{@{}llccc@{}}
+ & & First 4\,s & Last 4\,s & After 8\,s \\
+\midrule
+Share first & A & \fbox{Common} & \fbox{Separate A} & Replan A \\
+            & B & \fbox{Common} & \fbox{Separate B} & Replan B \\
+\addlinespace[2pt]
+Share last  & A & \fbox{Separate A} & \fbox{Common} & Replan A \\
+            & B & \fbox{Separate B} & \fbox{Common} & Replan B \\
+\end{tabular}
+\caption{Two branches share the same duration of controls at different
+positions in the window. Common blocks are assigned identically;
+separate blocks may independently use either saved lap's controls.
+Both branches replan separately afterward.}
+\label{fig:sharing-intro}
+\end{figure}
 
 We compare the achievable finishes under these equal-duration
 sharing constraints, choices made using only saved laps, and
