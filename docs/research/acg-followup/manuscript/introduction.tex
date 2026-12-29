@@ -1,21 +1,38 @@
 \section{Introduction}
 
-One second into a PolyTrack time trial, two cars on Desert~1 are
-1.08\,cm apart. Their next 1,444 inputs, one per millisecond, are
-identical. With their own \emph{continuations}, the timed controls
-from this point on, they finish in 25.161 and 25.216\,s. Exchange
-the continuations and neither finishes by 27.139\,s, two seconds
-after the starting lap. Exchange at 24.139\,s instead, when
-the cars are 5.63\,m apart, and one finishes in 26.340\,s.
-This is our first qualifying pair (seed~7, worker~0).
+A planner exploring alternative futures may wish to reuse parts of
+an existing action sequence rather than search for every continuation
+independently. However, actions that succeed from one state may fail
+from another, even when the states appear similar. If two branches
+must share some future controls, does it matter where they agree?
 
-Suppose a planner may condition only one of its next two
-four-second actions on the opening. Which should it keep
-separate? We try all combinations of recorded blocks, then
-replan separately at a common tick. Here each car needs
-its own start but either ending works for both. We compare
-hindsight, choices using only saved laps and the work of
-finding compatible controls.
+We study this question in PolyTrack, a physics-based racing game
+with keyboard controls applied every millisecond. Consider two
+racing trajectories, or branches, that diverge after a change in
+their controls. Each has its own successful \emph{continuation}:
+the sequence of timed controls from a given point onward.
+
+One second into a time trial on Desert~1, two cars are
+1.08\,cm apart. Their next 1,444 inputs are identical.
+With their own continuations they finish in 25.161 and 25.216\,s.
+Exchange those continuations and neither finishes by 27.139\,s,
+two seconds after the starting lap's time. At 24.139\,s,
+when the cars are 5.63\,m apart, an exchange instead lets one
+finish in 26.340\,s. This is our first qualifying pair
+(seed~7, worker~0).
+
+Rather than exchange entire continuations, we divide the next
+eight seconds into two four-second blocks. We require both branches
+to share either the first or the last block, allowing the other
+block to differ. Each branch then replans independently from the
+same tick. In the example above, each car needs its own first
+block but either ending works for both.
+
+We compare the achievable finishes under these equal-duration
+sharing constraints, choices made using only saved laps, and
+the simulator work needed to find compatible assignments.
+This separates what sharing permits in hindsight from what a
+planner can find without knowing subsequent search outcomes.
 
 \section{Related Work}
 
