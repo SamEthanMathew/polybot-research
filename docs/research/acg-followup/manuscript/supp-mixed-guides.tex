@@ -1,0 +1,113 @@
+\newstudy{Can the openings agree after changing guides?}
+
+The intact-window comparison cannot tell us whether a different guiding
+lap would also make a mixed window work on both openings. We added two
+guides for each of the 216 mixed assignments on the further tracks. Setting
+the earlier intact trials alongside the mixed ones gives $54$ pairs, two
+receivers per pair, four windows per receiver and three fixed guides. Each
+of the 1,296 assignments schedules search at $b+8$\,s. All use the original
+starting lap's deadlines and final limit.
+
+\resulttable{mixed-guides}{Each row uses a fixed guide except Any. OO,
+OB, BO and BB give finishes in the four orders, with O for own and B for
+borrowed. Free, Both, First and Last give the best finish counts without
+constraints, with a common window, or with a common first or last block.
+Low and High give the extrema when sharing an ending after each car's own
+first block. Distinct uses the 22 pairs with three different guiding laps.}
+
+\topic{Giving each opening and window the best of three guides}
+For Any mark a cell successful if any of its three attempts finished.
+Then repeat the same agreement test on those eight binary cells. Choosing
+a guide per cell in hindsight can only increase or preserve each ceiling.
+It may increase or decrease their difference. One cannot assume a single
+guide will achieve that many finishes.
+
+\resulttable{mixed-track}{First/Last gives the two maxima in finishes
+within each track under each guide. The four gap columns subtract First
+from Last. Gaps count finishes, with the same denominator $N$ for all four
+comparisons.}
+
+\detail{We planned the additional guides after seeing the starting-guide
+mixed assignments and before tabulating the intact recovery results.
+This reuses the same qualifying pairs and streams. Each guide change
+affects the reference controls, alignment and scores jointly.}
+
+\newstudy{What changes when switching the guiding lap?}
+
+\resulttable{mixed-changes}{For each mixed order, compare the new guide
+with the starting lap at the same receiver. Kept means both searches
+finished, Gained only the new one and Lost only the original. Failed counts
+failures under both. Changed adds Gained and Lost.}
+
+Of 216 mixed assignments, 21 changed outcome under at least one
+guide switch. Eight outcomes differed from the starting guide under
+Standard and 17 under Once. Four appear in both counts.
+
+\resulttable{mixed-work}{Source repeats the earlier mixed runs for
+comparison. Exit counts stops during playback. Fin counts verified finishes.
+Late counts finishes with any strict checkpoint violation, Miss the
+number of such crossings. Calls counts verification requests during
+acquisition and fresh replay. Search and Replay are simulator steps and
+explicit verification steps.}
+
+\topic{Checks on the comparison}
+The 13 mixed exits before planning all occurred under BO, after the
+borrowed block. They remain failures under all guides. The same holds for
+the 11 exits under intact exchange. Across guides we check the measured
+handoff, played inputs, predicted scores and random draw counters. In the
+32 pairs with the same guiding inputs and time for Source and Standard
+we require equal decisions, measured work and outcomes. At eight seconds
+this gives 128 checks on mixed assignments and 128 on intact assignments.
+
+A separate implementation reconstructs the four possible windows,
+recomputes which blocks can serve both openings and checks the ceilings
+for each pair. This also checks that a mixed window replayed on A and B
+has opposite own and borrowed labels.
+
+\detail{Each attempt reserves up to 20 million simulator steps. The
+sum of the tighter bounds for the 432 added trials, including explicit
+checks, is 3,271,988,624. Costs exclude preparation, opaque verifier work
+and the extra runtime checks in the final part of this supplement.}
+
+\newstudy{A single pair that reverses the comparison}\label{read:flip}
+
+On Desert~5, replicate~1, the openings end after one second, with
+the cars 2.43\,cm apart. The starting lap took 28,962\,ms. The saved
+solutions took 29,025\,ms for Standard (A) and 28,992\,ms for Once (B).
+At nine seconds the planner can start its new search. In all three
+conditions the final limit is 29,262\,ms.
+
+\resulttable{guide-reversal}{Finish times in ms. Each letter gives the
+supplier of one four-second block, independently of the opening. A dash
+denotes failure. Every entry in a given column and opening uses the same
+scheduled controls under all three guides.}
+
+\topic{Which alternatives survive?}
+With the starting guide, AB works from both openings. A borrows the
+second block, B the first. Two searches start from different states
+after playing the same eight seconds of inputs.
+
+With Standard guidance, A can use AA or AB and B can use BA or BB.
+They can end together on either A or B's block, yet no common first block
+serves both. This is the same pattern as in the Desert~1 example.
+
+With Once guidance, only AA works from A and only AB from B. Both
+start with A's block. Each needs its own ending to finish. The
+two openings can still both finish, but the answer to which block
+they can share has reversed.
+
+\topic{How often did this happen?}
+The starting guide gave Last more finishes than First in 22 pairs and
+equal counts in 32. Under Standard this became 23 and 31. With Once,
+Last won in 18, tied in 35 and lost in this one pair. Among the 22
+pairs with distinct guides the counts for Once were four, 17 and one.
+
+\resulttable{guide-weighted}{Last minus First in percentage points. Give
+equal weight to pairs, tracks or distinct Standard openings (cuts). The
+first three columns cover all pairs and the last three only those with
+distinct guides. These are post-hoc sensitivity checks.}
+
+\detail{We selected the example after checking every pair and guide.
+The three guide choices reuse the same openings. They change the proposals,
+matching and scores together. A new stream or different assignments could
+give other sets of successful windows.}

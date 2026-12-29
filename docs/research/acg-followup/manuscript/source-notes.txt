@@ -1,0 +1,31 @@
+Which Part of a Racing Plan Can Two Branches Share?
+Sam Ethan Mathew, Carnegie Mellon University
+
+Build from the root of this source bundle. A TeX distribution with
+pdfLaTeX, latexmk, BibTeX, newtx and the other packages loaded by the
+sources is required. Keep the supplied Springer llncs.cls and
+splncs04.bst unchanged.
+
+    make             creates the identified article at build/paper.pdf
+    make appendix    creates build/appendix.pdf as a separate companion
+    make both        builds both documents
+    make clean       clears LaTeX output files
+
+The conference manuscript is paper.pdf alone. The numerical companion
+has its own article format and covers additional measurements, follow-up
+protocols, diagnostics and earlier analyses. The conference call gives
+no separate appendix allowance. Keep both documents separate.
+
+The generated folder contains the reference bibliography output and
+figure descriptions from the checked builds. They serve as a record.
+The build generates its own copies. All figure PDFs and typeset tables
+needed to compile are included here.
+
+The original and follow-up evidence archives contain reduced data,
+analysis code and study plans. The game and private recording inputs
+are excluded. A numerical check can use the archived measurements.
+A physics rerun needs separate access to the inputs and simulator.
+
+This draft requires the author's scientific review and approval before
+any submission. See the AI use declaration and other credits at the end
+of the article. This source package carries no conference endorsement.

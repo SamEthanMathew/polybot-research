@@ -1,0 +1,37 @@
+\newstudy{Repeating the same controls across searches}\label{read:records}
+
+On Fastest, a separate audit stopped at Desert~1 because two
+replicates playing identical inputs returned different record hashes.
+The audit had assumed that equal controls imply equal bytes. We
+kept all outcomes, reported the differences and checked the records
+again after acquisition.
+
+\topic{What repeated}
+Grouping by track, actual endpoint and input digest gave 509 histories
+across 552 assignments. Thirteen recurred across 56 assignments, all
+on Standard openings keeping both blocks own. All 118 within-group
+comparisons agreed on position, heading, checkpoint, exit status and
+the full score against the starting lap. Other guides could differ.
+On the 138 separate probe replays, each handoff, including the raw hash
+and all three scores, matched its exact play assignment.
+
+\resulttable{fast-records}{One row per repeated history. Cases counts
+assignments. Remaining columns count distinct hashes on fresh replay.
+Raw covers the entire record. Head, Fields and Tail partition it.
+Values covers the numerical row. Next covers 1,000 subsequent field spans.}
+
+\topic{A separate replay check}
+For every one of the 56 assignments, build the three original guide
+traces in a fresh process. All handoffs reproduced exactly, including
+the full record hash. Of 118 comparisons across replicates, 110
+differed in the 227-byte record. In all 110, differences lay beyond
+the last byte read by our field decoder. The four-byte header matched
+the allocated car identifier. The decoder ended at offset 160 or 208.
+
+Continue with the same 1,000 starting-lap inputs within each group.
+All 56 replays ran the full interval. Within each group the field
+sequences agreed throughout. These checks cost 4,685,533 steps.
+
+\detail{This check followed the audit discrepancy. It does not establish
+what unread bytes represent, agreement under different controls or
+equality of the underlying simulator memories.}

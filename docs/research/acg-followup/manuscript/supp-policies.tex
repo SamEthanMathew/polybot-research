@@ -1,0 +1,91 @@
+\newstudy{Choosing an edit while retaining a verified lap}
+
+Decide at the split $b$, while the whole remainder of the lap is still
+editable. The receiver has a verified solution. If the starting lap
+agrees exactly through $b$, it too is available. Keep the faster time $I$.
+The partner differs before $b$. A failed or slower edit leaves $I$ intact.
+The comparison is improvement in milliseconds over $I$ after trying one edit.
+
+\topic{Choosing one branch before observing the search}
+Now runs Standard at $b$. Own and Borrow first execute the named controls
+for the assigned time. All use the starting guide and the original deadlines.
+We also let a decision rule simulate Own, or both Own and Borrow, before
+selecting a single branch. A cutoff excludes that probe. A playback finish
+gives its actual time. Otherwise estimate $T+J$ at the handoff. Use the
+window with the smallest estimate strictly below $I$, breaking ties in
+favour of Own. If none qualifies, choose Now.
+
+\resulttable{edit-rules}{Five and Nine refer to the two panels of attempted
+layouts. Time in seconds is the probe length. Fin counts finishes of the
+attempt itself. Win, Gain and Max count improvements over $I$, their total
+and largest value in ms. Best and ms count improvements and total gain over
+the fastest of all three prior laps if restart is possible. Cost gives millions
+of steps. Each panel uses its same Now trials for both durations.}
+
+\detail{The five-track results were known when the rule was chosen. We saved
+the new choices before measuring any immediate or crossed recovery on the
+additional layouts. The primary outcome is total retained gain from two
+probes minus total retained gain from Now on that panel at three seconds.}
+
+On the nine tracks all 108 immediate searches committed a move. Of these,
+101 finished, two exhausted a later pool and five reached the time limit.
+They improved the compatible lap in 33 cases by 1,046\,ms in total.
+Only two beat the starting lap, by a total of 5\,ms. The starting lap
+need not agree with the executed prefix.
+
+\newstudy{What does access to the partner add?}
+
+\resulttable{edit-probes}{Now, Own and Borrow count the chosen branches.
+Better, Tie and Worse compare the retained lap with immediate replanning
+for the same receiver. Change is total gain minus the total for Now, in ms.}
+
+\topic{Most of the gain came from the own window}
+At three seconds, Two probes improved on Now by 101\,ms in total on the
+additional panel. Sixteen receivers retained a faster lap and 21 a slower
+one compared with Now. The remaining 71 tied. The borrowed probe affected
+only four choices, contributing 11\,ms beyond Own probe. At eight seconds
+both rules lost 237\,ms against Now. None of these gains or losses includes
+the cost of acquiring a second verified solution.
+
+\topic{The cost of trying an edit}
+For all rules we use a common upper limit of 26.5 million explicit simulator
+steps for one editing decision. This covers constructing all three traces,
+both tests of a window, the history for the selected pass, all its rollouts
+and commitments, and $T+3F$ direct checks on success. Every lap through
+the final limit takes at most 50,100 steps. At most 50 decision times
+remain after the split. At each one the maximum work is
+$129\times4{,}000+1{,}000=517{,}000$ steps. Thus even charging ten
+complete 50,100-step paths for all other operations would suffice.
+
+Using historical records requires standardising the work. We charge all
+three guides and the same direct checks in both panels. The original
+five-track runs built only the starting trace and used fewer direct checks.
+A probe includes its entire simulated drive from zero. We charge it even
+if the chosen pass repeats the drive. Other branches contribute no work
+to the evaluated rule. Collecting all outcomes for comparison costs more.
+Unused steps are left unspent.
+
+\topic{What retention means}
+The action belongs to a search for a better recording. The editor can keep
+the complete compatible recording instead of the edited one. Once the car
+has played different controls on the road, that earlier solution need
+no longer be available. None of these comparisons estimates how often a
+live driver can return to a known solution.
+
+\detail{Each decision presumes the source and two verified solutions. The
+study charge excludes acquiring them, reading inputs, support code and
+opaque work inside the verifier. See the editing report for the separate
+cost of the generation searches.}
+
+\newstudy{Where do the editing gains come from?}
+
+\resulttable{edit-tracks}{Total improvement over the saved lap in ms, separately
+for each layout. $N$ is the number of receivers. The first three policies
+commit to one branch. One probes just the own window and Two probes both.
+The differences subtract Now and One respectively from Two. Any credits
+the best time across all three branches with hindsight.}
+
+\detail{Each duration uses the same receivers and initial solutions. Newly
+collected streams do not separate the influence of the track from that
+of the guiding laps. The per-track results expose where a pooled gain or
+loss depends on a small set of assignments.}

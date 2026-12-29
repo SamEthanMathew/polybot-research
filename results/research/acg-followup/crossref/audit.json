@@ -1,0 +1,142 @@
+{
+  "arm_count": 8,
+  "audit_script_sha256": "c50c1460642f6c29412673cdefc3a82326bcc7773a9cd5a0604b7cb0d58ba4fa",
+  "case_count": 4,
+  "cases": [
+    {
+      "arms": [
+        {
+          "finish_ms": 17215,
+          "input_sha256": "acb81e02469a2df6039d73f17e2a9fb83ecbf0adce2c1ce92aa0d1677a7f2995",
+          "reference": "original",
+          "terminal": "finish",
+          "ticks": 5585886
+        },
+        {
+          "finish_ms": 17231,
+          "input_sha256": "75b72a2262631cacda5a30963992298ca09e4bf09ca89ed892d0f03b6704d2e7",
+          "reference": "once",
+          "terminal": "finish",
+          "ticks": 5593038
+        }
+      ],
+      "full_memory_sha256_match": false,
+      "handoff_visible_state_and_input_match": true,
+      "mode": "own",
+      "prior_original_reference_comparison": {
+        "draws_at_release": true,
+        "finish_ms": true,
+        "input_sha256": true,
+        "lock_sha256": true,
+        "path": true,
+        "prefix_sha256": true,
+        "terminal": true
+      },
+      "prior_output_digest_comparable": true,
+      "receiver": "standard"
+    },
+    {
+      "arms": [
+        {
+          "finish_ms": null,
+          "input_sha256": null,
+          "reference": "original",
+          "terminal": "limit",
+          "ticks": 5597971
+        },
+        {
+          "finish_ms": null,
+          "input_sha256": null,
+          "reference": "once",
+          "terminal": "no_candidate",
+          "ticks": 3004317
+        }
+      ],
+      "full_memory_sha256_match": false,
+      "handoff_visible_state_and_input_match": true,
+      "mode": "exchange",
+      "prior_original_reference_comparison": {
+        "draws_at_release": true,
+        "finish_ms": true,
+        "input_sha256": true,
+        "lock_sha256": true,
+        "path": true,
+        "prefix_sha256": true,
+        "terminal": true
+      },
+      "prior_output_digest_comparable": false,
+      "receiver": "standard"
+    },
+    {
+      "arms": [
+        {
+          "finish_ms": 17158,
+          "input_sha256": "e840bb3c40e77912699f94958af2cf0e7fdb6d068a353fee0eff858750fb9292",
+          "reference": "original",
+          "terminal": "finish",
+          "ticks": 5555954
+        },
+        {
+          "finish_ms": 17196,
+          "input_sha256": "1b2301952404046becfeb20d19375a0844f5d6538aefa3cfbf62f7ccffd76ad0",
+          "reference": "once",
+          "terminal": "finish",
+          "ticks": 5574738
+        }
+      ],
+      "full_memory_sha256_match": false,
+      "handoff_visible_state_and_input_match": true,
+      "mode": "own",
+      "prior_original_reference_comparison": {
+        "draws_at_release": true,
+        "finish_ms": true,
+        "input_sha256": true,
+        "lock_sha256": true,
+        "path": true,
+        "prefix_sha256": true,
+        "terminal": true
+      },
+      "prior_output_digest_comparable": true,
+      "receiver": "once"
+    },
+    {
+      "arms": [
+        {
+          "finish_ms": 17003,
+          "input_sha256": "68d5d0ad28f1b52e10d97e1eb467fc70271095afc08d4f8190d0edba79f4e22f",
+          "reference": "original",
+          "terminal": "finish",
+          "ticks": 5477412
+        },
+        {
+          "finish_ms": 17215,
+          "input_sha256": "ae47dfab6f0cf9749bc3df882eb5648cc9990488249abadc520fa4d01f635e52",
+          "reference": "once",
+          "terminal": "finish",
+          "ticks": 5581568
+        }
+      ],
+      "full_memory_sha256_match": false,
+      "handoff_visible_state_and_input_match": true,
+      "mode": "exchange",
+      "prior_original_reference_comparison": {
+        "draws_at_release": true,
+        "finish_ms": true,
+        "input_sha256": true,
+        "lock_sha256": true,
+        "path": true,
+        "prefix_sha256": true,
+        "terminal": true
+      },
+      "prior_output_digest_comparable": true,
+      "receiver": "once"
+    }
+  ],
+  "handoff_script_sha256": "500caf93a96dbdde85c79a58a306ed09146154d83a26b2c1b169cd1f72032c5d",
+  "manifest_sha256": "a97b8e4c37722173d344524d1f4b4dc747e223ec34adbdf0d8616da8c336525e",
+  "pilot_sha256": "b791f2941700d30c17e3c5beb59db63dcc4aa511789af3b26fe5021d0cffdc98",
+  "prior_failed_outputs_without_comparable_digest": 1,
+  "prior_successful_output_digest_matches": 3,
+  "scope": "same-engine fresh replay; in-process snapshot covers WASM heap and shallow car, not all JS state",
+  "successful_fresh_replays": 6
+}

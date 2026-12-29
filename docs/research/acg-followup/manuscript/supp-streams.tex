@@ -1,0 +1,229 @@
+\newstudy{What if the search draws change?}\label{read:rounds}
+
+Being able to choose the better of two endings after a search is
+different from being able to use that ending again. For example, a
+different sequence of edits could miss a winning turn after the same
+playback. We therefore repeated all 552 combinations of opening
+and window, including failures, with three new streams of random edits.
+
+\topic{Two predictions after seeing the first round}
+Call the original Fastest searches round~0. We predicted that Last
+would permit more finishes in total than First in \emph{each} of
+rounds 1, 2 and 3. We also predicted a positive advantage for
+\quick{margin}{one fixed assignment} per pair, even when its opponent
+can adapt to the realised stream.
+
+Within each pair and round use one random stream for all eight
+opening--window combinations. Consume draws for skipped decisions. Space
+the 207 new starting positions at least 100,000 draws apart and
+from all 2,556 earlier labels. Keep both openings, the four windows,
+starting guide, deadlines and cap.
+
+\resulttable{streams-rounds}{Finishes among 138 cases. O and B denote
+own and borrowed. The first four columns after Round use the same
+relative order on each opening. The next four maximise finishes in
+each pair for this round. L wins, Tie and F wins compare Last with
+First by pair. Gap is Last minus First in percentage points.}
+
+\topic{Choices made before search}
+Fast and Probe retain the ending selected before round~0 for each
+pair. Charge Probe the full cost of the two trial replays each time
+we price a round, even though we can reuse the original scores.
+
+\resulttable{streams-rules}{Coin gives the exact expectation in finishes.
+Rescue counts pairs where First cannot finish both but Fast does.
+Costs in millions of simulator steps include direct checks of each chosen
+finish. A rule may cost less because more attempts stop early.}
+
+Last led First in every repeat, by 24, 24 and 21 finishes. No
+pair favoured First. Probe led Fast by seven, trailed by four, then led
+by two. Both remained below Own. The constraint ordering held
+across the repeats even as the preferred selector changed.
+
+\detail{The rounds vary search after playback. They use the same 18
+Standard and 69 Once openings on the same 12 represented tracks. An
+opening can occur in several pairs.}
+
+\newstudy{Do the original winning choices still work?}\label{read:transfer}
+
+For each pair take every First assignment attaining its round~0
+maximum. Consider drawing one of these assignments uniformly and
+keeping it for all three later rounds. If none finished, all eight
+tie. Repeat for Last. This comparison uses the first round of
+searches as information. It charges nothing for obtaining them.
+
+\topic{Expected finishes with ties}
+If the original maximum was attained by three assignments and their
+new counts are 1, 1 and 2, the transferred value is $4/3$, leaving
+a gap of $2/3$ from the new maximum of two. Such fractions apply
+within each pair. Add them over the 69 pairs before rounding.
+
+\resulttable{streams-choice}{F2 and L2 count assignments giving two
+finishes, out of $8\times69$ per constraint. Uniform gives expected
+individual finishes over all assignments, equal for First and Last.
+F kept and L kept give expected finishes when restricted to round~0
+winners. Gaps compare these expectations with the maxima in that round.}
+
+\topic{Which decisions matter when only Last can finish both?}
+If both cars can finish but no common first block allows this, the
+successful first suppliers on the two openings are disjoint. With
+only two suppliers, each car must take its own first block or each
+must take the other's. In the former case, the editor needs to
+identify the right ending only if just one of the two works.
+
+\resulttable{streams-conflicts}{Own and Cross partition pairs where
+Last beats First. Either and One partition Own. Fast and Probe count
+correct selections within One. Plus and Minus count the positive and
+negative products in the \quick{joint}{count identity} across all
+pairs. Their difference equals L2 minus F2.}
+
+With a uniform draw among the original winners, Last led First
+by 20.58, 23.50 and 22.25 expected finishes in the three repeats.
+Even in round~2 the gap between preserving old Last winners and
+choosing anew was 9.17 finishes. Changes in which attempts finish
+can matter even when the difference between the two maxima is stable.
+See also the \quick{overlap}{extremes over tied choices}.
+The worst transfers still led an adaptive First by 1.33, 0.57
+and 2.29 percentage points with equal Standard prefix weights.
+Equal weights average within each group. Taking a single example
+per group can yield either sign.
+
+\detail{The counts of joint choices and transfer of all tied winners
+were specified before these extra searches. The decomposition by
+first supplier and by product sign was specified during collection,
+before inspecting the new outcomes.}
+
+\newstudy{One assignment against an adaptive reply}\label{read:margin}
+
+Suppose we know the four possible streams on a pair $p$, including
+what would finish on each. We must give each opening the same window
+in all four rounds and the openings must share the last block.
+The opponent can wait until the round is known, then use whichever
+common first block and individual endings give the most finishes.
+
+\topic{Counting the worst shortfall or lead}
+Write $n_p(j,r)$ for the number of finishes under joint assignment
+$j$ in round $r$ and $F_p(r)$ for the First maximum in that round.
+The best worst-case difference is
+\[
+ g_p = \max_{j\in\mathrm{Last}}\,\min_{r\in R}
+          \{ n_p(j,r)-F_p(r) \}.
+\]
+The same round applies to both sides. A margin of one requires two
+finishes against one in every included round. Zero can include a
+mixture of ties and wins. A negative margin means that every fixed
+choice can be beaten in at least one round.
+
+\resulttable{streams-margin}{Choose one assignment per pair. Last and
+First maximise the worst difference. Fast and Probe take the assignments
+chosen before any of these searches. The reply always maximises finishes
+after seeing the round. Five columns count pairs at each margin.
+Sum gives the total margin in finishes.}
+
+The second prediction held. Thirteen pairs always gained one and
+four lost one on their least favourable stream, leaving nine extra
+finishes. Neither Fast nor Probe secured a positive total across all
+four rounds. When we omit round~0 and optimise again, Last's margin
+rises to 14 and both rules give small positive totals.
+
+\topic{Why we can add the margins}
+An opponent who can pick a round separately for each pair can realise
+all the minima simultaneously. Likewise we can choose the maximising
+assignment separately for every pair. This proves the sum is exact.
+Requiring a single adverse round for all pairs could ease the task.
+We also checked feasibility at each integer margin by intersecting
+the sets of choices meeting it across the required rounds.
+
+As a post hoc check restrict Last to round~0 maximisers. The best
+of these still attains each pair's fixed margin. Taking instead
+the worst of the tied choices gives $-6$ in total (one at $-2$,
+14 at $-1$, 44 ties and ten wins). This lets the adverse round
+differ across pairs, unlike the \quick{overlap}{single-round comparison}.
+
+\detail{Compare \href{https://cdn.aaai.org/ojs/17417/17417-13-20911-1-2-20210518.pdf\#page=2}{Rigter, Lacerda and Hawes (AAAI 2021, pp.~11931--11932)}
+on minimax regret. Here the reply has a different restriction, so the
+margin can be positive. The only uncertainty considered is which
+observed stream applies. The calculation offers no guarantee on a new
+stream.}
+
+\newstudy{Changes by track and checks on the repetitions}\label{read:stability}
+
+A change in whether one window works can leave the best finish count
+unchanged. Conversely, several windows may be tied for best but only
+one keeps working across rounds. We report both the changes within
+individual assignments and changes in the direction of the comparison.
+
+\resulttable{streams-track}{R0 to R3 give Last minus First in finishes.
+The next four columns give each track's contribution to the fixed
+margins using all four rounds. Cells counts opening--window combinations
+whose success changed. Pairs changed counts pairs whose ordering of
+First and Last changed, including ties.}
+
+\topic{Where the gains came from}
+Of 552 cells, 335 failed every time and 138 always finished.
+The remaining 79 succeeded once, twice or three times in 23, 29 and
+27 cases respectively. In 15 pairs Last led in at least one round
+and tied in another. There was no strict reversal. On Desert~5 and
+Summer~6 the fixed Last margin was negative despite no loss to First
+when choosing anew. Desert~4 supplied four of the 13 fixed wins.
+
+\topic{What can be checked}
+For each of the 1,656 additional jobs, compare the original handoff
+or exit with its repeat, including the full record hash and each
+score. Count work for trace construction, playback and search, adding
+$T+3F$ for explicit checks at finish time $F$. The verifier's internal
+steps are outside this meter.
+
+All 1,656 matched their original handoffs or exits. The 102 exits
+count as failures. Of 535 finishes, none violated the strict checkpoint
+times. We used 6,742,174,868 of 12,364,247,928 reserved steps, including
+55,784,341 for direct checks.
+
+The reduced files under \texttt{fast} include every binary outcome,
+the optimal assignments and the worst rounds. In
+\texttt{streams-witnesses.csv}, the two letters name the suppliers
+in order and a slash separates the windows assigned to A and B.
+Ties use lexical order on assignments and the earliest adverse round.
+
+\detail{A repeated search can reproduce an existing recording. The
+number of requests can therefore differ from the number of distinct
+outputs. These checks share the original game logic.}
+
+\newstudy{When do the same choices keep working?}\label{read:map}
+
+Follow one column down to compare the same pair on four streams.
+A plus in a round means that Last can finish both cars and First
+can finish only one. A tie can mean that both allow two finishes,
+one or none. The lower rows show the smallest advantage of a fixed
+assignment against the best First response in the same round.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/streams.pdf}
+\Description{Each column shows one of the 69 qualifying pairs on the 12 represented tracks. The top four entries show the difference in allowable finishes between a shared ending and a shared beginning on each round. The next three rows show the worst difference against the best common start for one fixed choice of ending, selected with hindsight, from saved times or using two probes.}
+\caption{Differences in individual finishes against First, by Fastest
+track and replicate. D, S and W indicate Desert, Summer and Winter.
+Fixed Last maximises the minimum after seeing all four rounds.
+Fast and Probe keep their original assignments. Each choice fixes
+both windows, with a common ending. Plotting code by OpenAI Codex.}
+\label{fig:streams}
+\end{figure}
+
+\topic{How to read a column}
+A plus in Fixed Last requires a plus in all four rounds. It also
+requires \emph{one} pair of windows that achieves both finishes
+throughout. On Summer~5, replicate~1, Last wins every round.
+Yet round~0 requires (AB,BB) for two finishes and round~1
+requires (AA,BA). Holding either choice across all four rounds
+guarantees one finish in each, exactly the First ceiling. The
+other two all-round wins without a fixed win were Summer~5,
+replicate~2 and Winter~2, replicate~4.
+
+Even a tie in every round can hide a fixed loss. On Desert~5,
+replicate~6, only A could finish. It needed AA in round~0 and
+BA in round~1. Fixing either forces a loss to an adaptive First
+somewhere. Both examples were selected after inspection.
+
+\detail{Every column represents a selected pair of solutions. Column
+numbers are generation indices within each track. Gaps in numbering
+are attempts that did not supply an eligible pair.}

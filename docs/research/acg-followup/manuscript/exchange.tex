@@ -1,0 +1,42 @@
+\section{Exchanging Verified Continuations}\label{sec:exchange}
+
+\begin{table}[t]
+\caption{Finishes in 40 paired searches per track. Distance is the
+median separation after the disputed second among joint finishes.}
+\label{tab:cohorts}
+\input{tables/cohorts}
+\end{table}
+
+\subsubsection{One Disputed Choice.}
+On each track we paired Standard and Once with the same
+Mulberry32 stream, seeded by $1000s+w$ for $s=7,\ldots,11$
+and $w=0,\ldots,7$ (seed and worker). We checked common
+draws, pools, scores and state digests through the split. In all 200 pairs
+Standard kept the unedited segment there and Once edited it.
+The disputed second ended at $b=1$\,s in 188 pairs and $b=2$\,s
+in 12. Both finished in 122, only Standard in 56, only Once in
+13 and neither in nine (Table~\ref{tab:cohorts}). Among the 122
+joint finishes, 119 had $b=1$\,s. Counting track, tick and inputs
+gives seven Standard and 122 Once prefixes.
+
+\subsubsection{Whole Continuations.}
+Write Standard as $P_A S_A$ and Once as $P_B S_B$, where $P$ ends at
+$b$ and $S$ contains the remaining controls. Replay all four
+combinations $P_i S_j$ at the original ticks, holding the last
+key beyond the donor's finish. Omit intermediate cutoffs and
+allow until $T+2$\,s.
+
+At $b$ median differences were 1.25\,cm in position, $0.103^\circ$
+in heading and 0.0017\,m/s in signed speed. All wheels had contact.
+Velocity estimated over the preceding 10\,ms differed by a median
+0.034\,m/s. All 244 originals (227 distinct laps) reproduced their
+times. \emph{None of the 244 exchanges finished.} Nor did the 69
+exchanges in single-success pairs. Repeated position alignment
+changed all 244 borrowed sequences without rescuing a finish.
+
+\input{separation}
+
+\subsubsection{Later Cuts and Other Openings.}
+With each car playing its own controls until $T-8$\,s, $T-3$\,s
+or $T-1$\,s, 3, 94 and 176 exchanges finished. At the last cut,
+134 of 188 outside the nearby region succeeded. No exchange beat the receiver's time.

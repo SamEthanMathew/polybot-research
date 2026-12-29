@@ -1,0 +1,1431 @@
+{
+  "status": "Post-hoc policy inference on reconstructed cutoff-free timeouts",
+  "sha256": {
+    "acg-exchange/release.json": "55e96c7432a82038f25a91cdc8bd1e2b5c036d66b8ce6802cb6979e758f3946e",
+    "acg-exchange/deadline.json": "63de26651169842078356ff4277f86c0a26130caef3b4a79ac1d7aa2f56db905",
+    "acg-followup/extension-tail/reconstruct/results.json": "1e3aa23474b0bfd0ab151e15474b1704da67f46a89512ed6c3abbbe69e45caf1",
+    "acg-followup/extension-tail/extend/results.json": "14e852c6694e34d3def20f1d315c91cfa8a319b8585d82afc7bcad2f79ed2ab8",
+    "acg-followup/extension-tail/summary.json": "8ec79d6b134d3b7d46ce2634ec57a17e27495805168d41306a2929c0a8ab735d",
+    "acg-followup/extension-tail/sensitivity.json": "14007caaaf8f788ebf172d779b58a2e62d34335727afcd0775615dfb7f65e8c1"
+  },
+  "assignments": 976,
+  "timeouts": 385,
+  "retained": 591,
+  "guarded_limit": 98,
+  "same_choices": 97,
+  "rules": {
+    "timely": {
+      "timeouts": 385,
+      "admitted": 97,
+      "aligned_wins": 78,
+      "search_calls": 19,
+      "search_wins": 12,
+      "in_first_commit": 7,
+      "after_realignment": 5,
+      "realignments": 12,
+      "finishes": 90,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 54724,
+        "rollouts_at_L": 3978022,
+        "first_commit": 16267,
+        "realignment": 5869
+      },
+      "steps": 4054882,
+      "reusing_unedited": 4022582,
+      "standard_admitted": 7873618,
+      "savings_on_admitted": 3818736,
+      "setup_admitted": 5553560
+    },
+    "complete": {
+      "timeouts": 385,
+      "admitted": 123,
+      "aligned_wins": 78,
+      "search_calls": 45,
+      "search_wins": 12,
+      "in_first_commit": 7,
+      "after_realignment": 5,
+      "realignments": 38,
+      "finishes": 90,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 98924,
+        "rollouts_at_L": 9679822,
+        "first_commit": 42267,
+        "realignment": 24069
+      },
+      "steps": 9845082,
+      "reusing_unedited": 9768582,
+      "standard_admitted": 15967418,
+      "savings_on_admitted": 6122336,
+      "setup_admitted": 6876526
+    },
+    "all": {
+      "timeouts": 385,
+      "admitted": 385,
+      "aligned_wins": 78,
+      "search_calls": 307,
+      "search_wins": 12,
+      "in_first_commit": 7,
+      "after_realignment": 5,
+      "realignments": 300,
+      "finishes": 90,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 544324,
+        "rollouts_at_L": 67136422,
+        "first_commit": 304267,
+        "realignment": 207469
+      },
+      "steps": 68192482,
+      "reusing_unedited": 67670582,
+      "standard_admitted": 97528018,
+      "savings_on_admitted": 29335536,
+      "setup_admitted": 26075080
+    }
+  },
+  "timely_by_cell": {
+    "3000_own": {
+      "timeouts": 33,
+      "admitted": 19,
+      "aligned_wins": 16,
+      "search_calls": 3,
+      "search_wins": 1,
+      "in_first_commit": 0,
+      "after_realignment": 1,
+      "realignments": 3,
+      "finishes": 17,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 8489,
+        "rollouts_at_L": 647128,
+        "first_commit": 3000,
+        "realignment": 1685
+      },
+      "steps": 660302,
+      "reusing_unedited": 655202,
+      "standard_admitted": 1335855,
+      "savings_on_admitted": 675553,
+      "setup_admitted": 1160900
+    },
+    "3000_exchange": {
+      "timeouts": 107,
+      "admitted": 41,
+      "aligned_wins": 29,
+      "search_calls": 12,
+      "search_wins": 9,
+      "in_first_commit": 5,
+      "after_realignment": 4,
+      "realignments": 7,
+      "finishes": 38,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 33054,
+        "rollouts_at_L": 2487493,
+        "first_commit": 10488,
+        "realignment": 2784
+      },
+      "steps": 2533819,
+      "reusing_unedited": 2513419,
+      "standard_admitted": 4660826,
+      "savings_on_admitted": 2127007,
+      "setup_admitted": 2298346
+    },
+    "8000_own": {
+      "timeouts": 24,
+      "admitted": 11,
+      "aligned_wins": 11,
+      "search_calls": 0,
+      "search_wins": 0,
+      "in_first_commit": 0,
+      "after_realignment": 0,
+      "realignments": 0,
+      "finishes": 11,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 1765,
+        "rollouts_at_L": 0,
+        "first_commit": 0,
+        "realignment": 0
+      },
+      "steps": 1765,
+      "reusing_unedited": 1765,
+      "standard_admitted": 229451,
+      "savings_on_admitted": 227686,
+      "setup_admitted": 515114
+    },
+    "8000_exchange": {
+      "timeouts": 221,
+      "admitted": 26,
+      "aligned_wins": 22,
+      "search_calls": 4,
+      "search_wins": 2,
+      "in_first_commit": 2,
+      "after_realignment": 0,
+      "realignments": 2,
+      "finishes": 24,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 11416,
+        "rollouts_at_L": 843401,
+        "first_commit": 2779,
+        "realignment": 1400
+      },
+      "steps": 858996,
+      "reusing_unedited": 852196,
+      "standard_admitted": 1647486,
+      "savings_on_admitted": 788490,
+      "setup_admitted": 1579200
+    }
+  },
+  "timely_by_track": {
+    "desert-1": {
+      "timeouts": 82,
+      "admitted": 22,
+      "aligned_wins": 13,
+      "search_calls": 9,
+      "search_wins": 8,
+      "in_first_commit": 4,
+      "after_realignment": 4,
+      "realignments": 5,
+      "finishes": 21,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 20271,
+        "rollouts_at_L": 1846184,
+        "first_commit": 7595,
+        "realignment": 1384
+      },
+      "steps": 1875434,
+      "reusing_unedited": 1860134,
+      "standard_admitted": 2755052,
+      "savings_on_admitted": 879618,
+      "setup_admitted": 1112716
+    },
+    "summer-5": {
+      "timeouts": 89,
+      "admitted": 7,
+      "aligned_wins": 7,
+      "search_calls": 0,
+      "search_wins": 0,
+      "in_first_commit": 0,
+      "after_realignment": 0,
+      "realignments": 0,
+      "finishes": 7,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 1538,
+        "rollouts_at_L": 0,
+        "first_commit": 0,
+        "realignment": 0
+      },
+      "steps": 1538,
+      "reusing_unedited": 1538,
+      "standard_admitted": 200080,
+      "savings_on_admitted": 198542,
+      "setup_admitted": 698782
+    },
+    "summer-7": {
+      "timeouts": 79,
+      "admitted": 33,
+      "aligned_wins": 27,
+      "search_calls": 6,
+      "search_wins": 1,
+      "in_first_commit": 1,
+      "after_realignment": 0,
+      "realignments": 5,
+      "finishes": 28,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 15342,
+        "rollouts_at_L": 1303576,
+        "first_commit": 5382,
+        "realignment": 3500
+      },
+      "steps": 1327800,
+      "reusing_unedited": 1317600,
+      "standard_admitted": 2433698,
+      "savings_on_admitted": 1105898,
+      "setup_admitted": 2064414
+    },
+    "winter-3": {
+      "timeouts": 97,
+      "admitted": 12,
+      "aligned_wins": 9,
+      "search_calls": 3,
+      "search_wins": 3,
+      "in_first_commit": 2,
+      "after_realignment": 1,
+      "realignments": 1,
+      "finishes": 12,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 8945,
+        "rollouts_at_L": 608962,
+        "first_commit": 2290,
+        "realignment": 285
+      },
+      "steps": 620482,
+      "reusing_unedited": 615382,
+      "standard_admitted": 1239814,
+      "savings_on_admitted": 619332,
+      "setup_admitted": 828672
+    },
+    "winter-5": {
+      "timeouts": 38,
+      "admitted": 23,
+      "aligned_wins": 22,
+      "search_calls": 1,
+      "search_wins": 0,
+      "in_first_commit": 0,
+      "after_realignment": 0,
+      "realignments": 1,
+      "finishes": 22,
+      "missed_standard": 0,
+      "missed_aligned": 0,
+      "components": {
+        "alignment": 8628,
+        "rollouts_at_L": 219300,
+        "first_commit": 1000,
+        "realignment": 700
+      },
+      "steps": 229628,
+      "reusing_unedited": 227928,
+      "standard_admitted": 1244974,
+      "savings_on_admitted": 1015346,
+      "setup_admitted": 848976
+    }
+  },
+  "mechanism": {
+    "aligned": 78,
+    "aligned_in_first_commit": 74,
+    "aligned_after_commit": 4,
+    "later_unedited_winner": 2,
+    "later_edited_winner": 2,
+    "identical_success_tapes": 60,
+    "second_decisions": 303,
+    "second_wins": 8,
+    "second_wins_unedited": 8,
+    "second_rollout_steps": 26815818,
+    "standard_with_direct_realignment": 70712200,
+    "paired_time_ms": {
+      "successes": 90,
+      "equal": 72,
+      "faster": 0,
+      "slower": 18,
+      "slower_median": 2.5,
+      "slower_range": [
+        1,
+        836
+      ],
+      "total_delay": 908,
+      "counts": {
+        "0": 72,
+        "1": 5,
+        "2": 4,
+        "3": 2,
+        "6": 1,
+        "7": 1,
+        "8": 2,
+        "11": 1,
+        "13": 1,
+        "836": 1
+      }
+    },
+    "successful_output_replay_steps": {
+      "cascade": 5185940,
+      "standard": 5185032
+    },
+    "verifier_calls_per_rule": 90
+  },
+  "costs": {
+    "historical": 13924635505,
+    "common_setup": 26075080,
+    "standard_after_setup": 97528018,
+    "timely_after_setup": 4054882,
+    "saved_steps": 93473136
+  },
+  "gap": {
+    "denominator": 244,
+    "thresholds": 1701,
+    "extrema": {
+      "lower": {
+        "minimum": 114,
+        "first_min_ms": 858,
+        "maximum": 124,
+        "first_max_ms": 302
+      },
+      "aligned": {
+        "minimum": 116,
+        "first_min_ms": 865,
+        "maximum": 125,
+        "first_max_ms": 1545
+      },
+      "standard": {
+        "minimum": 117,
+        "first_min_ms": 383,
+        "maximum": 131,
+        "first_max_ms": 1545
+      },
+      "upper": {
+        "minimum": 117,
+        "first_min_ms": 383,
+        "maximum": 134,
+        "first_max_ms": 1715
+      }
+    },
+    "intervals": [
+      {
+        "from_ms": 300,
+        "through_ms": 301,
+        "counts": {
+          "lower": 123,
+          "aligned": 123,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 302,
+        "through_ms": 312,
+        "counts": {
+          "lower": 124,
+          "aligned": 124,
+          "standard": 124,
+          "upper": 124
+        }
+      },
+      {
+        "from_ms": 313,
+        "through_ms": 326,
+        "counts": {
+          "lower": 123,
+          "aligned": 123,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 327,
+        "through_ms": 331,
+        "counts": {
+          "lower": 124,
+          "aligned": 124,
+          "standard": 124,
+          "upper": 124
+        }
+      },
+      {
+        "from_ms": 332,
+        "through_ms": 332,
+        "counts": {
+          "lower": 123,
+          "aligned": 123,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 333,
+        "through_ms": 333,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 334,
+        "through_ms": 338,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 121,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 339,
+        "through_ms": 342,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 343,
+        "through_ms": 354,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 121,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 355,
+        "through_ms": 356,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 357,
+        "through_ms": 358,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 121,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 359,
+        "through_ms": 359,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 360,
+        "through_ms": 361,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 121,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 362,
+        "through_ms": 364,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 365,
+        "through_ms": 375,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 376,
+        "through_ms": 378,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 379,
+        "through_ms": 380,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 381,
+        "through_ms": 382,
+        "counts": {
+          "lower": 118,
+          "aligned": 118,
+          "standard": 118,
+          "upper": 118
+        }
+      },
+      {
+        "from_ms": 383,
+        "through_ms": 386,
+        "counts": {
+          "lower": 117,
+          "aligned": 117,
+          "standard": 117,
+          "upper": 117
+        }
+      },
+      {
+        "from_ms": 387,
+        "through_ms": 389,
+        "counts": {
+          "lower": 118,
+          "aligned": 118,
+          "standard": 118,
+          "upper": 118
+        }
+      },
+      {
+        "from_ms": 390,
+        "through_ms": 391,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 392,
+        "through_ms": 395,
+        "counts": {
+          "lower": 118,
+          "aligned": 118,
+          "standard": 118,
+          "upper": 118
+        }
+      },
+      {
+        "from_ms": 396,
+        "through_ms": 396,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 397,
+        "through_ms": 399,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 400,
+        "through_ms": 401,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 402,
+        "through_ms": 404,
+        "counts": {
+          "lower": 118,
+          "aligned": 118,
+          "standard": 118,
+          "upper": 118
+        }
+      },
+      {
+        "from_ms": 405,
+        "through_ms": 410,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 411,
+        "through_ms": 417,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 418,
+        "through_ms": 422,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 423,
+        "through_ms": 427,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 428,
+        "through_ms": 437,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 438,
+        "through_ms": 446,
+        "counts": {
+          "lower": 118,
+          "aligned": 118,
+          "standard": 118,
+          "upper": 118
+        }
+      },
+      {
+        "from_ms": 447,
+        "through_ms": 461,
+        "counts": {
+          "lower": 117,
+          "aligned": 117,
+          "standard": 117,
+          "upper": 117
+        }
+      },
+      {
+        "from_ms": 462,
+        "through_ms": 464,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 465,
+        "through_ms": 483,
+        "counts": {
+          "lower": 118,
+          "aligned": 118,
+          "standard": 118,
+          "upper": 118
+        }
+      },
+      {
+        "from_ms": 484,
+        "through_ms": 492,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 493,
+        "through_ms": 518,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 519,
+        "through_ms": 520,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 121,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 521,
+        "through_ms": 521,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 522,
+        "through_ms": 534,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 121,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 535,
+        "through_ms": 540,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 541,
+        "through_ms": 543,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 544,
+        "through_ms": 569,
+        "counts": {
+          "lower": 123,
+          "aligned": 123,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 570,
+        "through_ms": 570,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 571,
+        "through_ms": 572,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 573,
+        "through_ms": 579,
+        "counts": {
+          "lower": 123,
+          "aligned": 123,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 580,
+        "through_ms": 580,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 581,
+        "through_ms": 586,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 124,
+          "upper": 124
+        }
+      },
+      {
+        "from_ms": 587,
+        "through_ms": 589,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 590,
+        "through_ms": 599,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 124,
+          "upper": 124
+        }
+      },
+      {
+        "from_ms": 600,
+        "through_ms": 601,
+        "counts": {
+          "lower": 123,
+          "aligned": 123,
+          "standard": 125,
+          "upper": 125
+        }
+      },
+      {
+        "from_ms": 602,
+        "through_ms": 607,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 124,
+          "upper": 124
+        }
+      },
+      {
+        "from_ms": 608,
+        "through_ms": 615,
+        "counts": {
+          "lower": 123,
+          "aligned": 123,
+          "standard": 125,
+          "upper": 125
+        }
+      },
+      {
+        "from_ms": 616,
+        "through_ms": 616,
+        "counts": {
+          "lower": 122,
+          "aligned": 122,
+          "standard": 124,
+          "upper": 124
+        }
+      },
+      {
+        "from_ms": 617,
+        "through_ms": 617,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 618,
+        "through_ms": 634,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 635,
+        "through_ms": 636,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 637,
+        "through_ms": 648,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 649,
+        "through_ms": 649,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 650,
+        "through_ms": 655,
+        "counts": {
+          "lower": 121,
+          "aligned": 121,
+          "standard": 123,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 656,
+        "through_ms": 657,
+        "counts": {
+          "lower": 120,
+          "aligned": 121,
+          "standard": 122,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 658,
+        "through_ms": 673,
+        "counts": {
+          "lower": 120,
+          "aligned": 120,
+          "standard": 122,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 674,
+        "through_ms": 674,
+        "counts": {
+          "lower": 119,
+          "aligned": 119,
+          "standard": 121,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 675,
+        "through_ms": 675,
+        "counts": {
+          "lower": 118,
+          "aligned": 119,
+          "standard": 120,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 676,
+        "through_ms": 681,
+        "counts": {
+          "lower": 118,
+          "aligned": 118,
+          "standard": 120,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 682,
+        "through_ms": 682,
+        "counts": {
+          "lower": 117,
+          "aligned": 118,
+          "standard": 119,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 683,
+        "through_ms": 683,
+        "counts": {
+          "lower": 117,
+          "aligned": 118,
+          "standard": 120,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 684,
+        "through_ms": 696,
+        "counts": {
+          "lower": 118,
+          "aligned": 119,
+          "standard": 120,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 697,
+        "through_ms": 699,
+        "counts": {
+          "lower": 117,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 700,
+        "through_ms": 701,
+        "counts": {
+          "lower": 116,
+          "aligned": 119,
+          "standard": 118,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 702,
+        "through_ms": 727,
+        "counts": {
+          "lower": 116,
+          "aligned": 118,
+          "standard": 118,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 728,
+        "through_ms": 728,
+        "counts": {
+          "lower": 116,
+          "aligned": 118,
+          "standard": 119,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 729,
+        "through_ms": 758,
+        "counts": {
+          "lower": 117,
+          "aligned": 119,
+          "standard": 119,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 759,
+        "through_ms": 782,
+        "counts": {
+          "lower": 117,
+          "aligned": 119,
+          "standard": 120,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 783,
+        "through_ms": 842,
+        "counts": {
+          "lower": 116,
+          "aligned": 118,
+          "standard": 119,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 843,
+        "through_ms": 857,
+        "counts": {
+          "lower": 115,
+          "aligned": 117,
+          "standard": 118,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 858,
+        "through_ms": 864,
+        "counts": {
+          "lower": 114,
+          "aligned": 117,
+          "standard": 117,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 865,
+        "through_ms": 883,
+        "counts": {
+          "lower": 114,
+          "aligned": 116,
+          "standard": 117,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 884,
+        "through_ms": 889,
+        "counts": {
+          "lower": 114,
+          "aligned": 116,
+          "standard": 118,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 890,
+        "through_ms": 901,
+        "counts": {
+          "lower": 115,
+          "aligned": 117,
+          "standard": 118,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 902,
+        "through_ms": 908,
+        "counts": {
+          "lower": 114,
+          "aligned": 116,
+          "standard": 117,
+          "upper": 119
+        }
+      },
+      {
+        "from_ms": 909,
+        "through_ms": 916,
+        "counts": {
+          "lower": 114,
+          "aligned": 116,
+          "standard": 118,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 917,
+        "through_ms": 1026,
+        "counts": {
+          "lower": 115,
+          "aligned": 117,
+          "standard": 118,
+          "upper": 120
+        }
+      },
+      {
+        "from_ms": 1027,
+        "through_ms": 1029,
+        "counts": {
+          "lower": 115,
+          "aligned": 117,
+          "standard": 119,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 1030,
+        "through_ms": 1130,
+        "counts": {
+          "lower": 116,
+          "aligned": 118,
+          "standard": 119,
+          "upper": 121
+        }
+      },
+      {
+        "from_ms": 1131,
+        "through_ms": 1159,
+        "counts": {
+          "lower": 116,
+          "aligned": 118,
+          "standard": 120,
+          "upper": 122
+        }
+      },
+      {
+        "from_ms": 1160,
+        "through_ms": 1160,
+        "counts": {
+          "lower": 116,
+          "aligned": 118,
+          "standard": 121,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 1161,
+        "through_ms": 1198,
+        "counts": {
+          "lower": 117,
+          "aligned": 119,
+          "standard": 121,
+          "upper": 123
+        }
+      },
+      {
+        "from_ms": 1199,
+        "through_ms": 1202,
+        "counts": {
+          "lower": 117,
+          "aligned": 119,
+          "standard": 122,
+          "upper": 124
+        }
+      },
+      {
+        "from_ms": 1203,
+        "through_ms": 1206,
+        "counts": {
+          "lower": 117,
+          "aligned": 119,
+          "standard": 123,
+          "upper": 125
+        }
+      },
+      {
+        "from_ms": 1207,
+        "through_ms": 1213,
+        "counts": {
+          "lower": 118,
+          "aligned": 120,
+          "standard": 123,
+          "upper": 125
+        }
+      },
+      {
+        "from_ms": 1214,
+        "through_ms": 1246,
+        "counts": {
+          "lower": 119,
+          "aligned": 121,
+          "standard": 123,
+          "upper": 125
+        }
+      },
+      {
+        "from_ms": 1247,
+        "through_ms": 1269,
+        "counts": {
+          "lower": 119,
+          "aligned": 121,
+          "standard": 124,
+          "upper": 126
+        }
+      },
+      {
+        "from_ms": 1270,
+        "through_ms": 1320,
+        "counts": {
+          "lower": 119,
+          "aligned": 121,
+          "standard": 125,
+          "upper": 127
+        }
+      },
+      {
+        "from_ms": 1321,
+        "through_ms": 1332,
+        "counts": {
+          "lower": 120,
+          "aligned": 122,
+          "standard": 126,
+          "upper": 128
+        }
+      },
+      {
+        "from_ms": 1333,
+        "through_ms": 1404,
+        "counts": {
+          "lower": 120,
+          "aligned": 122,
+          "standard": 127,
+          "upper": 129
+        }
+      },
+      {
+        "from_ms": 1405,
+        "through_ms": 1409,
+        "counts": {
+          "lower": 120,
+          "aligned": 122,
+          "standard": 128,
+          "upper": 130
+        }
+      },
+      {
+        "from_ms": 1410,
+        "through_ms": 1415,
+        "counts": {
+          "lower": 120,
+          "aligned": 122,
+          "standard": 129,
+          "upper": 131
+        }
+      },
+      {
+        "from_ms": 1416,
+        "through_ms": 1422,
+        "counts": {
+          "lower": 121,
+          "aligned": 123,
+          "standard": 129,
+          "upper": 131
+        }
+      },
+      {
+        "from_ms": 1423,
+        "through_ms": 1430,
+        "counts": {
+          "lower": 122,
+          "aligned": 124,
+          "standard": 129,
+          "upper": 131
+        }
+      },
+      {
+        "from_ms": 1431,
+        "through_ms": 1544,
+        "counts": {
+          "lower": 122,
+          "aligned": 124,
+          "standard": 130,
+          "upper": 132
+        }
+      },
+      {
+        "from_ms": 1545,
+        "through_ms": 1584,
+        "counts": {
+          "lower": 123,
+          "aligned": 125,
+          "standard": 131,
+          "upper": 133
+        }
+      },
+      {
+        "from_ms": 1585,
+        "through_ms": 1714,
+        "counts": {
+          "lower": 122,
+          "aligned": 125,
+          "standard": 130,
+          "upper": 133
+        }
+      },
+      {
+        "from_ms": 1715,
+        "through_ms": 2000,
+        "counts": {
+          "lower": 122,
+          "aligned": 125,
+          "standard": 131,
+          "upper": 134
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+\newstudy{Why Desert 3 and Winter 1 are separate}
+
+The 37 imported recordings cover 17 layouts. All had already been replayed.
+Five layouts supplied the main study and Summer~4 was used in tuning. On
+the remaining eleven we compared the fastest and slowest imported laps.
+\emph{All eleven pairs had identical first seconds.} The following three
+seconds differed in six pairs and the following eight in nine. No pair
+supplied two different prefixes at one second, so we made no exchange.
+
+\topic{Two attempts to obtain different openings}
+We chose Desert~3 and Winter~1 for further exploration. Starting with each
+fastest lap, a search returned its original time on Desert~3 and a lap
+18\,ms slower on Winter~1. Both copied the first three seconds. We tried
+a separate construction, changing the throttle on ticks 500--519 and
+searching for a finish. Both new laps had three-second prefixes different
+from all imported laps on their track. Each was derived from a known lap.
+
+\begin{table}[H]
+\caption{Paired searches using the resulting laps as guides. Times in ms.
+The first two rows use the laps that copied the first three seconds, the
+last two the laps derived by changing the throttle. A dash means no
+finish. The last column indicates where the two successful plans split,
+giving the end time of the disputed second.}
+\centering
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Opening & Track & Guide $T$ & Standard & Once & $b$ \\
+\midrule
+Copied & Desert 3 & 20,150 & 20,150 & --- & --- \\
+       & Winter 1 & 16,977 & 16,977 & 17,195 & 2,000 \\
+Changed & Desert 3 & 20,320 & 20,444 & 20,439 & 1,000 \\
+        & Winter 1 & 16,996 & --- & 17,016 & --- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\topic{Changing the guide on one selected pair}
+We tested recovery on the Winter~1 pair with $T=16{,}977$\,ms. At $b$
+the cars were 6.89\,mm apart. Both own assignments finished after either
+three or eight seconds of playback. One borrowed assignment finished
+after three seconds. After eight seconds the Standard receiver stopped
+before handoff and the Once receiver faced an empty pool.
+
+On the same four three-second assignments we also tried using the complete
+Once solution for guidance, keeping the starting lap's deadlines. The same
+three assignments finished. In the order Standard own, Once own and Once
+borrowed, their times increased by 16, 38 and 212\,ms. The fourth, Standard
+borrowing from Once, changed from running out of time to losing all
+candidates. This small comparison motivated testing three guides on all
+qualifying pairs in the next study.
+
+\detail{The choices of tracks, sources and tests were adaptive. We did not
+test recovery on the Desert~3 pair from the changed opening. We keep both
+pilot layouts separate throughout. The numerical records are under
+\texttt{independent/} and \texttt{crossref/}.}

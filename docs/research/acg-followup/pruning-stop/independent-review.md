@@ -1,0 +1,31 @@
+# Independent audit: final short-horizon candidate stops
+
+Reviewed 27 December 2026 against the fixed post-hoc protocol, the 516 candidate records, the original grouped stop ledger, the earlier pruning-pilot rows, both local input manifests and the diagnostic code. This is an internal independent check of the recorded analysis, not independent physics, an external preregistration or a new population-level experiment. No study driver, acquisition record, original input or recording was changed.
+
+## Main finding
+
+For **each of the four selected cases**, all 129 final-pool candidate slots in the short-horizon diagnostic stopped with the **same pending checkpoint index, deadline and absolute stop frame** as all 129 first-pool candidates in the corresponding historical original-horizon record. The following zero-based checkpoint indices are the indices in the engine state decoder:
+
+| Track / receiver | Final short-pool start / horizon | Original and short stop frame | Pending checkpoint | Deadline | Slots |
+|---|---:|---:|---:|---:|---:|
+| Desert 1 / Once | 12,000 / 13,000 | 12,729 | 0 | 12,728 | 129 |
+| Summer 7 / Standard | 10,000 / 11,000 | 10,416 | 0 | 10,415 | 129 |
+| Winter 3 / Once | 11,000 / 12,000 | 11,976 | 1 | 11,975 | 129 |
+| Winter 5 / Standard | 10,000 / 11,000 | 10,604 | 0 | 10,603 | 129 |
+
+All 516 diagnostic slots are recorded as `checkpoint_timeout`, with `finite` false, and stopped before their respective short scoring horizons. Each stopped exactly one tick after its still-unpassed checkpoint deadline, which is consistent with the legacy driver's `frame > deadline` polling rule. They are **candidate slots**, not proven distinct action sequences. The result refines the earlier independent review, which could infer only an aggregate average stop time from the original short-pilot ledger.
+
+## Independent checks
+
+- I independently joined each fixed `(track, seed, worker, receiver, h, mode)` case to `results/research/acg-exchange/stops.json`. Each historical original pool contains one grouped stop record with `n=129`, `late=true`, and `at=cutoff+1`. For every one of the 516 short-policy candidate records in `results/research/acg-followup/pruning-stop/results.json`, I checked the exact stop frame, pending checkpoint index, cutoff, timeout reason, finite flag and slot number against that original group. The four sets are complete and non-duplicated.
+- The historical `stops.json` was consulted for this comparison after diagnostic acquisition and was not itself listed in the later diagnostic's pre-run seal. I independently compared it byte for byte with `results/research/acg-exchange/stops.json` inside the original numerical replication archive: they match, with SHA-256 `f85a9ac4e4931d467efbd415ae0910558f15ffa3853386aed6af2491c8ad3a51`. This corroborates the historical comparison without retroactively adding it to the diagnostic seal.
+- I joined the four diagnostic jobs to the earlier fixed `results/research/acg-followup/pruning/pilot.json` short-policy rows, verified `no_candidate`, the final decision's start and 1,000-ms horizon, and the final-pool step totals. Each total equals the sum of the 129 individual candidate durations. This establishes what the individual records say rather than inferring individual stop frames from an average.
+- I then reran all four fixed short-policy diagnostic jobs in **new low-priority Node processes**, passing their existing private inputs only through local subprocess stdin. For each case, every non-timing path/result field exactly matched the earlier sealed short-policy pilot, and the complete 129-record final pool exactly matched the diagnostic ledger. These are validation replays of the same fixed inputs, code and game engine; no new scientific cases or network game activity were introduced. The validation output did not contain raw controls or state bytes.
+- Before and after the fresh replays, I reproduced the original pruning manifest and verified its 105 named inputs, then checked the diagnostic manifest and its direct source hashes. The diagnostic manifest hash was `6bf7c2c8ecb85bf51e29730b54ceafd9e421b6b61fb92af197478af420ac8d02`; the reviewed reduced diagnostic ledger hash was `528bcd0faec6e7b5b379e173d103b45bbd4c5c023f6874d5d5ee2815a2296b01`. A local manifest and current matching hashes are not an external registration or proof of all operating-system file accesses or shared-library bytes.
+- Source comparison shows the observer copies the prior short-policy driver and adds checkpoint/stop observation around the same drive and scoring calls; it uses the same `drive`, `stateCheckpoint` and `endScore` implementations. In these final pools, all 516 stops are strictly before the scoring horizon, so the existing case where an already-expired state exactly at the horizon might still receive a score is not what produced these empty pools. This review does not establish what a strict crossing-time rewrite would choose on other states.
+
+## Interpretation
+
+The evidence supports the **descriptive** statement that, in these four intentionally selected historical failures, the short-horizon policy committed one to three actions, then all recorded final-pool candidate slots were stopped at the same pending-checkpoint timeout as the corresponding original policy's first pool. No run in this targeted pilot finished under `T+300 ms`. The short policy changes scoring horizon and can change choices and resulting states, while the timeout behavior is tied to the shared original-reference checkpoint schedule.
+
+This does not prove that the same physical trajectory was followed, that a checkpoint is physically unreachable, that no other controller or longer allowance could succeed, or that the pattern applies to the remaining 96 eligible cases. The post-hoc observation rerun uses the same instrumented engine and planner; it does not independently validate the game's physics or classify all counterfactual failed searches. Any manuscript sentence should retain **four selected cases**, the post-hoc/same-engine character, candidate-slot terminology, and the deadline/scoring limitations. A concise statement about matching per-case timeout frames and pending checkpoint indices is justified on these checks; a general causal or practical-improvement claim is not.

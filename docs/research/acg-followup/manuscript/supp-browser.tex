@@ -1,0 +1,39 @@
+\newstudy{A native Chrome worker and an earlier bridge discrepancy}
+
+An earlier test used a modified PolyModLoader bridge to apply actions in
+batches of 250 ticks. Both a Summer~5 reference (49,815\,ms) and a generated
+recording (49,723\,ms) diverged from their offline traces. Neither had
+finished 300\,ms after its reported time. The bridge used its own setup
+and mapped simultaneous left and right to neutral steering. The generated
+recording had 122 such ticks and the reference had none.
+
+We tested the recorded inputs separately through the original verification
+worker in Chrome for Testing 151. The bridge controls in the table are the
+two earlier recordings and the generated one with the same steering
+conversion. No modified bridge participates in this new check.
+Chrome accepted all three at the stated times and rejected all six
+one-tick offsets. Thus the conversion alone did not prevent the
+generated recording from passing this verifier.
+
+\resulttable{browser}{Each entry has three Boolean responses. Accepted counts
+positive responses at the stated tick. Earlier and Later count negative
+responses one tick before and after. Source laps are the 37 historical TAS
+recordings. The follow-up groups use the same per-batch encodings as the
+separate GJS check.}
+
+\topic{What ran}
+In a blank local page we created a dedicated Web Worker with the
+captured unmodified script. Chrome loaded the original physics loader
+and WebAssembly file. A non-real-time configuration and a positive
+determinism check preceded the verification messages. Every request
+had a distinct identifier within its worker and had to return a Boolean
+response before the next request. The browser context served resources
+from memory and a Linux process filter restricted new sockets to the
+Unix domain. No live client, hosted page or leaderboard was involved.
+
+\topic{What this leaves open}
+Chrome and Node use V8. GJS uses SpiderMonkey. All three exercise the
+same game logic. Even exact agreement of the verification requests
+cannot explain the old bridge failure. No times are claimed for live
+browser play. The criterion for a successful search remains a full
+offline replay from tick zero and acceptance by the game's verifier.

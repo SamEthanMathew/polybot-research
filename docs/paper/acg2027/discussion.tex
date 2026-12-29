@@ -1,0 +1,36 @@
+\section{Discussion and Limitations}
+Completion can reward reproducing the starting time (Winter~5), yet
+fewer completions can accompany worse outcomes (Desert~1). On the
+selected checkpoint states the two scores differ only in penalties.
+During search they can also differ in matching and fallback.
+Testing a penalty alone requires holding the match fixed.
+Without a reference-free control we cannot infer the benefit over
+planning from scratch. Large demonstrated gaps and development on
+Summer~5 limit generalisation.
+
+\paragraph{Development results.}
+Three extensions of M1 failed on the leaderboard start. Sensitivity-based
+allocation including profiling cost won two of ten pairs ($-8.5$\,ms
+$[-17,0]$), learned edit ranking zero of five ($-9$\,ms $[-15,-1]$)
+and an archive of driving lines six of ten ($+2.5$\,ms $[-17,11]$).
+
+\paragraph{Verification and availability.}
+Under Node.js 24.11.1 all 50 leaderboard and 37 public TAS recordings, 300
+main outputs and 30 separate development outputs (including retuned
+A0) reproduced their exact finish ticks and passed offline game checks.
+The development runs cost an additional 90.22 billion ticks.
+A browser bridge diverged, so verification applies only to the headless
+engine. Of 300 main jobs, 285 have inline provenance and 15 require a
+retrospective manifest. Both revisions in the fresh round have identical
+search code. A private replication package contains de-identified run
+and probe data, intervention outcomes, file hashes and programs to
+rebuild every table and figure. The game files and private recordings
+needed to rerun simulations are excluded. No automated laps were uploaded.
+
+\paragraph{Conclusion.}
+A close match can suggest a fast finish without supplying the inputs
+to reach it. Only one of 161 leading prefixes retained a gain after
+retiming. Changing how search scored new continuations improved
+verified times on this panel. Test continuation reuse directly, report
+completion and improvement separately, and compare a memory of past
+solutions with a single reference.

@@ -1,0 +1,17 @@
+# When does a matched row supply usable controls?
+
+17 December 2026. This exploratory analysis follows the [offset grid](offset-plan.md) and its inspection. The number and identity of the successful offsets are known. The model scores at the chosen checkpoint and the reference used by the last successful pass have yet to be collated. No comparison or decision threshold changes. There are no new search jobs.
+
+## Selection and controls
+
+Use the same 173 combinations of starting lap, crossing tick and retained input bytes as the timing grid. Report the 161 distinct leading forward prefixes as the focus, together with counts by starting lap and the six intact controls. Preserve the remaining cases. Recreate each prefix in the original simulator from tick zero without a saved state. Require exact correspondence of the checkpoint crossing, source hashes and own finish with the earlier records. Hold the starting lap fixed as the only reference. Use the same Single matching rule, tracking score and parameters throughout.
+
+The starting lap may differ from the reference on the pass that produced an output. Extract `ref_frames` of the last accepted update from the original reports. Check it against the recorded pass and the prior incumbents. The times decrease strictly with accepted updates. A match to the starting time means the pass began with that starting reference, even if other workers improved it during the pass. Retain both the all-output count and the distinct-prefix count after restricting to these cases. As a conservative check, separately count jobs with only one improvement. For each subset report finishes and gains anywhere in the offset grid without treating the subsets as independent.
+
+## Scores and suffixes
+
+At the output's own checkpoint time t, evaluate both scores with that state treated as an endpoint. Single's stored rows represent the state after each tick. Let u be the matched elapsed time (row index plus one) when there is a match. Record the Single match rate, the number of matched scores strictly below the starting time R, and the corresponding tracking score on the same elapsed-plus-remaining-time scale (J + R). Check the identity between the two scores where the reference row is the same. Preserve misses, the fallback result, and enough numeric components to recompute both scores. No coordinates, key streams or player names are retained.
+
+When a row matches, replay its own remaining inputs by taking the starting lap's action at u first. If u is at the end, hold the last input. Compare the recorded finish tick or failure under the same two-second final allowance with the saved grid entry for offset u − c, where c is the starting checkpoint tick. Report any offset outside the grid and evaluate it too. An independent game check is required for any new finish. Count how often a match that scores below R supplies a suffix that beats R. Separately identify whether another timing shift helps. Test all six intact laps as controls.
+
+These checkpoint states come from selected final outputs. They are not an independent evaluation set or a sample of actual rollout endpoints. The diagnostic asks whether finding a low-cost row also provides usable inputs from that row, with no inference about calibration, individual decisions taken during search or the general effect of removing a penalty. The original 401-offset grid and the costs of full searches are unchanged.

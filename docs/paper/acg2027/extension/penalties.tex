@@ -1,0 +1,79 @@
+\section{Separating the Penalties from the Match}\label{sec:penalties}
+
+\emph{Relaxed} finds Standard's nearest row within $\pm4$\,s, then
+drops $100d+5\theta$ from $J$ if $d\le2$\,m and $\theta\le30^\circ$.
+It keeps the speed term and uses $J$ unchanged elsewhere. Single can
+change rows and adds 1\,ms on a miss.
+
+Let $P$ be the waived penalty, zero outside the zone. If Standard
+chooses $a$ and Relaxed chooses $b$ among finite unfinished
+rollouts, their preferences imply
+$0\le J_b-J_a\le P_b-P_a\le350$\,ms. With common tie order a switch
+requires $P_b>P_a$, placing $b$ inside the zone. This bound concerns
+one decision. Both rules rank finishes first.
+
+\paragraph{First passes.}
+Single and Multi began with identical memory and agreed on 400
+logged outcomes. Reconstructing Standard and Single reproduced 545
+finishes and 255 failures. Standard copied every input in 108 of
+111 ties, including all 70 on Winter~5.
+
+\begin{table}[t]
+\caption{First passes on the original five tracks. Entries give finishes
+and strict improvements, with the same stream for each method.
+Wins, ties and losses compare Relaxed (left) or Once (right) with
+Standard on retained times, keeping the start unless improved.}
+\label{tab:passes}
+\input{tables/commitments}
+\end{table}
+
+We reran the same 80 worker streams (seeds 7--11, workers 0--15)
+on each of five tracks with Relaxed, comparing the winning inputs
+under both rules on every pool. For workers 0--7 (200 pairs)
+we also ran Standard and \emph{Once}. The latter takes
+Relaxed's first different segment, then uses Standard. Like Fabiano and
+Cazenave's root comparison~\cite{halving}, this fixes the subsequent
+rule. We checked identical pools and endpoints through the split.
+Later pools can diverge.
+
+\paragraph{Which actions changed?}
+The rules first differed on segment one in 375 passes and segment
+two in 25. Standard kept the unedited segment at 398 splits, Relaxed
+at none. We rescored these same pools. Dropping only distance changed 319 choices but reproduced
+the Relaxed inputs just 164 times. Dropping only heading changed one
+choice and reproduced none. On Winter~3 neither alone changed a choice.
+
+Each rule strictly preferred its own winner to the other in all 400
+pools. A third input could still tie for first, as in four Standard
+and 104 Relaxed pools. After the committed second
+the cars were a median 3.44\,cm apart. Three seconds later, at scoring,
+Standard preferred $a$ by a median 42.61\,ms and Relaxed preferred
+$b$ by 1.00\,ms. Halving both penalties inside the zone gave 382
+Standard choices, 11 Relaxed and seven others on these pools.
+
+Could rounding explain the disagreement? In 311 cases $b$ matched
+a row one tick ahead of elapsed time. For all 51\,600 endpoints we refined only $u$
+(by at most 0.5\,ms), projecting onto the nearer adjacent reference
+segment. The rules still disagreed on the original pair in 399 pools
+and chose different inputs in all 400. Standard kept every choice.
+Relaxed changed 162, including 79 switches between tied inputs.
+These local checks hold the initial pool fixed. They cannot predict
+the effect of changing the clock on a whole lap.
+
+Single agreed with Relaxed at all 400 splits and throughout 373
+passes including all 32 improvements by Relaxed. Retained times
+agreed except on Summer~7 (seed 7, worker 1), where Single alone
+saved 39\,ms.
+
+\paragraph{What changed downstream?}
+Relaxed cut finishes from 360 to 187 but raised improvements from
+21 to 32, using 6.06 billion ticks against Standard's 6.16
+(Table~\ref{tab:passes}). Once cut finishes from 178 to 135 and raised
+improvements from 10 to 14. Mean extra gains per opportunity were
+$0.725\ [0.100,1.350]$\,ms for Relaxed and $0.470\ [-0.035,1.100]$\,ms
+for Once (descriptive 95\% intervals resampling the five seed labels
+as blocks).
+
+We retained the start on failure or a slower finish, including in
+all 200 Once pairs. The number of opportunities was fixed. The costs differed. They isolate the penalties on the five initial laps.
+Later references and full-budget effects can differ.

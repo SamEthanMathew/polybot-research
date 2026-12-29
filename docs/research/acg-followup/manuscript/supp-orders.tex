@@ -1,0 +1,83 @@
+\newstudy{Moving four borrowed seconds within the same window}
+
+Divide the eight-second playback window into two four-second blocks. For the
+receiving car, O means play its own controls and B means borrow the other
+car's controls at the same ticks. Thus OB borrows only the second block and
+BO only the first. Both have a scheduled handoff at $b+8$\,s. The planner,
+starting guide, checkpoint rule, random draws and finish limit match.
+All 488 mixed attempts played exactly 4,000 borrowed ticks.
+Five early borrowers stopped at a checkpoint deadline after
+switching back to their own controls.
+
+\resulttable{placement}{Each order column counts finishes. Both, OB only,
+BO only and Neither compare the two mixed orders at fixed receiving prefix.
+Gap gives OB minus BO in percentage points. In both blocks at least one
+control differed in every pair. The last three rows regroup all receivers
+by which block had more changed ticks, a post-hoc comparison.}
+
+\resulttable{placement-stages}{Each row covers 244 assignments. Early is
+a playback stop. First and Later count empty pools. Limit is unfinished
+at the cap. In play and In search are finishes up to the handoff and
+afterwards. Wins and ms give improvements over $T$ and their sum.
+Steps include all attempts.}
+
+\topic{The second way of pairing the two orders}
+For prefix A, OB uses the first block of A and the last block of B.
+For prefix B, BO uses exactly that same mixed tape. Conversely OB on
+prefix B uses the planned controls of BO on prefix A. This gives a comparison
+at fixed mixed tape as well as one at fixed receiving prefix. The marginal
+numbers of finishes are unchanged. At fixed tape, 19 finished both
+ways, 157 only under OB, four only under BO and 64 in neither.
+Summing over directions within each pair, OB gave more finishes
+in 102 pairs, the same number in 20 and fewer in none.
+
+The pooled advantage of 62.7 points was 56.7 with equal track
+weights and 58.3--65.8 omitting one track at a time. Giving equal
+weight to the seven track-specific Standard prefixes in another post-hoc
+check gave 51.7 points. The largest
+change was in rejections at the first decision, from 143 under
+BO to ten under OB. More cars stayed in play under OB and total
+simulation work rose nearly fourfold.
+
+\newstudy{Changing one four-second block at a time}
+
+The two mixed conditions add 488 attempts to the original 488 own and
+borrowed eight-second controls. We first reran 20 of those controls.
+Within each receiving prefix the four assignments form a complete table
+of whether the first and second blocks are borrowed. Each has the same
+time available for search if reached. The road, execution state and actual
+control differences can change.
+
+\resulttable{placement-contrasts}{Read each contrast as first minus second.
+Both, First only, Second only and Neither count verified finishes on the same
+receiving prefixes. Gap is the finish-rate difference in percentage points.}
+
+\resulttable{placement-patterns}{All sixteen possible outcomes per receiver.
+Read the four bits from left to right as OO, OB, BO and BB. A one means a
+finish. For example, 1010 means both orders with an own second block
+finished and both orders with a borrowed second block failed.}
+
+\topic{How to interpret a change}
+Let $p_{xy}$ denote the proportion finishing under order $xy$. The change
+associated with borrowing early is $p_{BO}-p_{OO}$ if the second block
+is own and $p_{BB}-p_{OB}$ if it is borrowed. The difference between these
+two effects, taking the latter minus the former, is
+\[
+   p_{BB}-p_{OB}-p_{BO}+p_{OO}.
+\]
+The same expression is obtained by interchanging the roles of the early
+and late blocks. Here the contrast is $44/244$, or 18.0 percentage
+points. Switching the second block from own to borrowed cost 44
+finishes on balance after an own first block. After a borrowed first
+block the count stayed at 23, but ten losses and ten gains cancelled.
+
+The two cars' control vectors differed at 9--1,073 ticks in the
+first block (median 157.5) and 15--2,240 ticks in the second
+(median 249). These counts are the numbers of ticks with any key
+changed. The comparison cannot isolate a physical interaction
+or the cost of a single input.
+
+\detail{The timing contrast changes the actual assigned keys. It need
+not change the same number of ticks in each block. The cross-comparison,
+sensitivity to identical blocks and all sixteen patterns use the same 122
+pairs. They supply no independent replication.}

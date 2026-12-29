@@ -1,0 +1,50 @@
+\newstudy{Which failures could an empty-pool rule repair?}
+
+A rule that changes the first decision can change every subsequent one.
+A rule that waits for an empty pool leaves many paths fixed. We can
+bound the most it could achieve directly from the original runs. Keep
+the playback, random draws, 129 candidates, scores, tie rule, cutoffs
+and limit fixed until the first permitted intervention. Each attempt
+runs separately with no shared budget. Credit each eligible borrowed
+failure at eight seconds with a finish, even if none is feasible.
+
+\resulttable{rescue-bounds}{Signed finish counts. $G$ is own minus
+borrowed at eight seconds. $C$ is the change in this gap from three
+seconds. Among eight-second borrowed failures, $P$ and $A$ count
+first pools expiring in the predicted continuation and during the
+action, respectively. $R$ counts later empty pools. The last two
+columns bound different quantities. Divide by $N$ for rates.}
+
+\topic{Waiting for an empty pool with a playable action}
+Allow an intervention when the ordinary pool is empty but a candidate
+can reach the end of the commitment under the same checkpoint tests.
+Each of 141 later empty pools across the four conditions spent at least
+357,017 ticks on rollouts. The proposed seconds cost at most 129,000.
+A slot can cost at most 3,000 more, so at least
+$\lceil(357{,}017-129{,}000)/3{,}000\rceil=77$ slots reached the forecast
+in every such pool. They need not be distinct. Ordinary successes,
+playback exits, timeouts and first pools in $A$ cannot change. With
+$P+R$ additional borrowed finishes and no extra own finishes, the
+eight-second gap would be no smaller than
+\[
+          (G-P-R)/N=(197-100-49)/244\approx 19.7\%.
+\]
+To one decimal place the bound is 7.4 points with equal track weights
+and 2.4--25.8 omitting one track at a time with equal receiver weights.
+On two individual tracks the bound cannot rule out a reversal.
+Even allowing a new action in $A$ leaves a pooled margin of $8/244$.
+
+\topic{Intervening only at the first decision}
+Now require an empty \emph{first} pool with a slot that survived
+the commitment. Only $P$ can change. All cases in the other three
+conditions already committed a move. Thus the increase
+$D(8)-D(3)$ remains at least $(C-P)/N=23/244$, or 9.4 points.
+This bound depends on the weights. It is $-11.2$ points with equal
+track weights. Summer~5 alone contributes 61 of the 123 original
+excess finishes and has no cases in $P$.
+
+\detail{Allowing intervention at later empty pools changes the second
+argument. There are 14 such failures after three own seconds. A lower
+bound on the increase is then $(123-100-49-14)/244$, or $-16.4$ points.
+The fixed eight-second gap still has the first bound. These are limits
+on possible improvements, without a claim that a policy attains them.}

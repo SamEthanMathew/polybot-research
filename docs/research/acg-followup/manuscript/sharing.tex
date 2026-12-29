@@ -1,0 +1,82 @@
+\subsection{Which Block Can Both Cars Share?}\label{sec:sharing}
+
+We asked about sharing after observing early and late
+borrowing on Five and nine further tracks (\emph{Nine}). Label an eight-second
+window by the suppliers of its blocks,
+AA, AB, BA or BB. In opening order A, B, borrowing late
+assigns (AB, BA). Neither block has a common supplier.
+Sharing B's ending after each opening's own start assigns (AB, BB).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/sharing-example.pdf}
+\Description{The first qualifying Desert 1 pair. A finishes only with AA and AB. B finishes only with BA and BB. Grouping these same cells by the last supplier instead of the first allows two joint choices that finish both cars.}
+\caption{Desert~1. Each row gives finish times in seconds for one
+opening. Dashes mark failures. Within a group multiply the counts
+of successes on A and B to count choices finishing both.
+Plotting code by OpenAI Codex.}
+\label{fig:example}
+\end{figure}
+
+\begin{table}[tb]
+\caption{Finishes among $N$ receiving cases with the starting guide.
+Free, Both, First and Last maximise finishes per pair with no
+agreement, a common window or the indicated common block.
+Own keeps both original blocks. Coin (expectation), Fast and
+Probe share an ending after each opening's own start.
+Fresh uses the fastest archived starting laps (Sect.~\ref{sec:faster}).}
+\label{tab:sharing}
+\input{tables/fast-main}
+\end{table}
+
+For each pair maximise the number of finishes over these
+eight measured cells (two openings by four windows). Require
+the same supplier on the first block (\emph{First}) or the last
+(\emph{Last}). Both restrictions allow eight joint assignments,
+four in common. Suppliers differed in both planned blocks in
+every pair. We count assignments even when playback stops early.
+
+List the suppliers of the shared block in each opening's
+successful windows. A nonempty list permits one finish. Two
+are possible exactly when the lists intersect. These ceilings
+apply only to this menu and the recorded search draws.
+
+\subsubsection{Counting Joint Choices.}
+For a given supplier, multiply the two openings' counts of
+successful windows using it. Sum over suppliers to get the
+number $K$ of assignments finishing both. In Fig.~\ref{fig:example}
+First always finishes one car. Last finishes both twice,
+neither twice and one four times. Each cell appears twice
+under either constraint, so uniform choice always gives
+the same \emph{mean} number of finishes.
+
+On each opening $i$, let $d_i$ be own minus borrowed success
+at eight seconds, and $m_i$ late minus early borrowing, all
+differences of indicators. Expanding the products gives
+\[
+ K_{\rm Last}-K_{\rm First}=d_A m_B+d_B m_A .
+\]
+Thus the placement contrast on one opening contributes when
+whole-window borrowing changes success on the other. Among
+976 choices each on Five, Last gave more double successes
+(206 versus 79) and more double failures (298 versus 171).
+
+Both openings had a success in 113 of 122 pairs
+(Table~\ref{tab:sharing}). Requiring the same window lost a
+finish in 86. Last restored it in 82 of these pairs, First
+in three, all among the 82. The other four could share neither
+block. Last led First by 32.4 points (31.2 weighting Standard
+prefixes equally).
+
+\subsubsection{Choosing an Ending Before Search.}
+Keep each car's own first block. Coin shares one ending by fair
+coin, giving $(220+176)/2=198$ expected finishes against 151
+even with hindsight under First. Fast takes the faster saved
+lap's ending (A on ties). Probe replays each late borrowing
+up to handoff. The car with lower $J$ at handoff borrows
+and the other keeps its ending. Fast breaks ties. On Five and
+Nine we used logged handoffs and charged two playbacks.
+Probe gave 207 finishes on Five, Fast 202.
+Work counts simulator steps plus $T+3F$ direct checks per
+finish at time $F$, excluding verifier internals.
+On Fresh each probe also builds three traces.

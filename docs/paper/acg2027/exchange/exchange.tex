@@ -1,0 +1,53 @@
+\section{Exchanging Verified Continuations}\label{sec:exchange}
+
+\subsection{One Disputed Choice}
+
+\begin{table}[t]
+\caption{Finishes in 40 paired searches per track. The last column gives
+the median distance at the end of the disputed second among pairs
+with two finishes.}
+\label{tab:cohorts}
+\input{tables/cohorts}
+\end{table}
+
+We paired Standard and Once on 40 streams per track (seeds 7--11
+crossed with worker indices 0--7), repeating the labels across tracks.
+Both searches used the same pseudorandom draws at each common decision.
+We checked the input pools, scores and simulator state digests through
+the split. The states and controls can differ thereafter. In all 200
+pairs Standard kept the unedited segment at the split. Once edited
+it. The disputed second ended at $b=1$\,s in 188 pairs and at
+$b=2$\,s in 12. Of 200 pairs, 122 supplied two finishes, 56 only
+Standard's, 13 only Once's and nine neither. We use the 122 double
+finishes in Table~\ref{tab:cohorts} for the paired interventions.
+Each gives two receiving cases. These 244 cases include just seven
+distinct Standard prefixes and 122 distinct Once prefixes, counting
+track, tick and controls. In 119 of the 122 pairs $b=1$\,s.
+
+\subsection{Whole Continuations}
+
+For each pair write the two laps as $P_A S_A$ and $P_B S_B$, where
+$P$ ends at $b$ and $S$ contains the remaining controls. Replay
+all four combinations $P_i S_j$ at their original ticks. Hold the
+last key beyond the donor's finish. To give a late car a chance,
+remove intermediate deadlines and allow until $T+2$\,s. Both
+diagonals must reproduce their times by construction. Each
+off-diagonal changes the prefix receiving a fixed continuation.
+
+At $b$ the median separation was 1.25\,cm and the median heading
+difference $0.103^\circ$. Both cars had median speed 18.96\,m/s,
+a median absolute speed difference of 0.0017\,m/s and all four
+wheel contacts in every pair. Estimating velocity from each
+car's last 10\,ms of displacement gave a median vector difference
+of 0.034\,m/s in magnitude. Continuations differed within each pair.
+All 244 originals (227 distinct laps) reproduced their times. \emph{None of the 244
+exchanges finished.} This also held for all 69 additional available
+continuations in the single-success pairs. On the paired set,
+a one-time nearest qualifying match anywhere on the donor lap
+(within 2\,m and $30^\circ$) shifted only four starts. Repeated
+position alignment changed controls in all 244. Neither rescued
+a finish.
+
+\input{separation}
+\input{late}
+\input{departure}

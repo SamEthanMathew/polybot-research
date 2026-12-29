@@ -1,0 +1,71 @@
+\section{Which Changes Improve Forward Search?}\label{sec:score}
+
+Pulse beat M1 in 17 of 25 pairs (median $+8$\,ms, 95\% interval
+$[0,14]$, $p<.0001$). Against M1 edits inside the Pulse loop it
+won 17 ($+5$\,ms $[0,18]$). These comparisons reuse Pulse runs and
+16 control pairs gave identical recordings. With Pulse fixed, Multi
+beat Standard in 18 pairs ($+11$\,ms $[3,37]$, $p=.0301$).
+
+\begin{table}[t]
+\caption{Median verified gain in ms over five fresh seeds, with counts
+improving in parentheses. Standard combines Pulse and $J$. The first
+four methods use $J$ and the last three use Pulse.}
+\label{tab:gains}
+\input{tables/gains}
+\end{table}
+
+\begin{table}[t]
+\caption{Wins, ties, losses and median paired $\Delta$ (ms) for the
+first method over 25 pairs. Pulse and Standard name the same control.
+$p_H$ follows the original paired analysis, $p_T$ uses exact tied
+ranks, $p_L$ permutes method labels within tracks and $p_B$ flips whole
+track means. The first three $p$ columns use Holm adjustment within
+each block except for the descriptive row ($^*$).}
+\label{tab:tests}
+\input{tables/tests}
+\end{table}
+
+\paragraph{Fresh seeds.}
+Only Pulse over Key mix and Multi over Standard met the rule
+(Tables~\ref{tab:gains} and~\ref{tab:tests}). Multi won 19 pairs
+against Standard (median $+27$\,ms), but 12 wins and eight losses
+against Single leave the value of extra laps unresolved. Single
+improved in every run. On Desert~1 Standard (seed 8) saved 135\,ms
+against a demonstrated gap of 130\,ms.
+
+\paragraph{What does a finish mean?}
+On Winter~5 Single cut the median share of passes finishing from
+79.7\% to 11.7\% yet won all five pairs by a median 54\,ms
+(Fig.~\ref{fig:score}). On Desert~1 the share fell from 87.5\% to
+18.5\% and Single lost all five by a median 38\,ms. Rates include
+passes interrupted at shutdown. Later incumbents differ.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/scores.pdf}
+\Description{Dots and squares show paired time savings with the two alternative scores relative to Standard. Single wins every pair on both winter tracks and Summer 7, but loses every pair on Desert 1. The right panel shows lower median completion under Single than Standard on every track.}
+\caption{Fresh score comparisons with Pulse. (a) One mark per seed.
+Positive differences favour the alternative score. Slight vertical
+offsets separate close values. (b) Median over five per-run percentages
+of search passes that reached the finish.}
+\label{fig:score}
+\end{figure}
+
+\paragraph{Sensitivity.}
+Rerunning Standard on Summer~5 and Winter~3 changed five of ten
+times. Over all within-track pairings, Pulse beats Key mix 15--17
+times and Multi beats Standard 16--20 times. Both results survive
+exact tied ranks and combining all 252 label splits per track
+under within-track exchangeability and independent splits.
+
+Repeated seeds across tracks threaten independence. Each seed mean
+favours Pulse over Key mix and Multi over Standard. Flipping whole
+seeds gives $p=.0625$ for both, the two-sided minimum. Flipping
+track means gives $p=.1875$ for Multi versus Standard. Excluding
+Summer~5 leaves 15 wins, one tie and four losses (median $+31$\,ms).
+Omitting Winter~3 instead cuts the mean from 20.72 to 11.50\,ms
+($p=.113$ unadjusted).
+
+At the shortest elapsed time per track among 30 fresh jobs, Multi
+still beat Standard 18 times ($+25$\,ms). Pulse beat Key mix 13 times
+($+2$\,ms). Contention limits this retrospective comparison.

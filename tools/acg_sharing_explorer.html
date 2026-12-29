@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which four seconds can both cars share? · PolyTrack</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#143045,#e5f0f7);
+  --paper: light-dark(#f8f8f5,#101e28);
+  --panel: light-dark(#fff,#182a38);
+  --faint: light-dark(#e7ecee,#2a3e4d);
+  --line: light-dark(#c8d3d9,#4f6475);
+  --note: light-dark(#475e6d,#b1c5d0);
+  --accent: light-dark(#006d6b,#6cdec6);
+  --tint: light-dark(#e1f2ef,#123934);
+  --bar: light-dark(#58758a,#afc7d9);
+  font: 16px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {box-sizing:border-box}
+body {max-width:1024px; margin:auto; padding:28px 36px}
+main,footer {margin-top:20px}
+header {padding-bottom:18px; border-bottom:1px solid var(--line)}
+header small,footer {display:flex; flex-wrap:wrap; gap:4px 15px; justify-content:space-between}
+header small,footer,small,.notes {color:var(--note); font-size:.85rem}
+h1,h2,p,figure {margin:0}
+h1 {font:600 clamp(1.7rem,4.5vw,2.7rem)/1.18 Georgia,serif; letter-spacing:-.02em; margin:14px 0 6px}
+h2 {font-size:1.12rem; line-height:1.3; margin-bottom:6px}
+p {font-size:.96rem}
+button,select {
+  font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line);
+  border-radius:5px; min-width:0; min-height:40px; padding:6px 10px
+}
+button:enabled,select {cursor:pointer}
+button:enabled:hover,select:hover {border-color:var(--accent)}
+button:disabled {opacity:.5}
+button:focus-visible,select:focus-visible {outline:3px solid var(--accent); outline-offset:1px}
+.controls {display:flex; gap:10px 16px; flex-wrap:wrap; align-items:center; margin-bottom:18px}
+.controls label {display:flex; gap:10px; align-items:center; font-weight:600; font-size:.9rem}
+.controls select {font-size:1rem;font-weight:400}
+#sample {margin-left:auto; color:var(--note); font-weight:500}
+.mode {display:flex; align-items:center; flex-wrap:wrap; gap:12px; justify-content:space-between; margin-bottom:8px}
+.mode h2 {margin:0}
+.switch {display:flex; gap:5px}
+.switch button {font-size:.86rem; font-weight:550}
+.switch button[aria-pressed="true"] {color:var(--panel); background:var(--accent); border-color:var(--accent)}
+@media(max-width:410px) {.switch {width:100%} .switch button {flex:1;padding:5px}}
+.sheet {background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 24px}
+.grid {display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:30px; margin-top:15px; align-items:center}
+#chart {display:grid; gap:5px}
+.bar {display:grid;grid-template-columns:6.4rem 1fr 4.4rem;gap:12px;align-items:center;text-align:left; border-color:transparent; width:100%}
+.bar[aria-pressed="true"] {background:var(--tint); color:var(--accent); font-weight:650}
+.bar[aria-pressed="true"] .fill {background:var(--accent)}
+.rail {height:13px; background:var(--faint)}
+.fill {display:block; height:100%; background:var(--bar)}
+.number {text-align:right; font-size:.94rem}
+#answer {border-left:1px solid var(--line); padding-left:24px}
+#total {font:600 2rem/1.2 Georgia,serif; color:var(--accent); margin:3px 0 7px}
+#answer small {font-size:.86rem}
+#compare {margin-top:8px; font-size:.85rem; color:var(--note)}
+hr {border:none; border-top:1px solid var(--line); margin:20px 0}
+#pairControls {display:flex;flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0}
+#pair {flex:1; max-width:100%}
+#pairControls button {font-size:.88rem}
+#pairInfo {font-weight:600; color:var(--accent); margin-bottom:8px}
+#matrix {border-collapse:separate; border-spacing:4px; margin:0 -4px; width:calc(100% + 8px); table-layout:fixed}
+#matrix th {font-weight:550;font-size:.88rem;text-align:center; padding:4px 0}
+#matrix td {padding:9px 3px;text-align:center;background:var(--faint);border-radius:4px}
+#matrix th:first-child {width:20%; text-align:left}
+#matrix th span {font-weight:400; font-size:.83rem; color:var(--note)}
+#matrix td.win {background:var(--tint);color:var(--accent)}
+#matrix td.chosen {box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+#legend {margin:5px 0 12px}
+#pairDetail {display:grid;grid-template-columns:1fr auto; gap:9px 16px;align-items:center}
+#pairResult b {display:block;font-size:1.04rem;margin-bottom:3px}
+#alternate {font-size:.9rem}
+details {margin:18px 0 0; color:var(--note)}
+details summary {cursor:pointer; font-weight:600}
+details p {margin-top:8px; font-size:.9rem}
+#timing,#repeat {padding-top:14px; border-top:1px solid var(--line)}
+#repeat summary {color:var(--accent)}
+#marginTable {border-collapse:collapse; width:100%; margin-top:10px; color:var(--ink); font-size:.92rem}
+#marginTable th,#marginTable td {text-align:center; font-weight:450; padding:7px 4px; border-bottom:1px solid var(--line)}
+#marginTable th:first-child {text-align:left}
+#marginTable th, #marginTable td:last-child {font-weight:650}
+#marginTable .current {color:var(--accent); background:var(--tint); font-weight:700}
+#marginTable td:last-child {border-left:1px solid var(--line)}
+#joint {margin-top:6px; font-size:.9rem; color:var(--note)}
+@media(max-width:410px){
+  #marginTable {font-size:.8rem}
+  #marginTable th,#marginTable td {padding:7px 1px}
+}
+#timing summary {color:var(--accent); min-height:30px}
+#timeTable {width:100%; max-width:652px; text-align:left; font-size:.92rem; border-collapse:collapse;
+  color:var(--ink); margin-top:12px}
+#timeTable td,#timeTable th {padding:6px 7px 6px 0; border-bottom:1px solid var(--line)}
+#timeTable th {font-weight:600}
+#timeTable small {font-size:inherit; display:inline-block; padding-right:.65em}
+#timingNav {display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+#timingNav button {font-size:.86rem}
+@media(max-width:470px){
+  #timeTable {font-size:.85rem}
+  #timeTable small {display:block;padding-right:0}
+  #timingNav button {flex:auto}
+}
+footer {padding-top:10px; border-top:1px solid var(--line); font-size:.8rem}
+@media(max-width:740px){
+  body {padding:22px 17px}
+  .sheet {padding:16px}
+  .grid {grid-template-columns:1fr; gap:12px}
+  #answer {border-left:none; padding:0}
+  #total {display:inline; margin-left:6px; font-size:1.4rem}
+  #sample {margin:0}
+  #pair {flex-basis:100%}
+}
+@media(max-width:510px) {
+  body {padding:12px}
+  .sheet {padding:14px 10px}
+  .controls label {justify-content:space-between; width:100%}
+  .controls select {width:75%}
+  .bar {grid-template-columns:5.1rem 1fr 3.9rem; gap:7px; font-size:.87rem; padding:5px}
+  .number {font-size:.84rem}
+  #matrix {font-size:clamp(.72rem,3.45vw,.93rem); border-spacing:3px}
+  #matrix th,#matrix th span {font-size:inherit}
+  #matrix th:first-child {width:17%}
+  #pairDetail {grid-template-columns:1fr}
+  #pairControls button {font-size:.83rem; padding:7px}
+  #pairControls button:last-child {flex:auto}
+  #pairControls select {padding:5px}
+  #pairDetail p {font-size:.9rem}
+}
+@media(pointer:coarse){button,select{min-height:44px}}
+@media print {
+  :root {color-scheme:light}
+  body {padding:0; font-size:11pt; print-color-adjust:exact}
+  #alternate,#pairControls button {display:none}
+  .sheet {break-inside:avoid}
+}
+</style>
+__EXTRA_CSS__
+</head>
+<body>
+<header>
+ <small><span>POLYTRACK &nbsp; / &nbsp; CONTINUATION EXCHANGE</span><span>Sam Ethan Mathew &nbsp; · &nbsp; Carnegie Mellon University</span></small>
+ <h1>Which four seconds can both cars share?</h1>
+ <p id="description">Two successful laps supply the controls. Each car gets two four-second blocks, then replans if it reaches the handoff.</p>
+ __NAVIGATION__
+</header>
+<main>
+<noscript>This offline comparison needs JavaScript. The numerical supplement contains the same aggregate results.</noscript>
+<div id="halves">
+<div class="controls">
+ <label>Panel <select id="panel" aria-label="Study tracks"></select></label>
+ <label>Track <select id="track" aria-label="Track within panel"></select></label>
+ <label><span id="variant">Guide</span> <select id="guide" aria-label="Guiding lap for replanning"></select></label>
+ <span id="sample"></span>
+</div>
+<div class="sheet">
+ <section>
+  <div class="mode">
+   <h2 id="heading">Most finishes possible with hindsight</h2>
+   <div class="switch" role="group" aria-label="When the windows are chosen">
+    <button type="button" id="upper" aria-pressed="true">With hindsight</button>
+    <button type="button" id="before" aria-pressed="false">Before search</button>
+   </div>
+  </div>
+  <p class="notes" id="hint">Select the part that must be identical for both openings. Each pair can choose its own best assignment.</p>
+  <div class="grid">
+   <div id="chart" role="group" aria-label="Required agreement on assigned controls"></div>
+   <div id="answer" aria-live="polite">
+    <small id="rule"></small>
+    <div id="total"></div>
+    <p id="cost"></p>
+    <p id="compare"></p>
+   </div>
+  </div>
+ </section>
+ <hr>
+ <section>
+  <h2>Inspect one pair</h2>
+  <div id="pairControls">
+   <select id="pair" aria-label="Select a pair of openings"></select>
+   <button id="prev" type="button">Previous</button>
+   <button id="next" type="button">Next</button>
+   <button id="conflict" type="button">Next conflict</button>
+  </div>
+  <p id="pairInfo"></p>
+  <p class="notes">A is Standard. B is Once. Column AB plays A’s first block and B’s last block on either opening.</p>
+  <table id="matrix" aria-label="Finish times in seconds by opening and assigned blocks">
+   <thead><tr><th scope="col">Start</th><th scope="col">AA</th><th scope="col">AB</th><th scope="col">BA</th><th scope="col">BB</th></tr></thead>
+   <tbody id="times"></tbody>
+  </table>
+  <p id="legend" class="notes">Times in seconds. A dash means no finish. The two outlined cells show one best allowed choice. A conflict means the cars can finish separately but cannot both finish under this rule.</p>
+  <div id="pairDetail">
+   <p id="pairResult" aria-live="polite"></p>
+   <button id="alternate" type="button">Another best choice</button>
+  </div>
+  <p id="joint"></p>
+  <details id="repeat" hidden>
+   <summary>Can one choice survive all four searches?</summary>
+   <p>After seeing all four rounds, First and Last each fix both windows. Fast and Probe keep their choices from before the first search. First competes against the best Last choice in each round. Last, Fast and Probe face the best First choice. The entries give the difference in finishes for this pair. The selected round is shaded.</p>
+   <table id="marginTable" aria-label="One assignment against a different reply in each round">
+    <thead><tr><th scope="col">Fixed</th><th scope="col">A / B</th><th scope="col">R0</th><th scope="col">R1</th><th scope="col">R2</th><th scope="col">R3</th><th scope="col">Min</th></tr></thead>
+    <tbody id="margins"></tbody>
+   </table>
+   <p id="cover" aria-live="polite"></p>
+   <p id="sumMargins"></p>
+   <p id="transfer"></p>
+  </details>
+  <details id="timing">
+   <summary id="timingQuestion"></summary>
+   <p id="timingTotals"></p>
+   <p>For this pair, take the hardest target to match among all eight choices under the selected rule. Try all eight choices under the other rule. This comparison uses the whole table, regardless of the two outlined cells.</p>
+   <table id="timeTable" aria-label="Target and replacement under the opposite sharing rule">
+    <thead><tr><th scope="col">Rule</th><th scope="col">A (s)</th><th scope="col">B (s)</th></tr></thead>
+    <tbody id="timingRows"></tbody>
+   </table>
+   <p id="timingVerdict" aria-live="polite"></p>
+   <div id="timingNav">
+    <button type="button" id="delayExample">Largest finite delay</button>
+    <button type="button" id="lossExample">Show a lost finish</button>
+   </div>
+  </details>
+ </section>
+</div>
+<details>
+ <summary>How the comparison works</summary>
+ <p>The two rows represent the different openings of one pair of verified solutions. The four columns give every combination of their recorded controls in the next eight seconds. With the starting lap as guide, the planner uses a common search stream, checkpoint cutoffs and a cap 300 ms past that lap’s time. A checkpoint deadline exit before handoff counts as failure.</p>
+ <p>On the nine further tracks you can switch the guide to either saved solution. This changes proposed controls, alignment and scoring. Playback, deadlines, finish limit and stream stay fixed. The Standard guide matches the starting lap in 32 of 54 pairs. The original five tracks have only the starting guide.</p>
+ <p>For each pair we enumerate every allowed choice of two cells, one from each row. The best count is two if both openings can finish using a common choice for the required part. If both can finish separately but no successful choices agree on that part, the restriction costs one finish. Otherwise it costs none. The bars add these maxima across the selected pairs.</p>
+ <p>The faster-lap rule picks the indicated block from the faster saved solution, choosing A for an exact tie. Each car uses its own other block. Keeping both own blocks also leads to a new search. Keeping the entire verified lap would already give a finish on every opening.</p>
+ <p>For the probe rule, replay each car’s opening, own first block and borrowed ending. Compare the starting lap’s scores at handoff. The car with the lower score borrows, and the other car keeps its ending. A playback finish outranks a live handoff, which outranks a stop. Ties use the faster-lap rule. A guide switch leaves these decisions unchanged. The coin rule averages the two assignments exactly.</p>
+ <p>Under First or Last with hindsight, expand the timing comparison to see which finishes could keep their times if the agreement switched blocks. A missed finish has no target time. For each choice minimise the largest delay on either opening, then look at the hardest choice to replace. The replacement may change both windows and can differ for every target. This is a supplementary comparison of recorded times.</p>
+ <p id="status">The ceilings apply to the recorded alternatives and fixed search conditions. These are selected panels with repeated openings. A new sequence or a different planner could give different outcomes. All displayed outcomes come from the recorded offline attempts.</p>
+</details>
+</div>
+__QUARTERS__
+</main>
+<footer><span>Which Part of a Racing Plan Can Two Branches Share?</span><span>Reduced results · Offline research only</span></footer>
+<script type="application/json" id="data">__CASES__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const panels = JSON.parse($("data").textContent);
+const keys = ["AA","AB","BA","BB"];
+const labels = ["Free","First 4 s","Last 4 s","Both"];
+const full = ["Different choices allowed","Same first four seconds","Same last four seconds","Same eight seconds"];
+const seconds = t => (t / 1000).toFixed(3);
+const trackName = key => key[0].toUpperCase() + key.slice(1).replace("-"," ");
+const sortPair = i => {
+  const [track, id] = rows[i];
+  const name = id.length === 2 ? "Seed "+id[0]+" · Worker "+id[1] : "Replicate "+id[0];
+  return trackName(track)+" · "+name;
+};
+let rule = 1, policy = 3, before = false;
+const policies = ["Own","Coin","Fast","Probe"];
+const policyTitles = ["Own windows","Fair coin, expected","Faster lap’s ending","Two short replays"];
+const countWins = (r, cells) => Number(r[4][0][cells[0]]!==null) + Number(r[4][1][cells[1]]!==null);
+const commonLast = donor => donor==="A"?[0,2]:[1,3];
+function presearch(r,i){
+  const fast = r[2]<=r[3]?"A":"B";
+  if(i===0) return [[0,3]];
+  if(i===1) return [commonLast("A"),commonLast("B")];
+  return [commonLast(i===2?fast:r[5])];
+}
+function amount(r,i){
+  const choices=presearch(r,i);
+  return choices.reduce((v,j)=>v+countWins(r,j),0)/choices.length;
+}
+const candidate = (r, k) => k===0 ? amount(r,3)!==amount(r,0)
+    : k===3?amount(r,3)!==amount(r,2) : amount(r,k)<amount(r,0);
+const displayRank = x=>x[0]===0?"finished in "+seconds(x[1])+" s":x[0]===2?"stopped":x[1].toFixed(2);
+function view(b){
+  before=b;
+  $("upper").setAttribute("aria-pressed",String(!b));
+  $("before").setAttribute("aria-pressed",String(b));
+  $("heading").textContent=b?"Select an ending before replanning":"Most finishes possible with hindsight";
+  $("hint").textContent=b?"Each car starts with its own first block. Compare keeping both own endings with sharing one. Search work differs across rules.":"Select the part that must be identical for both openings. Each pair can choose its own best assignment.";
+  $("chart").setAttribute("aria-label",b?"Choice of ending after own first block":"Required agreement on assigned controls");
+  $("legend").textContent="Times in seconds. A dash means no finish. "+(b?
+    "The outlined assignments use the selected rule, even when they fail.":
+    "The two outlined cells show one best allowed choice. A conflict means the cars can finish separately but cannot both finish under this rule.");
+  readRule();
+}
+let rows = [], pairIndex = 0, option = 0, best = [], count = [], deadlines = [], repeats=[];
+const signed = n => n>0?"+"+n:String(n);
+function legal(side){
+  const allowed=[];
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+    if(keys[i][side-1]===keys[j][side-1]) allowed.push([i,j]);
+  }
+  return allowed;
+}
+function constantChoices(group){
+  const fixed=[legal(2),legal(1),presearch(group[0],2),presearch(group[0],3)];
+  const replies=group.map(r=>[optimum(r,1),optimum(r,2)]);
+  return fixed.map((menu,j)=>{
+    const alt=j===1?1:0;
+    let result=null;
+    for(const pick of menu){
+      const scores=group.map((r,k)=>countWins(r,pick)-replies[k][alt].high);
+      const low=Math.min(...scores);
+      if(result===null||low>result.low){
+        const index=scores.indexOf(low);
+        result={pick,scores,low,index,reply:replies[index][alt].choices[0]};
+      }
+    }
+    return result;
+  });
+}
+function inspectPair(){
+  const current=rows[pairIndex];
+  const outcomes=[1,2].map(m=>legal(m).map(p=>countWins(current,p)));
+  const two=outcomes.map(v=>v.filter(n=>n===2).length);
+  const average=outcomes[0].reduce((a,b)=>a+b,0)/8;
+  const who=current[2]<=current[3]?1:0;
+  const times=who?[3,1,2]:[0,2,1];
+  const changed=times.map(k=>current[4][who][k]===null?"no finish":seconds(current[4][who][k])+" s");
+  const recipient="On "+(who?"B":"A")+" alone, keeping both blocks gave "+changed[0]+", taking the faster lap’s first block gave "+changed[1]+" and taking its last gave "+changed[2]+".";
+  $("joint").textContent=before&&policy===2?recipient:
+    "Both finish in "+two[0]+" of 8 First assignments and "+two[1]+" of 8 Last assignments. A uniform draw from either set gives "+average+" expected "+(average===1?"finish":"finishes")+".";
+  $("joint").hidden=before&&policy!==2;
+  $("repeat").hidden=!repeats.length;
+  if(!repeats.length)return;
+  const names=["Last","First","Fast","Probe"];
+  const record=repeats[pairIndex], k=Number($("guide").value);
+  const body=$("margins");
+  body.replaceChildren();
+  const format=pick=>pick.map(a=>keys[a]).join("/");
+  record.result.forEach((v,i)=>{
+    const row=body.insertRow();
+    const name=document.createElement("th");
+    name.scope="row";name.textContent=names[i];row.append(name);
+    row.insertCell().textContent=format(v.pick);
+    v.scores.forEach((n,j)=>{
+      const cell=row.insertCell();
+      cell.textContent=signed(n);
+      if(j===k)cell.className="current";
+    });
+    row.insertCell().textContent=signed(v.low);
+  });
+  const x=record.result[0];
+  $("cover").textContent="Last and First maximise their minimum margin after seeing the four rounds. With "+format(x.pick)+", Last faces its worst difference in R"+x.index+", where First can play "+format(x.reply)+". Fast and Probe use the original decisions.";
+  $("sumMargins").textContent="Total minimum margins on this selection, allowing each pair its own worst round. "+
+    names.map((n,i)=>n+" "+signed(repeats.reduce((s,r)=>s+r.result[i].low,0))).join(" · ")+".";
+  const means=[1,2].map(i=>{
+    const winners=optimum(record.group[0],i).choices;
+    const hits=winners.reduce((s,p)=>s+countWins(current,p),0);
+    return (hits/winners.length).toFixed(2);
+  });
+  $("transfer").textContent="Keeping an equally weighted choice from this pair’s R0 winners gives "+means[0]+" expected finishes under First and "+means[1]+" under Last in R"+k+".";
+}
+function matchTimes(r,k){
+  const menu = pos=>{
+    const options=[];
+    for(let a=0;a<4;a++) for(let b=0;b<4;b++){
+      if(keys[a][pos]!==keys[b][pos]) continue;
+      const times=[r[4][0][a],r[4][1][b]];
+      options.push({pick:[a,b],times,wins:countWins(r,[a,b]),sum:(times[0]||0)+(times[1]||0)});
+    }
+    return options.sort((a,b)=>b.wins-a.wins||a.sum-b.sum);
+  };
+  const targets=menu(k-1), replacements=menu(2-k);
+  let worst=null;
+  for(const x of targets){
+    let best=null;
+    for(const y of replacements){
+      const delta=x.times.map((t,j)=>t===null?0:y.times[j]===null?Infinity:Math.max(0,y.times[j]-t));
+      const lag=Math.max(...delta);
+      if(!best || lag<best.lag) best={lag,x,y};
+    }
+    if(!worst || best.lag>worst.lag) worst=best;
+  }
+  return worst;
+}
+function timeDetails(){
+  $("timing").hidden=before || rule===0 || rule===3;
+  if($("timing").hidden) return;
+  const results=deadlines.map(d=>d[rule-1]);
+  const {lag,x,y}=results[pairIndex];
+  const name=rule===1?"First":"Last", swap=rule===1?"Last":"First";
+  const zero=results.filter(a=>a.lag===0).length;
+  const loss=results.findIndex(a=>!Number.isFinite(a.lag));
+  const missed=results.filter(a=>!Number.isFinite(a.lag)).length;
+  const max=Math.max(0,...results.filter(a=>Number.isFinite(a.lag)).map(a=>a.lag));
+  const slow=results.findIndex(a=>a.lag===max && max>0);
+  const verdict=lag===0?"Yes":!Number.isFinite(lag)?"No, a finish is lost":"No, it takes "+lag+" ms extra";
+  $("timingQuestion").textContent="Can "+swap+" match every "+name+" result on time? "+verdict+".";
+  const late=results.length-zero-missed;
+  const sampleSize=n=>n+" pair"+(n===1?"":"s");
+  $("timingTotals").textContent="Across the selection, "+swap+" can match "+name+" without delay in "+zero+" of "+sampleSize(results.length)+
+    ". "+(late?"Matching requires extra time in "+sampleSize(late)+". ":"")+
+    (missed?"At least one finish is lost in "+sampleSize(missed)+".":"Every finish can be preserved.");
+  $("timingRows").replaceChildren();
+  for(const [what,obj] of [[name+" (target)",x],[swap+" (best match)",y]]){
+    const row=$("timingRows").insertRow(), heading=document.createElement("th");
+    heading.scope="row";heading.textContent=what;row.append(heading);
+    obj.times.forEach((t,j)=>{
+      const cell=row.insertCell(), tag=document.createElement("small");
+      tag.textContent=keys[obj.pick[j]];
+      cell.append(tag,document.createTextNode(t===null?"—":seconds(t)));
+    });
+  }
+  $("timingVerdict").textContent=lag===0?(x.wins?
+    "Every target finish can be matched or beaten. The replacement can differ by target.":
+    "No choice finished on either opening. There is no time to match."):
+    !Number.isFinite(lag)?"Even the best replacement loses a finish.":
+    "The smallest allowance that preserves every target is "+lag+" ms. An improvement on one car cannot offset a delay on the other.";
+  $("timingVerdict").dataset.delay=String(lag);
+  $("delayExample").hidden=slow<0;
+  $("lossExample").hidden=loss<0;
+  $("delayExample").disabled=slow===pairIndex;
+  $("lossExample").disabled=loss===pairIndex;
+  $("delayExample").textContent="Largest finite delay ("+max+" ms)";
+  $("delayExample").onclick=()=>{if(slow>=0)readPair(slow);};
+  $("lossExample").onclick=()=>{if(loss>=0)readPair(loss);};
+}
+function optimum(r,k){
+  let high = -1, choices = [];
+  for(let a=0;a<4;a++) for(let b=0;b<4;b++){
+    if((k&1) && keys[a][0] !== keys[b][0]) continue;
+    if((k&2) && keys[a][1] !== keys[b][1]) continue;
+    const n = Number(r[4][0][a] !== null) + Number(r[4][1][b] !== null);
+    if(n > high){high=n; choices=[];}
+    if(n === high) choices.push([a,b]);
+  }
+  return {high,choices};
+}
+function readPanel(){
+  const choices = panels[Number($("panel").value)];
+  const list = choices[0];
+  const stream=Number($("panel").value)===2&&choices.length===4;
+  const guides=stream?["0 · Original","1 · New stream","2 · New stream","3 · New stream"]:["Starting lap","Standard","Once"];
+  $("variant").textContent=stream?"Round":"Guide";
+  $("guide").setAttribute("aria-label",stream?"Round of search proposals":"Guiding lap for replanning");
+  $("guide").replaceChildren(...choices.map((_,i)=>new Option(guides[i],String(i))));
+  $("guide").disabled=choices.length===1;
+  $("track").replaceChildren(new Option("All tracks",""));
+  [...new Set(list.map(row=>row[0]))].forEach(t=>$("track").add(new Option(trackName(t),t)));
+  readTrack();
+}
+function readTrack(keep=false){
+  const t=$("track").value;
+  const options=panels[Number($("panel").value)].map(list=>list.filter(r=>!t||r[0]===t));
+  rows=options[Number($("guide").value)];
+  repeats=options.length===4?rows.map((_,i)=>{
+    const group=options.map(series=>series[i]);
+    return {group,result:constantChoices(group)};
+  }):[];
+  best=rows.map(r=>labels.map((_,k)=>optimum(r,k)));
+  deadlines=rows.map(r=>[matchTimes(r,1),matchTimes(r,2)]);
+  count=labels.map((_,k)=>best.reduce((n,x)=>n+x[k].high,0));
+  $("sample").textContent=rows.length+" pair"+(rows.length===1?"":"s")+" · "+(2*rows.length)+" receivers";
+  $("pair").replaceChildren();
+  rows.forEach((_,i)=>$("pair").add(new Option(sortPair(i),String(i))));
+  if(!keep) pairIndex=0;
+  readRule();
+}
+function readRule(){
+  const total=2*rows.length;
+  const tally = before ? policies.map((_,j)=>rows.reduce((n,r)=>n+amount(r,j),0)) : count;
+  (before?policies:labels).forEach((label,i)=>{
+    const button=$("bar"+i);
+    button.firstChild.textContent=label;
+    button.setAttribute("aria-pressed",String(i===(before?policy:rule)));
+    button.setAttribute("aria-label",(before?policyTitles:full)[i]+", "+tally[i]+" of "+total+" finishes");
+    button.querySelector(".fill").style.width=(100*tally[i]/total)+"%";
+    button.querySelector(".number").textContent=tally[i]+" / "+total;
+  });
+  if(before){
+    const note=[
+      "Each car plays its own window before replanning.",
+      "Assign either ending to both cars with equal probability.",
+      "Both cars use the ending from the faster saved lap.",
+      "Test each car with the other’s ending. The lower scoring car borrows. The other keeps its own ending."
+    ];
+    $("rule").textContent=policyTitles[policy];
+    $("total").textContent=(tally[policy]*100/total).toFixed(1)+"%";
+    $("cost").textContent=note[policy];
+    $("compare").textContent="With hindsight, a common first block permits "+count[1]+" finishes and a common last block permits "+count[2]+".";
+    readPair(pairIndex);
+    return;
+  }
+  $("rule").textContent=full[rule];
+  $("total").textContent=(count[rule]*100/total).toFixed(1)+"%";
+  const lost=count[0]-count[rule];
+  $("cost").textContent=lost===0?"No finishes lost versus separate choices.":
+    "This costs one finish in "+lost+" pair"+(lost===1?"":"s")+". "+count[rule]+" of "+total+" can still finish.";
+  const own=rows.reduce((n,r)=>n+Number(r[4][0][0]!==null)+Number(r[4][1][3]!==null),0);
+  let ref="Using each car’s own two blocks gave "+own+" of "+total+".";
+  if(rule===1||rule===2){
+    let fast=0;
+    for(const r of rows){
+      const a=r[2]<=r[3];
+      const [j,k]=rule===1?(a?[0,1]:[2,3]):(a?[0,2]:[1,3]);
+      fast+=Number(r[4][0][j]!==null)+Number(r[4][1][k]!==null);
+    }
+    ref="Sharing the faster lap’s "+(rule===1?"first":"last")+" block and using each car’s own controls for the other gave "+fast+" of "+total+".";
+  }
+  $("compare").textContent=ref;
+  readPair(pairIndex);
+}
+function readPair(i){
+  pairIndex=i;
+  option=0;
+  $("pair").value=String(i);
+  $("prev").disabled=i===0;
+  $("next").disabled=i===rows.length-1;
+  $("conflict").textContent=before?["Next change vs Probe","Next loss vs Own","Next loss vs Own","Next change vs Fast"][policy]:"Next conflict";
+  $("conflict").disabled=!best.some((x,j)=>j!==i&&(before?candidate(rows[j],policy):x[rule].high<x[0].high));
+  $("pairInfo").textContent="Saved laps   ·   A "+seconds(rows[i][2])+" s  ·  B "+seconds(rows[i][3])+" s";
+  renderChoice();
+  inspectPair();
+  timeDetails();
+}
+function renderChoice(){
+  const r=rows[pairIndex], b=best[pairIndex], x=b[rule];
+  const chosen=(before?presearch(r,policy):x.choices)[option];
+  $("times").replaceChildren();
+  const sets=[];
+  r[4].forEach((times,i)=>{
+    const row=$("times").insertRow();
+    const head=document.createElement("th");
+    head.scope="row";head.textContent=i?"B":"A";row.appendChild(head);
+    const active=new Set();
+    times.forEach((time,j)=>{
+      const cell=row.insertCell();
+      cell.textContent=time===null?"—":seconds(time);
+      cell.className=(time===null?"":"win ")+(chosen[i]===j?"chosen":"");
+      cell.setAttribute("aria-label",(time===null?"No finish":seconds(time)+" seconds")+(chosen[i]===j?", selected":""));
+      if(time!==null) active.add(rule===1?keys[j][0]:rule===2?keys[j][1]:keys[j]);
+    });
+    sets.push([...active].sort());
+  });
+  const summary=document.createElement("b");
+  if(before){
+    const n=countWins(r,chosen);
+    summary.textContent=n+" finish"+(n===1?"":"es")+" with "+keys[chosen[0]]+" on A and "+keys[chosen[1]]+" on B.";
+    const why=[
+      "Neither opening borrows. A failed edit can be discarded in favour of the saved lap.",
+      "The coin gives "+amount(r,1)+" expected "+(amount(r,1)===1?"finish":"finishes")+" for this pair. Showing the "+(option?"B":"A")+" ending.",
+      (r[2]===r[3]?"The saved times tie. A supplies":(r[2]<r[3]?"A":"B")+" is faster and supplies")+" the ending.",
+      "Score against the starting lap (lower is better) · A borrowing "+displayRank(r[6][0])+" · B borrowing "+displayRank(r[6][1])+". "+r[5]+" supplies the common ending."
+    ];
+    $("pairResult").replaceChildren(summary,document.createTextNode(why[policy]));
+    $("alternate").hidden=policy!==1;
+    $("alternate").disabled=policy!==1;
+    $("alternate").textContent="Show "+(option?"A":"B")+" ending";
+    return;
+  }
+  $("alternate").hidden=false;
+  summary.textContent=x.high+" finish"+(x.high===1?"":"es")+" with "+keys[chosen[0]]+" on A and "+keys[chosen[1]]+" on B.";
+  const no=sets.map(z=>z.length===0);
+  let why;
+  if(no[0]&&no[1]) why="Neither opening finished on any recorded window.";
+  else if(no[0]||no[1]) why="Opening "+(no[0]?"A":"B")+" never finished, even when chosen separately.";
+  else if(rule===0) why="The two openings are free to choose different windows.";
+  else {
+    const joint=sets[0].filter(k=>sets[1].includes(k));
+    const what=rule===3?"window":rule===1?"first block":"last block";
+    why=joint.length?"Both can finish with the same "+what+". Common choices include "+joint.join(" and ")+"."
+      :"The winning choices conflict. Opening A needs "+sets[0].join(" or ")+". Opening B needs "+sets[1].join(" or ")+".";
+  }
+  $("pairResult").replaceChildren(summary,document.createTextNode(why));
+  $("alternate").textContent=x.choices.length===1?"Only best choice":"Best choice "+(option+1)+" of "+x.choices.length+" →";
+  $("alternate").disabled=x.choices.length===1;
+}
+labels.forEach((v,k)=>{
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="bar";btn.id="bar"+k;
+  const name=document.createElement("span");name.textContent=v;
+  const rail=document.createElement("span"), fill=document.createElement("span"), number=document.createElement("span");
+  rail.className="rail";fill.className="fill";number.className="number";
+  rail.appendChild(fill);btn.append(name,rail,number);$("chart").append(btn);
+  btn.addEventListener("click",()=>{if(before)policy=k;else rule=k;readRule();});
+});
+const panelNames=["Five original tracks","Nine further tracks","Fastest starting laps"];
+panels.forEach((_,i)=>$("panel").add(new Option(panelNames[i],String(i))));
+if(panels.length>2) $("status").textContent+=" The first two panels use the slowest archived lap on each layout. We developed the sharing rules after seeing their outcomes. For Fastest we used the fastest archived lap on each of the same layouts, using fresh streams. We fixed the comparison before generation and the choices before replanning. Only tracks with qualifying pairs can be inspected.";
+if(panels[2]?.length===4) $("status").textContent+=" The three additional rounds use the same Fastest openings and the same playback. Only the proposal streams for replanning change. Results in these rounds reuse the same pairs.";
+$("before").addEventListener("click",()=>view(true));
+$("upper").addEventListener("click",()=>view(false));
+$("panel").addEventListener("change",readPanel);
+$("track").addEventListener("change",()=>readTrack());
+$("guide").addEventListener("change",()=>readTrack(true));
+$("pair").addEventListener("change",()=>readPair(Number($("pair").value)));
+$("prev").addEventListener("click",()=>readPair(pairIndex-1));
+$("next").addEventListener("click",()=>readPair(pairIndex+1));
+$("conflict").addEventListener("click",()=>{
+  for(let j=1;j<rows.length;j++){
+    const i=(pairIndex+j)%rows.length;
+    if(before?candidate(rows[i],policy):best[i][rule].high<best[i][0].high){readPair(i);break;}
+  }
+});
+$("alternate").addEventListener("click",()=>{option=(option+1)%(before?2:best[pairIndex][rule].choices.length);renderChoice();});
+readPanel();
+</script>
+__EXTRA_JS__
+</body>
+</html>

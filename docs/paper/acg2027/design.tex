@@ -1,0 +1,39 @@
+\subsection{Comparisons and Outcomes}\label{sec:design}
+For each start and seed $i$, compare verified finish times by
+$\Delta_i=T_{B,i}-T_{A,i}$, positive for an $A$ win. We retain the base
+on failure. We give median paired differences with 95\% percentile
+intervals from 10\,000 bootstrap samples of pairs including ties.
+Two-sided signed-rank tests omit zeros and test for a shift under sign
+symmetry. They can disagree with intervals for the median.
+
+\paragraph{Fixed and forward search.}
+On the Summer~5 leaderboard lap
+(seeds 2--6 and 8--12), M1 needed at least eight wins over A0, a positive
+median and $p<.05$. Extending the first five pairs reused all ten M1
+runs. Transfer to four TAS starts (seeds 2--6) required at least four
+wins and a positive median on at least three tracks.
+
+\paragraph{Proposals and scores.}
+On the five TAS starts (seeds 2--6) we tested Pulse
+against M1. Success triggered a control with M1 edits in Pulse's
+planning loop. We also compared Multi with the same Pulse runs.
+
+On seeds 7--11, fresh for these TAS comparisons, \emph{Standard}
+denotes Pulse with tracking score $J$. We replace Pulse with Coloured,
+Key mix or Solid. Keeping Pulse, we test Multi against Standard and
+Single. Single versus Standard was designated descriptive.
+
+Each five-track superiority test required at least 15 wins, a positive median
+and $p<.05$. For the fresh seeds we applied Holm adjustment separately
+to the three proposal tests and the two score tests.
+
+\paragraph{Accounting.}
+We ran 20 searches on the leaderboard start and 40 in transfer. Reusing the 20 transfer
+M1 runs left 55 proposal jobs and 25 for Multi. With 150 fresh jobs and ten
+repeats, the 300 searches used 597.89 billion ticks and 376.68 summed
+wall hours on a shared machine. Batched stopping overshot budgets by
+at most 0.843\%. All gains were logged within budget. Cutting each log
+8.272 million ticks early (one full segment per worker) changes one M1
+time by 3\,ms and no decision. OpenAI Codex assisted in checking the
+records and coding the secondary analyses of continuations, initial
+passes and statistical sensitivity.

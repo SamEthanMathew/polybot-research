@@ -1,6 +1,12 @@
 # Where Open-Loop Search Fails: A Known-Gap Benchmark and a Compute-Matched Study of TAS-Style Search in an Exact Game Simulator
 
+> The [current ACG 2027 manuscript and numerical companion](../research/acg-followup/README.md) examine whether two racing states can share a continuation. The [original exchange study](acg2027/exchange/README.md) keeps its own evidence and earlier PDF. This longer draft preserves the development history.
+
 ## Changelog
+
+- **2026-12-17.** The [mechanism round](../research/mech-eval-report.md) is complete. Added the fresh-seed
+  controls, replay audit, repeatability estimates and a correction to the survival denominator. The
+  [new directions](../research/paper-directions-2026-12-17.md) are separate proposals.
 
 - **2026-11-26: reframe per `docs/research/critique-2026-11-26.md` (user-approved).**
   - New title, abstract and contributions. The paper is now an exact-engine replica plus verification protocol, a
@@ -19,61 +25,41 @@
     M1's sweep).
   - Added the citations from the critique's Novelty section (`references.md`, "Added 2026-11-26"). Corrected the
     1610.06534 authors (Rosolia, Carvalho, Borrelli; key `Rosolia17`, formerly `Brown16`).
-  - Placeholders `[pending mechanism round: ...]` mark where the undecided mechanism round's results will go.
 - 2026-11-16 to 2026-11-23: first full draft (measurement half), then §X (S0, S1, ablation, S2).
 
 ## Conventions
 
-- Every number comes from `docs/research/log.md`, `docs/research/s1-eval-report.md`, `docs/research/s2-eval-report.md` or
-  `docs/research/critique-2026-11-26.md`. The log entry title is given in brackets where a number first appears.
+- Every number comes from `docs/research/log.md`, `docs/research/s1-eval-report.md`, `docs/research/s2-eval-report.md`,
+  `docs/research/mech-eval-report.md` or `docs/research/critique-2026-11-26.md`.
 - Analyses marked **(exploratory)** or **(post hoc)** were not declared before the data was seen. Numbers marked
   **(critic reanalysis)** come from the 2026-11-26 offline reanalysis and are exploratory.
 - **[verify]** marks a citation not yet checked to the standard of `references.md`. **[open]** marks an unresolved
-  item that must be settled before submission. **[pending mechanism round: ...]** marks a result that does not exist
-  yet; the round is proposed but not declared, and its size is the user's decision.
+  item that must be settled before submission.
 
-Wording rules (CLAUDE.md §1, §5, §6):
-- Lap times are not a contribution. PolyTAS (github.com/nickita-khylkouski/polytrack-tas, MIT) has faster laps on every
-  track. Never "fastest" or "state of the art".
+Wording rules (CLAUDE.md §1, §5, §6)
+- The PolyTAS snapshot supplies comparison times. Avoid record claims, including on Desert 1.
 - Every time is a full headless replay from t = 0 plus the game's own Verify. None is in-browser verified.
 - Leaderboard laps are named by position only.
-- Claims about S1/S2 are per track and "on these five tracks". The S1 attribution and the S2 mechanism are untested.
+- Claims about S1/S2 are per track and "on these five tracks". Distinguish score changes from mechanism claims.
 
 ---
 
 ## Abstract
 
-Tool-assisted speedrun (TAS) communities improve game trajectories by open-loop bruteforce: perturb a few inputs,
-replay the rest unchanged, keep the change if it finishes faster. Deterministic game engines with savestates make
-this look like an ideal search setting, but the practice has not been studied under controlled, compute-matched
-conditions. We provide that study for PolyTrack, a racing game whose Bullet-based physics we run headless from the
-game's own code.
+How should a search algorithm improve a fast recorded lap in a deterministic racing game? We study tool-assisted
+speedrunning (TAS) in PolyTrack using its own physics engine, fixed simulation budgets and a full replay check.
+The engine reproduced the finish frame of 50 human recordings on Summer 5 and 37 public TAS recordings across
+17 tracks. Yet small input changes could invalidate the remainder of a replay. Of 16,780 changes in the first
+five sections of the Summer 5 base, 1,208 finished within the test limits and all matched the base time.
 
-**Replica and verification.** The headless engine reproduces 50/50 top Summer 5 leaderboard recordings and 37/37 runs
-from a public TAS board (PolyTAS) on all 17 official tracks at their exact finish frame. Every reported lap is a full
-replay from t = 0 that passes the game's own Verify. Every test was declared, with its rule, in a dated log before its
-data existed.
-
-**Why bruteforce stalls.** Perturbation profiles every 100 ms show a sharp horizon of open-loop predictability: on
-Summer 5, none of about 16,800 outcome-changing edits in the first five sections still finishes, while 49–65% do in
-the last two. Across 25 profiles on five tracks it falls at 5.4–11.8 s of remaining lap, with a nearly flat local
-divergence rate (λ ≈ 0.8–1.0 s⁻¹). This is what a Lyapunov predictability time predicts, and we report it as a
-measurement, not a discovery. Its declared *predictive* uses failed.
-
-**Re-planning escapes it.** At equal simulator ticks, forward receding-horizon search from savestates beats open-loop
-bruteforce on Summer 5 in 10/10 seed pairs (median 39 ms, 95% CI [35, 49], p = 0.002); in an exploratory lap audit
-about 60% of its advantage comes from sections where bruteforce gains exactly nothing. The declared generalisation
-failed (1/4 further tracks), mostly because neither method improves near-optimal base laps.
-
-**What limits forward search.** On a known-gap benchmark (five tracks, slower PolyTAS laps as bases, the faster PolyTAS
-lap as a known reachable target), the edit vocabulary matters. A pulse-pattern operator distribution beats the
-random-edit operators at equal ticks on these five tracks (17/25 pairs, p = 7.6×10⁻⁵; with the track as the unit,
-p = 0.125). Whether the pulse *structure* or only a better key mix is responsible is untested. An end score that drops
-line and heading penalties near stored laps helps on three tracks (18/25, p = 0.030; track as unit p = 0.375; Holm over
-its family 0.06); whether its sampled safe-set value matters is untested. Every learned or structural addition we
-declared failed: distilled and demonstration-trained proposal rankers at three budgets, a line archive, stepping
-stones, sensitivity-allocated compute, a closed-loop tracker. We state, as an untested hypothesis, that learned
-proposals fail because they rank inside a vocabulary that cannot express the useful edits.
+Re-planning the remainder beat fixed-suffix search in 10/10 Summer 5 seed pairs (median 39 ms, 95% CI [35, 49]).
+It met the superiority rule on only one of four additional tracks. We therefore compared proposal distributions
+and terminal scores on five fixed starts, each with a faster public TAS reference held out of search. Pulse edits
+beat random edits in 17/25 pairs. Fresh controls showed a benefit over random edits with matched key probabilities,
+but no demonstrated advantage over coloured noise or solid blocks. A score that relaxes tracking penalties near
+stored laps improved 18/25 pairs initially and 19/25 on fresh seeds (median 27 ms, within-family Holm p = .0158).
+Storing multiple laps showed no clear advantage over using just the current one. Effects varied substantially by
+track. The study distinguishes repeatable replay, sensitivity to edits and the quality of search under a fixed budget.
 
 ---
 
@@ -86,43 +72,35 @@ unchanged, keep the change if it finishes faster. Exploiting determinism with op
 to be strong in Atari, which is why sticky actions were introduced (Machado18, "Brute"). Racing RL has reached or
 surpassed top human level in several simulators (Wurman22, Fuchs21, Linesight).
 
-Contact-rich engines are chaotic (Chung16 documents Bullet's "butterfly effect"). An open-loop edit early in a lap is
-amplified until the replayed remainder no longer fits the car's state. Chaos theory predicts this limit: an initial
-error δ grows as δ·e^{λt}, so a replayed remainder stays within tolerance for about T ≈ (1/λ)·ln(tol/δ), the
-predictability time (Strogatz15, Boffetta02). Its consequences for gradient-based optimisation are well studied
-(Metz21, Parmas18, Suh22, Antonova22). Its consequences for the gradient-free, input-transcript search that TAS practice
-uses have not been measured in a real game engine, and TAS methods have not been compared under declared,
-compute-matched conditions.
+Small changes in contact simulations can have large downstream effects (Chung16). If an initial error δ grows
+as δ·e^{λt}, the time to a tolerance is approximately (1/λ)·ln(tol/δ) (Strogatz15, Boffetta02). Prior work studies
+consequences for gradient-based optimisation (Metz21, Parmas18, Suh22, Antonova22). We ask how often the original
+suffix still yields a changed finish time after a discrete edit, and whether revising that suffix improves search.
 
-This paper does that, in three steps:
-1. **Where and why open-loop bruteforce stalls.** We measure the predictability horizon directly by perturbation and
+We ask three questions.
+1. **Where does open-loop bruteforce stall?** We measure the predictability horizon directly by perturbation and
    show it matches where bruteforce gains on Summer 5 (§4, §5).
-2. **Whether re-planning escapes it.** Forward receding-horizon search from savestates, at equal ticks (§5).
-3. **What then limits forward search.** On a known-gap benchmark built from public TAS laps (§6), we vary the proposal
+2. **Can re-planning improve earlier sections?** We compare forward search from savestates at equal ticks (§5).
+3. **What limits forward search?** On a known-gap benchmark built from public TAS laps (§6), we vary the proposal
    distribution (§7), the end score (§8) and a series of learned and structural additions (§9).
 
-The answer to step 3, on these five tracks, is the edit vocabulary: structured proposals help, and every learned or
-structural addition failed its declared test. The mechanism behind both findings is not yet established
-(§7.4, §8.4).
+On these five starts, both the operators and the score change outcomes. The controls narrow the explanations
+for each effect (§7.4, §8.4).
 
 Contributions:
 1. **An exact game-engine replica and a verification protocol** (§3): 50/50 top leaderboard laps and 37/37 public TAS
    runs on 17/17 tracks at their exact frame; full replay from t = 0 plus the game's own Verify for every lap; a
    negative finding that a community mod build of the same game is *not* tick-exact; and commit-timestamped
    declarations for every test.
-2. **A known-gap benchmark** (§6): five tracks where a faster public TAS lap on the same line bounds what is reachable
-   from a slower one, with its floor and ceiling stated.
+2. **A known-gap benchmark** (§6): five tracks where a faster public TAS lap provides an achievable reference
+   time for evaluating improvement from a slower lap.
 3. **A controlled, compute-matched study of TAS-style search** (§4–§8): the measured open-loop predictability horizon
    explains where bruteforce gains; forward re-planning beats bruteforce at equal ticks on Summer 5; within forward
    search, the proposal distribution and the end score matter on some tracks.
-4. **A record of declared negatives** (§9): fifteen of the 28 declared results in the log failed, and all are reported
-   with their rules.
+4. **A record of negative results** (§9), including learned proposals, sensitivity-based allocation and a line archive.
 
-We do not introduce the predictability horizon; it is a standard quantity, and we measure it. We do not claim a novel
-operator; the pulse distribution is a structured, temporally correlated perturbation related to coloured noise (§7.5).
-We never claim fastest or state-of-the-art lap times. PolyTAS (github.com/nickita-khylkouski/polytrack-tas, MIT) lists
-faster verified TAS laps on all 17 official tracks, including 49.577 s on Summer 5. We use its recordings, with credit,
-as fidelity checks, base laps and known targets.
+We use [PolyTAS](https://github.com/nickita-khylkouski/polytrack-tas) recordings as fidelity checks, base laps and
+reference times. The comparison targets are frozen. We make no record claims.
 
 ---
 
@@ -132,7 +110,7 @@ Keys refer to `docs/paper/references.md`.
 
 **Predictability and chaos in optimisation.**
 - The predictability time T ≈ (1/λ)·ln(tol/δ) is textbook (Strogatz15; Boffetta02 for a review). Our horizon (§4) is
-  an empirical instance of it for one engine and one perturbation family.
+  an empirical survival threshold for one perturbation family. The exponential growth model is an interpretation.
 - Long-horizon gradients through chaotic dynamics are unreliable (Metz21; Parmas18, the "curse of chaos"; Suh22 on
   stiffness and discontinuities; Wang23 on fractal landscapes; Antonova22 on the global landscape of differentiable
   simulation). Short windows with a terminal value (Xu22) and stiffness-adapted horizons (Georgiev24) are gradient-based
@@ -160,14 +138,17 @@ loss (Sager12), and optimal controls can chatter, switching infinitely often in 
 ZelikinBorisov94). TAS laps steer by pulsing (§7.1), but pulsing may also be an artefact of randomised bruteforce, which
 over time fills inputs with small, redundant changes (SaiMoen-simplifier). Our pulse operators sit in this space (§7.5).
 
-**Learning MPC and trajectory libraries.** Scoring a candidate's end state by the time-to-go of stored states from
-earlier laps is learning MPC (Rosolia18 LMPC, 1609.01387; Rosolia17 racing, 1610.06534; Rosolia20, 1901.08184), and
-storing trajectories as a global policy is a trajectory library (Stolle06). Our S2 score (§8) borrows the time-to-go
-idea; whether the sampled value is what helps is untested.
+**Learning MPC and trajectory libraries.** Rosolia17, Rosolia18 and Rosolia20 use data from earlier iterations to
+construct terminal sets and costs. Stolle06 stores trajectories as a policy library. S2 borrows the time-to-go idea
+without a feasibility guarantee. Its local relaxation of tracking penalties also resembles zone tracking
+([Decardi-Nelson and Liu, §4](https://skoge.folk.ntnu.no/prost/proceedings/adchem-2021/ADCHEM20/0030_FI.pdf)).
+[Song et al.](https://arxiv.org/abs/2310.10943) examine the limits of tracking objectives in drone racing.
+Our single-reference control asks how much using several laps adds within one fixed search loop.
 
 **TAS practice and game benchmarks.**
 - Demonstrations combined with emulator search have a long informal history (Murphy13). Speedrun routing has been
-  framed as an optimisation problem (Gross22). Speedrunning is used as a benchmark for LLM agents (SBench26).
+  framed as an optimisation problem (Gross22). [SpeedrunBench §5.2](https://arxiv.org/pdf/2610.08076#page=9)
+  includes improvement and merging of near-optimal traces by LLM agents (SBench26).
 - Superhuman time-trial RL exists (Fuchs21, Wurman22, Linesight), but we found no study of TAS methods under declared,
   compute-matched conditions. Human records as baselines are discussed in Toromanoff19.
 
@@ -232,42 +213,42 @@ Game files are downloaded into a gitignored cache and identified by SHA-256 (wor
 Every lap time reported here passes **a full headless replay from t = 0 without savestates, plus the game's own
 Verify** on the serialised recording ["Interim verification standard for headline times"]. We do not call any time
 in-browser verified. The only browser route we can drive is the mod build above, which fails even on the leaderboard
-position 1 lap. An official route is pending the developer's reply **[open]**.
+position 1 lap. An official browser replay route remains **[open]**.
 
 Independent fresh-process audits reproduced every audited lap at its reported frame: 13/13 in the lap audit, 20/20 in
-P4b, 5/5 polished laps and their 5 parents in E1, 50/50 in S1, 25/25 in the S1 ablation and 25/25 in S2.
+P4b, 5/5 polished laps and their 5 parents in E1, 50/50 in S1, 25/25 in the S1 ablation, 25/25 in S2 and
+160/160 in the mechanism round, including the ten repeat runs.
 
 ### 3.4 Declarations, compute metric and statistics
 
-- **Declarations.** Every test in this paper was declared in the dated, append-only research log (with commit) before
-  its data existed, with a pass rule and a kill rule. Development rounds are labelled exploratory. The log holds 28
-  declared results, 15 FAIL and 13 PASS (critique 2026-11-26).
+- **Declarations.** The dated research log records the decision rules for the declared studies. Development
+  rounds and post hoc diagnostics are exploratory. The 26 November review counted 28
+  declared results, 15 FAIL and 13 PASS. Five further comparisons appear in §7.4 and §8.4.
 - **Budgets.** Methods are compared at equal budgets in **simulator ticks**, declared before each run. Summer 5 uses
   B = 3×10⁹ ticks per run (about 9.3 thread-hours on 16 threads). Other tracks scale B by base-lap length,
   B = 3×10⁹ × base / 49,815, rounded to 10⁷.
 - **What counts.** Every rollout tick counts, including lookahead, repair and sensitivity profiling (charged in m1-σ).
-  Runs overshoot B by under 0.8% because the last pass finishes. Safe-set lookups in S2 cost CPU time that is not a
-  tick; CPU time per tick is to be reported per arm **[open]** (S2: 34.9 h vs 31.6 h wall for the control, on a shared
-  machine).
+  The maximum mechanism-round overshoot was below 0.843%. All final improvements were logged by B.
+  The tick metric excludes lookup time. CPU time per tick remains **[open]**. S2 took 34.9 wall hours
+  against 31.6 for the control on a shared machine.
 - **GPU training** is not counted in ticks; its wall time on 2 × RTX 4090 is small (30 capacity fits in about 3 min;
   20 SFT fits in under 2 min; 90 seed-held-out fits in about 28 min). The tick-to-GPU-hour exchange rate required by
   CLAUDE.md §5 is not fixed **[open]**.
 
 Statistics:
 - Comparisons are paired by seed. Per-seed results, medians, a bootstrap 95% CI of the median paired difference (10,000
-  resamples, seed 0) and an exact two-sided Wilcoxon signed-rank p are reported.
-- **Seed pairing is nominal.** Sixteen workers share the best lap and the tick counter through Atomics, so a fixed seed
-  does not fix a run, and controls ran at different commits under different machine load. This does not inflate
-  significance, but pairing removes less variance than it would with pinned runs. The replicate SD at a fixed seed has
-  not been measured. [pending mechanism round: coloured-noise, key-mix-matched, solid-block, tube-M1, fixed-seed
-  replicate SD]
+  resamples, seed 0) and two-sided Wilcoxon signed-rank p are reported. The declared scorer requests exact mode.
+  Tied absolute ranks can affect these p-values. Counting sign flips with tied ranks left all five mechanism decisions
+  unchanged ([supplementary check](../research/mech-eval-report.md)).
+- **Seed pairing is nominal.** Sixteen workers share the best lap and the tick counter. Rerunning pulse seeds 2–6
+  reproduced 2/5 Summer 5 and 3/5 Winter 3 finish times. Estimated within-seed SD was 5.54 and 3.26 ms respectively.
 - With n = 5 pairs the smallest exact p is 0.0625, so declared n = 5 rules use "≥ 4/5 pairs faster AND median
   difference > 0". Declared n = 10 rules add p < 0.05. The 25-pair benchmark rules (§7, §8) use ≥ 15/25, median > 0 and
   p < 0.05.
-- **Multi-track results** are also reported with the track as the unit (exact sign-flip test over five track
-  medians; random-effects estimate), because pooled pair counts generalise only to "these five tracks".
-- **Multiplicity.** We report the families and Holm-adjusted p within the S family (S0, S1, ablation, S2). S1 survives
-  any correction; S2 does not survive Holm (0.06). Family-wise adjustment for the remaining families is **[open]**.
+- **Multi-track results** apply to these five starts. The mechanism study also flips the signs of the five track
+  mean differences. Its smallest possible two-sided track p is .0625.
+- **Multiplicity.** In the November reanalysis S2 had Holm p = .06 over the S family. The mechanism declaration
+  specifies Holm within three proposal tests (F1) and two score tests (F2). Other family adjustments remain **[open]**.
 - Times to target are censored at B.
 
 Every result JSON from 2026-11-06 on records commit, configuration, seed, game version and game-file SHA-256s. Earlier
@@ -287,7 +268,7 @@ results are covered by a retrospective manifest ["Provenance in result JSONs"].
     and 5 ms/deg of heading error.
   - It commits the winner and moves on, so everything downstream is re-optimised from a savestate. Passes are accepted
     only if verified. `M1_PARAMS` were set on Summer 5 and never retuned.
-- **G1** (§7) is the loop in `search_g1.mjs`. At beam 1, which is the only setting tested, **G1 with random edits is
+- **G1** (§7) is the loop in `search_g1.mjs`. At the benchmark setting of beam 1, **G1 with random edits is
   M1's sweep**, apart from two loop changes (the unedited continuation always competes; passes are not aborted) that
   made no visible difference (§7.3). "g1-pulse" therefore means M1's sweep with the pulse operator distribution, and
   "g1-random" means M1's sweep with M1's own operators.
@@ -300,15 +281,15 @@ results are covered by a retrospective manifest ["Provenance in result JSONs"].
 
 `tools/polysim/sensitivity.mjs` ["A1 declaration"] profiles a base lap every 100 ms (488 points on the 49.815 s
 Summer 5 lap, leaderboard position 1). At each point t it applies 64 edits drawn from the random-edit operators inside
-[t, t + 1 s) and 16 one-tick flips (4 keys × offsets 0–3 ms). Each perturbed transcript runs to the finish twice:
+[t, t + 1 s) and 16 one-tick flips (4 keys × offsets 0–3 ms). We test each perturbed transcript under two continuation rules, subject to a 2 s checkpoint and finish allowance.
 - **open:** the unchanged remainder replayed at the same frame numbers, as bruteforce does;
 - **aligned:** position-aligned replay of the base lap, the continuation M1's lookahead uses.
 
-The profile cost 0.95×10⁹ ticks and 1,777 s ["A1 result"]. Per point we define:
-- the **survival rate** S_open(t): the share of edits that *change* the outcome (Δfinish ≠ 0) and still finish
-  open-loop;
-- the **horizon**: the remaining lap time at the first grid point whose next 2 s average S_open ≥ 5%;
-- the **local divergence rate** λ(t): the slope of the log median flip distance per second.
+The profile cost 0.95×10⁹ ticks and 1,777 s ["A1 result"]. We measure three quantities.
+- The **survival rate** S_open(t) is the fraction of input-changing edits that both finish within the rollout
+  limits and give a different finish time. Unfinished edits and unchanged finish times count as zero.
+- The **horizon** is the remaining time at the first grid point whose next 2 s average S_open ≥ 5%.
+- The **local divergence rate** λ(t) is the slope of log median flip distance per second.
 
 The survival form and the horizon rule were defined **post hoc** on Summer 5, then frozen and tested on fresh tracks
 ["A1b declaration"]. The horizon is a property of the lap *and of the perturbation family and threshold*: a different
@@ -318,7 +299,7 @@ operator set or survival threshold could move it.
 
 Per section, Summer 5, leaderboard position 1 lap ["A1 result"]:
 
-| Section | Points | Effective edits that still finish (S_open, post hoc) | F_open | F_aligned | Median λ (s⁻¹) | A0 accepted edits (10 seeds) |
+| Section | Points | Changed-time finishes per input change (S_open, post hoc) | F_open | F_aligned | Median λ (s⁻¹) | A0 accepted edits (10 seeds) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 77 | 0.0% | 0.094 | 0.094 | 0.84 | 0 |
 | 2 | 56 | 0.0% | 0.005 | 0.005 | 0.96 | 0 |
@@ -330,9 +311,10 @@ Per section, Summer 5, leaderboard position 1 lap ["A1 result"]:
 | 8 | 38 | 49% | 0.640 | 0.671 | 0.81 | 40 |
 | 9 | 5 | 65% | 0.997 | 0.994 | 1.76 | 0 |
 
-- **Before the horizon.** Of about 16,800 edits in sections 1–5 that changed the outcome, **none** still finished
-  open-loop. The non-zero finish rates there (up to 0.18) are edits with no physical effect.
-- **After it.** Effective edits finish 49% of the time in section 8 and 65% in section 9.
+- **Early sections.** In sections 1–5, 16,780 sampled edits changed at least one input frame. Of these, 1,208
+  finished, all at the original time. Equal finish time alone cannot show that the internal trajectory was unchanged.
+- **Late sections.** In sections 8 and 9, 49% and 65% of input changes respectively produced a different finish time.
+
 - **Location.** The survival horizon is **9.32 s remaining** (t* = 40.5 s).
 - **Consistency with the search runs.** All 167 accepted bruteforce improvements in 10 A0 runs fall in sections 6–8.
   An earlier count found 51 of 53 accepted improvements starting after 38 s, with windows placed uniformly
@@ -384,8 +366,8 @@ budget E = λR) was not run (CV(R) = 0.142, CV(E) = 0.132 reported only), and no
 
 The horizon's declared *predictive* uses failed (§9): the declared controllability statistic did not predict
 bruteforce gains (AUC 0.665 against a 0.75 bar), the frozen survival statistic predicted them on 1/4 fresh tracks,
-the horizon does not move with lap quality, and allocating compute by measured sensitivity made search slower. What
-remains is descriptive: on Summer 5 the horizon marks where bruteforce can and cannot gain (§5).
+the test for an association with lap quality failed, and allocating compute by measured sensitivity made search slower. What
+remains is descriptive: on Summer 5 gains are concentrated late in the lap (§5).
 
 ---
 
@@ -496,14 +478,16 @@ slower PolyTAS lap, and the fastest PolyTAS lap on the same track, on the same l
 | desert-1 | 25.139 s (2) | 130 ms | 1.51×10⁹ | 18.9 |
 | summer-7 | 31.129 s (3) | 100 ms | 1.87×10⁹ | 25.7 |
 
-Budgets scale with lap length; seeds 2–6; arms compared at equal simulator ticks. Base laps and targets are PolyTAS
-recordings, credited; the faster lap is never loaded by any search arm.
+Budgets scale with lap length. S1 and S2 use seeds 2–6. The mechanism comparisons use seeds 7–11. Base laps and targets are PolyTAS
+recordings. Only the slower base supplies search inputs.
 
 **Primary measure: absolute ms per track.** "Gap recovered", (base − lap)/(base − fastest PolyTAS), is reported as a
 descriptive secondary only, because the benchmark has
 - **a floor:** on summer-7 neither M1, g1-random nor g1-pulse gains on any seed, so it carries no information for S1
   (only the S2 arm moves it); winter-5 moves 0–5 ms in S1;
-- **an undefined ceiling:** nothing shows that the faster PolyTAS lap is reachable by local edits from the slower one.
+- **an undefined ceiling.** A faster recording demonstrates a feasible time in the game. Recovery can exceed 100%.
+  On Desert 1, pulse seed 8 reached 25.004 s from 25.139 s, against a frozen 25.009 s reference (135/130 ms).
+  We leave the fraction uncapped.
 
 ### 6.2 What the faster laps differ in (PolyTAS diagnostic)
 
@@ -525,7 +509,7 @@ A scratch diagnostic, **not a declared test** (`direction-2026-11-16.md` §2; `t
   at mid-lap, not at the horizon (which lies later, at 5–10 s remaining), so it bounds the pre-horizon share from below
   rather than measuring it.
 
-The faster laps differ by many small, coordinated input changes spread over the lap, not by one trick. PolyTAS describes
+The faster laps differ in inputs across many parts of the lap. PolyTAS describes
 its method only as "staged re-planner + climber polish" (commit 3248130), and its public engine has no savestates. We
 do not know how its laps were found and make no claim about its method. Its staged re-planner may resemble our forward
 search; if so, our contribution is the controlled comparison, with PolyTAS credited.
@@ -550,7 +534,7 @@ states per segment was tried in development and did not help (beam 8 was worst),
 ### 7.2 Declared result (S1: g1-pulse vs M1)
 
 ["S1 result", 2026-11-19; declaration commit 628f635.] Over 25 (track, seed) pairs g1-pulse is faster than M1 in
-**17/25**; median paired difference **+8 ms**, bootstrap 95% CI [0, 14]; exact Wilcoxon on the non-zero pairs
+**17/25**; median paired difference **+8 ms**, bootstrap 95% CI [0, 14]; Wilcoxon on the non-zero pairs
 **p = 7.6×10⁻⁵**. **PASS.** All 50 final laps were re-replayed from t = 0 in fresh processes and pass Verify.
 
 | track | paired diffs m1 − g1 (ms), seeds 2–6 | g1 faster | median [95% CI] (ms) | gap recovered, median g1 / m1 (descriptive) |
@@ -592,7 +576,7 @@ tracks and seeds is g1-pulse 727 / 827 ms, g1-random 377 / 516 ms, M1 365 / 493 
 gain, not gain in a different place. g1-pulse also gains sooner (median gain at half budget: summer-5 25 vs 14 ms,
 desert-1 32 vs 11 ms, winter-3 15 vs 0 ms) and finds more faster passes (winter-3: 25 vs 2).
 
-### 7.4 What is not yet attributed
+### 7.4 Proposal controls on fresh seeds
 
 An offline sample of 20,000 proposals per arm (critic reanalysis) shows the two distributions differ in more than
 pulse structure:
@@ -600,13 +584,19 @@ pulse structure:
 - **Key mix.** Pulse edits are about 88% steering. Random edits spend about half their flips on throttle and brake,
   including `remove` deleting up to 1 s of held throttle, on laps that hold throttle 93–100% of the time.
 
-So "pulse beats random" may only mean "pulse does not waste candidates on lifting the throttle". Whether the PWM
-structure itself matters is untested.
+The 26 November declaration tested three alternatives on seeds 7–11. Each contrast required at least 15 wins
+in 25 pairs, a positive median and within-family Holm p < .05. All 150 search runs and ten repeats passed replay
+and Verify. Of these, 37 ran after a results-only update to the declared commit. The search code was identical.
 
-[pending mechanism round: coloured-noise, key-mix-matched, solid-block, tube-M1, fixed-seed replicate SD]
-*(For this section: g1-pulse against coloured-noise edits matched on frames changed (iCEM-style); random edits limited to
-the pulse key mix (no throttle removal); pulse with period = window (solid block). Fresh seeds 7–11. An offline
-pre-check of the share of candidates that beat the unedited continuation comes first.)*
+| Pulse relative to control | Wins | Paired median ms [95% CI] | Holm p | Track p | Decision |
+|---|---:|---:|---:|---:|---|
+| Brownian noise, matched mean frames changed | 14/25 | +2 [0, 16] | .06073 | .0625 | Fail |
+| Random edits with matched key probabilities | 17/25 | +7 [0, 18] | .000046 | .0625 | Pass |
+| Solid block in place of each pulse train | 12/25 | 0 [0, 5] | .20689 | .375 | Fail |
+
+Matching key probabilities and disabling throttle removal left an advantage for pulse. Realised edit size still
+differed (88 vs 73 frames in calibration). The other comparisons provide no evidence of a unique advantage from
+repeated switching. They do not establish equivalence. See the [per-track results](../research/mech-eval-report.md).
 
 ### 7.5 Positioning
 
@@ -614,8 +604,8 @@ The pulse distribution is a structured, temporally correlated perturbation of bi
 noise in sampling planners (Pinneri20, iCEM) and in exploration (Eberhard23), contrasts with smoothing the sequence
 (Kim22, SMPPI), and resembles sum-up rounding of a relaxed control into binary PWM (Sager12); chattering optimal
 controls (Fuller phenomenon; ZelikinBorisov94) are a reason binary controls might pulse at all. TAS pulsing itself may
-partly be an artefact of randomised bruteforce (SaiMoen-simplifier). Until the coloured-noise and key-mix-matched arms
-run, the claim is the narrowed one in §7.2, and we do not call the operator novel.
+partly be an artefact of randomised bruteforce (SaiMoen-simplifier). The coloured-noise control tests one
+proposal distribution inside G1. It does not implement the full iCEM planner.
 
 ---
 
@@ -627,14 +617,14 @@ In the spirit of learning MPC (Rosolia18, Rosolia17, Rosolia20) and trajectory l
 window's end state is scored by elapsed time plus the time-to-go of the nearest stored state of a finished lap (within
 2 m and 30° of heading), plus a speed-deficit penalty; it falls back to M1's score when nothing is in range. The stored
 laps are the base lap, the run's shared best laps and the laps that worker finished itself; tracing a worker's own laps
-is charged to the budget, and the faster PolyTAS lap is never loaded. The two knobs were frozen after three
+is charged to the budget, and the faster PolyTAS recording supplies no search data. The two knobs were frozen after three
 single-seed development rounds (exploratory) on development laps that are not benchmark base laps but include the
 Summer 5 record lap, on a benchmark track; the 4 ms between the two best settings is inside seed noise.
 
 ### 8.2 Declared result (S2: g1-pulse-ss vs g1-pulse)
 
 ["S2 result", 2026-11-23; declaration commit 3f2bba8.] Same benchmark, seeds and rule as S1. The safe-set arm is faster
-in **18/25** pairs (5 losses, 2 ties); median **+11 ms**, bootstrap 95% CI [3, 37]; exact Wilcoxon on 23 non-zero pairs
+in **18/25** pairs (5 losses, 2 ties); median **+11 ms**, bootstrap 95% CI [3, 37]; Wilcoxon on 23 non-zero pairs
 **p = 0.030**. **PASS.** All 25 final laps re-replayed and pass Verify.
 
 | track | paired diffs control − ss (ms), seeds 2–6 | ss faster | median [95% CI] (ms) | gap recovered, median ss / G1 (descriptive) | finished share of passes, ss / G1 |
@@ -661,27 +651,33 @@ ablation, S2), S2's p becomes **0.06**.
 **Not declared (exploratory).** S2 against M1 is the strongest comparison in the set: 21/25 faster, positive on all five
 tracks, cluster CI [11, 72] ms. It was not declared and gates nothing.
 
-### 8.3 What the score probably does
+### 8.3 Two changes to the score
 
-The matched-window score is `frames + time-to-go + speed penalty` (`safeset.mjs:84`). It drops M1's line penalty
-(100 ms/m) and heading penalty (5 ms/°), so inside a 2 m / 30° tube line and heading cost nothing. On summer-7 and
-winter-3 all five seeds made their first gain on the worker's first pass, while the safe set held only the base lap;
-on summer-7 seeds 4–6 that was the whole final gain (critic reanalysis). Where S2 wins, the multi-lap sampled value was
-therefore not involved, and the lower finished share fits rollouts drifting to the tube edge. The likeliest reading is
-penalty removal, not a learned value.
+The standard score finds the nearest position within ±4 s of the current frame. The alternative searches
+stored laps for a nearby position with compatible heading. On a hit, it drops the line and heading penalties
+and uses the speed and time-to-go of that row. This can change the winning candidate even with a single stored lap.
+In the original S2 analysis the first gains on Summer 7 and Winter 3 occurred with only the base stored
+(critic reanalysis).
 
-**Claim (narrowed).** *An end score that drops line and heading penalties near stored laps helps on three tracks (18/25,
-p = 0.030; track-as-unit p = 0.375; Holm over the S family 0.06). Whether the sampled safe-set value matters is
-untested.*
+### 8.4 Replication and single-reference control
 
-### 8.4 Pending control
+On fresh seeds the multi-lap score beat the standard score in 19/25 pairs, median +27 ms [4, 39], Holm p = .01584
+within F2, track p = .1875. Against the same lookup restricted to the current reference it won 12/25, median
+0 ms [0, 4], Holm p = .368, track p = .50. Only the first comparison passed the rule in §7.4.
 
-[pending mechanism round: coloured-noise, key-mix-matched, solid-block, tube-M1, fixed-seed replicate SD]
-*(For this section: g1-pulse; g1-pulse-ss (frozen); tube-M1, i.e. M1's score with line and heading penalties zeroed
-within 2 m / 30° and no safe set. If tube-M1 matches g1-pulse-ss, S2 is penalty removal, not LMPC.)*
+| Median paired benefit (ms) | Summer 5 | Winter 3 | Winter 5 | Desert 1 | Summer 7 |
+|---|---:|---:|---:|---:|---:|
+| Multi vs standard | +13 | +58 | +35 | −36 | +27 |
+| Multi vs single | +3 | +4 | −15 | +33 | 0 |
+| Single vs standard, descriptive | +4 | +84 | +54 | −38 | +27 |
 
-Equal ticks do not charge safe-set lookups; CPU time per tick is to be reported **[open]**. S3 (a learned policy or
-value) is not started; all five critics advised against it until the S2 value is shown to beat the tube control.
+![Time saved and finish rates under the two lookup scores](../research/figures/mech-scoring.png)
+
+The single-reference score finished a smaller fraction of passes on all five tracks by median. It beat the
+standard score in 18/25 pairs (+13 ms, raw p = .090, reported only). All five Winter 5 pairs improved and all
+five Desert 1 pairs worsened. The evidence supports the score change on the fixed benchmark. The extra value of
+multi-lap storage is unresolved. Relaxed tracking penalties are one explanation, but isolating them requires
+holding the alignment rule fixed too. [Full evaluation](../research/mech-eval-report.md).
 
 ---
 
@@ -725,26 +721,20 @@ Notes that the table cannot carry:
   late in the lap, while forward search gains early.
 - **Lap quality.** The apparent trend came from the two fastest laps (PolyTAS 49.577 and 49.763 s), which have the two
   earliest horizons (6.98, 6.96 s remaining); pooled n = 21 gives ρ = 0.43, p = 0.027, still below the bar.
-- **A0 / E1 / E2 / M1 vs A0 and S1, ablation, S2** are the declared passes (§5, §7, §8).
+- The fresh comparisons in §7.4 and §8.4 add two passes and three failures to the original study.
 
-**What the negatives have in common (interpretation, untested).** Every learned or structural addition we tested,
-rankers at three budgets, a demonstration prior, a line archive and sensitivity-weighted allocation, re-weights or
-relocates candidates drawn from the same random-edit operators. The one change that helped on these five tracks
-replaced the operators themselves (§7). **Hypothesis, untested:** learned proposals fail here because they rank inside
-a vocabulary that cannot express the useful edits; a ranker can only choose among candidates the operators generate.
-A test would train the same ranker over the pulse (or a coloured-noise) vocabulary; it has not been run and is not
-planned until the mechanism round reports.
+**Two untested explanations.** A ranker can only choose among the edits it receives. It also learns a short-window
+score whose preferred edits may give worse full-lap outcomes. Comparing the same candidates under fixed downstream
+continuations would help distinguish limited proposals from a misleading training target.
 
 ---
 
 ## 10. Limitations and ethics
 
-- **Scope of the method results.** S1 and S2 generalise to these five tracks, not to tracks in general (track-as-unit
-  p = 0.125 and 0.375). S2 shows no improvement on the primary track. The S1 attribution (pulse structure vs key mix or
-  edit size) and the S2 mechanism (sampled value vs penalty removal) are untested. A reviewer may read roughly 10 ms
-  medians from game-specific operators at unconverged budgets as tuning for one game; what we expect to transfer is the
-  measurement protocol and the controlled record.
-- **Seeds.** Seeds do not pin 16-thread runs; pairing is nominal; the fixed-seed replicate SD is unmeasured. Several
+- **Scope of the method results.** The five tracks were selected for available headroom. Results vary by track
+  and start. In particular, the median S2 effect on Summer 5 changed sign across the two seed groups. The original
+  S1 and S2 track tests gave p = .125 and .375. Fresh seeds provide no new tracks.
+- **Seeds.** Worker scheduling affects search. The replicate SD in §3.4 covers two tracks. Several
   controls were reused from earlier commits under different machine load (same code path checked). In the n = 10 M1 vs
   A0 test the M1 side was known before the A0 runs.
 - **Benchmark.** The known gap has a floor (summer-7, winter-5) and an undefined ceiling. Development rounds for S1 and
@@ -763,32 +753,25 @@ planned until the mechanism round reports.
 - **Learned components.** One hand-chosen 55-feature state description and one edit encoding; the SFT prior used one
   encoding of "human difference" with no advantage weighting; the state-free findings are offline.
 - **Verification.** Times are headless replay plus game Verify, not in-browser; the in-browser route is blocked
-  (§3.2) and pending the developer **[open]**.
+  (§3.2) **[open]**.
 - **Ethics and legal.**
   - PolyTrack is proprietary. Its files are cached locally by hash and never redistributed; a benchmark release needs
     the developer's permission, and a datasets-track submission is gated on it.
   - Nothing was submitted to the leaderboard, profile or verification APIs, or to PolyTAS. Leaderboard access was
     read-only and paced. Leaderboard laps are referred to by position only; nicknames are not published.
   - PolyTAS recordings (MIT) are used with credit as fidelity checks, base laps and targets.
-  - The developer's permission is required before submission **[open]**.
+  - Kodub confirmed research use on 13 December 2026, subject to no automated leaderboard uploads. See the [permission summary](kodub-permission-request.md).
 
 ---
 
 ## 11. Conclusion
 
-In an exact replica of a chaotic contact engine, open-loop input search has a sharp, directly measurable limit: edits
-that change the outcome stop surviving to the finish at 5.4–11.8 s of remaining lap on every profile, as a Lyapunov
-predictability time with a nearly flat divergence rate would predict. On Summer 5 bruteforce gains only behind that
-horizon, and forward re-planning from savestates, which gains in front of it, beats bruteforce at equal ticks (10/10
-seeds, median 39 ms, p = 0.002). The declared generalisation failed, mostly because neither method improves
-near-optimal laps; the known-gap benchmark addresses that by giving each start a faster lap known to exist.
-
-On that benchmark, what limits forward search is the edit vocabulary. The pulse operator distribution beats the
-random-edit operators at equal ticks on these five tracks (17/25, p = 7.6×10⁻⁵; track as unit p = 0.125), and an end
-score that drops line and heading penalties near stored laps helps on three tracks (18/25, p = 0.030; Holm 0.06). Every
-learned or structural addition we declared failed. Why pulse helps, whether the sampled value matters and whether
-learned proposals fail because of the vocabulary they rank within are open; the mechanism round (§7.4, §8.4) is designed
-to answer the first two.
+A fixed input recording can replay exactly even when a small change makes the original suffix unusable.
+Forward re-planning beat open-loop editing in 10/10 Summer 5 pairs, yet its broader superiority test failed.
+On five starts with known opportunities for improvement, both the proposal distribution and the terminal score
+affected final times. Neither a special benefit of periodic switching nor an advantage of storing multiple
+laps was established. The large differences between tracks make the cost of tracking a reference a useful
+next question.
 
 ---
 
@@ -811,7 +794,7 @@ to answer the first two.
 4. Section gains of M1, A0 and E1 polish against the horizon (exists in part: `m1-vs-a0-section-gains.png`).
 5. **Forest plot of every declared comparison** (§9): median paired difference with CI, coloured by pass or fail.
 6. Known-gap benchmark: cumulative time difference along the lap for the five PolyTAS pairs, with each track's horizon.
-7. Per-track absolute-ms effects for S1, ablation and S2 (and, when run, the mechanism-round arms).
+7. Per-track absolute-ms effects for S1, ablation and S2. The fresh-seed score contrasts appear in §8.4.
 
 ## References used
 

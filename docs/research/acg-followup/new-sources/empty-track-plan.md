@@ -1,0 +1,3 @@
+# Fixed empty-track construction probe
+
+27 December 2026. After the known-track round-trip check, attempt one locally authored empty `Track` by calling the exposed constructor without arguments. Record function arities, the construction result, whether it reports a starting point, and whether the empty save serializes and parses. Do not add track parts, import third-party codes, create terrain, run simulation or select by outcome. Errors remain in the output. Hash all named local inputs, the script and this plan. No track serialization or recording content is output. This narrow check is not a completed, drivable flat track, does not validate terrain, and uses no research performance outcome.

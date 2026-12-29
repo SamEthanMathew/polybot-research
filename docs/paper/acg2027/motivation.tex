@@ -1,0 +1,52 @@
+\section{Introduction}
+
+On the Summer~5 track in PolyTrack, a car reaches the fifth checkpoint
+with a 59\,ms lead over a recorded lap. Can it keep that lead by playing
+the recording from the same checkpoint? The car fails to finish within
+the time allowance. Looking up inputs by position brings it home
+1.799\,s behind. The continuation found by forward search finishes
+30\,ms ahead. All three outcomes start from exactly the same prefix.
+
+Even a planner that replans every second must decide how much to
+reward staying near the recorded path. A tracking score can help it
+finish, yet make a useful shortcut look expensive. Our baseline
+charges 10\,ms for missing the reference line by 10\,cm. A successful
+edit can be worth less.
+
+Our objective is the fastest verified lap found within a budget of
+simulator steps. Search keeps the original recording if all attempts
+fail, so an occasional large improvement can justify many failures.
+
+We use three controls to separate the roles of a recording.
+We hold successful prefixes fixed and replace their suffixes to test
+whether a lead survives. We change the score on initial passes with
+the same starts and random streams, before workers accumulate different
+histories. Finally we compare the best verified outcomes at equal
+simulation budgets. Other games with restorable states and replayable
+actions permit the same tests.
+
+\section{Related Work}
+\paragraph{Editing a play sequence.}
+TMInterface supports replay mutation in Trackmania~\cite{tmi}.
+Incremental's input simplifier looks ahead for loss of synchrony
+after an edit~\cite{incremental}. SpeedrunBench~\cite{speedrun}
+studies improving and merging input traces. PolyTrack has offline
+physics tools~\cite{polysim}, branching at replay
+checkpoints~\cite{branching} and a public collection of tool-assisted
+speedruns (TAS)~\cite{polytas}. We ask when a successful branch
+can reuse the original controls.
+
+\paragraph{Planning over actions.}
+Evolutionary methods search action sequences over a rolling
+horizon~\cite{rhea} or a whole turn~\cite{tubstap}. Botta
+et al.~\cite{botta} evolve a geometric racing line. We change key
+transitions and let the game determine the line. Correlated sampling
+in predictive control~\cite{icem,vlahov} motivates our proposal tests.
+
+\paragraph{Scoring partial trajectories.}
+Learning model predictive control estimates remaining cost from
+completed laps~\cite{lmpc}. We use a related score without assuming
+a feasible continuation. Song et al.~\cite{song} show how tracking
+and racing objectives can differ. Jia et al.~\cite{jia} diagnose
+search and scoring failures in visual planning. We compare scores
+under the same game dynamics.

@@ -1,0 +1,28 @@
+\paragraph{Comparisons.}
+Like Doux et al.~\cite{morpion} we distinguish best and average
+performance. Each search retains its fastest verified lap, starting
+with the given time. For the original comparisons we report median
+$\Delta_i=T_{B,i}-T_{A,i}$ (positive favours $A$) with 95\% percentile
+intervals from 10\,000 resamples of start--seed pairs including ties.
+Two-sided signed-rank tests omit zeros and assume sign symmetry.
+
+For M1 over A0 the leaderboard test required eight wins in ten pairs
+(seeds 2--6 and 8--12), a positive median and $p<.05$. Only the last
+five A0 runs were new. Transfer required four wins in five (seeds
+2--6) and a positive median on at least three of four tracks.
+
+On five TAS tracks we tested Pulse against M1 and Multi against
+Pulse (seeds 2--6). We call Pulse with $J$ \emph{Standard}.
+Fresh seeds 7--11 gave three proposal tests (Pulse against Coloured,
+Key mix and Solid) and two score tests (Multi against Standard and
+Single), with Holm adjustment per family. Each five-track test
+required 15 of 25 wins, a positive median and $p<.05$. Single versus
+Standard was descriptive.
+
+\paragraph{Accounting.}
+Including ten repeats, 300 searches used 597.89 billion ticks in
+376.68 summed wall hours. Batches overshot caps by at most 0.843\%.
+All gains were logged within budget. Cutting 8.272 million ticks
+(one full segment per worker) changes one M1 time by 3\,ms and no
+decision. OpenAI Codex helped audit data, code the replay studies and
+design, implement and run the experiments in Sect.~\ref{sec:penalties}.

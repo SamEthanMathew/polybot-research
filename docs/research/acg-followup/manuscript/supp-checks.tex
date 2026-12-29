@@ -1,0 +1,43 @@
+\newstudy{How to check the evidence}\label{read:access}
+
+\topic{Separate the levels of verification}
+A reported finish must replay from tick zero and pass the game verifier at its
+claimed time. A compatibility harness also sends recordings to the original
+unmodified worker under GJS. A separate run uses a dedicated worker in offline
+Chrome. Both include checks at neighbouring times. Different runtimes
+still share game logic. These checks apply to recorded solutions. No finish verifier
+can certify that a different policy would fail.
+
+On five previously used tracks we restored snapshots at 1, 5 and 10\,s. The subsequent
+1,000 recorded states matched the original path after a direct restore and after
+restoring from a perturbed branch. Two fresh processes yielded 60,000 compared
+steps. This tests those 15 cuts and paths. A separate comparison of complete linear
+memories at four Winter~1 handoffs found differences despite agreement of the next
+1,000 exposed states on a fixed continuation. We cannot assume that a matching
+observation or a short matching trajectory identifies the full simulator state.
+
+\topic{Access to the numerical records}
+The article is self-contained. The accompanying numerical archives provide
+reduced results and analysis code. The earlier archive preserves the original
+experiments. The additional archive contains the reanalyses, recorded study
+plans, new results and numerical checks. From a clean extraction of that archive,
+use Python 3.12 with assertions enabled and run
+\begin{quote}
+\texttt{python3 -B -E -S tools/acg\_followup\_verify.py}
+\end{quote}
+The checker recalculates quantities from the supplied records. It cannot authenticate
+private control sequences, replay physics or reconstruct missing game assets. Plot
+regeneration uses additional libraries listed in the archive. The article and
+supplement can be compiled separately from the source bundle.
+
+\topic{Scope and attribution}
+Kodub permitted research use of PolyTrack. The TAS recordings came from the collection
+credited in the article. No automated run was uploaded to a leaderboard.
+The numerical archives exclude the game, recordings, raw memory and correspondence.
+Anyone seeking a physics replication needs separate access to the underlying inputs.
+
+The article's declarations, including research and writing assistance from
+OpenAI Codex, apply to this supplement. The added diagnostics were developed after the
+original recovery results were available. Local schedules and file digests record the
+timing and identities of selected inputs. They cannot establish external registration,
+complete runtime capture or endorsement by the conference.

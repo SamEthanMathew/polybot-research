@@ -1,5 +1,7 @@
 # What the paper still needs (2026-11-09)
 
+> **Historical plan.** See [ACG 2027](acg2027/README.md) and the [current evidence table](outline.md#claims-evidence-table) for the 17 December decisions. [Kodub confirmed research use](kodub-permission-request.md). The automated runs stay offline. The browser bridge still diverges, so timing claims rely on replay from the start and the game's own offline verification.
+
 Checked against `outline.md` and `draft.md`. North-star question (CLAUDE.md §1, re-aimed 2026-11-09): does a directly measured sensitivity horizon predict where open-loop bruteforce
 fails and forward search succeeds, across tracks; can compute be allocated by it; why do learned proposals fail at high budget? The earlier
 question (archives, demonstration-trained proposals, stepping stones) is answered negatively by the declared experiments below.
@@ -62,8 +64,7 @@ Plan: log entry "Literature review 2 and re-aim". Each item is declared in the l
 ## Reporting
 
 1. **Compute:** tick budget per arm, wall-clock, CPU/GPU hours at a stated exchange rate, ranker training cost, proposer inference cost.
-2. **Verification statement:** headless replay + game Verify for every reported time; in-browser status depends on the developer's reply. The
-   PolyModLoader non-exactness finding goes in the reproducibility appendix.
+2. **Verification statement.** Headless replay plus game Verify for every reported search result. Describe the PolyModLoader discrepancy and limit verification claims to the headless engine.
 3. **Statistics:** per-seed tables, medians, bootstrap CIs, exact Wilcoxon with the n = 5 floor stated, censored time-to-target curves
    (Kaplan–Meier style).
 4. **Figures:** improvement vs ticks per arm (`tools/paper_figures.py`); chaos horizon; edit prior (winner rate by edit size and op); best lap vs WR
@@ -78,7 +79,7 @@ Plan: log entry "Literature review 2 and re-aim". Each item is declared in the l
 
 ## Before submission
 
-- **Permission:** the developer's permission before submitting or releasing any benchmark (the user is contacting them).
+- **Permission.** The 13 December reply permits research and prohibits uploading automated runs to the leaderboard. The author has not authorised public distribution of the project materials.
 - **Data handling:** anonymise player nicknames; ship no game files (hashes only); never submit to the leaderboard.
 - **Reproducibility package:** commit, configs, seeds, game version, SHA-256 of game files, run outputs (decide what can be released without game
   assets).

@@ -1,0 +1,7 @@
+# If the last block were chosen badly
+
+At 18:27 UTC on 28 December 2026 we added one sensitivity to the [secondary analysis](sharing-plan.md) after an independent checker found it on the original five tracks. We knew those outcomes and the nine additional tracks' mixed results. The crossed study on those nine tracks was still running. The question is how much the comparison depends on picking the faster solution.
+
+Keep the first block own for each receiver. Within each pair always share one last block, either A or B. With fixed starting-lap guidance, the shared A ending gives the own outcome on A and borrowing late on B. The shared B ending gives borrowing late on A and the own outcome on B. The pairwise minimum and maximum count the worst and best totals over these two choices. Sum these extrema across pairs, allowing the shared choice to vary by pair. Count all scheduled assignments, including playback exits. Check the feasible faster choice lies in this range.
+
+Report both extremes and compare the lower value with the upper bound when both prefixes must use the same first block but may each use either last block. For the original panel the lower value was 167 and the upper bound on sharing the first block was 151. Show both panels and by-track exceptions. Do not infer a landscape-independent guarantee. This comparison covers only the two recorded alternatives, the same later planner and fixed conditions. It does not apply to arbitrary last inputs, a changed search stream, new track geometry or a different deadline.

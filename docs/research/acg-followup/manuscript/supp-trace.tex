@@ -1,0 +1,49 @@
+\newstudy{What changes when unused guides are omitted?}\label{read:trace}
+
+The five original tracks used one guide trace. The nine further
+tracks prepared three, even when only the starting lap guided
+search. In the latter panel we had 432 eight-second assignments
+under the starting guide. Grouping by track, endpoint tick and
+inputs actually applied gave 404 histories. Seven occurred more
+than once, all on Standard openings keeping both blocks own.
+
+Within each of the seven groups, position, heading and checkpoint
+agreed but the full state record varied. All 35 such assignments
+finished. Testing all 432 also covers failures.
+
+\topic{Separating the recorded fields}
+In a fresh process, build the starting, Standard and Once traces
+and replay to handoff or exit. Compare with the original record.
+In another fresh process decode the same two lap recordings but
+build just the starting trace. Repeat playback and search with the
+same random stream. Neither process computes the unused guide
+recommendation.
+
+Split the 227-byte record into a four-byte header, the span read
+by our decoder through the control flags, and the remaining bytes.
+The span depends on the finish flag, contact flags and impulse
+count. Compare hashes of each region and of the 69 decoded values.
+
+\resulttable{trace-groups}{Repeated histories. Cases counts the original
+assignments and Raw the distinct full records among them. Each remaining
+column gives distinct hash counts with three traces and with one, in
+that order. Values uses the decoded numbers.}
+
+\topic{Checking the search}
+All 432 three-trace replays reproduced the original handoff or exit,
+including the full hash. With one trace, every header and full hash
+changed. In both setups every header matched the allocated car identifier.
+The trailing bytes changed in 293 assignments. The field span ended
+between offsets 112 and 212. Its hash and all decoded numbers agreed
+on every assignment.
+
+Changing to one trace preserved all 3,624 decision ticks, selected
+indices, step counts and draw counts. Skipped draws agreed. All 185
+finishes, 201 empty pools, 22 time limits and 24 playback exits matched
+at the same tick. All finishing inputs and checkpoint histories
+matched, with no late crossings. The two preparations used the same
+1,615,847,202 search steps. With traces, playbacks and direct checks,
+the entire diagnostic cost 1,681,430,659 steps.
+
+\detail{Matching decisions cannot establish equal hidden memory or equal
+scores for discarded proposals. The check adds no new performance trials.}

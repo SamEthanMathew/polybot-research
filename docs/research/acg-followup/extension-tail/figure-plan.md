@@ -1,0 +1,9 @@
+# Cumulative late finishes
+
+Display plan written during reconstruction and before the paired extension outcomes. Use all four historical assignment cells, each with 244 attempts. The panels cross 3 and 8 seconds of fixed playback with own and borrowed controls. Indicate how many attempts reached the original T + 300 ms limit unfinished in each cell. Retain zero-addition cells and both policies in every panel.
+
+For every distinct observed finish offset above 300 ms and at most 2,000 ms, show the cumulative number of previously unfinished attempts that had finished by that offset, including ties. Use shared axes, a common 300 ms origin and separate, grayscale-readable lines or markers for aligned replay and Standard search. Each policy receives the same 385 reconstructed controls through the old limit. All subsequent controls and simulation costs may differ. The horizontal coordinate is the finish offset of a trajectory obtained under the extended protocol. Intermediate plotted thresholds are retrospective labels on that trajectory. They do not describe runs that planned against a different deadline.
+
+Use a 122 mm wide vector PDF and a PNG. Generate both from completed reduced records only. Match the cumulative totals to the fixed 500, 1,000 and 2,000 ms summaries. The companion table reports each original cell, the distribution of branch-paired outcomes and cumulative finish counts. Per-layout, direction and original failure-stage rows must remain available in the numerical evidence, even if absent from the figure. No private game assets or control sequences enter these outputs.
+
+Also tabulate the four joint own/borrowed outcomes on each of the 244 matched receivers, for each duration, branch and retained threshold including the original limit. The denominators represent selected receiving cases and the two directions of a pair share inputs. Do not treat them as independent replicates.

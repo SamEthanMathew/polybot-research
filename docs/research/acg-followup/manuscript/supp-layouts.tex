@@ -1,0 +1,133 @@
+\newstudy{Selection on nine further tracks}
+
+From 17 layouts remove the original five, Summer~4 used for tuning and
+Desert~3 and Winter~1 used in further pilots. The nine remaining layouts
+had already appeared in work on scoring and on prefixes. We kept this
+study separate from the original five tracks and assigned eight new
+generation streams to each layout. Standard and Once share the stream
+within a pair. For recovery we assign a different common stream per pair.
+
+\resulttable{layouts-flow}{All 72 generation pairs. Std and Once count finishes,
+Both joint finishes and In qualifying pairs. Late counts qualifying cuts after
+two seconds. The distance column gives median separation at $b$ in cm.
+P1 and P2 count different Standard and Once prefixes including track and cut.
+Own and Swap count whole-continuation finishes out of twice In.}
+
+\topic{Decisions made before generating either arm}
+We required two verified finishes by $T+300$\,ms, on-time checkpoints,
+different openings and both laps running beyond $b+8$\,s. We imposed
+no other constraint on the split, proximity or the following controls.
+All 54 pairs with two finishes qualified. Eight had only a Standard finish,
+four only a Once finish and six neither. The 19 track-specific Standard
+prefixes used 17 input sequences. Summer~3, Winter~2 and Winter~4 shared
+a one-second sequence. All 54 Once openings had different inputs.
+
+Each qualifying pair gives four whole continuations, two from each prefix.
+Play the suffix at the original ticks and hold its last input if necessary.
+These trials use the longer limit $T+2$\,s without intermediate cutoffs.
+All 108 own continuations matched their original times and applied input
+digests. They represented 82 distinct solutions (28 Standard, 54 Once).
+All 108 exchanged continuations failed. The first tick with different
+controls followed a median of 207 identical ticks after the cut.
+
+\topic{The closest pair}
+The minimum separation occurred on Summer~1, replicate 7. At $b=1$\,s the
+two openings differed at eight ticks. Separation was 0.284\,mm and the
+heading difference $0.00454^\circ$. The next 1,706 inputs were identical.
+Own laps took 22.062 and 22.075\,s. Neither exchange finished by 24.035\,s.
+This extreme case was selected after measurement.
+
+\topic{What an assigned stream means}
+Generation and recovery labels were spaced apart in the random generator,
+including from selected earlier studies. We shared draws at common decision
+times. This design does not establish statistical independence. Each layout
+still supplies a single starting lap.
+
+\newstudy{The same exchange with three guiding laps}
+
+Use each qualifying pair at three and eight seconds. Cross receiving prefix,
+own or borrowed playback, and three guides for a total of 24 recovery trials
+per pair. The first guide, Source, is the original starting lap. The other
+two are the complete Standard and Once solutions from that pair. For a
+given guide and duration the same reference serves both receiving prefixes
+and both assignments. This keeps the four cells of the exchange comparable.
+
+In 32 pairs Standard reproduced the starting lap exactly, whereas Once
+never did. These 32 pairs thus give two distinct guides. We retained
+all three assignments and separately examined the 22 pairs with three
+different guides. This split was prompted by the generation results.
+
+\resulttable{layouts-tracks}{Starting guide. $N$ counts receivers. Own and
+Borr.\ give finish counts. $D$ is the own-minus-borrowed difference in
+percentage points and Change is $D(8)-D(3)$. Early cut restricts $b$ to
+one or two seconds. Different requires distinct planned windows at both
+durations. The last four rows overlap the track rows.}
+
+\topic{Where the gap grew}
+Under Source, the gap grew on seven further tracks. Summer~1 and
+Summer~2 already had all own and no borrowed finishes at three seconds
+and stayed there. A larger gap on Summer~6 came from a single additional
+own finish. Winter~2 supplied ten of the 16 eight-second borrowed finishes.
+
+\newstudy{Does the change in the gap depend on the guide?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/guide-gaps.pdf}
+\Description{Nine tracks and the pooled assignments. Three columns show results using the starting lap, Standard and Once for guidance. Each track shows the difference between own and borrowed finish rates at each duration.}
+\caption{Open circles show $D(3)$, dots show $D(8)$, both in percentage
+points. A dot at the centre of a circle indicates no change. Moving right
+from circle to dot means a larger gap at eight seconds. $N$ counts
+receiving assignments, two per qualifying pair.
+Plotting code by OpenAI Codex.}
+\label{supp:guide-gaps}
+\end{figure}
+
+\resulttable{layouts-guide-gaps}{Repeat the contrast with each guide fixed.
+The two solution guides provide additional information about future play.
+A smaller gap can result from fewer own finishes.}
+
+\resulttable{layouts-pairing}{Pair by receiving prefix within each guide.
+All assignments count, including those ending before the handoff. The four
+middle columns give the joint outcome of own and borrowed playback.}
+
+\topic{How much guide diversity matters}
+For the 44 receiving cases with three different guides the increase
+in the gap was 40.9 points with Source, 31.8 with Standard and 20.5 with
+Once. For the 64 cases where Standard copied Source it was 46.9, 46.9
+and 48.4. This split describes different sets of pairs. No intervention
+made the recorded laps more or less similar.
+
+\newstudy{Is the lap that supplied the window a useful guide?}
+
+For borrowed playback Match is the donor's lap and Other is the receiver's.
+For own playback the roles reverse.
+
+\resulttable{layouts-matched}{Match and Other give verified finishes.
+The four outcome columns compare the two solutions. Gap is Match minus
+Other in percentage points. Any counts changes in finish status across
+all three guides, including Source.}
+
+\resulttable{layouts-transitions}{Switch guides after the same planned
+handoff. Both, First only, Second only and Neither count finishes. The gap
+is the first minus the second finish rate, in percentage points.}
+
+\detail{Each trial rebuilds three traces in the same order. Inputs, frame,
+checkpoint and exposed state at handoff match the earlier prediction.
+This check cannot certify hidden state. Playback exits count under each
+guide. Choosing the best guide after seeing the outcomes gives the
+planner information unavailable at the handoff.}
+
+\newstudy{Controls and work under each guiding lap}
+
+\resulttable{layouts-stages}{Each row includes all assigned cases. Early and
+Play are deadline stops and finishes in playback. First and Later count empty
+pools. Limit is unfinished at the cap. End counts finishes under newly chosen
+controls. Wins counts improvements over $T$ and ms sums their sizes. Steps are
+metered simulator updates.}
+
+\resulttable{layouts-controls}{Act requires a new commitment. Tape counts
+planned windows matching the guide at the same ticks. Prefix requires
+matching from tick zero through a reached handoff. No search counts missed
+handoffs. Short counts guides ending more than four seconds before the
+finish limit.}

@@ -1,0 +1,30 @@
+\subsection{Can Search Edit the Borrowed Plan?}
+
+Start at $b$ or after the same three borrowed seconds. All
+policies keep the unedited option and the first 64 edits. For
+edits 65--128, \emph{Base} continues to edit the position-aligned
+segment. \emph{Partner} edits the other solution at the current
+absolute ticks. To compare sources at fixed timing we added
+\emph{Clock}, which edits the starting lap at those same ticks.
+Hold the last key as needed. Apply these rules at every decision
+with the same random operations, rollout policy, score and deadlines.
+
+\begin{table}[H]
+\caption{Finishes among 244 cases per policy. The two ``only''
+columns compare Clock with Partner, irrespective of Base.
+First and Ever count cases where Partner's executed sequence matched
+no same-length candidate in either alternative pool, rebuilt at
+Partner's state, at the first decision or at any decision.}
+\label{tab:editing}
+\input{tables/editing}
+\end{table}
+
+Partner finished 12 fewer cases than Clock at $b$ and five fewer
+after three seconds. Its total retained gain over $T$ exceeded
+Clock's by 25 and 31\,ms, respectively. Excluding Summer~5 put Clock
+ahead by 10 and 17\,ms. Gains tied in 219 and 232 cases.
+
+To distinguish availability from selection, we rebuilt all
+three pools at Partner's 14,651 decision points and compare executed
+keys with same-length candidates (Table~\ref{tab:editing}). Changing
+the pool can change later states.

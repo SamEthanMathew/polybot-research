@@ -1,0 +1,9 @@
+# Part-interface probe handoff
+
+27 December 2026. Work stopped at the user's request before the new part-interface probe or its network-isolation self-test was run. No new track, part, recording, terrain message or experimental result was generated during this follow-up.
+
+The earlier, completed engineering checks and their hashes remain documented in [the import feasibility report](import-feasibility-report.md). They establish one known save-string round trip and the construction of an empty, unstartable track; they do not establish a drivable custom course or a validated terrain generator. In particular, the previously recorded export-string call failed without the serializer's required argument, and the completed tests did not have operating-system network isolation.
+
+The next step was drafted, not executed: [the fixed part-inspection plan](part-inspection-plan.md), [the local API inspector](../../../../tools/acg_newsource_parts.mjs), and [the timeout and network-syscall wrapper](../../../../tools/acg_newsource_isolated.py). The wrapper's seccomp filter and its socket-denial self-test have not been reviewed or validated by execution; do not interpret their presence as proof of isolation. No `part-inspection.json` result was produced by this follow-up.
+
+To resume, review these three files and their assumptions, confirm no result with that name already exists and preserve any existing result rather than overwriting it, then run the fixed isolation self-test and inspect the recorded outcome before trusting the probe. If isolation fails, stop without dispatching the track probe. Only after successful interface inspection should a separate bounded plan be frozen for part construction, local terrain validation, and a fresh-process verified lap. Retain all failures, preserve the original engine and previous study inputs, avoid game and leaderboard services, and do not describe an author-created layout as an independently sampled population.

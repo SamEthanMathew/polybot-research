@@ -1,0 +1,1976 @@
+{
+  "completed": true,
+  "interruption": {
+    "earlier_ledger_sha256": "de03026021092cd455eba600a4406a3b59a401cd584fbd9276a05ad0e562c5f9",
+    "job": [
+      "winter-3",
+      7,
+      0,
+      "once",
+      8000,
+      "exchange",
+      "short",
+      "legacy"
+    ],
+    "outcome_recorded": false,
+    "resumption": "Verify manifest and completed cells, reset this entry to pending, and rerun this arm from scratch; never resume partial simulation.",
+    "status": "technical_interruption",
+    "time_utc": "2026-12-27T02:49:57.045573+00:00"
+  },
+  "jobs": [
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "desert-1",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "original",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 25139,
+        "cap": 8000000,
+        "cpu_us": 7975230,
+        "cutoff": "legacy",
+        "draws": 10182,
+        "end_frame": 9000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "1a3602f2be4e8e9524c887d8c9960466d0bc4ef206016931bc2e13ff08469a5f",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11339,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 481041
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "1d5f329436f2975e0e31e7d6fcefcaeb2a133e0c04c4a4b119aafabb553e6034",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280007000,
+        "terminal": "no_candidate",
+        "ticks": 515180,
+        "track": "desert-1",
+        "verified": null,
+        "wall_ms": 7765,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 7951,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "desert-1",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "short",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 25139,
+        "cap": 8000000,
+        "cpu_us": 8933074,
+        "cutoff": "legacy",
+        "draws": 10182,
+        "end_frame": 12000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "1a3602f2be4e8e9524c887d8c9960466d0bc4ef206016931bc2e13ff08469a5f",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11339,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 32,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12468,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 5,
+            "steps": 130000
+          },
+          {
+            "a": 11000,
+            "draws": 13536,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 71,
+            "steps": 130000
+          },
+          {
+            "a": 12000,
+            "draws": 14687,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 94041
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "1d5f329436f2975e0e31e7d6fcefcaeb2a133e0c04c4a4b119aafabb553e6034",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280007000,
+        "terminal": "no_candidate",
+        "ticks": 518180,
+        "track": "desert-1",
+        "verified": null,
+        "wall_ms": 8656,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 8818,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "historical_complete_match": true,
+        "historical_decision_prefix_match": true,
+        "historical_decisions_matched": 17
+      },
+      "job": [
+        "desert-1",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "original",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 25139,
+        "cap": 8000000,
+        "cpu_us": 112390064,
+        "cutoff": "disabled",
+        "draws": 10182,
+        "end_frame": 25439,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "1a3602f2be4e8e9524c887d8c9960466d0bc4ef206016931bc2e13ff08469a5f",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11339,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 73,
+            "steps": 517000
+          },
+          {
+            "a": 10000,
+            "draws": 12468,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 126,
+            "steps": 517000
+          },
+          {
+            "a": 11000,
+            "draws": 13536,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 84,
+            "steps": 517000
+          },
+          {
+            "a": 12000,
+            "draws": 14687,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 7,
+            "steps": 517000
+          },
+          {
+            "a": 13000,
+            "draws": 15880,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 15,
+            "steps": 517000
+          },
+          {
+            "a": 14000,
+            "draws": 16989,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 54,
+            "steps": 517000
+          },
+          {
+            "a": 15000,
+            "draws": 18081,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 60,
+            "steps": 517000
+          },
+          {
+            "a": 16000,
+            "draws": 19196,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 78,
+            "steps": 517000
+          },
+          {
+            "a": 17000,
+            "draws": 20298,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 60,
+            "steps": 517000
+          },
+          {
+            "a": 18000,
+            "draws": 21355,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 28,
+            "steps": 517000
+          },
+          {
+            "a": 19000,
+            "draws": 22487,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 39,
+            "steps": 517000
+          },
+          {
+            "a": 20000,
+            "draws": 23539,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 10,
+            "steps": 517000
+          },
+          {
+            "a": 21000,
+            "draws": 24658,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 95,
+            "steps": 517000
+          },
+          {
+            "a": 22000,
+            "draws": 25801,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 98,
+            "steps": 444631
+          },
+          {
+            "a": 23000,
+            "draws": 27002,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 315631
+          },
+          {
+            "a": 24000,
+            "draws": 28182,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 186631
+          },
+          {
+            "a": 25000,
+            "draws": 29217,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 59,
+            "steps": 57070
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "1d5f329436f2975e0e31e7d6fcefcaeb2a133e0c04c4a4b119aafabb553e6034",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280007000,
+        "terminal": "limit",
+        "ticks": 7759102,
+        "track": "desert-1",
+        "verified": null,
+        "wall_ms": 110076,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 110234,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {},
+      "job": [
+        "desert-1",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "short",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 25139,
+        "cap": 8000000,
+        "cpu_us": 27656378,
+        "cutoff": "disabled",
+        "draws": 10182,
+        "end_frame": 25439,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "1a3602f2be4e8e9524c887d8c9960466d0bc4ef206016931bc2e13ff08469a5f",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11339,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 32,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12468,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 5,
+            "steps": 130000
+          },
+          {
+            "a": 11000,
+            "draws": 13536,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 71,
+            "steps": 130000
+          },
+          {
+            "a": 12000,
+            "draws": 14687,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 42,
+            "steps": 130000
+          },
+          {
+            "a": 13000,
+            "draws": 15880,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 77,
+            "steps": 130000
+          },
+          {
+            "a": 14000,
+            "draws": 16989,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 36,
+            "steps": 130000
+          },
+          {
+            "a": 15000,
+            "draws": 18081,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 6,
+            "steps": 130000
+          },
+          {
+            "a": 16000,
+            "draws": 19196,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 31,
+            "steps": 130000
+          },
+          {
+            "a": 17000,
+            "draws": 20298,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 118,
+            "steps": 130000
+          },
+          {
+            "a": 18000,
+            "draws": 21355,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 16,
+            "steps": 130000
+          },
+          {
+            "a": 19000,
+            "draws": 22487,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 29,
+            "steps": 130000
+          },
+          {
+            "a": 20000,
+            "draws": 23539,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 26,
+            "steps": 130000
+          },
+          {
+            "a": 21000,
+            "draws": 24658,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 58,
+            "steps": 130000
+          },
+          {
+            "a": 22000,
+            "draws": 25801,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 65,
+            "steps": 130000
+          },
+          {
+            "a": 23000,
+            "draws": 27002,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 125,
+            "steps": 130000
+          },
+          {
+            "a": 24000,
+            "draws": 28182,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 9,
+            "steps": 130000
+          },
+          {
+            "a": 25000,
+            "draws": 29217,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 27,
+            "steps": 57070
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "1d5f329436f2975e0e31e7d6fcefcaeb2a133e0c04c4a4b119aafabb553e6034",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280007000,
+        "terminal": "limit",
+        "ticks": 2171209,
+        "track": "desert-1",
+        "verified": null,
+        "wall_ms": 26942,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 27095,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "summer-7",
+        8,
+        1,
+        "standard",
+        8000,
+        "exchange",
+        "original",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 31129,
+        "cap": 8000000,
+        "cpu_us": 4449673,
+        "cutoff": "legacy",
+        "draws": 10254,
+        "end_frame": 9000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "342ea50a8f759515b6fb1f113261991f5f4ea75e8b3c937e20d97081b17f19a3",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11373,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 182664
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "353c38352a855c80f4ecb0793a76493228541b5fab5ef7af26effac91e77ec46",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 8,
+        "stream": 280208001,
+        "terminal": "no_candidate",
+        "ticks": 222793,
+        "track": "summer-7",
+        "verified": null,
+        "wall_ms": 4301,
+        "worker": 1
+      },
+      "status": "completed",
+      "total_wall_ms": 4438,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "summer-7",
+        8,
+        1,
+        "standard",
+        8000,
+        "exchange",
+        "short",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 31129,
+        "cap": 8000000,
+        "cpu_us": 4631734,
+        "cutoff": "legacy",
+        "draws": 10254,
+        "end_frame": 10000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "342ea50a8f759515b6fb1f113261991f5f4ea75e8b3c937e20d97081b17f19a3",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11373,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 103,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12494,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 53664
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "353c38352a855c80f4ecb0793a76493228541b5fab5ef7af26effac91e77ec46",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 8,
+        "stream": 280208001,
+        "terminal": "no_candidate",
+        "ticks": 223793,
+        "track": "summer-7",
+        "verified": null,
+        "wall_ms": 4451,
+        "worker": 1
+      },
+      "status": "completed",
+      "total_wall_ms": 4594,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "historical_complete_match": null,
+        "historical_decision_prefix_match": true,
+        "historical_decisions_matched": 15
+      },
+      "job": [
+        "summer-7",
+        8,
+        1,
+        "standard",
+        8000,
+        "exchange",
+        "original",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 31129,
+        "cap": 8000000,
+        "cpu_us": 124277511,
+        "cutoff": "disabled",
+        "draws": 10254,
+        "end_frame": 24000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "342ea50a8f759515b6fb1f113261991f5f4ea75e8b3c937e20d97081b17f19a3",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11373,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 116,
+            "steps": 517000
+          },
+          {
+            "a": 10000,
+            "draws": 12494,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 67,
+            "steps": 517000
+          },
+          {
+            "a": 11000,
+            "draws": 13577,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 7,
+            "steps": 517000
+          },
+          {
+            "a": 12000,
+            "draws": 14711,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 105,
+            "steps": 517000
+          },
+          {
+            "a": 13000,
+            "draws": 15810,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 109,
+            "steps": 517000
+          },
+          {
+            "a": 14000,
+            "draws": 16940,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 92,
+            "steps": 517000
+          },
+          {
+            "a": 15000,
+            "draws": 18105,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 41,
+            "steps": 517000
+          },
+          {
+            "a": 16000,
+            "draws": 19264,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 67,
+            "steps": 517000
+          },
+          {
+            "a": 17000,
+            "draws": 20462,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 517000
+          },
+          {
+            "a": 18000,
+            "draws": 21612,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 1,
+            "steps": 517000
+          },
+          {
+            "a": 19000,
+            "draws": 22750,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 517000
+          },
+          {
+            "a": 20000,
+            "draws": 23847,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 517000
+          },
+          {
+            "a": 21000,
+            "draws": 24986,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 114,
+            "steps": 517000
+          },
+          {
+            "a": 22000,
+            "draws": 26041,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 73,
+            "steps": 517000
+          },
+          {
+            "a": 23000,
+            "draws": 27241,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 57,
+            "steps": 517000
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "353c38352a855c80f4ecb0793a76493228541b5fab5ef7af26effac91e77ec46",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 8,
+        "stream": 280208001,
+        "terminal": "budget",
+        "ticks": 7795129,
+        "track": "summer-7",
+        "verified": null,
+        "wall_ms": 122375,
+        "worker": 1
+      },
+      "status": "completed",
+      "total_wall_ms": 122520,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {},
+      "job": [
+        "summer-7",
+        8,
+        1,
+        "standard",
+        8000,
+        "exchange",
+        "short",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 31129,
+        "cap": 8000000,
+        "cpu_us": 39865766,
+        "cutoff": "disabled",
+        "draws": 10254,
+        "end_frame": 31429,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "342ea50a8f759515b6fb1f113261991f5f4ea75e8b3c937e20d97081b17f19a3",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11373,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 103,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12494,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 25,
+            "steps": 130000
+          },
+          {
+            "a": 11000,
+            "draws": 13577,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 43,
+            "steps": 130000
+          },
+          {
+            "a": 12000,
+            "draws": 14711,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 119,
+            "steps": 130000
+          },
+          {
+            "a": 13000,
+            "draws": 15810,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 31,
+            "steps": 130000
+          },
+          {
+            "a": 14000,
+            "draws": 16940,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 112,
+            "steps": 130000
+          },
+          {
+            "a": 15000,
+            "draws": 18105,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 12,
+            "steps": 130000
+          },
+          {
+            "a": 16000,
+            "draws": 19264,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 94,
+            "steps": 130000
+          },
+          {
+            "a": 17000,
+            "draws": 20462,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 112,
+            "steps": 130000
+          },
+          {
+            "a": 18000,
+            "draws": 21612,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 117,
+            "steps": 130000
+          },
+          {
+            "a": 19000,
+            "draws": 22750,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 59,
+            "steps": 130000
+          },
+          {
+            "a": 20000,
+            "draws": 23847,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 130000
+          },
+          {
+            "a": 21000,
+            "draws": 24986,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 130000
+          },
+          {
+            "a": 22000,
+            "draws": 26041,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 98,
+            "steps": 130000
+          },
+          {
+            "a": 23000,
+            "draws": 27241,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 48,
+            "steps": 130000
+          },
+          {
+            "a": 24000,
+            "draws": 28393,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 114,
+            "steps": 130000
+          },
+          {
+            "a": 25000,
+            "draws": 29595,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 130000
+          },
+          {
+            "a": 26000,
+            "draws": 30729,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 130000
+          },
+          {
+            "a": 27000,
+            "draws": 31809,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 80,
+            "steps": 130000
+          },
+          {
+            "a": 28000,
+            "draws": 32976,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 21,
+            "steps": 130000
+          },
+          {
+            "a": 29000,
+            "draws": 34048,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 121,
+            "steps": 130000
+          },
+          {
+            "a": 30000,
+            "draws": 35164,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 99,
+            "steps": 130000
+          },
+          {
+            "a": 31000,
+            "draws": 36301,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 122,
+            "steps": 55770
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "353c38352a855c80f4ecb0793a76493228541b5fab5ef7af26effac91e77ec46",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 8,
+        "stream": 280208001,
+        "terminal": "limit",
+        "ticks": 2955899,
+        "track": "summer-7",
+        "verified": null,
+        "wall_ms": 39070,
+        "worker": 1
+      },
+      "status": "completed",
+      "total_wall_ms": 39209,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "winter-3",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "original",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 34378,
+        "cap": 8000000,
+        "cpu_us": 5866450,
+        "cutoff": "legacy",
+        "draws": 10289,
+        "end_frame": 9000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "98c89f476036feffa8e047f5cb0656c7dcae56cc5bc59ad96f8b43e64be6de09",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11448,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 383904
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "c38adc0b55ef9757c77fc26061db60b33fff81755e77a7d6a7436ed769fa4e1d",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280307000,
+        "terminal": "no_candidate",
+        "ticks": 427282,
+        "track": "winter-3",
+        "verified": null,
+        "wall_ms": 5679,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 5819,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "winter-3",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "short",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 34378,
+        "cap": 8000000,
+        "cpu_us": 5945843,
+        "cutoff": "legacy",
+        "draws": 10289,
+        "end_frame": 11000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "98c89f476036feffa8e047f5cb0656c7dcae56cc5bc59ad96f8b43e64be6de09",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11448,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 17,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12548,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 92,
+            "steps": 130000
+          },
+          {
+            "a": 11000,
+            "draws": 13666,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 125904
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "c38adc0b55ef9757c77fc26061db60b33fff81755e77a7d6a7436ed769fa4e1d",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280307000,
+        "terminal": "no_candidate",
+        "ticks": 429282,
+        "track": "winter-3",
+        "verified": null,
+        "wall_ms": 5740,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 5873,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "historical_complete_match": null,
+        "historical_decision_prefix_match": true,
+        "historical_decisions_matched": 15
+      },
+      "job": [
+        "winter-3",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "original",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 34378,
+        "cap": 8000000,
+        "cpu_us": 100123238,
+        "cutoff": "disabled",
+        "draws": 10289,
+        "end_frame": 24000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "98c89f476036feffa8e047f5cb0656c7dcae56cc5bc59ad96f8b43e64be6de09",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11448,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 17,
+            "steps": 517000
+          },
+          {
+            "a": 10000,
+            "draws": 12548,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 56,
+            "steps": 517000
+          },
+          {
+            "a": 11000,
+            "draws": 13666,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 29,
+            "steps": 517000
+          },
+          {
+            "a": 12000,
+            "draws": 14796,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 517000
+          },
+          {
+            "a": 13000,
+            "draws": 15901,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 106,
+            "steps": 517000
+          },
+          {
+            "a": 14000,
+            "draws": 16977,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 3,
+            "steps": 517000
+          },
+          {
+            "a": 15000,
+            "draws": 18103,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 43,
+            "steps": 517000
+          },
+          {
+            "a": 16000,
+            "draws": 19238,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 9,
+            "steps": 517000
+          },
+          {
+            "a": 17000,
+            "draws": 20345,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 108,
+            "steps": 517000
+          },
+          {
+            "a": 18000,
+            "draws": 21483,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 34,
+            "steps": 517000
+          },
+          {
+            "a": 19000,
+            "draws": 22643,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 30,
+            "steps": 517000
+          },
+          {
+            "a": 20000,
+            "draws": 23694,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 48,
+            "steps": 517000
+          },
+          {
+            "a": 21000,
+            "draws": 24800,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 88,
+            "steps": 517000
+          },
+          {
+            "a": 22000,
+            "draws": 25931,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 19,
+            "steps": 517000
+          },
+          {
+            "a": 23000,
+            "draws": 27038,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 104,
+            "steps": 517000
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "c38adc0b55ef9757c77fc26061db60b33fff81755e77a7d6a7436ed769fa4e1d",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280307000,
+        "terminal": "budget",
+        "ticks": 7798378,
+        "track": "winter-3",
+        "verified": null,
+        "wall_ms": 98995,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 99133,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {},
+      "job": [
+        "winter-3",
+        7,
+        0,
+        "once",
+        8000,
+        "exchange",
+        "short",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 34378,
+        "cap": 8000000,
+        "cpu_us": 46892736,
+        "cutoff": "disabled",
+        "draws": 10289,
+        "end_frame": 34678,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "98c89f476036feffa8e047f5cb0656c7dcae56cc5bc59ad96f8b43e64be6de09",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11448,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 17,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12548,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 92,
+            "steps": 130000
+          },
+          {
+            "a": 11000,
+            "draws": 13666,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 110,
+            "steps": 130000
+          },
+          {
+            "a": 12000,
+            "draws": 14796,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 2,
+            "steps": 130000
+          },
+          {
+            "a": 13000,
+            "draws": 15901,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 115,
+            "steps": 130000
+          },
+          {
+            "a": 14000,
+            "draws": 16977,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 88,
+            "steps": 130000
+          },
+          {
+            "a": 15000,
+            "draws": 18103,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 107,
+            "steps": 130000
+          },
+          {
+            "a": 16000,
+            "draws": 19238,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 91,
+            "steps": 130000
+          },
+          {
+            "a": 17000,
+            "draws": 20345,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 66,
+            "steps": 130000
+          },
+          {
+            "a": 18000,
+            "draws": 21483,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 87,
+            "steps": 130000
+          },
+          {
+            "a": 19000,
+            "draws": 22643,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 57,
+            "steps": 130000
+          },
+          {
+            "a": 20000,
+            "draws": 23694,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 113,
+            "steps": 130000
+          },
+          {
+            "a": 21000,
+            "draws": 24800,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 43,
+            "steps": 130000
+          },
+          {
+            "a": 22000,
+            "draws": 25931,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 118,
+            "steps": 130000
+          },
+          {
+            "a": 23000,
+            "draws": 27038,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 33,
+            "steps": 130000
+          },
+          {
+            "a": 24000,
+            "draws": 28158,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 86,
+            "steps": 130000
+          },
+          {
+            "a": 25000,
+            "draws": 29280,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 46,
+            "steps": 130000
+          },
+          {
+            "a": 26000,
+            "draws": 30396,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 86,
+            "steps": 130000
+          },
+          {
+            "a": 27000,
+            "draws": 31568,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 68,
+            "steps": 130000
+          },
+          {
+            "a": 28000,
+            "draws": 32755,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 127,
+            "steps": 130000
+          },
+          {
+            "a": 29000,
+            "draws": 33912,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 126,
+            "steps": 130000
+          },
+          {
+            "a": 30000,
+            "draws": 35057,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 52,
+            "steps": 130000
+          },
+          {
+            "a": 31000,
+            "draws": 36198,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 102,
+            "steps": 130000
+          },
+          {
+            "a": 32000,
+            "draws": 37297,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 81,
+            "steps": 130000
+          },
+          {
+            "a": 33000,
+            "draws": 38392,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 120,
+            "steps": 130000
+          },
+          {
+            "a": 34000,
+            "draws": 39448,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 88140
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "c38adc0b55ef9757c77fc26061db60b33fff81755e77a7d6a7436ed769fa4e1d",
+        "prefix_ticks": 9000,
+        "receiver": "once",
+        "seed": 7,
+        "stream": 280307000,
+        "terminal": "limit",
+        "ticks": 3381518,
+        "track": "winter-3",
+        "verified": null,
+        "wall_ms": 45983,
+        "worker": 0
+      },
+      "status": "completed",
+      "total_wall_ms": 46140,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "winter-5",
+        7,
+        2,
+        "standard",
+        8000,
+        "exchange",
+        "original",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 18306,
+        "cap": 8000000,
+        "cpu_us": 11253054,
+        "cutoff": "legacy",
+        "draws": 10030,
+        "end_frame": 9000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "62d47595ad003cfb0b44053a2a59c927cb337f83cec00553472047f4574981b6",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11226,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 206916
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "f1fc245ff1baa220f28a4778d64bc6ac14c56d991be3c6c939872f1f9028d871",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 7,
+        "stream": 280407002,
+        "terminal": "no_candidate",
+        "ticks": 234222,
+        "track": "winter-5",
+        "verified": null,
+        "wall_ms": 11082,
+        "worker": 2
+      },
+      "status": "completed",
+      "total_wall_ms": 11226,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "pilot_complete_non_timing_match": true
+      },
+      "job": [
+        "winter-5",
+        7,
+        2,
+        "standard",
+        8000,
+        "exchange",
+        "short",
+        "legacy"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 18306,
+        "cap": 8000000,
+        "cpu_us": 11062258,
+        "cutoff": "legacy",
+        "draws": 10030,
+        "end_frame": 10000,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "62d47595ad003cfb0b44053a2a59c927cb337f83cec00553472047f4574981b6",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11226,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 54,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12308,
+            "expired_at_horizon": 0,
+            "finite": 0,
+            "index": -1,
+            "steps": 77916
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "f1fc245ff1baa220f28a4778d64bc6ac14c56d991be3c6c939872f1f9028d871",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 7,
+        "stream": 280407002,
+        "terminal": "no_candidate",
+        "ticks": 235222,
+        "track": "winter-5",
+        "verified": null,
+        "wall_ms": 10900,
+        "worker": 2
+      },
+      "status": "completed",
+      "total_wall_ms": 11033,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {
+        "historical_complete_match": true,
+        "historical_decision_prefix_match": true,
+        "historical_decisions_matched": 10
+      },
+      "job": [
+        "winter-5",
+        7,
+        2,
+        "standard",
+        8000,
+        "exchange",
+        "original",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 18306,
+        "cap": 8000000,
+        "cpu_us": 201324965,
+        "cutoff": "disabled",
+        "draws": 10030,
+        "end_frame": 18606,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "62d47595ad003cfb0b44053a2a59c927cb337f83cec00553472047f4574981b6",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11226,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 76,
+            "steps": 517000
+          },
+          {
+            "a": 10000,
+            "draws": 12308,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 115,
+            "steps": 517000
+          },
+          {
+            "a": 11000,
+            "draws": 13397,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 106,
+            "steps": 517000
+          },
+          {
+            "a": 12000,
+            "draws": 14582,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 67,
+            "steps": 517000
+          },
+          {
+            "a": 13000,
+            "draws": 15724,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 123,
+            "steps": 517000
+          },
+          {
+            "a": 14000,
+            "draws": 16787,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 114,
+            "steps": 517000
+          },
+          {
+            "a": 15000,
+            "draws": 17862,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 60,
+            "steps": 466174
+          },
+          {
+            "a": 16000,
+            "draws": 18953,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 58,
+            "steps": 337174
+          },
+          {
+            "a": 17000,
+            "draws": 20168,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 0,
+            "steps": 208174
+          },
+          {
+            "a": 18000,
+            "draws": 21278,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 19,
+            "steps": 78780
+          }
+        ],
+        "policy": "original",
+        "prefix_sha256": "f1fc245ff1baa220f28a4778d64bc6ac14c56d991be3c6c939872f1f9028d871",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 7,
+        "stream": 280407002,
+        "terminal": "limit",
+        "ticks": 4219608,
+        "track": "winter-5",
+        "verified": null,
+        "wall_ms": 200537,
+        "worker": 2
+      },
+      "status": "completed",
+      "total_wall_ms": 200676,
+      "verification": null
+    },
+    {
+      "acquisition_verification_replay_ticks": 0,
+      "acquisition_verifier_calls": 0,
+      "comparison": {},
+      "job": [
+        "winter-5",
+        7,
+        2,
+        "standard",
+        8000,
+        "exchange",
+        "short",
+        "disabled"
+      ],
+      "row": {
+        "b": 1000,
+        "base_ms": 18306,
+        "cap": 8000000,
+        "cpu_us": 69858838,
+        "cutoff": "disabled",
+        "draws": 10030,
+        "end_frame": 18606,
+        "finish_ms": null,
+        "h": 8000,
+        "input_sha256": null,
+        "lock_sha256": "62d47595ad003cfb0b44053a2a59c927cb337f83cec00553472047f4574981b6",
+        "mode": "exchange",
+        "path": [
+          {
+            "a": 9000,
+            "draws": 11226,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 54,
+            "steps": 130000
+          },
+          {
+            "a": 10000,
+            "draws": 12308,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 110,
+            "steps": 130000
+          },
+          {
+            "a": 11000,
+            "draws": 13397,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 55,
+            "steps": 130000
+          },
+          {
+            "a": 12000,
+            "draws": 14582,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 88,
+            "steps": 130000
+          },
+          {
+            "a": 13000,
+            "draws": 15724,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 123,
+            "steps": 130000
+          },
+          {
+            "a": 14000,
+            "draws": 16787,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 65,
+            "steps": 130000
+          },
+          {
+            "a": 15000,
+            "draws": 17862,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 82,
+            "steps": 130000
+          },
+          {
+            "a": 16000,
+            "draws": 18953,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 29,
+            "steps": 130000
+          },
+          {
+            "a": 17000,
+            "draws": 20168,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 76,
+            "steps": 130000
+          },
+          {
+            "a": 18000,
+            "draws": 21278,
+            "expired_at_horizon": 0,
+            "finite": 129,
+            "index": 86,
+            "steps": 78780
+          }
+        ],
+        "policy": "short",
+        "prefix_sha256": "f1fc245ff1baa220f28a4778d64bc6ac14c56d991be3c6c939872f1f9028d871",
+        "prefix_ticks": 9000,
+        "receiver": "standard",
+        "seed": 7,
+        "stream": 280407002,
+        "terminal": "limit",
+        "ticks": 1276086,
+        "track": "winter-5",
+        "verified": null,
+        "wall_ms": 69150,
+        "worker": 2
+      },
+      "status": "completed",
+      "total_wall_ms": 69292,
+      "verification": null
+    }
+  ],
+  "manifest_sha256": "5734e2ad17cfc6ea16a6dd886495011a092db6835b81735f495f5b5b25d5a77e",
+  "protocol": "adaptive-pruning-cutoff-factorial"
+}

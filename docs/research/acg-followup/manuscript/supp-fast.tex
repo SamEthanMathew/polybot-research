@@ -1,0 +1,132 @@
+\newstudy{Three predictions before generating new solutions}\label{read:prospective}
+
+The two earlier sets of mixed windows suggested that sharing the last
+block would preserve more finishes. We also knew how the two ending rules
+fared on those runs. To test these observations on new searches we fixed
+three predictions before generation. We used the fastest archived starting
+lap on each of the same 14 tracks and eight fresh stream pairs per track.
+
+\topic{What we expected}
+The primary prediction was that Last would allow more finishes in total
+than First. We predicted that Probe would finish more attempts than Fast
+and that Coin's expectation would exceed First. A prediction about the
+total allows individual reversals. All comparisons use this new set alone.
+
+\resulttable{fast-selection}{Eight attempts per track. $T$ and Gap give
+the starting time and how much faster it is than the earlier reference,
+in ms. A and B are Standard and Once finishes. Both counts joint finishes,
+Kept the eligible pairs and Near those within both tolerances. A cuts and
+B cuts count distinct openings by track, tick and inputs. Own and Cross
+count whole continuations that finished by $T+2$\,s.}
+
+\topic{What changed}
+Choose new generation and recovery labels at least 100,000 draws apart
+on the generator's circular sequence, also checking 2,332 earlier starts.
+Require timely crossings, distinct openings and over eight seconds
+remaining on each solution, without filtering by distance.
+
+Both searches finished in 70 pairs. In one (Winter~5, replicate~4)
+the controls never differed. The other 69 had cuts at one to five
+seconds and a median separation of 1.77\,cm. Summer~7 and Winter~3
+each had finishes under both rules but never in the same pair.
+
+\detail{The tracks and the faster recordings were already known. Laps,
+search streams and selection change together. A difference between the
+two sets need not be due to lap speed. Local plans and file digests do
+not constitute external registration.}
+
+\newstudy{Sharing under the faster starting laps}
+
+Run all four orders on both openings. Use the new starting lap for
+guidance, checkpoint times and the limit $T+300$\,ms. Allow separate
+search at $b+8$\,s with a common stream. Count all early exits.
+
+\resulttable{fast-tracks}{All columns except Track count receivers. In
+the two-letter orders O means own and B means borrowed. Free and the
+three agreement constraints allow hindsight. Fast and Probe enforce
+a common ending after each car's own first block.}
+
+\topic{Count the pairs as well as the finishes}
+Compare the two maxima within each pair. Each gives at least one finish
+if any assignment works, and each can add at most one more. Their difference
+therefore equals the difference in whether the two openings can both finish.
+
+\resulttable{fast-results}{Of the eligible pairs, Free, Both, First and Last
+count pairs with two successful assignments under that constraint.
+The next three columns compare Last with First. Low and High count
+\emph{individual finishes} with each first block own, choosing the worse
+or better common ending within each pair.}
+
+Last led by 24 finishes, as predicted. Of 59 pairs permitting two
+finishes, 52 lost one when both blocks had to agree. Letting only the
+first block differ recovered the second finish in 24. Letting only
+the last differ recovered none. The recordings differed in both blocks
+in all 69 pairs. No recorded finish missed a strict checkpoint time.
+
+\detail{Five and Nine identify groups of tracks within the new
+experiment. All combines only these new records. Dashes mean no eligible pair.}
+
+\newstudy{What the two replays can tell the editor}
+
+For each opening, follow its first block and the other's last block once
+before scheduling the new searches. Rank any finish during playback
+ahead of a live handoff, and a live handoff ahead of a failed playback.
+Compare finishes by time and live handoffs by unrounded Standard score
+against the starting lap. All failures tie. Let the better-ranked borrower
+use the other's ending. Break ties using Fast, preferring A on a time tie.
+
+\resulttable{fast-cost}{A and B take the indicated ending in every pair.
+Better, Equal, Slower and Fail compare with each opening's saved solution.
+Gain sums improvements in ms when keeping the faster time. Search,
+Test, Check and Total give millions of steps, rounded separately.}
+
+\topic{What each decision costs}
+Charge Probe both extra drives from tick zero. This time each includes
+all three reference traces as well as actual playback. Check adds
+$T+3F$ for each successful attempt. The total excludes the preceding
+generation of the two saved laps, work on other assignments and the
+opaque verifier calls. An early stop can reduce a rule's cost.
+All 138 probes reached a live handoff. The two scores never tied.
+Probe disagreed with Fast on 36 of 69 pairs. We recorded both choices
+for each pair before starting any of the 552 scheduled assignments.
+
+\resulttable{fast-weights}{Difference in percentage points with equal
+weight for each eligible pair, each represented track or each distinct
+Standard opening. Within a track or opening weight pairs equally.
+All four differences use individual finishes.}
+
+Probe lost to Fast, contrary to prediction. It gained in six pairs,
+lost in eleven (once by two) and tied in 52. Its 1.23\% lower work includes
+both probes. It improved seven more laps but finished six fewer.
+Both rules fell short of Own on both measures. Each fixed supplier
+gave 83 finishes. Coin therefore exceeded First in expectation, as
+predicted. This is a comparison of attempted finishes. An editor could
+keep all 138 saved solutions.
+
+\newstudy{Which comparisons change across tracks?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/sharing-contrast.pdf}
+\Description{The left column compares the two hindsight constraints, and the right compares the two pre-search rules. Sharing the ending gives at least as many finishes on each represented track in both versions. The probe rule led overall in the two earlier sets, and trailed on the faster starting laps in both groups.}
+\caption{Attempted finish differences with the starting guide. Old and New count pairs
+by track. The group summaries pool receivers in the
+respective set. Joining the two values on one track compares different
+searches on the same layout. Plotting code by OpenAI Codex.}
+\label{fig:sharing-contrast}
+\end{figure}
+
+\topic{What a positive value means}
+In the left panel it means more pairs with two successes under Last
+than under First, divided by twice the pair count and expressed as a
+percentage. On the right, a switch of donor can change the outcome on
+either car or both. A change in sign on one side need not coincide with
+a change on the other.
+
+\topic{Comparing only tracks present in both sets}
+With equal weight per shared track, Last's lead fell from 31.02 to
+22.22 points on the three represented tracks of Five and from 19.51
+to 13.86 on all of Nine. Probe minus Fast went from $-1.27$ to $-13.89$
+and from $+6.22$ to $-1.95$ points respectively. This comparison was
+specified after generation and before probes or play. Different pairs
+qualified in the two versions.

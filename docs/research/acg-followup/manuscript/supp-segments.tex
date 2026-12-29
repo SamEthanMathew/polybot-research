@@ -1,0 +1,213 @@
+\newstudy{Does the midpoint decide the result?}\label{read:segments}
+
+The first comparison split eight seconds in half. A planner retaining
+separate choices for four seconds could also keep, for example, the
+first and third two-second blocks separate. Does sharing the ending
+still work best if we allow every such choice?
+
+Number the two-second blocks 1 to 4 in order. Write 24 to require
+agreement in 2 and 4, leaving 1 and 3 free. Either opening may receive
+any of 16 sequences of suppliers. Each row below permits 64 joint
+assignments per pair, including choices that agree in more places
+than required. We maximise within a row, keeping the same restriction
+across all 54 qualifying pairs on Nine.
+
+\topic{One prediction}
+We knew all results for the four original windows. Before testing the
+other twelve we predicted that 34 would let both openings finish on
+strictly more pairs than every other row. A tie fails. All other
+comparisons here describe these same attempts.
+
+\resulttable{segments-six}{Pairs counts pairs permitting two finishes.
+Tracks and Prefixes give percentages when each of the nine tracks or
+19 Standard prefixes has equal weight. Win, Tie and Loss compare 34
+against the indicated row. Fin counts individual finishes out of 108
+in hindsight. Fast and Two give individual and joint finishes when
+the faster saved lap supplies the shared positions (A on ties) and
+each opening uses its own controls elsewhere.}
+
+\resulttable{segments-track}{Pairs permitting both openings to finish
+under each restriction. Replicates on the same track can share an
+opening. Every column uses the same measured outcomes.}
+
+The prediction passed narrowly. Against 24, the gains on Summer~1
+(replicates 2 and 7) shared one Standard prefix. On Desert~2 one
+pair went each way. Without Summer~1 the two rows tie. Keeping
+one pair per Standard prefix can put 34 one behind or two ahead.
+
+\newstudy{What do the extra windows make possible?}\label{read:segmentmap}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\linewidth]{figures/segments.pdf}
+\Description{Columns follow each of the 54 eligible pairs on Nine. Rows show the required positions of agreement, grouped by number of shared blocks. A plus means both finishes under the faster lap rule, a dot means possible only with a different choice, and a blank means no joint success.}
+\caption{A plus marks two finishes with Fast, a dot two with another choice
+only, a blank no joint success. Columns give track and replicate.
+Best and Fast count pairs. Plotting code by OpenAI Codex.}
+\label{fig:segments}
+\end{figure}
+
+\resulttable{segments-old}{Individual and joint finishes with four or
+16 windows. Gain counts pairs newly permitting two finishes.}
+
+\resulttable{segments-flow}{Old rows and new columns. Common requires
+one window for both. Otherwise Either permits each half separately,
+Ending just 34 and Neither no half. Short lacks two individual successes.}
+
+Two of the 37 conflicts now permit a common window. Of the 15
+previously allowing neither half, five now permit 34 and six permit 24.
+
+\newstudy{From 32 measurements to 256 joint choices}\label{read:subsets}
+
+Let $S_A,S_B$ be the sets of successful windows under the starting
+guide. For a required set $R$ of common positions, group each set by
+the word $u$ it spells there. Let $a_u$ and $b_u$ count its members in
+the respective groups. Each opening has $m=2^{4-|R|}$ available windows
+in every group, counting failures. The counts of choices finishing
+both cars and neither are
+\[
+ K_R=\sum_u a_u b_u,\qquad
+ Z_R=\sum_u (m-a_u)(m-b_u).
+\]
+Thus $K_R>0$ is equivalent to overlap of the two lists of successful
+words. With $C_R=2^{8-|R|}$ choices, $1+(K_R-Z_R)/C_R$ is the mean
+number of individual finishes for uniform choice. It is always
+$(|S_A|+|S_B|)/16$, since each window has $m$ partners.
+
+\resulttable{segments-all}{Choices, Two and Zero sum $C_R$, $K_R$ and
+$Z_R$ across pairs. Joint counts pairs with $K_R>0$. Best counts
+individual finishes in hindsight. Fast and Joint fast give individual
+and joint finishes using only saved times. Cost charges the two attempts
+chosen by that rule per pair, in millions of steps including direct checks.}
+
+Fast always keeps the faster solution's entire window. With no required
+agreement it gives Own. Its assignments for 12 and 34 are exactly those
+from the earlier first and last block comparisons. The other rows show
+how a rule using the same information depends on placement. The
+hindsight maximum leaves the work of discovering successful windows
+unpriced.
+
+With Fast, 23, 34 and 234 each give 76 individual finishes and 23
+pairs with two. Requiring three shared blocks (234) leaves only
+the first two seconds open. The same totals hide changes. Switching
+from 34 to 234 gains seven recipients and loses seven. The faster
+car keeps its own window in every case.
+
+\detail{We checked the products by enumerating all 256 ordered choices
+per pair. These options reuse the same measurements throughout.}
+
+\newstudy{How little must stay specific to an opening?}\label{read:exceptions}
+
+When two finishes are possible, compare every successful window on A
+with every successful window on B. A position is mandatory if they
+always differ there. To check this, require agreement at just that
+position and see whether this rules out two finishes. Apply this
+test even to choices that differ in many other places.
+
+\topic{Minimum size and minimal sets}
+Let $D$ be a set of positions allowed to differ. Two finishes are
+possible precisely when $K_{R}>0$ for the remaining positions
+$R=\{1,2,3,4\}\setminus D$. A sufficient $D$ is minimal if none of its
+proper subsets suffices. For a minimal $D$, every successful witness
+must differ at \emph{all} of its positions. Otherwise we could remove
+one. The smallest size of any such set gives the minimum number of
+positions that must be kept separate. A larger minimal set can also
+exist.
+
+\resulttable{segments-diff}{Mandatory counts pairs where the row is
+the exact set of compulsory differences. Minimal counts pairs for
+which the row is minimal, Shortest those where it also has minimum
+size. Sufficient allows differences anywhere within that row. None
+is the empty set. Only the first count partitions the feasible pairs.}
+
+The minimum was zero positions on 17 pairs, one on 21, two on
+five, three on five and all four on four. In two further pairs at
+least one opening never finished. Among the 35 conflicts, the
+counts requiring differences at positions 1 through 4 were 33,
+12, 10 and 4. We checked the direction afterwards. In each such
+case each opening had to use its own supplier at that position.
+
+On Desert~5 replicate~3, ABAA for A and BBAA for B differ only
+in the first position. BABB for A and BBBB for B differ only in
+the second. Some difference is necessary but neither position is
+mandatory. Summer~3 replicate~6 is the only other such pair.
+
+\detail{The file \texttt{segments-minimal.csv} lists one witness for
+each minimal set in every feasible pair. Each window is a sequence
+of suppliers, with A for Standard and B for Once. An opening without
+a success has no witness.}
+
+\newstudy{When do the labels describe the same inputs?}\label{read:seglabels}
+
+An A and a B at one position can refer to the same two seconds of
+input. We compared the digests of both blocks at each position with
+the count of ticks where they differed. Retain the labels for the
+analysis above, then collapse identical sequences and repeat the
+calculation.
+
+\resulttable{segments-unique}{Labelled counts joint choices by supplier.
+Distinct counts each pair of planned input sequences once within a
+case. Two and Zero give choices finishing both cars or neither under
+the corresponding count.}
+
+If $e$ positions have identical input sequences across the two
+suppliers and $k$ of those are required to agree, each distinct joint
+assignment has $2^{2e-k}$ labels. Removing duplicates leaves the
+per-pair proportion of joint successes unchanged. Dividing pooled
+counts can give pairs unequal weights and change the ranking. Our
+prediction counts every pair once.
+
+\topic{Planned sequences and actual histories}
+A checkpoint deadline can stop playback before reaching a position
+that distinguishes the two windows. We count such assignments in
+full. The work comparison charges only what the two attempts actually
+used. We check the control histories at handoff separately from the
+scheduled inputs.
+
+In all 54 pairs every block differed. The two suppliers' control
+sequences differed by at least 13, 2, 8 and 7 ticks at positions
+1, 2, 3 and 4 respectively, with medians 133.5, 59.5, 82.5 and
+114 ticks out of 2,000. Thus all 16 planned sequences differed
+within each opening. No two collapsed to the same played history
+on an early exit either.
+
+\topic{A smaller search suggested by the data}
+After observing all 16 windows, we fixed each opening's first
+position to its own inputs and required a common ending (34).
+Trying eight windows per opening retained 41 of the 42 possible
+pairs at 70.6\% of the charged steps. Fixing the second position
+instead retained 38 at 54.1\%. The two methods tied on 49 pairs.
+Winter~4 replicate~7 alone favoured fixing the second position.
+
+\newstudy{Work by window on the nine tracks}\label{read:segcost}
+
+The four earlier assignments for each opening already had measurements.
+Read them in terms of absolute suppliers, with no change to the
+receiving opening. AA becomes AAAA and AB becomes AABB. Likewise BA
+becomes BBAA and BB becomes BBBB. We evaluated the remaining twelve
+windows on both openings for each pair.
+
+\resulttable{segments-work}{Each window has 108 attempts. Fin counts
+finishes, Early counts playback deadline exits, Late counts late
+checkpoint crossings on finishes. Search includes three traces, playback
+and search. Checks charges $T+3F$ per finish. The three work columns
+are in millions of simulator steps. Earlier and Added give subtotals.}
+
+The 1,296 additions cost 4,413,533,796 of the 9,815,965,872
+reserved steps. This includes 35,135,686 steps of direct checks.
+Seventy-two attempts stopped during playback, 395 found no
+candidate at the first decision and 364 reached an empty pool
+later. Another 102 reached the time limit. All 363 finishes
+met every checkpoint deadline.
+
+\topic{Independent playback processes}
+All 363 recordings were distinct by track, time and applied inputs.
+The offline verifier in SpiderMonkey~115 and Chrome~151 accepted
+all 363 at the stated time and rejected each one millisecond earlier
+and later, 726 rejections per runtime. These checks use the same
+game logic. They do not validate how an earlier snapshot was saved.
+
+\detail{Earlier uses AAAA, AABB, BBAA and BBBB. Added uses all twelve
+remaining windows. We retained early exits and verified agreement on
+identical histories within opening and stream. Internal game verification
+steps and the two additional runtime checks are outside this meter.}

@@ -1,0 +1,43 @@
+\newstudy{How much do repeated openings matter?}\label{read:weights}
+
+With the starting guide, requiring a common window costs at most one
+finish per pair. Each block can also be tested separately.
+
+\resulttable{sharing-losses}{Losses relative to choosing separately with
+hindsight. First alone and Last alone count pairs conflicting only on the
+named block. Overlap counts conflicts on both. Whole only counts pairs
+where either single constraint can be met without loss, yet requiring both
+costs one finish. These four categories sum to Any loss.}
+
+On the original tracks, 113 pairs had some success on each opening,
+eight only on one and one on neither. Of the 113, both could finish
+in 27 pairs with a common window, 30 with a common first block and
+109 with a common last block. On the further tracks 52 pairs had
+successes on both openings and two on one. Among the 52 the corresponding
+counts were 15, 15 and 37. Pairs with only one solvable opening incur
+no loss under the sharing requirement.
+
+\topic{A pattern that can be missed}
+The three Whole only cases on the original panel were all on Summer~7.
+For example, in the pair at seed~8, worker~7, opening A finished with AA,
+AB and BA. Opening B finished only with BB. Both can start with B, by
+assigning BA and BB. Both can end with B, by assigning AB and BB.
+Requiring both at once forces opening A to take BB too, its one
+unsuccessful window. This example was chosen after seeing the results.
+
+\resulttable{sharing-weights}{Differences in percentage points. Group pairs
+by track or distinct Standard opening, average within groups and weight
+groups equally. Pairs gives each pair equal weight. Omit low and high are
+the extrema after dropping one track at a time and weighting remaining
+pairs equally. The omitted tracks may differ by column.}
+
+\topic{Choosing an ending}
+Low keeps each first block own, then shares the worse ending in each
+pair. Fast last shares the faster saved lap's ending instead. Each
+comparison allows a new search. On the original panel Low exceeds the
+best shared first block under equal pair weights but loses that advantage
+under equal track or prefix weights. Which ending we select can matter
+even when the last block is easier to share.
+
+\detail{Group by track, cut and input digest. These post-hoc ranges describe
+sensitivity to weights among known cases.}

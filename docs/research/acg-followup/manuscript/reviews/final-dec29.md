@@ -1,0 +1,5 @@
+# Final internal review record
+
+29 December 2026. An internal AI game-search reviewer inspected the complete twelve-page article and requested three corrections. The paper now gives both verifier totals, permits different suppliers in the two shared ending positions, and places repeated-prefix sensitivity beside the smaller-search and reciprocal-swap results. The reviewer checked the resulting 577d4af5 build and reported no remaining major scientific or formatting issue. This is internal feedback with no conference endorsement.
+
+Both predictions passed on the same 69 Fresh pairs under their original draws. Keeping the first position permitted both cars to finish on 43 pairs versus 39, with four gains and no losses. The fixed swap gave 31 versus nine individual finishes, with 26 gains and four losses. Repeated-prefix selections can tie the first comparison or reverse the second. The ordered-search calculation is retrospective and reuses existing measurements. The unrestricted original windows remain a stronger baseline for individual finishes. Author review and approval remain necessary before submission.

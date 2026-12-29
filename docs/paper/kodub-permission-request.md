@@ -1,8 +1,10 @@
-# Draft: permission request to Kodub (PolyTrack developer)
+# Research permission from Kodub
 
-Status: DRAFT, 2026-11-26. Not sent. The user's own agent sends it, from the user's account; fill in the bracketed fields.
-Why: CLAUDE.md §6 requires the developer's permission before submitting the paper or releasing any benchmark.
-Every direction critique (docs/research/critique-2026-11-26.md) marks this as the critical path.
+On 17 December 2026 the author supplied the developer's 13 December reply. Kodub permits PolyTrack research and requires keeping automated runs off the leaderboard server. The developer reported no official automation interface. The research uses offline simulation, credits Kodub and excludes game files, recordings and player identities from the paper package. No permission to redistribute proprietary material or claim endorsement is inferred. The correspondence remains private.
+
+## Archived draft from 26 November 2026
+
+The author's direct correspondence superseded this unsent draft. No further email is queued.
 
 ---
 
@@ -43,8 +45,3 @@ Thanks for making the game.
 [contact]
 
 ---
-
-Notes for the sender:
-- Do not attach game files, recordings of other players, or the repository.
-- Record the reply (date and summary) in docs/research/log.md and runs/research/summer-5/orchestrator/NEEDS_USER.md.
-  Submission and any benchmark release stay blocked until permission arrives.

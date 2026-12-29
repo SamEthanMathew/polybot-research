@@ -1,0 +1,34 @@
+\newstudy{Alternative cuts and alternative first actions}
+
+\input{late}
+\input{departure}
+
+\newstudy{Keeping or modifying an existing solution}
+
+At the original cut every receiver can retain its own complete verified plan.
+After executing a different window that plan may require restarting. Here we
+evaluate the choice \emph{before} committing to a replacement. Each row makes
+244 attempts. A tie, a slower finish or a failed search earns zero retained gain.
+
+\resulttable{incumbent}{Wins, ties and losses among finishes compare to the receiver's
+saved lap. Gain sums positive improvements over that lap in ms. Cut, Pair and Track
+are wins over successively stronger alternatives. Work covers the entire row in
+billions of steps, including failed attempts.}
+
+Cut keeps the fastest among the starting lap and the two prior solutions that
+agrees with the executed prefix through $b$. Pair allows restarting from zero and
+keeps the fastest of all three. Track allows the fastest prior lap across the selected
+pairs of the same layout. This stronger comparator includes no subsequent attempt.
+Only five attempts beat the track baseline, all on Summer~5. The fastest cut
+49.742 to 49.727\,s. These comparisons condition on access to earlier solutions and
+use different amounts of work. They cannot rank online controllers.
+
+\input{editing}
+
+\clearpage
+\input{score}
+\detail{Here a job can keep its starting lap. Both series receive equal caps within
+each pair, although they can spend different amounts. The eleven layouts were reserved
+for this score comparison after earlier development. Subsequent studies on the same
+recordings inherit that exposure. The original numerical archive contains the paired
+gain calculations and figure source.}

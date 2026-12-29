@@ -1,0 +1,22 @@
+\subsection{Exchanging Two Edited Laps}
+
+At each split consider unique segments differing from the unedited one
+whose rollouts end inside the tolerances with finite scores (median 85).
+\emph{Forced} takes Standard's best of these. \emph{Uniform} samples one
+uniformly with a separate stream. Both otherwise use Standard.
+
+\begin{table}[H]
+\caption{One pass per choice rule on the same 200 track--stream pairs. Gains
+include zeros. The last column gives wins, ties and losses on retained
+gain for Once against the row.}
+\label{tab:departure}
+\input{tables/departure}
+\end{table}
+
+Once and Forced chose different inputs in all 200 cases but tied on
+retained gain in 176 (Table~\ref{tab:departure}). The difference
+summed to 23\,ms, with opposing signs on Summer~5 and Desert~1.
+Both finished in 112 pairs, sharing 104 Once laps with the earlier
+study. Their median separation at $b$ was 1.19\,cm. We repeated
+the opening exchange with the same $T+2$\,s limit. All 224 originals
+reproduced, including 24 that improved. No exchange finished.

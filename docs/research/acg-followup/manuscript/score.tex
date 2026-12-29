@@ -1,0 +1,46 @@
+\section{Scoring Progress Against a Recording}\label{sec:score}
+
+We compare Standard and Relaxed at every decision. Each runs
+without access to its partner's output.
+
+\topic{Protocol}
+On 400 previously studied track--stream pairs, Relaxed changed a
+choice in every pass and finished 187 times against 360 for Standard.
+On retained gain it won 31, tied 349 and lost 20, meeting the
+prespecified gate of 40 changes and five wins across at least two tracks.
+
+On eleven other tracks reserved for this comparison (recorded gaps 5--85\,ms) we ran
+five paired jobs each. A job adopts each verified improvement
+as its next reference. Streams match by track, replicate and
+pass. The per-job cap of $2{,}000{,}000\,\mathrm{round}(300T/49{,}815)$
+ticks uses an earlier 49.815\,s Summer~5 leaderboard lap for scale.
+Charge reference construction, rollouts and commitments,
+including incomplete passes. Stop before a segment whose
+worst-case cost cannot fit. Verification is outside the cap.
+
+\topic{Results}
+Relaxed improved in 30 of 55 jobs and Standard in 17. Mean gains
+were 21.75 and 3.36\,ms. Relaxed won 28 pairs, tied 23 and lost
+four (median difference 3\,ms, Fig.~\ref{fig:score}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\textwidth]{figures/transfer.pdf}
+\Description{Five paired differences on each of eleven tracks. All four Desert means and two Winter means favour Relaxed. Summer 1 favours Standard by 0.6 milliseconds. The other four tracks have only ties. Winter 2 has the largest mean advantage at 82.2 milliseconds.}
+\caption{Final time of Standard minus final time of Relaxed (ms).
+The five circles per track are offset horizontally. Diamonds show
+means. D, S and W denote Desert, Summer and Winter. Both jobs in
+every pair can retain their starting lap. Plotting code by OpenAI Codex.}
+\label{fig:score}
+\end{figure}
+
+The mean of the eleven track means favoured Relaxed by 18.38\,ms.
+Under independent sign symmetry, a two-sided whole-track sign-flip
+test gave $p=.03125$. A descriptive 95\% interval from resampling
+tracks was $[5.33,34.80]$\,ms. Six tracks favoured Relaxed, one
+favoured Standard and four tied. Winter~2 contributed 411 of 1,011 net
+milliseconds. Omitting any positive track raised the sign-flip
+$p$ to .0625. Similar tracks may violate sign independence.
+
+The two penalties changed jointly, so their individual effects cannot
+be separated.

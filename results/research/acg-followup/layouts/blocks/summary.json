@@ -1,0 +1,788 @@
+{
+  "by_direction": {
+    "once": {
+      "distinct_prefixes": 54,
+      "same_mix_by_OB_receiver": {
+        "BO": 6,
+        "BO_only": 2,
+        "OB": 23,
+        "OB_only": 19,
+        "both": 4,
+        "difference_pp": 31.48148148148148,
+        "n": 54,
+        "neither": 29
+      },
+      "same_prefix": {
+        "BO": 8,
+        "BO_only": 3,
+        "OB": 23,
+        "OB_only": 18,
+        "both": 5,
+        "difference_pp": 27.77777777777778,
+        "n": 54,
+        "neither": 28
+      }
+    },
+    "standard": {
+      "distinct_prefixes": 19,
+      "same_mix_by_OB_receiver": {
+        "BO": 8,
+        "BO_only": 2,
+        "OB": 29,
+        "OB_only": 23,
+        "both": 6,
+        "difference_pp": 38.888888888888886,
+        "n": 54,
+        "neither": 23
+      },
+      "same_prefix": {
+        "BO": 6,
+        "BO_only": 1,
+        "OB": 29,
+        "OB_only": 24,
+        "both": 5,
+        "difference_pp": 42.592592592592595,
+        "n": 54,
+        "neither": 24
+      }
+    }
+  },
+  "by_order": {
+    "BB": {
+      "decisions": 474,
+      "finishes": 16,
+      "gains": {
+        "best_restart": {
+          "improved": 0,
+          "peak_ms": 0,
+          "sum_ms": 0
+        },
+        "incumbent": {
+          "improved": 2,
+          "peak_ms": 10,
+          "sum_ms": 14
+        },
+        "own": {
+          "improved": 3,
+          "peak_ms": 28,
+          "sum_ms": 42
+        },
+        "source": {
+          "improved": 0,
+          "peak_ms": 0,
+          "sum_ms": 0
+        }
+      },
+      "n": 108,
+      "source_prefix_compatible": 44,
+      "stages": {
+        "deadline": 11,
+        "finish": 16,
+        "first_empty": 52,
+        "later_empty": 27,
+        "limit": 2,
+        "playback_finish": 0
+      },
+      "work": {
+        "candidates": 208772961,
+        "charged": 219292519,
+        "commitments": 387145,
+        "direct_checks": 1617521,
+        "played": 1028316,
+        "search": 217674998,
+        "traces": 7486576
+      }
+    },
+    "BO": {
+      "before_handoff": 13,
+      "complete_source_windows": 0,
+      "decisions": 484,
+      "exposure": {
+        "actual_borrowed": {
+          "full": 108,
+          "maximum": 4000,
+          "median": 4000.0,
+          "minimum": 4000,
+          "total": 432000,
+          "zero": 0
+        },
+        "actual_changed": {
+          "full": 0,
+          "maximum": 957,
+          "median": 198.0,
+          "minimum": 27,
+          "total": 24576,
+          "zero": 0
+        },
+        "planned_borrowed": {
+          "full": 108,
+          "maximum": 4000,
+          "median": 4000.0,
+          "minimum": 4000,
+          "total": 432000,
+          "zero": 0
+        },
+        "planned_changed": {
+          "full": 0,
+          "maximum": 957,
+          "median": 198.0,
+          "minimum": 27,
+          "total": 24576,
+          "zero": 0
+        }
+      },
+      "finishes": 14,
+      "gains": {
+        "best_restart": {
+          "improved": 0,
+          "peak_ms": 0,
+          "sum_ms": 0
+        },
+        "incumbent": {
+          "improved": 4,
+          "peak_ms": 33,
+          "sum_ms": 72
+        },
+        "own": {
+          "improved": 5,
+          "peak_ms": 33,
+          "sum_ms": 73
+        },
+        "source": {
+          "improved": 0,
+          "peak_ms": 0,
+          "sum_ms": 0
+        }
+      },
+      "n": 108,
+      "short_of_4s_borrowed": 0,
+      "source_prefix_compatible": 44,
+      "stages": {
+        "deadline": 13,
+        "finish": 14,
+        "first_empty": 49,
+        "later_empty": 28,
+        "limit": 4,
+        "playback_finish": 0
+      },
+      "work": {
+        "candidates": 215768782,
+        "charged": 226145004,
+        "commitments": 400432,
+        "direct_checks": 1462230,
+        "played": 1026984,
+        "search": 224682774,
+        "traces": 7486576
+      }
+    },
+    "OB": {
+      "before_handoff": 0,
+      "complete_source_windows": 0,
+      "decisions": 1155,
+      "exposure": {
+        "actual_borrowed": {
+          "full": 108,
+          "maximum": 4000,
+          "median": 4000.0,
+          "minimum": 4000,
+          "total": 432000,
+          "zero": 0
+        },
+        "actual_changed": {
+          "full": 0,
+          "maximum": 1380,
+          "median": 237.5,
+          "minimum": 35,
+          "total": 31872,
+          "zero": 0
+        },
+        "planned_borrowed": {
+          "full": 108,
+          "maximum": 4000,
+          "median": 4000.0,
+          "minimum": 4000,
+          "total": 432000,
+          "zero": 0
+        },
+        "planned_changed": {
+          "full": 0,
+          "maximum": 1380,
+          "median": 237.5,
+          "minimum": 35,
+          "total": 31872,
+          "zero": 0
+        }
+      },
+      "finishes": 52,
+      "gains": {
+        "best_restart": {
+          "improved": 0,
+          "peak_ms": 0,
+          "sum_ms": 0
+        },
+        "incumbent": {
+          "improved": 6,
+          "peak_ms": 86,
+          "sum_ms": 200
+        },
+        "own": {
+          "improved": 9,
+          "peak_ms": 86,
+          "sum_ms": 238
+        },
+        "source": {
+          "improved": 0,
+          "peak_ms": 0,
+          "sum_ms": 0
+        }
+      },
+      "n": 108,
+      "short_of_4s_borrowed": 0,
+      "source_prefix_compatible": 44,
+      "stages": {
+        "deadline": 0,
+        "finish": 52,
+        "first_empty": 15,
+        "later_empty": 27,
+        "limit": 14,
+        "playback_finish": 0
+      },
+      "work": {
+        "candidates": 521293499,
+        "charged": 535810863,
+        "commitments": 1078630,
+        "direct_checks": 4914158,
+        "played": 1038000,
+        "search": 530896705,
+        "traces": 7486576
+      }
+    },
+    "OO": {
+      "decisions": 1511,
+      "finishes": 103,
+      "gains": {
+        "best_restart": {
+          "improved": 4,
+          "peak_ms": 4,
+          "sum_ms": 8
+        },
+        "incumbent": {
+          "improved": 33,
+          "peak_ms": 116,
+          "sum_ms": 751
+        },
+        "own": {
+          "improved": 40,
+          "peak_ms": 165,
+          "sum_ms": 1074
+        },
+        "source": {
+          "improved": 5,
+          "peak_ms": 12,
+          "sum_ms": 26
+        }
+      },
+      "n": 108,
+      "source_prefix_compatible": 44,
+      "stages": {
+        "deadline": 0,
+        "finish": 103,
+        "first_empty": 0,
+        "later_empty": 3,
+        "limit": 2,
+        "playback_finish": 0
+      },
+      "work": {
+        "candidates": 666701811,
+        "charged": 686079341,
+        "commitments": 1443942,
+        "direct_checks": 9409012,
+        "played": 1038000,
+        "search": 676670329,
+        "traces": 7486576
+      }
+    }
+  },
+  "by_track": {
+    "desert-2": {
+      "distinct_standard_prefixes": 4,
+      "finish_counts": {
+        "BB": 0,
+        "BO": 0,
+        "OB": 4,
+        "OO": 16
+      },
+      "same_mix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 4,
+        "OB_only": 4,
+        "both": 0,
+        "difference_pp": 25.0,
+        "n": 16,
+        "neither": 12
+      },
+      "same_prefix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 4,
+        "OB_only": 4,
+        "both": 0,
+        "difference_pp": 25.0,
+        "n": 16,
+        "neither": 12
+      }
+    },
+    "desert-4": {
+      "distinct_standard_prefixes": 1,
+      "finish_counts": {
+        "BB": 0,
+        "BO": 0,
+        "OB": 11,
+        "OO": 14
+      },
+      "same_mix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 11,
+        "OB_only": 11,
+        "both": 0,
+        "difference_pp": 78.57142857142857,
+        "n": 14,
+        "neither": 3
+      },
+      "same_prefix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 11,
+        "OB_only": 11,
+        "both": 0,
+        "difference_pp": 78.57142857142857,
+        "n": 14,
+        "neither": 3
+      }
+    },
+    "desert-5": {
+      "distinct_standard_prefixes": 3,
+      "finish_counts": {
+        "BB": 2,
+        "BO": 2,
+        "OB": 7,
+        "OO": 9
+      },
+      "same_mix": {
+        "BO": 2,
+        "BO_only": 1,
+        "OB": 7,
+        "OB_only": 6,
+        "both": 1,
+        "difference_pp": 41.666666666666664,
+        "n": 12,
+        "neither": 4
+      },
+      "same_prefix": {
+        "BO": 2,
+        "BO_only": 1,
+        "OB": 7,
+        "OB_only": 6,
+        "both": 1,
+        "difference_pp": 41.666666666666664,
+        "n": 12,
+        "neither": 4
+      }
+    },
+    "summer-1": {
+      "distinct_standard_prefixes": 1,
+      "finish_counts": {
+        "BB": 0,
+        "BO": 0,
+        "OB": 3,
+        "OO": 6
+      },
+      "same_mix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 3,
+        "OB_only": 3,
+        "both": 0,
+        "difference_pp": 50.0,
+        "n": 6,
+        "neither": 3
+      },
+      "same_prefix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 3,
+        "OB_only": 3,
+        "both": 0,
+        "difference_pp": 50.0,
+        "n": 6,
+        "neither": 3
+      }
+    },
+    "summer-2": {
+      "distinct_standard_prefixes": 1,
+      "finish_counts": {
+        "BB": 0,
+        "BO": 0,
+        "OB": 4,
+        "OO": 16
+      },
+      "same_mix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 4,
+        "OB_only": 4,
+        "both": 0,
+        "difference_pp": 25.0,
+        "n": 16,
+        "neither": 12
+      },
+      "same_prefix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 4,
+        "OB_only": 4,
+        "both": 0,
+        "difference_pp": 25.0,
+        "n": 16,
+        "neither": 12
+      }
+    },
+    "summer-3": {
+      "distinct_standard_prefixes": 4,
+      "finish_counts": {
+        "BB": 1,
+        "BO": 1,
+        "OB": 5,
+        "OO": 14
+      },
+      "same_mix": {
+        "BO": 1,
+        "BO_only": 1,
+        "OB": 5,
+        "OB_only": 5,
+        "both": 0,
+        "difference_pp": 28.571428571428573,
+        "n": 14,
+        "neither": 8
+      },
+      "same_prefix": {
+        "BO": 1,
+        "BO_only": 1,
+        "OB": 5,
+        "OB_only": 5,
+        "both": 0,
+        "difference_pp": 28.571428571428573,
+        "n": 14,
+        "neither": 8
+      }
+    },
+    "summer-6": {
+      "distinct_standard_prefixes": 1,
+      "finish_counts": {
+        "BB": 0,
+        "BO": 0,
+        "OB": 0,
+        "OO": 1
+      },
+      "same_mix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 0,
+        "OB_only": 0,
+        "both": 0,
+        "difference_pp": 0.0,
+        "n": 2,
+        "neither": 2
+      },
+      "same_prefix": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 0,
+        "OB_only": 0,
+        "both": 0,
+        "difference_pp": 0.0,
+        "n": 2,
+        "neither": 2
+      }
+    },
+    "winter-2": {
+      "distinct_standard_prefixes": 3,
+      "finish_counts": {
+        "BB": 10,
+        "BO": 10,
+        "OB": 13,
+        "OO": 16
+      },
+      "same_mix": {
+        "BO": 10,
+        "BO_only": 2,
+        "OB": 13,
+        "OB_only": 5,
+        "both": 8,
+        "difference_pp": 18.75,
+        "n": 16,
+        "neither": 1
+      },
+      "same_prefix": {
+        "BO": 10,
+        "BO_only": 2,
+        "OB": 13,
+        "OB_only": 5,
+        "both": 8,
+        "difference_pp": 18.75,
+        "n": 16,
+        "neither": 1
+      }
+    },
+    "winter-4": {
+      "distinct_standard_prefixes": 1,
+      "finish_counts": {
+        "BB": 3,
+        "BO": 1,
+        "OB": 5,
+        "OO": 11
+      },
+      "same_mix": {
+        "BO": 1,
+        "BO_only": 0,
+        "OB": 5,
+        "OB_only": 4,
+        "both": 1,
+        "difference_pp": 33.333333333333336,
+        "n": 12,
+        "neither": 7
+      },
+      "same_prefix": {
+        "BO": 1,
+        "BO_only": 0,
+        "OB": 5,
+        "OB_only": 4,
+        "both": 1,
+        "difference_pp": 33.333333333333336,
+        "n": 12,
+        "neither": 7
+      }
+    }
+  },
+  "control_checks": {
+    "common_decision_comparisons": 2460,
+    "identical_executed_history": 0,
+    "identical_mixed_windows": 0,
+    "identical_planned_window": 0,
+    "identical_stop_only": 0,
+    "mixed_vs_pure_comparisons": 432,
+    "pure_arms_verified": 216,
+    "same_mixture_pairings": 108,
+    "same_mixture_played_all_8s": 95
+  },
+  "eligible_pairs": 54,
+  "eligible_receivers": 108,
+  "manifest_sha256": "c6a7110879ef639f162ac004408f4dbce86c283265ce9ca4731f5018836700ff",
+  "maximum_job_reserve": 13714855,
+  "mixed_jobs": 216,
+  "mixed_work": {
+    "candidates": 737062281,
+    "charged": 761955867,
+    "commitments": 1479062,
+    "direct_checks": 6376388,
+    "fresh_replays": 4781256,
+    "immediate_replays": 1595132,
+    "played": 2064984,
+    "search": 755579479,
+    "strict_violations_in_finished_jobs": 0,
+    "traces": 14973152,
+    "verifier_calls": 132
+  },
+  "pair_differences": {
+    "-1": 1,
+    "-2": 1,
+    "0": 22,
+    "1": 19,
+    "2": 11
+  },
+  "pair_signs": {
+    "BO_higher": 2,
+    "OB_higher": 30,
+    "ties": 22
+  },
+  "pattern_order": [
+    "OO",
+    "OB",
+    "BO",
+    "BB"
+  ],
+  "patterns": {
+    "0000": 2,
+    "0001": 0,
+    "0010": 0,
+    "0011": 0,
+    "0100": 2,
+    "0101": 0,
+    "0110": 0,
+    "0111": 1,
+    "1000": 47,
+    "1001": 3,
+    "1010": 2,
+    "1011": 2,
+    "1100": 37,
+    "1101": 3,
+    "1110": 2,
+    "1111": 7
+  },
+  "plan_sha256": "c7ebbf31a607d59aef588048c83ac27028c66aaa47d4a3f8e94061ab9c0fe382",
+  "same_prefix": {
+    "BO": 14,
+    "BO_only": 4,
+    "OB": 52,
+    "OB_only": 42,
+    "both": 10,
+    "difference_pp": 35.18518518518518,
+    "n": 108,
+    "neither": 52
+  },
+  "same_scheduled_mixture": {
+    "BO": 14,
+    "BO_only": 4,
+    "OB": 52,
+    "OB_only": 42,
+    "both": 10,
+    "difference_pp": 35.18518518518518,
+    "n": 108,
+    "neither": 52
+  },
+  "sensitivity": {
+    "b_at_most_2s": {
+      "BO": 14,
+      "BO_only": 4,
+      "OB": 52,
+      "OB_only": 42,
+      "both": 10,
+      "difference_pp": 38.0,
+      "n": 100,
+      "neither": 44
+    },
+    "both_blocks_changed": {
+      "BO": 14,
+      "BO_only": 4,
+      "OB": 52,
+      "OB_only": 42,
+      "both": 10,
+      "difference_pp": 35.18518518518518,
+      "n": 108,
+      "neither": 52
+    },
+    "both_borrowed_4s_realized": {
+      "BO": 14,
+      "BO_only": 4,
+      "OB": 52,
+      "OB_only": 42,
+      "both": 10,
+      "difference_pp": 35.18518518518518,
+      "n": 108,
+      "neither": 52
+    },
+    "changed_counts": {
+      "equal": {
+        "BO": 0,
+        "BO_only": 0,
+        "OB": 0,
+        "OB_only": 0,
+        "both": 0,
+        "difference_pp": null,
+        "n": 0,
+        "neither": 0
+      },
+      "more_early": {
+        "BO": 13,
+        "BO_only": 4,
+        "OB": 34,
+        "OB_only": 25,
+        "both": 9,
+        "difference_pp": 38.888888888888886,
+        "n": 54,
+        "neither": 16
+      },
+      "more_late": {
+        "BO": 1,
+        "BO_only": 0,
+        "OB": 18,
+        "OB_only": 17,
+        "both": 1,
+        "difference_pp": 31.48148148148148,
+        "n": 54,
+        "neither": 36
+      }
+    },
+    "distinct_standard_prefixes": 19,
+    "equal_layout_pp": 33.432539682539684,
+    "equal_standard_prefix_pp": 20.93358395989975,
+    "leave_one_layout_out_pp": {
+      "desert-2": 36.95652173913044,
+      "desert-4": 28.72340425531915,
+      "desert-5": 34.375,
+      "summer-1": 34.31372549019608,
+      "summer-2": 36.95652173913044,
+      "summer-3": 36.170212765957444,
+      "summer-6": 35.84905660377358,
+      "winter-2": 38.04347826086956,
+      "winter-4": 35.416666666666664
+    },
+    "leave_one_layout_out_range_pp": [
+      28.72340425531915,
+      38.04347826086956
+    ],
+    "post_hoc_both_play_all_8s": {
+      "same_prefix": {
+        "BO": 14,
+        "BO_only": 4,
+        "OB": 45,
+        "OB_only": 35,
+        "both": 10,
+        "difference_pp": 32.63157894736842,
+        "n": 95,
+        "neither": 46
+      },
+      "same_scheduled_mixture": {
+        "BO": 14,
+        "BO_only": 4,
+        "OB": 46,
+        "OB_only": 36,
+        "both": 10,
+        "difference_pp": 33.68421052631579,
+        "n": 95,
+        "neither": 45
+      }
+    },
+    "standard_prefix_group_sizes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      4,
+      4,
+      5,
+      6,
+      6,
+      7,
+      8
+    ]
+  },
+  "sha256": {
+    "blocks": "4b7e038b280a99e2b3bcb5705d9ad0bd7a2f657515fd7459aa0c88648162e84b",
+    "generation": "03b3bd1039aa8607d1770c0d90fbf3c7099c2c5f7872dd0e3a2b300fcb9fd548",
+    "prediction": "fa0ae3f44f7034b7990a8c9b9d56767224409d2fe90e9791b834ffc1711fdd93",
+    "qualification": "51fd1e8b46a8db4073129d7ea505a19841ef1afb6cef4cf58cc29745a771d475",
+    "recovery": "03d95a3cb0bdbbae178616dc76bbbdd57146d973f4a026c29c28195b6ad6d3cd"
+  },
+  "summed_job_reserve": 1635994312
+}

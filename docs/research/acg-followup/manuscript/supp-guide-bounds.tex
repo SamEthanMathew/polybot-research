@@ -1,0 +1,44 @@
+\newstudy{Limits on repair across guides}
+
+We asked whether the counting argument in Table~\ref{supp:rescue-bounds}
+still limits the benefit of a repair on the additional tracks. We set the
+rule during pair generation, before qualification. Keep the same guide,
+stream, candidates, scoring and winner up to the first permitted
+intervention. Every attempt has its own budget.
+
+\resulttable{guide-bounds}{Counts out of $N$ receivers. Track rows use the
+starting lap. Start, Standard and Once pool all qualifying tracks under
+the indicated guide. $G$ is the own minus borrowed gap in finish counts at
+eight seconds. First and $R$ count initial and later empty decisions after
+eight borrowed seconds. $Q$ counts provable stops within the proposed
+second among First. All and Surv. bound $G$ below. $C$ is the change in
+the gap from three to eight seconds. Initial and Any bound $C$ below.
+A dash indicates no eligible pair.}
+
+\topic{Certifying a failed commitment from its cost}
+At handoff $a$ let $c$ be the deadline for the next pending checkpoint.
+No candidate in an empty pool finished. If $d=c+1-a$ ticks is shorter
+than both the proposed second and the remaining time, each slot costs
+at least $d$. No checkpoint is overdue when the search starts. Later
+checkpoints have later or equal deadlines. When an empty first decision
+costs exactly $129d$, all 129 slots must have stopped at $d$. Count these
+cases in $Q$. Give every other empty pool the benefit of the doubt.
+
+\topic{What the four limits mean}
+All credits a finish to every empty borrowed trial and leaves other
+results fixed. Surv. requires that a slot survive the proposed second,
+so it adds $Q$ back to All. Both bound the eight-second gap.
+
+The change in the gap shrinks with each extra finish after eight borrowed
+or three own seconds. Initial subtracts every potentially repairable
+\emph{first} empty decision in those two conditions. Any also subtracts
+their later empty decisions. Neither permits changes to a nonempty
+decision before repair. A nonpositive lower bound leaves open whether
+a reversal is feasible.
+
+\detail{Under Start the eight-second gap of 87 finishes cannot fall below
+25 if rescue requires a surviving first second. Under Standard and Once
+the analogous bounds are 25 and 23. The increase in the gap from three
+to eight seconds remains positive if only first pools can change under
+this condition. Allowing later interventions as well removes this
+guarantee on these nine layouts.}

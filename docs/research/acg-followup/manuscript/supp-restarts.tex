@@ -1,0 +1,157 @@
+\newstudy{Spending saved steps on fresh attempts}
+
+We chose eight-second borrowing after observing its large saving.
+The aim is to finish more of these 244 assignments. Related work includes
+\href{https://doi.org/10.1016/j.knosys.2011.08.008}{Schadd et al.\ on restarts in SameGame}
+and \href{https://arxiv.org/abs/2601.21522}{Meir et al.\ on cycling through unsolved tasks}.
+Our offline trials have unequal costs. Retrying an assignment requires
+replaying the history from zero.
+
+\topic{Budget available at the start}
+For each layout provide enough steps for one worst-case attempt per assignment.
+Sum these reserves separately within the layout. Write $a=b+8{,}000$ for the
+scheduled handoff, $L=T+300$ and $d_k=a+1{,}000k$ for $k=0,1,\ldots$.
+One full attempt requires at most
+\[
+ B = T+a+
+ \sum_{k:\,d_k<L}\!\big[129\min(4{,}000,L-d_k)+\min(1{,}000,L-d_k)\big]
+ +T+3L .
+\]
+The first terms pay for constructing the reference and replaying the prefix
+and window. Each decision pays for all rollouts and one commitment. Reserve
+$T+3L$ for direct checks, charging $T+3F$ on success at $F$ and zero on
+failure. The historical comparison uses the same standardised charges.
+This metric excludes setup, opaque verifier work and the earlier cost of
+obtaining the laps. A count of steps is not elapsed time.
+
+\resulttable{restarts-tracks}{First gives finishes from either original pass,
+Retry from reallocating steps with cutoffs, Any from an unrestricted choice
+among four streams and Calls the extra passes admitted. Cap, Off, On and
+Unused give budget, charge without and with cutoffs and amount remaining
+with cutoffs, in millions of steps.}
+
+\topic{Which attempt goes next?}
+Visit assignments by seed, worker index and then Standard before Once.
+Try each unsolved assignment once per round, up to four rounds. Skip
+playback exits, where replacing later draws cannot help. Check that $B$
+steps are available before running an attempt. If so, replay from tick
+zero, charge the actual work and release unused steps. Otherwise skip
+the assignment and continue to the next one. Stop retrying an assignment
+after its first verified finish, including a finish slower than $T$.
+
+\newstudy{Distinguishing a new stream from another chance}
+
+We collected all $4\times244=976$ guarded attempts separately from the budget
+calculation. Round 0 repeated the original stream. Rounds 1--3 used different
+search draws after the same handoff. In each round both directions of a pair
+used the same stream. The budgeted procedure could inspect a recorded outcome
+only after admitting the attempt. An admission never depended on its eventual
+cost. Thus a stream's success in isolation and its contribution to the procedure
+have different denominators.
+
+The first 215 retries added six finishes. All 357 subsequent retries
+added none. The extra finishes came from six different pairs, five on
+Summer~7 and one on Summer~5. Three had stopped at later empty pools,
+three at the final limit. Retaining successes matters. Used by itself,
+the first fresh stream lost nine original finishes while adding six.
+
+\resulttable{restarts-streams}{Four complete rounds. Act counts assignments
+with a new commitment and Fin counts finishes. Both, New, Lost and Neither
+compare finishes against the original round. Wins counts finishes faster
+than $T$. Gain sums improvements in ms and Cost is in millions of steps.}
+
+\resulttable{restarts-budget}{Rounds admitted by the policy. Left counts
+assignments considered, Run those admitted and Skip those lacking reserve.
+Fin, Wins and Gain count only the new finishes, improvements and milliseconds
+gained in that round. Cost and Unspent are in millions of steps, summed
+across the separate layout budgets.}
+
+\resulttable{restarts-stages}{Group by the original outcome. Act and Any
+count cases with a commitment or finish in at least one of the three
+fresh streams. Tried counts cases granted a retry, Calls all retries,
+Added newly finished cases, Fin all policy finishes and Missed cases that
+only an untried branch finished.}
+
+\detail{A first success is retained by construction. Successes across
+different streams need not be nested. Using the fastest time across all
+four streams would give the procedure access to solutions for which it
+may have had insufficient funds. Of 100 cases rejected in the original
+first forecast, three acted in a fresh attempt. None finished.}
+
+\newstudy{How the budget comparison depends on the policy}
+
+\resulttable{restarts-sensitivity}{Fin gives the default result. Low and High
+vary the assignment order. Min and Max vary the stream order. Pass omits
+direct checks from both reserves and charges. Unused and Reserve are the
+remaining unguarded budget and the smallest full reserve among unfinished
+unguarded assignments on each track, in millions of steps.}
+
+\topic{Scope of the order checks}
+For each layout with $n$ assignments we used all $2n$ cyclic rotations
+of the forward and reverse visit lists. The total Low and High columns
+sum the respective extrema, allowing a different visit order per layout.
+For stream order, keep the original first round and try all six permutations
+of the three fresh rounds. The total Min and Max use the same permutation
+on every layout. Neither range covers arbitrary adaptive assignment orders.
+
+\topic{Why the comparison needs no fresh unguarded stream}
+The original unguarded attempts leave less on each layout than the smallest
+required reserve for a remaining case on it. Under the same admission rule
+an unguarded retry is therefore unaffordable, even though the charge for an
+attempt might eventually have been smaller than its reserve. We established
+this from the historical logs before collecting fresh attempts. It does
+not imply that further unguarded attempts would all fail.
+
+Only a shared budget can provide more than one full reserve to a case after
+any steps have been spent. Changing the sharing rule, permitting incomplete
+passes, or restoring a handoff instead of replaying it would change the
+comparison. The calculation applies to a batch with one track at a time.
+
+\topic{How to check a decision}
+The numerical files list the available steps, reserve, admission, actual
+charge and remaining steps for each visit. Compare consecutive visits on
+the same layout. For admitted cases the difference in available balance
+must equal the charge. For skipped cases the charge is zero and the
+balance must be below the reserve. Unfinished cases can appear again.
+An independent calculation reconstructs both the final budgets and the
+sequence of admitted rounds for each assignment.
+
+\newstudy{What if we retry only after a move?}
+
+All six additions under the original schedule came from receivers that
+had committed at least one action after handoff on their first attempt.
+This suggested a rule for the five-track batch. Give everyone the
+initial pass. Retry a failure only if that pass committed a move.
+Keep the same round order, visit order, budgets and full reserves.
+We chose this rule \emph{after} seeing the five-track outcomes.
+
+\resulttable{restarts-commitment}{Retries after the common initial pass.
+Base follows the original schedule. Drop deletes calls from that schedule
+without admitting others. New recalculates admissions using each track's
+available balance. Costs are millions of simulation steps including first
+attempts and direct checks. Fin counts finished assignments. Each of the
+three policies obtained the same solutions on the same streams.}
+
+\topic{Why skipping most retries saved little work}
+Deleting 399 of 572 retries removed 143,029,345 steps. Of these, 16,711,080
+were for the 40 receivers rejected during the proposed second and
+126,318,265 for the 100 rejected in the forecast. Nearly seven in ten
+retries were for these receivers. Most such calls stopped early.
+
+Recomputing admission allowed one more attempt on Summer~7 at a charge
+of 3,137,646 steps. It also failed. The resulting 174 retries retained
+all 29 finishes at 1,505,047,322 steps, saving 8.5\% of the total.
+The range over receiver orders remained 29--30 and that over fresh stream
+orders remained 27--29.
+
+\topic{What counts as an improvement}
+Keeping the first finish after retries beat the receiver's earlier lap in
+four cases for 51\,ms in total. The first pass alone beat it in three for
+49\,ms. No finish beat the starting lap or the fastest of all three
+available laps. A solution compatible with an earlier prefix may no
+longer be playable after an intervention.
+
+\detail{The charged cost for the default allocation was 1,644,939,021
+steps. Measuring all four guarded streams in full used 2,710,596,388,
+including their direct replays. Earlier unguarded runs supplied the
+comparison arm. The fresh attempts were evaluated with cutoffs only.}

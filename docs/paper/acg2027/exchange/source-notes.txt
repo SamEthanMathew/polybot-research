@@ -1,0 +1,27 @@
+Can Nearby Racing States Share a Continuation?
+Sam Ethan Mathew, Carnegie Mellon University
+
+Build the manuscript from paper.tex using pdfLaTeX and BibTeX. This
+bundle includes the unmodified Springer LNCS v2.25 class and splncs04
+style from the Springer proceedings template.
+https://link.springer.com/series/558/information-for-authors-and-editors
+
+A full TeX Live installation needs the newtx fonts, graphicx, booktabs,
+url and hyperref. From the extracted directory run
+
+    make
+
+or run
+
+    latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build paper.tex
+
+The build directory will contain paper.pdf and the bibliography.
+Use the Makefile to fix the build date when comparing PDF checksums.
+Different TeX distributions may produce different bytes. The generated
+directory contains the checked bibliography and figure descriptions
+for reference. Neither file is read by a fresh build.
+
+The source includes vector plots and editable tables. Regenerate them
+with the separate numerical archive. No game assets, private controls
+or server access are needed to typeset the manuscript. The initial ACG
+upload is the identified PDF. Retain this source for revisions.

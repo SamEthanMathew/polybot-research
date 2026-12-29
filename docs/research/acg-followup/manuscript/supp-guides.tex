@@ -1,0 +1,116 @@
+\newstudy{Choosing one guide before searching}
+
+The three complete laps are available at the time of the decision. Start,
+Std and Once always use that designated guide. Play uses the lap that
+supplied the playback window. Fast uses the quickest of the three. To use
+the state at handoff as well, Score chooses the guide minimising
+\[
+    T_g+(t-u_g)+100d_g+20\max(0,v_{u_g}-v)+5\theta_g .
+\]
+Here $T_g$ is the duration of guide $g$. Match its closest recorded position
+within 4,000 ticks of the handoff $t$. This gives its tick $u_g$, distance
+$d_g$, wrapped heading difference $\theta_g$ and signed speed $v_{u_g}$
+for comparison with $v$. Units are ms, m, degrees and m/s. Fast and Score
+break ties in the order Start, Standard, Once.
+
+\resulttable{guide-results}{Each policy column gives finishes on the same
+assignments, including exits before any choice. Vary counts outcomes that
+differ across the three guides. Any gives the number of assignments with
+at least one successful guide, an upper bound with hindsight.}
+
+\resulttable{guide-paired}{At each duration, compare Score with the listed
+baseline at fixed receiver and window. The four counts partition the
+assignments by the two finish indicators.}
+
+\topic{When the rule was chosen}
+We added this analysis after generation had begun, before qualification and
+recovery. A separate prediction run recorded the unrounded scores and choices
+before any of the crossed recovery trials. The primary comparison uses eight
+borrowed seconds. Score against Start changes both the information used and
+how the guide is chosen. Score against Fast measures what the state terms
+add when both rules have access to the same three laps.
+
+\newstudy{Guide decisions, gains and costs}
+
+\resulttable{guide-choice}{At counts reached choices. Start, Std and Once
+count the chosen guides. Tie counts tied minima. CP counts a mismatch
+in checkpoint progress at the chosen match. Act counts assignments with
+a new commitment. T and Best count finishes beating the starting time and
+the fastest of the three available laps, respectively.}
+
+\resulttable{guide-tracks}{Eight borrowed seconds. Exact requires an input
+history through handoff identical to a previous solution. Diff counts
+Score and Fast choosing different guides. The three policy columns count
+finishes. The last four count finishes gained and lost by Score against
+Start and Fast.}
+
+\topic{Why the choice made little difference}
+After eight borrowed seconds, 11 of the 108 assignments stopped before
+a guide could be selected. Score chose a different guide from Start on
+11 of the 97 remaining handoffs. None of those 11 were among the six
+whose finish status depended on the guide. All 16 finishes matched Start
+in time and applied inputs. Taking a different guide can change the
+outcome without a selector knowing when to switch.
+
+\newstudy{Measuring collection work and the cost of one choice}
+
+\resulttable{layouts-work}{Stage totals. The first Calls and Replay columns
+cover the verifier and explicit replay at acquisition. The second cover the
+extra process. Late counts successful recordings with a strict violation
+of the original checkpoint bounds. Whole continuations omit those cutoffs.}
+
+\detail{The three traces are built even for Source. The work of the instrumented
+Source branch therefore includes constructing the two unused guides. The next
+comparison counts policy costs separately from the work of acquiring all
+branches.}
+
+\resulttable{guide-cost}{All four assignments per receiver. Pass, immediate
+checks and fresh-process replay give millions of steps. Calls are opaque
+verifier calls. Max gives the largest charge per assignment including direct
+replays, in millions of steps. CPU and Wall are summed seconds for selected
+branches. CPU uses the pass timer and Wall includes startup and checking.}
+
+\detail{Rules select one of the same three trials for each assignment. Summing
+their rows would count some trials more than once. These are lookups using
+a known outcome for each possible guide. Each trial measured all three
+traces. As the starting-only rule could omit two of them, this comparison
+cannot establish the runtime of an optimised implementation.}
+
+\topic{Reading the two cost tables}
+The upper table groups physical jobs by purpose, counting each measured
+branch once. The lower table asks a different question. Given the laps,
+which single branch would each rule have used? Its charge includes rebuilding
+the traces and executing the assigned history. The diagnostic pass that saved
+all the recommendations in advance is separate. It allowed us to check the
+recommendation made again inside the chosen branch.
+
+The step count covers explicit simulation and the two sets of direct checks
+identified in each table. The verifier can do further work internally.
+Summed execution times reflect a shared computer with concurrent jobs.
+They cannot predict the elapsed time of a live controller.
+
+\newstudy{Declining search on the additional layouts}
+
+We applied the Lag and Score thresholds and the matched-count Rank rule
+to the new panel. Here Score refers to a decision to stop using the
+starting lap's score, distinct from the choice among guides above. All
+retained assignments use the starting guide. The threshold and tie rules
+were specified after seeing the five-track study. We saved the screen
+decisions before collecting the new recovery results.
+
+\resulttable{screen-new}{Each row includes playback stops. At counts reached
+handoffs and Fin all original finishes in this condition. Stop counts
+declined searches. Lost, Wins and ms count finishes, improvements over $T$
+and milliseconds of improvement given up. Steps gives millions saved.
+Saved is a percentage of the measured cost including trace construction
+and playback.}
+
+\resulttable{screen-new-tracks}{Eight borrowed seconds. The entries for each
+rule give the number declined, finishes lost and percentage of steps saved.}
+
+\topic{Interpretation}
+After eight borrowed seconds Lag skipped 57 of 97 searches, retaining
+all 16 finishes and saving 15.73\% of steps. Score skipped 75 and
+retained the same 16. On the original tracks Score had lost five
+finishes. Neither estimate bounds remaining time. Rank uses the batch
+of handoffs to match Lag's count per track and condition.

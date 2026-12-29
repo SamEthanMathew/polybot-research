@@ -1,0 +1,13 @@
+# Replaying the first pass
+
+The archived data were examined before deciding to do this audit. It is a deterministic reconstruction and additional exploratory analysis of Direction A. The original 300 optimisation jobs and their decisions remain fixed.
+
+## Why this unit
+
+On each track, worker i in run seed s uses the stream seeded by 1000s+i. For every fresh trial, all 16 first passes use the same original base. Standard, Single and Multi use the same Pulse generator. Before the first finished lap, Single and Multi have identical memory contents, and their 400 logged first-pass outcomes agree. At later passes the incumbent and worker histories may differ. A comparison at the first pass therefore checks the immediate effect of changing the terminal score in a common starting condition. It does not separate the components of that score. It has already been observed that on Winter 3, Winter 5 and Summer 7 some alternative-score workers improve on their first pass where no standard-score workers do. Report all five tracks. There is no new significance test or method-selection rule.
+
+## Audit design
+
+1. Prepare every archived first result for seeds 7–11, workers 0–15, all five tracks and the six fresh arms. Use one immutable initial reference per worker. Verify equality of observed Single and Multi outcomes. Include failures as zero gain when summarising best improvements, separately from ties. Check earlier seeds 2–6 as a separate historical comparison with Multi and Standard. Never pool these workers as independent tracks or searches.
+2. Reconstruct just the original first Pulse sweep from its random seed with Standard and Single using the unmodified width-one beam sweep. Include no incumbent sharing, additional passes, retuning or substitutions. This is 400 pairs, with the identical Single/Multi first sweep evaluated once. Require the exact archived outcome, including failures. For all returned laps run a fresh replay from frame zero with no snapshots plus offline game verification. Report measured simulator steps, process CPU and elapsed time separately from the already completed optimisation runs. The scope is a fixed number of paired first passes. Their different stopping times are part of the diagnostic, so only the original full searches are budget matched.
+3. Interleave execution order across workers, using low-priority local processes. Save no recordings. Prioritise one worker per track and seed, then pairs with either reported improvement, then the rest, so any interrupted audit has explicit coverage. A disagreement must be explained or flagged. Report how many passed and how many were attempted, including the denominators. Do not infer historical CPU costs from these measurements.

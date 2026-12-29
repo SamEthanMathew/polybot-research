@@ -1,0 +1,114 @@
+\section{What changes when we exchange the controls?}
+
+One pair has two verified laps, A (Standard) and B (Once), that disagreed at a single decision
+and thereafter used the same rule. Their executed paths can diverge. At time $b$, the end of
+the disputed second, keep one car's prefix and play either car's next $h$ seconds. Then resume
+Standard with the same search stream at the same absolute time. The plan includes four trials
+$Y_{ij}$ per pair at each duration. A trial scores 1 for a verified finish by $T+300$\,ms
+and 0 otherwise. $T$ is the duration of the starting lap. An early stop remains a zero.
+
+\topic{Count the two directions together}
+Let $C=Y_{AA}+Y_{BB}-Y_{AB}-Y_{BA}$. Each pair contributes $C/2$ to the rate
+difference. An assignment that helps one direction and hurts the other can give a tie.
+
+\resulttable{counts}{Number of pairs at each value of $C$ among 122 pairs. The own-minus-borrowed
+gap $D(h)$ is $100\sum C/244$ in percentage points (pp).}
+
+\topic{Two ways to match the same outcomes}
+Holding a prefix fixed compares two choices for one receiving car. Holding a window fixed compares
+two cars playing the same planned inputs. For example, $Y_{AA}$ enters a comparison with $Y_{AB}$
+in the first analysis and with $Y_{BA}$ in the second. Both use the same four trials. Their
+discordant counts can differ while their net difference agrees.
+
+\resulttable{fixed}{Each row partitions 244 comparisons at fixed duration. Own is the original
+matching of window and prefix. Net is the own-only count less the borrowed-only count.}
+
+The first second of playback is identical between tapes in 16 pairs. The two assigned tapes
+differ in every pair for both longer durations. At eight seconds, both borrowed-only finishes
+at fixed prefix occur in pairs with an own-only finish in the reverse direction.
+Six assigned windows end early at a checkpoint deadline, so assignment balance refers to the
+planned controls.
+
+\detail{This numerical companion is a separate research document. The reduced numerical files
+include the scripts producing these tables. Each comparison uses its own denominator.
+Readers should avoid adding counts across dependent analyses.}
+
+\newstudy{Uncertainty and the size of the receiving set}
+
+Each generation label combines one of five seeds with one of eight worker indices. Tracks
+reuse generation labels. A label contributes two to ten receivers depending on the number of
+tracks where both generation runs succeeded. We retained all 40 labels and all 244 receivers.
+For label $i$, let $x_i$ sum the changes in $C$ between three and eight seconds and $n_i$
+count receivers. The reported change is $100\sum_i x_i/\sum_i n_i=100(123/244)$ points.
+
+\topic{Exact calculation of the label interval}
+Draw 40 labels with replacement. Begin with $M_0(0,0)=1$ and zero counts elsewhere. Count
+ordered draws that produce each total and denominator by
+\[
+ M_{k+1}(x,n)=\sum_{i=1}^{40}M_k(x-x_i,n-n_i).
+\]
+After 40 draws there are 26,540 possible $(x,n)$ totals. Give $100x/n$ weight
+$M_{40}(x,n)/40^{40}$, adding weights for tied values. The smallest values reaching 2.5\%
+and 97.5\% cumulative probability are 42.400 and 58.203125 points. The original computation
+with 20,000 draws (NumPy default generator, seed 0) gave 42.400 and 58.333.
+The exact calculation removes Monte Carlo error within this resampling model.
+Both calculations condition on the tracks and the two-finish selection.
+
+\resulttable{label-sensitivity}{Regrouping the same cases. Each row gives the number and
+size range of groups, the unweighted mean of group-specific changes, and the range of
+pooled changes after dropping one group at a time. Changes are in percentage points.}
+
+The Standard prefix is identified by layout, tick and executed inputs. The seven
+groups are represented unevenly. They use six sequences of inputs because
+Summer~5 and Summer~7 share the same first second. Dropping a track gives a
+wider range than dropping a label. We have no sampling distribution over games or laps.
+
+\topic{Which random draws were shared?}
+For the two generation rules and the original recovery and cutoff comparisons, we checked
+the 40 generation streams and 122 recovery streams. Mulberry32 advances a counter by a fixed
+odd increment modulo $2^{32}$. Multiplying by its modular inverse puts the starts in draw order.
+The nearest distinct starts were 640,911 draws apart and the longest interval, including skipped
+draws, was 58,108. Intentional uses of the same stream count once. The absence of overlap
+between distinct counters provides no proof of statistical independence.
+
+\detail{See the reduced files \texttt{transitions/labels.csv}, \texttt{resampling.json} and
+\texttt{pairs.json}. The exact calculation and the additional deletion checks are exploratory.}
+
+\newstudy{Which states count as nearby?}
+
+At $b$ the two laps in each of the 122 pairs were within 2\,m and $30^\circ$. Three
+seconds later one can compare the two recipients of each fixed window. There are now
+up to two different comparisons per pair. For each window, the donor is the car from which
+the controls were taken. Both cars have executed those inputs at the same ticks.
+
+\resulttable{proximity}{Three seconds of common controls, then Standard replanning.
+The first two columns give simultaneous upper limits at the handoff. Counts are nested.
+The two tighter filters were examined after seeing previous outcomes.}
+
+In the middle row the 129 comparisons share 69 pairs. Desert~1 and Summer~5 together
+provide 111 of them. All agree on the next checkpoint, 122 agree on four wheel-contact
+flags, the median gap in the signed speed field is 0.0121\,m/s and the median
+difference between displacement-based velocity vectors is 0.0870\,m/s in magnitude.
+The latter uses positions 10\,ms apart. It can reflect rounding and does not measure all
+internal physics variables. We observed negative values of the speed field in three of
+the full 244 comparisons. None entered this middle row.
+
+\topic{Where the fixed playback ends}
+The same-window comparison and the same-prefix comparison ask different questions.
+At fixed window, proximity is measured after assigning the controls. Restricting to
+nearby states selects a subset of the outcomes of playback. It cannot estimate the
+effect of setting the separation to a particular distance.
+
+\resulttable{stages}{Match by receiving prefix across the two durations of borrowed playback.
+The columns indicate the outcome with three seconds of playback. Rows identify what
+happened after assigning eight seconds to the same receiver.}
+
+Of the 119 receivers that finished at three seconds alone, $1+26+36=63$ never executed
+a new action in the eight-second case. The other $37+19=56$ did. Five finished under
+the longer assignment alone. For own playback the corresponding partition is 199
+finishing at both durations, 12 at three alone, 21 at eight alone and 12 at neither.
+Thus nine more own finishes and 114 fewer borrowed finishes together account for the
+123-count change. Classification by terminal stage is descriptive.
+
+\detail{Sources include \texttt{state/handoff\_states.csv}, \texttt{proximity/summary.json}
+and \texttt{transitions/summary.json}.}

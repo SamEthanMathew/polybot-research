@@ -1,0 +1,164 @@
+\section{Reusing the Rest of a Lap}\label{sec:continue}
+
+\subsection{Where Does an Edit Affect the Finish?}
+
+We probe the starting lap at 100\,ms intervals. At each time $t$ we
+sample 64 M1 mutations in a 1\,s window, leaving at least 50\,ms of
+recording after it. We replay the original controls after the edit and
+allow 2\,s of slack at each checkpoint and the finish. A trial counts
+in the denominator if at least one input bit changes. Define
+\[
+ S(t) =
+ \frac{\#\{\text{changed inputs that finish at a different time}\}}
+      {\#\{\text{changed inputs}\}} .
+\]
+A slower finish counts in $S$, a tie or failure does not. We call $h$
+the remaining time at the earliest $t$ where the mean of $S$ over the
+following 2\,s of available grid points reaches 5\%. We chose this
+definition after inspecting the leaderboard lap and froze it for
+the four transfer tracks. Table~\ref{tab:starts} distinguishes these
+starts from the Summer~5 TAS start. Including additional single-tick
+and aligned probes, the 25 profiles cost 13.32 billion recorded ticks.
+
+\begin{table}[t]
+\caption{Starting time $T$ and demonstrated gap in ms, budget in billion
+ticks, input-changing probes and $h$. The last columns compare forward
+search (M1) with fixed continuation (A0) by wins and median paired
+difference in ms with a 95\% bootstrap interval. Rows below the line
+use TAS starts. A0 was never run on the Summer~5 TAS start.}
+\label{tab:starts}
+\input{tables/starts}
+\end{table}
+
+On the leaderboard lap, 16\,780 probes changed an input in windows starting
+before checkpoint five (26.441\,s). Of those, 1208 finished, all at the
+original time. Across the lap, 4179 of 30\,880 finished, 1625 had a
+different time and only 60 improved. The five TAS starts sharpen the
+distinction. Among 97\,369 input changes there were 8978 finishes,
+4485 ties and 4493 slower times. No sampled change was faster.
+The probes cover one mutation distribution at a fixed starting lap.
+A0 draws different windows and updates the incumbent as it searches.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/replay.pdf}
+\Description{On Summer 5 several early regions allow finishes without changing the time. Most accepted edits cluster near the end. Fixed replay saves time earlier in the budget, then levels off. Forward search reaches a median 80 milliseconds saved compared with 41 for fixed replay.}
+\caption{Summer~5 leaderboard start. (a) Shares of changed inputs in 1\,s bins
+that finish or finish at a different time, above counts of accepted
+A0 window starts. Dashes mark the 5\% crossing at 40.5\,s. (b) Median
+verified improvement over ten runs per arm. Bands show quartiles.}
+\label{fig:curve}
+\end{figure}
+
+\paragraph{Does time remaining suffice?}
+All four transfer values of $h$ fell within the specified broad band
+of $\pm50\%$ around 9.3\,s. On the original lap alone, varying the
+threshold over 1, 5 and 10\% and the averaging span over 1, 2 and
+3\,s moves $h$ from 6.915 to 11.615\,s. Across another 18 Summer~5
+laps the proposed association between a slower lap and larger $h$
+missed its criterion ($\rho=.27$, one-sided permutation $p=.136$).
+
+We tested whether accepted A0 windows start where edits tend to
+survive. The area under the ROC curve (AUC) measures how often a
+score ranks an accepted start above a random one, counting ties by
+half. We retain the original grid approximation to A0 placement,
+mapping starts to the nearest available probe and clipping at the ends.
+The original score, the fraction finishing within 20\,ms of the base,
+missed its .75 criterion on Summer~5 (AUC .665). This failure prompted
+the definition of $S$.
+
+On that lap all 167 accepted windows started after checkpoint five,
+but 26 preceded the threshold crossing (Fig.~\ref{fig:curve}). Scoring
+by $S$ gave .838. Transfer required .75 with a 95\% seed-bootstrap
+lower bound above .5 on three of four tracks. Only Desert~1 had any
+acceptances (16, AUC .790). The other three areas are undefined, so
+the test failed. Simply ranking later windows higher gave .872 and
+.828 on the two evaluable starts in an exploratory comparison.
+
+\subsection{What Forward Search Buys}
+
+On the leaderboard start M1 wins all ten pairs ($p=.002$). Even its smallest
+gain, 70\,ms, exceeds A0's largest, 44\,ms. The median paired advantage
+is 39\,ms. The five additional A0 runs alone give five wins for M1
+($+38$\,ms $[33,62]$, $p=.0625$). A separate A0 retuning capped shifts
+at 5\,ms and inversions at 20\,ms, used operation weights
+$(.55,.40,.05)$ and reduced the Poisson mean to .3.
+The same M1 runs for seeds 2--6 won all five pairs
+($+49$\,ms $[30,59]$).
+
+The transfer test fails. Only Desert~1
+meets the rule, and 13 of the 20 pairs tie at the starting time.
+A0 and M1 differ in window sampling, checkpoint tolerance, scoring and
+the opportunity to revise later actions. A separate intervention is
+needed to say what the continuation contributes.
+
+\subsection{Can an Improved Prefix Use the Old Suffix?}\label{sec:splice}
+
+For this exploratory intervention we fixed the cuts and denominators
+before testing all 300 outputs. We play each output for
+$\lfloor T/2\rfloor$ ticks and switch to the starting lap's keys at
+that time or to its position-aligned continuation. As a second cut we
+choose the intermediate checkpoint closest to halfway on the starting
+lap (about 47--53\% of its duration). We play each output to its
+\emph{own} crossing, then restart the original controls from the
+\emph{original} crossing. This preserves any lead at the cut. We also
+test position alignment from the same state. Both rules have the
+probe's 2\,s allowances. Beyond the recording we hold its last input.
+
+Of 270 forward-search outputs, 183 improved on their start. In 179
+cases at least one input differed before halfway. Replacing the suffix
+then gave zero finishes with fixed keys. The two position-aligned
+finishes came from one repeated prefix and lost 264\,ms to the starting
+lap. Of 30 A0 outputs, 13 improved and three of these had changed
+first halves. All three kept part of the gain with fixed keys.
+
+At the checkpoint, 179 improved forward laps had changed prefixes,
+with a median lead of 36\,ms across these outputs. Grouping by starting
+lap, crossing tick and retained input bytes gives 164 distinct cases.
+Of the 179, 176 were ahead (161 distinct). Synchronising once produced
+no finish in these 176 cases. Position alignment gave two, 1069 and 1799\,ms
+slower than their starts. The latter is the example in the introduction
+(Summer~5 TAS, Single, seed 11).
+
+Keeping each output's own continuation reproduced every result.
+Both replacement rules reproduced the six intact starts at both cuts.
+Dropping intermediate deadlines changed none of the 612 cases.
+
+\paragraph{Could a different timing correction help?}
+In an exploratory follow-up without intermediate deadlines we used
+the starting lap's inputs from $c+\delta$, for its checkpoint time
+$c$ and every integer $\delta$ from $-200$ to $+200$\,ms. This range
+matches A0's checkpoint allowance. Zero aligns the crossings.
+Negating the lead restores the original clock for every
+prefix (maximum lead 112\,ms). The 164 distinct forward cases, three
+A0 cases and six intact starts gave 69\,373 trials. Only 14 finished,
+all within the narrower $\pm100$\,ms grid. Each intact start finished
+only at zero. A0 produced five finishes, including partial gains for
+all three prefixes at the original clock.
+
+Three forward prefixes finished, each at one offset. All came
+from the 47 distinct leading prefixes on Desert~1. Two lost 351 and 383\,ms.
+Only one of the 161 leading prefixes beat its start. For Multi, seed 2,
+$\delta=+20$\,ms saved 29 of the original 91\,ms. No changed prefix
+retained its full gain. Replaying all 69\,373 trials from tick zero
+without saved states reproduced every outcome, including 69\,359
+failures to finish in time. All 14 finishes passed offline verification.
+
+Each replacement uses the starting lap, which may differ from the
+reference used by the pass producing the final improvement. That pass
+still used the start for 37 leading outputs (28 distinct prefixes).
+The grid gave just one finish in this subset, 383\,ms slower. For the
+23 prefixes from runs with only one improvement, no offset finished.
+These tests bound reuse on selected states. They do not measure the
+cost of finding an offset online.
+
+\paragraph{Does a good match supply controls?}
+We rescored the 161 leading states against the starting lap ($R=T$).
+Single and tracking always chose the same row. Each match was in the
+grid ($\delta=u-c$, $|\delta|\le 1$\,ms). Single's projected gain
+equals the selected lead plus $\delta$ minus the speed penalty, so
+selecting leaders favours low scores. Single scored 157 states below
+$T$ and tracking ($J+R$) scored 99. In the opening example the match
+lay 41\,cm away and the projected gains were 59 and 17\,ms respectively.
+No matched suffix finished. This test on selected outputs cannot
+establish score calibration during search.

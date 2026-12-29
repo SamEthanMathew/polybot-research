@@ -1,0 +1,17 @@
+# How much work would it take to find two finishes?
+
+29 December 2026, 11:35 UTC. This analysis follows the known results of all six two-block panels. It is exploratory. It uses only the two original four-second blocks and starting guides on Five, Nine and the four Fresh rounds. The [earlier curves](sharing-work-report.md) price the two selected successes with knowledge of the outcomes. Here the search must pay to discover whether a solution exists. This analysis adds no trials. It leaves both four-block protocols and their complete trial charges unchanged. The 1,656 new four-block searches are running. We have consulted only their dispatch status.
+
+## A search that resolves the question
+
+Given two accepted laps, is there any joint assignment finishing both openings under First or under Last? Each potential query uses the measured result and cost of one opening, one scheduled eight-second window and its own continuation search. All trials start from the same recorded inputs and draw schedule as before. The post hoc calculation assumes that changing query order and omitting trials never affects the outcomes of the queries that remain. A query consumes the full cost of the trial including failed work and direct checks. It reveals no information about queries that have yet to be made. No pooling of budgets across pairs.
+
+Try the faster saved lap as the shared supplier first, A on a tie. For that supplier try the recipient first, then the supplier's own opening. On each opening, try its own controls in the unshared block before the other lap's. Move to the next opening after a success. If neither window finishes on an opening, skip any remaining trials with this supplier and try the opposite supplier with roles reversed. Stop as soon as the two openings have both finished with one common supplier. If neither supplier works, report failure for this table. The procedure need not find the fastest times or retain a single finish in the failure case.
+
+## Order and budgets
+
+Compare the same rule on both restrictions. Also consider all 128 orders of this procedure. There are two choices of first shared supplier, two orders of openings for each of the two suppliers, and two orders of free suppliers for each of the four combinations of shared supplier and opening. Count an order even if some of its decisions are never reached.
+
+Report counts and work for yes and no decisions, mean steps and queries for the named rule and for uniform order and the complete grid cost. Count the pairs for which a positive decision has been obtained as the common integer step allowance per pair increases from zero. Use every breakpoint, charging every trial through the first pair of finishes. Give the range of Last minus First for the stated rule and in expectation for uniform orders. Also compare the most expensive possible successful Last order on each pair with the cheapest successful First order and vice versa. These last envelopes allow a different order for each pair using full outcome knowledge. Count neither timeouts nor negative decisions as successes. Report cases where the ordering changes, including reversals at small caps. Examine the same comparison with a cap on queries instead of steps. Check the enumeration against a separate calculation.
+
+A result is about one finite table under recorded draws. The ordered search is reconstructed. No claim of a real-time improvement, a simulated wall time, an external prediction or a saving from sharing the controls themselves is implied.

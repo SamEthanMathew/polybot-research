@@ -1,0 +1,216 @@
+{
+  "checks": {
+    "accepted": 108,
+    "full_sweeps": 5,
+    "rejected_off_by_one": 216,
+    "steps": 55899870,
+    "stock_elapsed_ms": 322425,
+    "sweep_cpu_us": 1677132268,
+    "sweep_elapsed_ms": 3073031
+  },
+  "inputs": {
+    "docs/research/acg-followup/extension-tail/figure-plan.md": "31ab9d0e8c8a8cc654b0b3045cefba0cfbccda02492f68acd56fc23c874d1b2a",
+    "results/research/acg-followup/extension-tail/extend/results.json": "14e852c6694e34d3def20f1d315c91cfa8a319b8585d82afc7bcad2f79ed2ab8",
+    "results/research/acg-followup/extension-tail/reconstruct/results.json": "1e3aa23474b0bfd0ab151e15474b1704da67f46a89512ed6c3abbbe69e45caf1",
+    "results/research/acg-followup/extension-tail/summary.json": "8ec79d6b134d3b7d46ce2634ec57a17e27495805168d41306a2929c0a8ab735d",
+    "results/research/acg-followup/extension-tail/validation/results.json": "e5d09f7edb6682f49d523465854ea0823f56b7cc1554b86e2dba51289bfb6ba4",
+    "tools/acg_tail_display.py": "de010aac5c2604112b12242e7450c1d0aa8c2ad4692f9de4595a49863c3ea9b5",
+    "tools/acg_tail_validation.py": "d45a01b8cafd84419905e06af179604dd59734220c0483a822f31bae6281a1b6",
+    "tools/acg_tail_verify.py": "96c77512ae0da1206849c787bd6871942f1ca0504b1c240079fb8d3348559e19"
+  },
+  "matplotlib": "3.6.3",
+  "outputs": {
+    "acg_tail_checkpoints.csv": "42cb0d431b3c55deb6070110a378aab7de2958b6a2ac22d7d1f2cc507b40c24c",
+    "cells.csv": "d88bd131644c94aa67e2c5d1d945b14fbc6078c4f183a26463720d3631cd50c3",
+    "finish-events.csv": "529a68a4435d3039e6f6e923af34e48c51b64a808b218f47bbc67ac77b0ad765",
+    "late-finishes.pdf": "352316fbc3ca09672993da34e166ab4ccd8b123a2aae323b5108002aae9ad5d3",
+    "late-finishes.png": "9167fded8c3fb138c9c9d801782f50e8427df20f27b6f626e819fb22f246cdf1",
+    "paired-recovery.csv": "c9f0c53b7daf8138d1ae76f85ac4242c49b14cbb4e05535b691cde9d737f6811"
+  },
+  "post_hoc_checkpoint_audit": {
+    "additional_crossings": {
+      "aligned": 0,
+      "standard": 0
+    },
+    "all_reached_but_late": {
+      "finishes": {
+        "aligned": 0,
+        "standard": 0
+      },
+      "late_crossings": 61,
+      "missing": 0,
+      "n": 26,
+      "prior_endings": {
+        "early": 0,
+        "finish": 0,
+        "first_empty": 3,
+        "later_empty": 22,
+        "limit": 1
+      },
+      "same_winners": 0,
+      "with_late_crossing": 26
+    },
+    "all_timely": {
+      "finishes": {
+        "aligned": 78,
+        "standard": 90
+      },
+      "late_crossings": 0,
+      "missing": 0,
+      "n": 97,
+      "prior_endings": {
+        "early": 0,
+        "finish": 0,
+        "first_empty": 0,
+        "later_empty": 0,
+        "limit": 97
+      },
+      "same_winners": 97,
+      "with_late_crossing": 0
+    },
+    "missing_no_late_observed": {
+      "finishes": {
+        "aligned": 0,
+        "standard": 0
+      },
+      "late_crossings": 0,
+      "missing": 244,
+      "n": 244,
+      "prior_endings": {
+        "early": 6,
+        "finish": 0,
+        "first_empty": 134,
+        "later_empty": 104,
+        "limit": 0
+      },
+      "same_winners": 0,
+      "with_late_crossing": 0
+    },
+    "missing_with_late_observed": {
+      "finishes": {
+        "aligned": 0,
+        "standard": 0
+      },
+      "late_crossings": 19,
+      "missing": 18,
+      "n": 18,
+      "prior_endings": {
+        "early": 0,
+        "finish": 0,
+        "first_empty": 3,
+        "later_empty": 15,
+        "limit": 0
+      },
+      "same_winners": 0,
+      "with_late_crossing": 18
+    },
+    "others": {
+      "finishes": {
+        "aligned": 0,
+        "standard": 0
+      },
+      "late_crossings": 80,
+      "missing": 262,
+      "n": 288,
+      "prior_endings": {
+        "early": 6,
+        "finish": 0,
+        "first_empty": 140,
+        "later_empty": 141,
+        "limit": 1
+      },
+      "same_winners": 0,
+      "with_late_crossing": 44
+    },
+    "prior_limit": {
+      "finishes": {
+        "aligned": 78,
+        "standard": 90
+      },
+      "late_crossings": 1,
+      "missing": 0,
+      "n": 98,
+      "prior_endings": {
+        "early": 0,
+        "finish": 0,
+        "first_empty": 0,
+        "later_empty": 0,
+        "limit": 98
+      },
+      "same_winners": 97,
+      "with_late_crossing": 1
+    },
+    "prior_limits_outside_all_timely": [
+      {
+        "crossings": [
+          6284,
+          11166,
+          17782,
+          25959,
+          28024
+        ],
+        "finishes": {
+          "aligned": false,
+          "standard": false
+        },
+        "first_different_decision": [
+          [
+            24000,
+            40,
+            28113
+          ],
+          [
+            24000,
+            53,
+            28113
+          ]
+        ],
+        "job": [
+          "winter-3",
+          10,
+          5,
+          "standard",
+          3000,
+          "exchange"
+        ],
+        "prior_ending": "limit",
+        "reference_crossings": [
+          5795,
+          9975,
+          16412,
+          24264,
+          25896
+        ],
+        "strict_violations": [
+          {
+            "checkpoint": 4,
+            "frame": 28024,
+            "limit": 27896
+          }
+        ]
+      }
+    ],
+    "timeouts": {
+      "finishes": {
+        "aligned": 78,
+        "standard": 90
+      },
+      "late_crossings": 80,
+      "missing": 262,
+      "n": 385,
+      "prior_endings": {
+        "early": 6,
+        "finish": 0,
+        "first_empty": 140,
+        "later_empty": 141,
+        "limit": 98
+      },
+      "same_winners": 97,
+      "with_late_crossing": 44
+    }
+  },
+  "post_hoc_checkpoint_bounds": {
+    "minimum_numerator_without_new_crossings": 67,
+    "necessary_missing_checkpoint_8s_borrowed": 54
+  }
+}

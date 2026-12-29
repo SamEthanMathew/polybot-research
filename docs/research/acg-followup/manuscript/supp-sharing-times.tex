@@ -1,0 +1,43 @@
+\newstudy{Can both openings keep their lap times?}\label{read:targets}
+
+The main comparison counts a finish one tick before the limit and
+a faster finish equally. Here each opening can have its own time target.
+Say Last \emph{matches} First on a pair if for every joint choice under
+First, some choice under Last preserves all its finishes and makes
+neither later. A failure imposes no requirement. The new choice can
+depend on the old one. Also check the reverse direction.
+
+\topic{Two comparisons per direction}
+Fix the supplier of the common block. On each opening take the fastest
+of the two possible windows using it, with time $\infty$ if both fail.
+The openings can make these choices independently. This gives two time
+vectors per constraint, one per supplier. To match First, each of its
+two vectors must admit a Last vector no larger in either coordinate.
+We checked all eight joint choices on each side. With the starting
+guide, Last matched First on 115 of 122, 51 of 54 and 67 of 69 pairs,
+including \quick{joint}{automatic matches}. Winter~2 cost 9 and 59\,ms on Fastest.
+
+\resulttable{share-time}{L only means Last matches First but First
+cannot match Last. F only reverses this. Equal means both directions
+work. Free counts pairs with a finish on each opening. Among these,
+First and Last count pairs retaining \emph{both} individually fastest
+times in the menu. The three Nine rows use the same pairs.}
+
+\topic{How much delay would suffice?}
+For each First vector find the smallest delay allowing a match by
+Last. Take the larger of these two delays. Losing a finish costs
+infinity. Repeat in the other direction.
+
+\resulttable{share-delay}{The first four columns after Guide give
+the allowance to switch from First to Last. The next four switch
+from Last to First. Zero, Later and Lost count pairs needing no delay,
+positive finite delay or loss of a finish. Max is the largest finite
+allowance in ms. The search cap never changes.}
+
+\topic{A case where First preserves more speed}
+On Summer~7 (seed~10, worker~4), AA on A and AB on B gave 31,129
+and 31,227\,ms. B finished only with AB or BB. Using B's ending,
+A needed 31,259\,ms. The largest First-to-Last delay was 130\,ms.
+
+\detail{We specified this check during Fastest generation with earlier times known.
+It ignores the cost of finding these choices and the option of keeping both laps.}

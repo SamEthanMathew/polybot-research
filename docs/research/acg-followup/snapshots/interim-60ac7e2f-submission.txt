@@ -1,0 +1,15 @@
+Can Nearby Racing States Share a Continuation?
+
+Sam Ethan Mathew
+Carnegie Mellon University, Pittsburgh, PA, USA
+semathew@andrew.cmu.edu
+
+Abstract
+
+When can a racing planner recover after executing part of another car's plan? In PolyTrack we paired two searches that disagreed on one commitment and then used the same decision rule. Both finished in 122 of 200 pairs on five selected tracks. One side of these pairs shared just seven distinct opening sequences. At the exchange the cars were a median of 1.25 cm apart. All 244 remaining control sequences reproduced their own finishes. None finished on the other prefix within two seconds of the starting lap's time. We then returned control to the planner after fixed playback, with checkpoint deadlines and a 300 ms finish allowance. After three seconds, 211 of 244 cases finished following their own controls and 137 following borrowed controls. After eight seconds the counts were 220 and 23. The gap widened by 50.4 percentage points, with changes in state and time left to search. In 140 eight-second transfers, all 129 candidates at the first decision hit a checkpoint deadline. In 100 of these the miss was predicted beyond the action to be committed. Removing intermediate deadlines let all 244 receivers act and multiplied simulation work by 4.67. The same 23 finished.
+
+Keywords
+
+Game search
+Action sequences
+Tool-assisted speedrunning

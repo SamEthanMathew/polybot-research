@@ -22,3 +22,6 @@ exists.
 | Known-gap recovery benchmark (start from slower PolyTAS laps; percentage of the known gap recovered at equal ticks) | gap diagnostic 2026-11-16 | Any new search arm is evaluated |
 | Controlled study of TAS practitioner heuristics (gate objectives, Speed Ladder, dominance pruning, simplification) | lit review 3 (TAS practice) | Direction A (as S1) or D chosen |
 | Backward-curriculum residual RL from savestates, measured against TAS precision | lit review 3 (RL + demos) | Direction C chosen, or S3 of A |
+| Isolate the distance and heading penalties using the original alignment | [December directions §2](paper-directions-2026-12-17.md) | The [five-track intervention](../paper/acg2027/extension/development-review.md) cleared the [prospective gate](../../results/research/acg-extension/gate.json) on 17 December. The eleven-track comparison has separate, shorter budgets. |
+| Event-conditioned edit survival | [December directions §3](paper-directions-2026-12-17.md) | Use mechanics events only if they improve held-out prediction over time remaining. |
+| Rerank edits by downstream results | [December directions §4](paper-directions-2026-12-17.md) | Train only after matched continuations establish recoverable regret and useful state information. |

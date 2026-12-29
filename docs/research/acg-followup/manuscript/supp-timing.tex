@@ -1,0 +1,46 @@
+\newstudy{Why 18,060 rejections have six stopping times}
+
+After eight seconds of borrowed controls, six of 244 cases exceeded a checkpoint
+deadline during playback. In 140 of the remaining 238, the first decision returned
+no action. Did the simulated miss fall within the action the car would commit?
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.86\linewidth]{figures/expiry.pdf}
+\Description{All 129 candidates expired together in each of 140 pools. Forty Summer 5 pools stopped at 0.624 seconds. The other 100 stopped at 1.416, 1.604, 2.729, 2.976 or 3.729 seconds.}
+\caption{Every candidate in an empty pool stopped at the indicated time in seconds.
+Cut is the disputed second's end $b$. $N$ counts empty pools. Dark bars cover
+the proposed commitment and lighter bars the forecast. Full s counts complete
+seconds before the logged stop. For every case this is also the number of
+actions committed when scoring at one second (Table~\ref{supp:forecast}).
+Plotting code by OpenAI Codex.}
+\label{supp:expiry}
+\end{figure}
+
+\topic{The time is fixed by the checkpoint}
+Write $q$ for the reference crossing tick of the next unpassed checkpoint at
+handoff $a=b+8{,}000$. Every rejected slot in these 140 pools missed that
+checkpoint, including the extra tick at which a crossing could still escape
+the check. The recorded duration until rejection was therefore
+\[
+               \Delta=q+2{,}001-a .
+\]
+The upcoming checkpoint was the second on Winter~3 and the first elsewhere.
+Desert~1 contributes two rows because its exchange can start at either
+$b=1$\,s or $b=2$\,s. These are schedule groups. They are not independent
+draws of the time at which a car becomes unable to finish.
+
+\topic{What can change at the next decision?}
+On Summer~5 every slot expired during the proposed action. On the other tracks
+every slot completed the proposed second. Rejection depended on a continuation
+the planner would have been free to change. The counts allowing one, two and
+three full seconds before expiry are 21, 45 and 34. For the original long-scoring
+pass each pool cost $129\Delta$ steps, totalling 40,801,926 over all 140 cases.
+The action and forecast share one rollout. No rejected slot was replayed as a
+commitment by the ordinary planner.
+
+A new decision can change the controls. Counting the next decision boundaries
+does not show whether those controls can cross the checkpoint in time.
+
+\detail{See \texttt{transitions/checkpoint-groups.json} and the original
+\texttt{stops.json}.}

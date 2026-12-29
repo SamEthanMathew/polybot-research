@@ -1,0 +1,52 @@
+\section{Introduction}
+
+A car in PolyTrack reaches the fifth checkpoint of Summer~5 with a
+59\,ms lead over a recorded lap. Can it keep that lead by playing the
+recording from the same checkpoint? It fails to finish within the time
+allowance. Looking up inputs by position brings it home 1.799\,s behind.
+The continuation found by forward search finishes 30\,ms ahead.
+All three outcomes start from exactly the same prefix.
+
+Even when a replay cannot supply the right controls, can it tell
+a planner which edit to keep? A tracking score that charges 10\,ms for
+missing the line by 10\,cm can outweigh a useful gain. The objective
+is the fastest verified lap within a simulation budget. Many failed
+attempts can be worthwhile if the planner keeps its best result.
+
+We test when a recorded suffix still works by replacing the controls
+on improved laps. We then compare scoring rules and isolate two tracking
+penalties by changing the first choice on which the rules disagree
+while keeping the subsequent decision rule fixed.
+
+\section{Related Work}
+
+\paragraph{Reusing actions.}
+In Kakuro, nested Monte-Carlo search follows the best assignment
+sequence found so far~\cite{kakuro}. In Digital Curling, Ohto and
+Tanaka~\cite{curling} use the similarity of good shots in nearby
+states. Reusing a racing replay after an edit poses both problems at
+once. Can a whole sequence transfer to a nearby state?
+
+TMInterface supports replay mutation in Trackmania~\cite{tmi}.
+Incremental checks for loss of synchrony after edits~\cite{incremental}.
+SpeedrunBench studies improving and merging traces~\cite{speedrun}.
+PolyTrack has offline physics tools~\cite{polysim}, checkpoint
+branching~\cite{branching} and tool-assisted speedruns (TAS)~\cite{polytas}.
+
+\paragraph{Searching sequences.}
+Rolling-horizon evolution searches action sequences~\cite{rhea}.
+Neller et al.~\cite{tubstap} evolve a full turn in TUBSTAP.
+Hsueh and Ikeda~\cite{go} test how the starting sequence and edit
+operators affect move reconstruction in Go. We edit key presses
+to improve a known time, using correlated proposals~\cite{icem}.
+Botta et al.~\cite{botta} instead evolve a racing line.
+
+\paragraph{Scoring partial play.}
+Lorentz~\cite{lorentz} evaluates playouts stopped early.
+Jia et al.~\cite{jia} separate search from scoring errors in visual
+planning. In racing, learning model predictive control estimates
+remaining cost from completed laps~\cite{lmpc}. Our match carries no
+feasibility guarantee. Tracking and racing objectives can conflict
+in drone racing~\cite{song}. Zone tracking allows a range of acceptable
+outputs~\cite{zone}. We test how much a planner should reward matching
+the line inside such a zone.

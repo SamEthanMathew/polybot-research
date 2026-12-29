@@ -1,0 +1,5 @@
+# Rechecking the timing grid from the start
+
+17 December 2026, after inspecting the full [offset grid](offset-plan.md). The snapshot implementation found 14 finishes among 69,373 offsets, with one partial gain on 161 leading forward prefixes. Every finisher had already passed replay from frame zero and the game's verification routine. This leaves the possibility of a false **failure** in the snapshot implementation. Since almost all outcomes were failures, repeat every case from the start.
+
+Keep the previous cuts, offsets, inclusion and timing rules fixed. Build the full control sequence in advance by concatenation. Use a fresh car for every attempt, no snapshots and no intermediate stopping rule. Check the exact checkpoint and final tick or the absence of a finish by the time limit. Collect all outcomes before comparing with the earlier array for each key. Preserve the two result sets separately and investigate any differences. Do not pool the counts, change an original decision or interpret the repetition as new search evidence. All activity is offline and no inputs are saved in the numerical data.

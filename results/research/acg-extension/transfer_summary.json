@@ -1,0 +1,924 @@
+{
+  "arms": {
+    "relaxed": {
+      "any_improvement": 0.5454545454545454,
+      "best_gain_ms": 103,
+      "budget": 15440000000,
+      "censored": 25,
+      "completed": 1394,
+      "cpu_us": 359390737008,
+      "finish_rate": 0.6585365853658537,
+      "finishes": 918,
+      "improved": 30,
+      "interrupted": 47,
+      "interrupted_steps": 270661484,
+      "jobs": 55,
+      "mean_gain_ms": 21.745454545454546,
+      "median_fraction_to_gain": 0.639050868852459,
+      "restricted_mean_fraction": 0.5448336147420643,
+      "sum_gain_ms": 1196,
+      "ticks": 15425199540,
+      "unused": 14800460,
+      "updates": 121,
+      "verification_ms": 1151671,
+      "wall_ms": 399906698
+    },
+    "standard": {
+      "any_improvement": 0.3090909090909091,
+      "best_gain_ms": 37,
+      "budget": 15440000000,
+      "censored": 38,
+      "completed": 1360,
+      "cpu_us": 357474162361,
+      "finish_rate": 0.8830882352941176,
+      "finishes": 1201,
+      "improved": 17,
+      "interrupted": 55,
+      "interrupted_steps": 208739544,
+      "jobs": 55,
+      "mean_gain_ms": 3.3636363636363638,
+      "median_fraction_to_gain": null,
+      "restricted_mean_fraction": 0.8400266173873245,
+      "sum_gain_ms": 185,
+      "ticks": 15426105887,
+      "unused": 13894113,
+      "updates": 31,
+      "verification_ms": 1430079,
+      "wall_ms": 397483896
+    }
+  },
+  "bootstrap": {
+    "resamples": 20000,
+    "seed": 0
+  },
+  "decision": "advantage",
+  "leave_one_out_ms": {
+    "desert-2": 18.92,
+    "desert-3": 18.82,
+    "desert-4": 19.08,
+    "desert-5": 15.92,
+    "summer-1": 20.28,
+    "summer-2": 20.22,
+    "summer-3": 20.22,
+    "summer-6": 20.22,
+    "winter-1": 20.22,
+    "winter-2": 12.0,
+    "winter-4": 16.3
+  },
+  "leave_one_out_range_ms": [
+    12.0,
+    20.28
+  ],
+  "losses": 4,
+  "mean_ms": 18.381818181818183,
+  "median_ms": 3,
+  "median_track_ms": 11.4,
+  "pairs": 55,
+  "percent_of_cap": {
+    "100": {
+      "losses": 4,
+      "mean_ms": 18.381818181818183,
+      "median_ms": 3,
+      "sum_ms": 1011,
+      "ties": 23,
+      "wins": 28
+    },
+    "25": {
+      "losses": 1,
+      "mean_ms": 11.054545454545455,
+      "median_ms": 0,
+      "sum_ms": 608,
+      "ties": 29,
+      "wins": 25
+    },
+    "50": {
+      "losses": 2,
+      "mean_ms": 13.8,
+      "median_ms": 0,
+      "sum_ms": 759,
+      "ties": 27,
+      "wins": 26
+    },
+    "75": {
+      "losses": 3,
+      "mean_ms": 17.69090909090909,
+      "median_ms": 1,
+      "sum_ms": 973,
+      "ties": 24,
+      "wins": 28
+    }
+  },
+  "sign_flip": {
+    "assignments": 2048,
+    "extreme": 64,
+    "minimum_p": 0.015625,
+    "nonzero_tracks": 7,
+    "p": 0.03125
+  },
+  "sum_ms": 1011,
+  "ties": 23,
+  "track_losses": 1,
+  "track_ties": 4,
+  "track_wins": 6,
+  "tracks": {
+    "desert-2": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 1.0,
+          "best_gain_ms": 40,
+          "budget": 1690000000,
+          "censored": 0,
+          "completed": 120,
+          "cpu_us": 41265797728,
+          "finish_rate": 0.9333333333333333,
+          "finishes": 112,
+          "improved": 5,
+          "interrupted": 5,
+          "interrupted_steps": 32565406,
+          "jobs": 5,
+          "mean_gain_ms": 34.2,
+          "median_fraction_to_gain": 0.04087352958579882,
+          "restricted_mean_fraction": 0.057269031952662725,
+          "sum_gain_ms": 171,
+          "ticks": 1689015268,
+          "unused": 984732,
+          "updates": 16,
+          "verification_ms": 194247,
+          "wall_ms": 48494490
+        },
+        "standard": {
+          "any_improvement": 1.0,
+          "best_gain_ms": 37,
+          "budget": 1690000000,
+          "censored": 0,
+          "completed": 120,
+          "cpu_us": 40916668482,
+          "finish_rate": 0.975,
+          "finishes": 117,
+          "improved": 5,
+          "interrupted": 5,
+          "interrupted_steps": 31558127,
+          "jobs": 5,
+          "mean_gain_ms": 21.2,
+          "median_fraction_to_gain": 0.36784753846153845,
+          "restricted_mean_fraction": 0.4331914698224852,
+          "sum_gain_ms": 106,
+          "ticks": 1688785283,
+          "unused": 1214717,
+          "updates": 15,
+          "verification_ms": 194017,
+          "wall_ms": 48008398
+        }
+      },
+      "differences_ms": [
+        13,
+        10,
+        18,
+        21,
+        3
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        7.4,
+        18.2
+      ],
+      "mean_ms": 13.0,
+      "median_ci95_ms": [
+        3.0,
+        21.0
+      ],
+      "median_ms": 13,
+      "ties": 0,
+      "wins": 5
+    },
+    "desert-3": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 1.0,
+          "best_gain_ms": 38,
+          "budget": 1220000000,
+          "censored": 0,
+          "completed": 125,
+          "cpu_us": 29798569660,
+          "finish_rate": 0.976,
+          "finishes": 122,
+          "improved": 5,
+          "interrupted": 1,
+          "interrupted_steps": 517000,
+          "jobs": 5,
+          "mean_gain_ms": 20,
+          "median_fraction_to_gain": 0.3990939139344262,
+          "restricted_mean_fraction": 0.3835950344262295,
+          "sum_gain_ms": 100,
+          "ticks": 1218858190,
+          "unused": 1141810,
+          "updates": 7,
+          "verification_ms": 140116,
+          "wall_ms": 33714264
+        },
+        "standard": {
+          "any_improvement": 0.6,
+          "best_gain_ms": 21,
+          "budget": 1220000000,
+          "censored": 2,
+          "completed": 125,
+          "cpu_us": 29649860471,
+          "finish_rate": 0.992,
+          "finishes": 124,
+          "improved": 3,
+          "interrupted": 5,
+          "interrupted_steps": 2585000,
+          "jobs": 5,
+          "mean_gain_ms": 6,
+          "median_fraction_to_gain": 0.8374174877049181,
+          "restricted_mean_fraction": 0.663257768852459,
+          "sum_gain_ms": 30,
+          "ticks": 1219227447,
+          "unused": 772553,
+          "updates": 4,
+          "verification_ms": 140621,
+          "wall_ms": 33503172
+        }
+      },
+      "differences_ms": [
+        -20,
+        29,
+        24,
+        38,
+        -1
+      ],
+      "losses": 2,
+      "mean_ci95_ms": [
+        -6.4,
+        31.6
+      ],
+      "mean_ms": 14.0,
+      "median_ci95_ms": [
+        -20.0,
+        38.0
+      ],
+      "median_ms": 24,
+      "ties": 0,
+      "wins": 3
+    },
+    "desert-4": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 1.0,
+          "best_gain_ms": 24,
+          "budget": 1310000000,
+          "censored": 0,
+          "completed": 125,
+          "cpu_us": 28551843662,
+          "finish_rate": 0.856,
+          "finishes": 107,
+          "improved": 5,
+          "interrupted": 2,
+          "interrupted_steps": 4135144,
+          "jobs": 5,
+          "mean_gain_ms": 14.8,
+          "median_fraction_to_gain": 0.07997737022900764,
+          "restricted_mean_fraction": 0.11184772061068703,
+          "sum_gain_ms": 74,
+          "ticks": 1308603364,
+          "unused": 1396636,
+          "updates": 10,
+          "verification_ms": 119274,
+          "wall_ms": 32465466
+        },
+        "standard": {
+          "any_improvement": 0.8,
+          "best_gain_ms": 8,
+          "budget": 1310000000,
+          "censored": 1,
+          "completed": 125,
+          "cpu_us": 28361741376,
+          "finish_rate": 1.0,
+          "finishes": 125,
+          "improved": 4,
+          "interrupted": 5,
+          "interrupted_steps": 2585000,
+          "jobs": 5,
+          "mean_gain_ms": 3.4,
+          "median_fraction_to_gain": 0.5188049160305344,
+          "restricted_mean_fraction": 0.6069984954198473,
+          "sum_gain_ms": 17,
+          "ticks": 1309500866,
+          "unused": 499134,
+          "updates": 5,
+          "verification_ms": 135708,
+          "wall_ms": 32246646
+        }
+      },
+      "differences_ms": [
+        5,
+        18,
+        10,
+        6,
+        18
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        6.4,
+        16.4
+      ],
+      "mean_ms": 11.4,
+      "median_ci95_ms": [
+        5.0,
+        18.0
+      ],
+      "median_ms": 10,
+      "ties": 0,
+      "wins": 5
+    },
+    "desert-5": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 1.0,
+          "best_gain_ms": 56,
+          "budget": 1740000000,
+          "censored": 0,
+          "completed": 125,
+          "cpu_us": 43861602262,
+          "finish_rate": 0.64,
+          "finishes": 80,
+          "improved": 5,
+          "interrupted": 5,
+          "interrupted_steps": 35124166,
+          "jobs": 5,
+          "mean_gain_ms": 45.6,
+          "median_fraction_to_gain": 0.19228060632183908,
+          "restricted_mean_fraction": 0.3359166609195402,
+          "sum_gain_ms": 228,
+          "ticks": 1738850003,
+          "unused": 1149997,
+          "updates": 17,
+          "verification_ms": 135232,
+          "wall_ms": 48584452
+        },
+        "standard": {
+          "any_improvement": 0.4,
+          "best_gain_ms": 10,
+          "budget": 1740000000,
+          "censored": 3,
+          "completed": 124,
+          "cpu_us": 43090947837,
+          "finish_rate": 0.7016129032258065,
+          "finishes": 87,
+          "improved": 2,
+          "interrupted": 5,
+          "interrupted_steps": 24298370,
+          "jobs": 5,
+          "mean_gain_ms": 2.6,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 0.8663006264367816,
+          "sum_gain_ms": 13,
+          "ticks": 1738685509,
+          "unused": 1314491,
+          "updates": 2,
+          "verification_ms": 145814,
+          "wall_ms": 47758524
+        }
+      },
+      "differences_ms": [
+        40,
+        56,
+        22,
+        51,
+        46
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        31.6,
+        52.0
+      ],
+      "mean_ms": 43.0,
+      "median_ci95_ms": [
+        22.0,
+        56.0
+      ],
+      "median_ms": 46,
+      "ties": 0,
+      "wins": 5
+    },
+    "summer-1": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 1330000000,
+          "censored": 5,
+          "completed": 137,
+          "cpu_us": 30947869744,
+          "finish_rate": 0.39416058394160586,
+          "finishes": 54,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 32537469,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 1328543445,
+          "unused": 1456555,
+          "updates": 0,
+          "verification_ms": 69932,
+          "wall_ms": 35749536
+        },
+        "standard": {
+          "any_improvement": 0.4,
+          "best_gain_ms": 2,
+          "budget": 1330000000,
+          "censored": 3,
+          "completed": 126,
+          "cpu_us": 31054789989,
+          "finish_rate": 0.873015873015873,
+          "finishes": 110,
+          "improved": 2,
+          "interrupted": 5,
+          "interrupted_steps": 25309248,
+          "jobs": 5,
+          "mean_gain_ms": 0.6,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 0.748927962406015,
+          "sum_gain_ms": 3,
+          "ticks": 1329107170,
+          "unused": 892830,
+          "updates": 2,
+          "verification_ms": 137388,
+          "wall_ms": 35834374
+        }
+      },
+      "differences_ms": [
+        0,
+        0,
+        -1,
+        0,
+        -2
+      ],
+      "losses": 2,
+      "mean_ci95_ms": [
+        -1.4,
+        0.0
+      ],
+      "mean_ms": -0.6,
+      "median_ci95_ms": [
+        -2.0,
+        0.0
+      ],
+      "median_ms": 0,
+      "ties": 3,
+      "wins": 0
+    },
+    "summer-2": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 910000000,
+          "censored": 5,
+          "completed": 125,
+          "cpu_us": 20734621199,
+          "finish_rate": 0.912,
+          "finishes": 114,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 17061000,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 908554931,
+          "unused": 1445069,
+          "updates": 0,
+          "verification_ms": 82262,
+          "wall_ms": 21037601
+        },
+        "standard": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 910000000,
+          "censored": 5,
+          "completed": 125,
+          "cpu_us": 20537089152,
+          "finish_rate": 1.0,
+          "finishes": 125,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 20673182,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 907795280,
+          "unused": 2204720,
+          "updates": 0,
+          "verification_ms": 86079,
+          "wall_ms": 20824291
+        }
+      },
+      "differences_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "mean_ms": 0.0,
+      "median_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "median_ms": 0,
+      "ties": 5,
+      "wins": 0
+    },
+    "summer-3": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 1220000000,
+          "censored": 5,
+          "completed": 134,
+          "cpu_us": 27090219535,
+          "finish_rate": 0.5671641791044776,
+          "finishes": 76,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 28928556,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 1218688595,
+          "unused": 1311405,
+          "updates": 0,
+          "verification_ms": 83979,
+          "wall_ms": 30620413
+        },
+        "standard": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 1220000000,
+          "censored": 5,
+          "completed": 125,
+          "cpu_us": 27262684140,
+          "finish_rate": 0.976,
+          "finishes": 122,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 12892240,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 1217901408,
+          "unused": 2098592,
+          "updates": 0,
+          "verification_ms": 131144,
+          "wall_ms": 30804884
+        }
+      },
+      "differences_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "mean_ms": 0.0,
+      "median_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "median_ms": 0,
+      "ties": 5,
+      "wins": 0
+    },
+    "summer-6": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 2230000000,
+          "censored": 5,
+          "completed": 133,
+          "cpu_us": 48679706451,
+          "finish_rate": 0.06766917293233082,
+          "finishes": 9,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 54181076,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 2228183447,
+          "unused": 1816553,
+          "updates": 0,
+          "verification_ms": 24651,
+          "wall_ms": 52224784
+        },
+        "standard": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 2230000000,
+          "censored": 5,
+          "completed": 120,
+          "cpu_us": 48465658087,
+          "finish_rate": 0.275,
+          "finishes": 33,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 25823551,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 2228887345,
+          "unused": 1112655,
+          "updates": 0,
+          "verification_ms": 63927,
+          "wall_ms": 51989453
+        }
+      },
+      "differences_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "mean_ms": 0.0,
+      "median_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "median_ms": 0,
+      "ties": 5,
+      "wins": 0
+    },
+    "winter-1": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 1020000000,
+          "censored": 5,
+          "completed": 125,
+          "cpu_us": 22943639011,
+          "finish_rate": 0.256,
+          "finishes": 32,
+          "improved": 0,
+          "interrupted": 4,
+          "interrupted_steps": 5170000,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 1018319304,
+          "unused": 1680696,
+          "updates": 0,
+          "verification_ms": 29143,
+          "wall_ms": 23947119
+        },
+        "standard": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 1020000000,
+          "censored": 5,
+          "completed": 125,
+          "cpu_us": 23321490619,
+          "finish_rate": 0.912,
+          "finishes": 114,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 14476000,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 1018620138,
+          "unused": 1379862,
+          "updates": 0,
+          "verification_ms": 94633,
+          "wall_ms": 24303303
+        }
+      },
+      "differences_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "mean_ms": 0.0,
+      "median_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "median_ms": 0,
+      "ties": 5,
+      "wins": 0
+    },
+    "winter-2": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 1.0,
+          "best_gain_ms": 103,
+          "budget": 1610000000,
+          "censored": 0,
+          "completed": 120,
+          "cpu_us": 36317686789,
+          "finish_rate": 0.9916666666666667,
+          "finishes": 119,
+          "improved": 5,
+          "interrupted": 5,
+          "interrupted_steps": 45453734,
+          "jobs": 5,
+          "mean_gain_ms": 85.4,
+          "median_fraction_to_gain": 0.04059221428571429,
+          "restricted_mean_fraction": 0.05679056770186335,
+          "sum_gain_ms": 427,
+          "ticks": 1608889834,
+          "unused": 1110166,
+          "updates": 53,
+          "verification_ms": 175654,
+          "wall_ms": 42332197
+        },
+        "standard": {
+          "any_improvement": 0.2,
+          "best_gain_ms": 16,
+          "budget": 1610000000,
+          "censored": 4,
+          "completed": 120,
+          "cpu_us": 36001451603,
+          "finish_rate": 1.0,
+          "finishes": 120,
+          "improved": 1,
+          "interrupted": 5,
+          "interrupted_steps": 42334826,
+          "jobs": 5,
+          "mean_gain_ms": 3.2,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 0.9216164683229814,
+          "sum_gain_ms": 16,
+          "ticks": 1608560718,
+          "unused": 1439282,
+          "updates": 3,
+          "verification_ms": 173728,
+          "wall_ms": 41814134
+        }
+      },
+      "differences_ms": [
+        77,
+        103,
+        84,
+        80,
+        67
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        73.0,
+        93.2
+      ],
+      "mean_ms": 82.2,
+      "median_ci95_ms": [
+        67.0,
+        103.0
+      ],
+      "median_ms": 80,
+      "ties": 0,
+      "wins": 5
+    },
+    "winter-4": {
+      "arms": {
+        "relaxed": {
+          "any_improvement": 1.0,
+          "best_gain_ms": 51,
+          "budget": 1160000000,
+          "censored": 0,
+          "completed": 125,
+          "cpu_us": 29199180967,
+          "finish_rate": 0.744,
+          "finishes": 93,
+          "improved": 5,
+          "interrupted": 5,
+          "interrupted_steps": 14987933,
+          "jobs": 5,
+          "mean_gain_ms": 39.2,
+          "median_fraction_to_gain": 0.03980351724137931,
+          "restricted_mean_fraction": 0.047750746551724135,
+          "sum_gain_ms": 196,
+          "ticks": 1158693159,
+          "unused": 1306841,
+          "updates": 18,
+          "verification_ms": 97181,
+          "wall_ms": 30736376
+        },
+        "standard": {
+          "any_improvement": 0.0,
+          "best_gain_ms": 0,
+          "budget": 1160000000,
+          "censored": 5,
+          "completed": 125,
+          "cpu_us": 28811780605,
+          "finish_rate": 0.992,
+          "finishes": 124,
+          "improved": 0,
+          "interrupted": 5,
+          "interrupted_steps": 6204000,
+          "jobs": 5,
+          "mean_gain_ms": 0,
+          "median_fraction_to_gain": null,
+          "restricted_mean_fraction": 1.0,
+          "sum_gain_ms": 0,
+          "ticks": 1159034723,
+          "unused": 965277,
+          "updates": 0,
+          "verification_ms": 127020,
+          "wall_ms": 30396717
+        }
+      },
+      "differences_ms": [
+        22,
+        46,
+        51,
+        30,
+        47
+      ],
+      "losses": 0,
+      "mean_ci95_ms": [
+        28.6,
+        48.4
+      ],
+      "mean_ms": 39.2,
+      "median_ci95_ms": [
+        22.0,
+        51.0
+      ],
+      "median_ms": 46,
+      "ties": 0,
+      "wins": 5
+    }
+  },
+  "whole_track_ci95_ms": {
+    "mean": [
+      5.325909090909092,
+      34.80090909090901
+    ],
+    "median": [
+      0.0,
+      29.0
+    ],
+    "median_track": [
+      0.0,
+      39.2
+    ]
+  },
+  "wins": 28,
+  "within_track_ci95_ms": {
+    "mean": [
+      15.854545454545455,
+      20.745454545454546
+    ],
+    "median": [
+      0.0,
+      10.0
+    ],
+    "median_track": [
+      0.0,
+      14.0
+    ]
+  }
+}

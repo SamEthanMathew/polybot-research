@@ -1,0 +1,81 @@
+\newstudy{Which car benefits from the faster lap?}\label{read:recipient}
+
+The faster saved lap (A on ties) keeps its eight seconds in all three
+rules. Its contribution to the finish count cancels. On the other opening, keep both
+blocks own, take the faster lap's first four seconds (Early) or its
+last four (Late). Donor plus Late gives Fast. R0--R3 use the same pairs.
+
+\resulttable{recipient}{Finishes out of $N$ in each of four columns after $N$.
+L only and E only compare Late with Early. L vs O and O vs L count
+discordant outcomes for Late and Own, respectively.}
+
+On Summer~5 (R0, replicate~4) the saved laps took 49,867 and
+49,692\,ms. A improved to 49,659 with Own and 49,639 with Late.
+The imported lap still led at 49,577\,ms. We chose this example after
+seeing the results.
+
+\resulttable{recipient-gains}{Fin counts recipient finishes. Improve,
+Pair and Extra count strict improvements over the recipient's saved
+time, both saved times, and both plus the new Own attempt. Each ms
+column sums positive gains over its target. Extra need not beat the donor's new attempt.
+T counts finishes faster than the imported starting lap. Cost charges that recipient trial in
+millions of steps, including direct checks.}
+
+Across the three additional rounds Late gained 58 finishes and
+lost three against Early, but lost 122 and gained nine against
+Own. None of the 207 Late attempts beat the imported starting lap.
+These are repeat attempts on 69 pairs.
+
+\newstudy{Two sources of variation in the repeated searches}\label{read:overlap}
+
+\topic{Which openings had appeared before?}
+Compare each new prefix with each earlier prefix, allowing the roles to
+differ. Require the same track, cut tick and digest of controls up to
+that tick. Twelve of the 18 Standard prefixes from Fastest had already
+occurred on Five or Nine, in 57 of the 69 new pairs. No Once prefix
+had occurred before. The remaining 12 pairs also used familiar tracks.
+
+\resulttable{recipient-reuse}{Difference in maximum finishes, Last minus
+First. Repeated means either opening matched at least one earlier
+prefix. Other means neither did. R0 to R3 use the four different
+search streams on each pair.}
+
+\topic{What if ties are broken differently?}
+The \quick{transfer}{transfer comparison} weights each member of a
+round~0 tie equally. A particular choice could fare better or worse.
+On each pair and each side, take the worst finish count among the old
+winners on the new stream, then the best. Sum these lower and upper
+counts separately over pairs for each side.
+
+\resulttable{recipient-ties}{The first three counts compare the exact
+means over tied choices on each pair. F and L minima and maxima give
+total finishes across the full range of tie choices within each
+constraint. Low subtracts F max from L min. High subtracts F min
+from L max.}
+
+Some integers between the endpoints may be unattainable.
+Each endpoint can use the new outcomes to choose among ties. Taking
+an endpoint in all three new rounds may require changing the choice
+between rounds. The \quick{margin}{fixed comparison} instead requires
+the same assignment throughout, allowing any eligible assignment
+regardless of its performance in round~0.
+
+\topic{Reusing winners against a fresh opponent}
+After seeing these results, compare L min to the best First with
+full knowledge of each new round. The lower bounds of 81, 84 and
+79 exceed even these maxima of 73, 76 and 72. These bounds hold for
+any round~0 Last winner on each pair. We evaluated all 552
+round~0 outcomes to identify the winners.
+
+Keep only one pair per Standard prefix and this comparison can reverse.
+Summing the smallest and largest within-group differences gives
+$[-5,6]$, $[-4,4]$ and $[-4,6]$ extra finishes. The corresponding
+ranges when maximising both sides anew are $[1,10]$, $[2,10]$ and
+$[1,9]$. The \quick{margin}{fixed four-round margin} ranges from
+$-2$ to $+4$. The numerical record is \texttt{fast/representatives.json}.
+
+\detail{The overlap, recipient and tie checks followed review of the
+original data, during the extra rounds. The comparison with the imported
+starting lap followed inspection of the original recipient times.
+These are descriptive questions. Repetition of a prefix need not imply
+repetition of the subsequent controls.}

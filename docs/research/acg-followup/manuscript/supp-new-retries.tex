@@ -1,0 +1,66 @@
+\newstudy{Does the same retry rule work on the other nine tracks?}
+
+We chose this comparison after seeing all four streams on the first five
+tracks. The crossed-guide study was running. We knew the qualifications,
+immediate search outcomes, geometry and eleven playback exits. We fixed
+the rule before measuring the three further streams on this panel.
+
+Keep every eight-second borrowed handoff with the starting guide. The
+108 initial attempts come from the crossed study. We collected three
+more passes per assignment, including the cases neither policy would
+retry. Both directions share a new stream for each pair and round.
+Compare the original schedule (Default) with requiring at least one
+search commitment in round zero to allow a retry (Filtered).
+
+\resulttable{extra-tracks}{First counts initial finishes. D and F give Default
+and Filtered finishes. Any counts assignments finished in any of the four
+streams, without budget restrictions. Calls count retries. Cap and costs
+give millions of steps by track, including each rule's first attempts.}
+
+\topic{What is known at each visit}
+Both rules cycle by replicate, Standard receiver before Once. Skip a case
+after a finish or an exit in playback. Filtered also excludes a case after
+an empty first decision on stream zero, even if a new stream might work.
+Both rules skip a visit when a complete attempt cannot be reserved.
+They stop after at most three retries. In the formula for $B$, replace
+the first $T$ by the sum of all three lap lengths. This pays for all
+three reference traces, including the two that do not guide these passes.
+Direct replay costs still use $T+3F$ for a finish at time $F$.
+
+\resulttable{extra-orders}{Permute the three fresh streams in common across
+all layouts, keeping receiver order. Read the first row as the planned
+comparison. Both, D only, F only and Neither partition the 108 receivers.
+Stream and Time count changed winning rounds and finish times among joint
+successes. Costs are millions of steps.}
+
+\newstudy{What happens after a blocked first decision?}
+
+\resulttable{extra-starts}{Group the 108 cases by their initial outcome.
+First and Later denote empty pools. Act and Fresh count receivers with a
+new commitment or a verified finish under at least one fresh stream,
+including untried branches. D and F give solutions retained by Default
+and Filtered, including round zero.}
+
+\resulttable{extra-rounds}{Visits precede the reserve check. Tried counts
+admissions and Added counts first finishes. Cost and Left give millions
+of simulator steps charged this round and left afterwards, summed over
+the nine separate budgets. The unused steps cannot move between tracks.}
+
+\topic{The two schedules found the same finishes}
+The initial pass gave 16 finishes. In the planned order each rule added
+the same two, one after a later empty decision and one after a timeout.
+Of 52 with an empty first decision, three could act with another stream
+and none finished. Requiring an initial commitment removed 148 admitted
+retries and made room for one different retry. This reduced 220 retries
+to 73, saving 9.63\% of measured steps including the initial attempts
+and direct checks.
+
+When the second or third stream went first, both rules found only 17
+finishes. Within every ordering, the winners and times agreed between the
+rules. This comparison can change if an omitted receiver succeeds on a
+new stream or if a track has a different allowance.
+
+\detail{We also checked the budget and the choice of stream at each admitted
+visit with a separate implementation for both policies and all six orders.
+This test changes the schedule of guarded attempts on an offline batch.
+There was no new panel of retries without checkpoint cutoffs.}

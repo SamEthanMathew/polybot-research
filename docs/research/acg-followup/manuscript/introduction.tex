@@ -1,0 +1,63 @@
+\section{Introduction}
+
+One second into a PolyTrack time trial, two cars on Desert~1 are
+1.08\,cm apart. Their next 1,444 inputs, one per millisecond, are
+identical. With their own \emph{continuations}, the timed controls
+from this point on, they finish in 25.161 and 25.216\,s. Exchange
+the continuations and neither finishes by 27.139\,s, two seconds
+after the starting lap. Exchange at 24.139\,s instead, when
+the cars are 5.63\,m apart, and one finishes in 26.340\,s.
+This is our first qualifying pair (seed~7, worker~0).
+
+Suppose a planner may condition only one of its next two
+four-second actions on the opening. Which should it keep
+separate? We try all combinations of recorded blocks, then
+replan separately at a common tick. Here each car needs
+its own start but either ending works for both. We compare
+hindsight, choices using only saved laps and the work of
+finding compatible controls.
+
+\section{Related Work}
+
+\subsubsection{What Must Match?}
+Curling search draws on similar shots~\cite{curling}. Lin
+et al.~\cite{relevance} shrink the board region that must
+match to reuse a Killall-Go strategy. One state abstraction
+requires an optimal action common to several states~\cite[Def.~3]{abstraction}.
+Ginsberg~\cite[Def.~7.1.1]{gib} asks which bridge deals one
+plan can win. Dyro et al.~\cite{dyro} vary how long controls
+must agree initially across uncertain scenarios. For two known
+openings we fix the shared duration and vary \emph{where}
+the controls must agree.
+
+\subsubsection{Reusing Moves.}
+Kakuro search keeps a best assignment sequence~\cite{kakuro}.
+Real-time planners commit a macro-action~\cite{ptsp}, shift
+a plan~\cite{reuse} or seed from other searches~\cite{seeding}.
+Gaina et al.~\cite[Sec.~III-A]{rhea} bias one mutation
+operator towards early moves because they affect later play.
+Playouts can also stop early~\cite{early}. Togelius and
+Lucas~\cite[Sec.~4.2]{timed} conjectured that an early racing
+edit can mistime later inputs.
+
+\subsubsection{Interventions and Joins.}
+Brausen et al.~\cite{blunder} measure the cost of inserting a
+random move in Go and Hex. Murphy's \emph{playfun} scores
+each future across candidate moves and regrows the second
+half of promising futures~\cite[Sec.~3.5]{murphy}.
+Robot studies test action errors~\cite{chunk} and imperfect
+joins~\cite[App.~B.6]{needle}. Proximity can misidentify a
+join~\cite{hepburn}.
+
+\subsubsection{Speedrunning and Racing.}
+In Trackmania, vjeux reports eleven failed same-tick handovers,
+one at 1.7\,cm separation, and a successful repair on another
+track after nearly three seconds of playback~\cite{weld}.
+The optimiser for \emph{N} checks contact and velocity before
+joining traces~\cite{splice}. Fujinuma et al.~\cite[Sec.~5.2]{speedrun}
+report a successful merge in a Mario speedrun. Racing agents
+simulate moves~\cite{torcs} and estimate remaining cost from
+earlier laps~\cite{lmpc}. Zeng et al.~\cite{itera} weigh time
+against reachability when choosing nearby targets. We ask
+where two plans can agree and what it costs to find two
+finishes under that constraint.

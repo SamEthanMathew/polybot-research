@@ -1,0 +1,33 @@
+\newstudy{How many choices finish both cars?}\label{read:joint}
+
+Each cell occurs twice under either constraint. Uniform draws give
+equal means. Each extra double success also adds a double failure.
+Coin keeps both first blocks own before drawing a common ending.
+
+\resulttable{count-work}{Choices counts assignments per constraint.
+F0 and F2 count zero and two finishes under First. L0 and L2 use Last.
+Mean gives finishes per pair under uniform choice. Plus and Minus count
+positive and negative products in the identity below.}
+
+Let $O_i,L_i,E_i,X_i$ denote success on opening $i$ keeping both
+blocks own, borrowing late, early or both. Write $d_i=O_i-X_i$ and
+$m_i=L_i-E_i$. Grouping by supplier gives
+\[
+\begin{aligned}
+ K_{\rm First}&=(O_A+L_A)(E_B+X_B)+(E_A+X_A)(O_B+L_B),\\
+ K_{\rm Last}&=(O_A+E_A)(L_B+X_B)+(L_A+X_A)(O_B+E_B),\\
+ K_{\rm Last}-K_{\rm First}&=d_A m_B+d_B m_A .
+\end{aligned}
+\]
+
+\resulttable{count-donor}{Where only Last permits two finishes, each
+first block must be own or both must be crossed. Within Own, either
+ending works or just one does. Fast and Probe count correct choices
+when just one works.}
+
+\resulttable{count-time}{If First cannot finish both, Last can retain
+any single success (Auto L). Auto F reverses this. When both permit
+two finishes (Joint), L and F count matches at zero delay.}
+
+\detail{This calculation followed all original results including Fastest.
+We checked the identity on all 256 binary patterns. Subsets depend on outcomes.}

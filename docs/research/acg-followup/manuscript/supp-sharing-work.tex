@@ -1,0 +1,81 @@
+\newstudy{Can both cars finish for the same work?}\label{read:cost}
+
+A failed attempt can stop early. To compare two ways of sharing without
+rewarding an early failure, require \emph{two verified finishes}. In each
+pair we can look up the least work needed under First, Last, Both or Free.
+Guidance always uses the starting lap. Each opening receives one of four
+windows and one search stream. Only the selected branches incur charges.
+
+\topic{Putting a cost on a common choice}
+For an opening $i$ and a possible common block $d$, let $c_i(d)$ be
+the least cost of any successful window using that block, taking
+$\min\varnothing=\infty$. The least cost of two finishes is
+\[
+        C=\min_{d}\{c_A(d)+c_B(d)\}.
+\]
+After choosing $d$ each opening can minimise independently. The same
+calculation works for a whole window. Free simply adds the cheapest
+successes on the two openings. We also checked all 16 assignments directly.
+
+\resulttable{share-work}{Pairs with two finishes possible. F stands for
+First and L for Last. The next three columns after Both count pairs where
+only F, only L or neither works. The final three compare minimum costs when
+both constraints work separately. Both requires one common eight-second
+window.}
+
+Each successful branch costs its measured simulator steps for references,
+playback and search plus a standard allowance of $T+3F$ steps for direct
+checks at finish time $F$. The original five tracks used one reference
+trace per branch. Nine and Fastest used three. The allowance applies
+even where the earlier records lack separate check counters.
+
+\topic{A reversal on Desert 1}
+The opening example costs 15,496,305 steps under Last. First cannot
+finish both cars there. At seed~10, worker~3 on the same track, First
+costs 15,553,601 and Last costs 15,570,340. Between these two charges,
+including the lower endpoint, only First serves both. The second pair
+was chosen to illustrate a reversal.
+
+\resulttable{share-rule}{Choosing before search. Won both counts pairs
+finished by the rule. Of these, First could never finish both on the menu
+(Impossible), would need strictly more work than the rule used (Dearer)
+or could do so within the rule's work, ties included (Within).}
+
+\detail{Probe pays for both extra replays. Fast uses saved lap times only.
+These comparisons permit a different work cap per pair. Even a successful
+attempt need not improve the time the editor could keep.}
+
+\newstudy{What happens as the work cap rises?}
+
+Count pairs with finite $C\le B$ at each cap $B$, grouping ties. To allow
+for track length, scale the cap by each pair's Free minimum, as in
+\href{https://doi.org/10.1007/s101070100263}{Dolan and Mor\'e's performance
+profiles (\emph{Math.\ Program.} 91, 201--213, 2002)}. Here we compare
+constraints under hindsight. Pairs where Free fails count in the absolute
+profile only. That excludes 9, 2 and 10 pairs from the ratios.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/sharing-work.pdf}
+\Description{Both cars can finish in at least as many pairs with a common last block as with a common first block at every shared work cap on all three panels. This holds for absolute steps and for work expressed relative to the cheapest two successful assignments.}
+\caption{Pairs permitting two finishes in hindsight. Top, all pairs.
+Bottom, pairs with two finishes possible under Free. Dots give the fraction
+at the cost of Free. Breakpoints use integer steps or exact ratios.
+Plotting code by OpenAI Codex.}
+\label{fig:workcaps}
+\end{figure}
+
+\resulttable{share-caps}{Free F and Free L count pairs requiring no extra
+work above Free. Own wins counts pairs where Own finishes twice. Own F
+and Own L cap work at the cost of both Own attempts, including failures.
+Min and Max give the range of Last minus First in pairs across all
+absolute caps. Rel.\ uses multiples of Free.}
+
+Last served at least as many pairs at every cap on each panel. First
+was cheaper on 5, 2 and 3 individual pairs. When First or Last allowed
+two successes, its largest premium over Free was 0.60\%, 0.79\% and
+2.05\% respectively. The last case was Last on Summer~2, replicate~6.
+
+\detail{We specified this check during Fastest generation, with earlier
+outcomes known. There is no pooling of work across pairs, acquisition
+charge or internal verifier charge. The choice itself costs nothing here.}

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which four seconds can both cars share? · PolyTrack</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#143045,#e5f0f7);
+  --paper: light-dark(#f8f8f5,#101e28);
+  --panel: light-dark(#fff,#182a38);
+  --faint: light-dark(#e7ecee,#2a3e4d);
+  --line: light-dark(#c8d3d9,#4f6475);
+  --note: light-dark(#475e6d,#b1c5d0);
+  --accent: light-dark(#006d6b,#6cdec6);
+  --tint: light-dark(#e1f2ef,#123934);
+  --bar: light-dark(#58758a,#afc7d9);
+  font: 16px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {box-sizing:border-box}
+body {max-width:1024px; margin:auto; padding:28px 36px}
+main,footer {margin-top:20px}
+header {padding-bottom:18px; border-bottom:1px solid var(--line)}
+header small,footer {display:flex; flex-wrap:wrap; gap:4px 15px; justify-content:space-between}
+header small,footer,small,.notes {color:var(--note); font-size:.85rem}
+h1,h2,p,figure {margin:0}
+h1 {font:600 clamp(1.7rem,4.5vw,2.7rem)/1.18 Georgia,serif; letter-spacing:-.02em; margin:14px 0 6px}
+h2 {font-size:1.12rem; line-height:1.3; margin-bottom:6px}
+p {font-size:.96rem}
+button,select {
+  font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line);
+  border-radius:5px; min-width:0; min-height:40px; padding:6px 10px
+}
+button:enabled,select {cursor:pointer}
+button:enabled:hover,select:hover {border-color:var(--accent)}
+button:disabled {opacity:.5}
+button:focus-visible,select:focus-visible {outline:3px solid var(--accent); outline-offset:1px}
+.controls {display:flex; gap:10px 16px; flex-wrap:wrap; align-items:center; margin-bottom:18px}
+.controls label {display:flex; gap:10px; align-items:center; font-weight:600; font-size:.9rem}
+.controls select {font-size:1rem;font-weight:400}
+#sample {margin-left:auto; color:var(--note); font-weight:500}
+.mode {display:flex; align-items:center; flex-wrap:wrap; gap:12px; justify-content:space-between; margin-bottom:8px}
+.mode h2 {margin:0}
+.switch {display:flex; gap:5px}
+.switch button {font-size:.86rem; font-weight:550}
+.switch button[aria-pressed="true"] {color:var(--panel); background:var(--accent); border-color:var(--accent)}
+@media(max-width:410px) {.switch {width:100%} .switch button {flex:1;padding:5px}}
+.sheet {background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 24px}
+.grid {display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:30px; margin-top:15px; align-items:center}
+#chart {display:grid; gap:5px}
+.bar {display:grid;grid-template-columns:6.4rem 1fr 4.4rem;gap:12px;align-items:center;text-align:left; border-color:transparent; width:100%}
+.bar[aria-pressed="true"] {background:var(--tint); color:var(--accent); font-weight:650}
+.bar[aria-pressed="true"] .fill {background:var(--accent)}
+.rail {height:13px; background:var(--faint)}
+.fill {display:block; height:100%; background:var(--bar)}
+.number {text-align:right; font-size:.94rem}
+#answer {border-left:1px solid var(--line); padding-left:24px}
+#total {font:600 2rem/1.2 Georgia,serif; color:var(--accent); margin:3px 0 7px}
+#answer small {font-size:.86rem}
+#compare {margin-top:8px; font-size:.85rem; color:var(--note)}
+hr {border:none; border-top:1px solid var(--line); margin:20px 0}
+#pairControls {display:flex;flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0}
+#pair {flex:1; max-width:100%}
+#pairControls button {font-size:.88rem}
+#pairInfo {font-weight:600; color:var(--accent); margin-bottom:8px}
+#matrix {border-collapse:separate; border-spacing:4px; margin:0 -4px; width:calc(100% + 8px); table-layout:fixed}
+#matrix th {font-weight:550;font-size:.88rem;text-align:center; padding:4px 0}
+#matrix td {padding:9px 3px;text-align:center;background:var(--faint);border-radius:4px}
+#matrix th:first-child {width:20%; text-align:left}
+#matrix th span {font-weight:400; font-size:.83rem; color:var(--note)}
+#matrix td.win {background:var(--tint);color:var(--accent)}
+#matrix td.chosen {box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+#legend {margin:5px 0 12px}
+#pairDetail {display:grid;grid-template-columns:1fr auto; gap:9px 16px;align-items:center}
+#pairResult b {display:block;font-size:1.04rem;margin-bottom:3px}
+#alternate {font-size:.9rem}
+details {margin:18px 0 0; color:var(--note)}
+details summary {cursor:pointer; font-weight:600}
+details p {margin-top:8px; font-size:.9rem}
+#timing {padding-top:14px; border-top:1px solid var(--line)}
+#timing summary {color:var(--accent); min-height:30px}
+#timeTable {width:100%; max-width:652px; text-align:left; font-size:.92rem; border-collapse:collapse;
+  color:var(--ink); margin-top:12px}
+#timeTable td,#timeTable th {padding:6px 7px 6px 0; border-bottom:1px solid var(--line)}
+#timeTable th {font-weight:600}
+#timeTable small {font-size:inherit; display:inline-block; padding-right:.65em}
+#timingNav {display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+#timingNav button {font-size:.86rem}
+@media(max-width:470px){
+  #timeTable {font-size:.85rem}
+  #timeTable small {display:block;padding-right:0}
+  #timingNav button {flex:auto}
+}
+footer {padding-top:10px; border-top:1px solid var(--line); font-size:.8rem}
+@media(max-width:740px){
+  body {padding:22px 17px}
+  .sheet {padding:16px}
+  .grid {grid-template-columns:1fr; gap:12px}
+  #answer {border-left:none; padding:0}
+  #total {display:inline; margin-left:6px; font-size:1.4rem}
+  #sample {margin:0}
+  #pair {flex-basis:100%}
+}
+@media(max-width:510px) {
+  body {padding:12px}
+  .sheet {padding:14px 10px}
+  .controls label {justify-content:space-between; width:100%}
+  .controls select {width:75%}
+  .bar {grid-template-columns:5.1rem 1fr 3.9rem; gap:7px; font-size:.87rem; padding:5px}
+  .number {font-size:.84rem}
+  #matrix {font-size:clamp(.72rem,3.45vw,.93rem); border-spacing:3px}
+  #matrix th,#matrix th span {font-size:inherit}
+  #matrix th:first-child {width:17%}
+  #pairDetail {grid-template-columns:1fr}
+  #pairControls button {font-size:.83rem; padding:7px}
+  #pairControls button:last-child {flex:auto}
+  #pairControls select {padding:5px}
+  #pairDetail p {font-size:.9rem}
+}
+@media(pointer:coarse){button,select{min-height:44px}}
+@media print {
+  :root {color-scheme:light}
+  body {padding:0; font-size:11pt; print-color-adjust:exact}
+  #alternate,#pairControls button {display:none}
+  .sheet {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+ <small><span>POLYTRACK &nbsp; / &nbsp; CONTINUATION EXCHANGE</span><span>Sam Ethan Mathew &nbsp; · &nbsp; Carnegie Mellon University</span></small>
+ <h1>Which four seconds can both cars share?</h1>
+ <p>Two successful laps supply the controls. Each car gets two four-second blocks, then replans if it reaches the handoff.</p>
+</header>
+<main>
+<noscript>This offline comparison needs JavaScript. The numerical supplement contains the same aggregate results.</noscript>
+<div class="controls">
+ <label>Panel <select id="panel" aria-label="Study tracks"></select></label>
+ <label>Track <select id="track" aria-label="Track within panel"></select></label>
+ <label>Guide <select id="guide" aria-label="Guiding lap for replanning"></select></label>
+ <span id="sample"></span>
+</div>
+<div class="sheet">
+ <section>
+  <div class="mode">
+   <h2 id="heading">Most finishes possible with hindsight</h2>
+   <div class="switch" role="group" aria-label="When the windows are chosen">
+    <button type="button" id="upper" aria-pressed="true">With hindsight</button>
+    <button type="button" id="before" aria-pressed="false">Before search</button>
+   </div>
+  </div>
+  <p class="notes" id="hint">Select the part that must be identical for both openings. Each pair can choose its own best assignment.</p>
+  <div class="grid">
+   <div id="chart" role="group" aria-label="Required agreement on assigned controls"></div>
+   <div id="answer" aria-live="polite">
+    <small id="rule"></small>
+    <div id="total"></div>
+    <p id="cost"></p>
+    <p id="compare"></p>
+   </div>
+  </div>
+ </section>
+ <hr>
+ <section>
+  <h2>Inspect one pair</h2>
+  <div id="pairControls">
+   <select id="pair" aria-label="Select a pair of openings"></select>
+   <button id="prev" type="button">Previous</button>
+   <button id="next" type="button">Next</button>
+   <button id="conflict" type="button">Next conflict</button>
+  </div>
+  <p id="pairInfo"></p>
+  <p class="notes">A is Standard. B is Once. Column AB plays A’s first block and B’s last block on either opening.</p>
+  <table id="matrix" aria-label="Finish times in seconds by opening and assigned blocks">
+   <thead><tr><th scope="col">Start</th><th scope="col">AA</th><th scope="col">AB</th><th scope="col">BA</th><th scope="col">BB</th></tr></thead>
+   <tbody id="times"></tbody>
+  </table>
+  <p id="legend" class="notes">Times in seconds. A dash means no finish. The two outlined cells show one best allowed choice. A conflict means the cars can finish separately but cannot both finish under this rule.</p>
+  <div id="pairDetail">
+   <p id="pairResult" aria-live="polite"></p>
+   <button id="alternate" type="button">Another best choice</button>
+  </div>
+  <details id="timing">
+   <summary id="timingQuestion"></summary>
+   <p id="timingTotals"></p>
+   <p>For this pair, take the hardest target to match among all eight choices under the selected rule. Try all eight choices under the other rule. This comparison uses the whole table, regardless of the two outlined cells.</p>
+   <table id="timeTable" aria-label="Target and replacement under the opposite sharing rule">
+    <thead><tr><th scope="col">Rule</th><th scope="col">A (s)</th><th scope="col">B (s)</th></tr></thead>
+    <tbody id="timingRows"></tbody>
+   </table>
+   <p id="timingVerdict" aria-live="polite"></p>
+   <div id="timingNav">
+    <button type="button" id="delayExample">Largest finite delay</button>
+    <button type="button" id="lossExample">Show a lost finish</button>
+   </div>
+  </details>
+ </section>
+</div>
+<details>
+ <summary>How the comparison works</summary>
+ <p>The two rows represent the different openings of one pair of verified solutions. The four columns give every combination of their recorded controls in the next eight seconds. With the starting lap as guide, the planner uses a common search stream, checkpoint cutoffs and a cap 300 ms past that lap’s time. A stop before handoff counts as failure.</p>
+ <p>On the nine further tracks you can switch the guide to either saved solution. This changes proposed controls, alignment and scoring. Playback, deadlines, finish limit and stream stay fixed. The Standard guide matches the starting lap in 32 of 54 pairs. The original five tracks have only the starting guide.</p>
+ <p>For each pair we enumerate every allowed choice of two cells, one from each row. The best count is two if both openings can finish using a common choice for the required part. If both can finish separately but no successful choices agree on that part, the restriction costs one finish. Otherwise it costs none. The bars add these maxima across the selected pairs.</p>
+ <p>The faster-lap rule picks the indicated block from the faster saved solution, choosing A for an exact tie. Each car uses its own other block. Keeping both own blocks also leads to a new search. Keeping the entire verified lap would already give a finish on every opening.</p>
+ <p>For the probe rule, replay each car’s opening, own first block and borrowed ending. Compare the starting lap’s scores at handoff. The car with the lower score borrows, and the other car keeps its ending. A playback finish outranks a live handoff, which outranks a stop. Ties use the faster-lap rule. A guide switch leaves these decisions unchanged. The coin rule averages the two assignments exactly.</p>
+ <p>Under First or Last with hindsight, expand the timing comparison to see which finishes could keep their times if the agreement switched blocks. A missed finish has no target time. For each choice minimise the largest delay on either opening, then look at the hardest choice to replace. The replacement may change both windows and can differ for every target. This is a supplementary comparison of recorded times.</p>
+ <p id="status">The ceilings apply to the recorded alternatives and fixed search conditions. These are selected panels with repeated openings. A new sequence or a different planner could give different outcomes. All displayed outcomes come from the recorded offline attempts.</p>
+</details>
+</main>
+<footer><span>Which Part of a Racing Plan Can Two Branches Share?</span><span>Reduced results · Offline research only</span></footer>
+<script type="application/json" id="data">[[[["desert-1",[7,0],25161,25216,[[25130,25168,null,null],[null,null,25217,25221]],"B",[[1,102.7638326930703],[1,276.61685730342555]]],["desert-1",[7,1],25205,25239,[[25209,null,null,null],[null,null,25286,25210]],"B",[[1,164.54263139584864],[1,502.4769835726462]]],["desert-1",[7,2],25213,25181,[[25218,25171,null,null],[null,null,25303,25190]],"B",[[1,68.05387948843315],[1,306.797979858298]]],["desert-1",[7,5],25157,25279,[[25152,25177,null,null],[null,null,25220,25185]],"B",[[1,56.16179737077289],[1,314.6705013083424]]],["desert-1",[7,6],25183,25117,[[25137,25149,null,null],[null,null,25168,25123]],"A",[[1,118.23903487448108],[1,53.18035109802149]]],["desert-1",[8,0],25160,25268,[[25190,25146,null,null],[null,null,25315,25354]],"B",[[1,213.18067971750142],[1,232.02433110851797]]],["desert-1",[8,1],25148,25165,[[25171,25176,null,null],[null,null,25137,25175]],"A",[[1,55.2159262188857],[1,32.24715214726257]]],["desert-1",[8,2],25144,25201,[[25140,null,25284,25403],[null,null,25243,25184]],"B",[[1,269.52322902981],[1,470.84153027469165]]],["desert-1",[8,3],25153,25178,[[25196,25179,null,null],[null,null,null,25182]],"B",[[1,94.29132486159921],[1,792.3982969760781]]],["desert-1",[8,4],25143,25130,[[25184,null,null,null],[null,null,25153,25211]],"A",[[1,141.16943507709243],[1,31.95376278725]]],["desert-1",[8,5],25156,25225,[[25167,25197,null,null],[null,null,null,25281]],"A",[[1,178.12523033008608],[1,102.84075931162528]]],["desert-1",[8,7],25152,25168,[[25146,25183,25288,null],[25167,25160,25180,25238]],"B",[[1,41.11484906285252],[1,371.6251781546044]]],["desert-1",[9,1],25145,25181,[[25144,25250,25233,25263],[null,null,25174,25214]],"A",[[1,160.30265636172408],[1,140.39068954339217]]],["desert-1",[9,2],25173,25225,[[25181,25170,null,null],[null,null,25314,25211]],"B",[[1,354.8092817050666],[1,437.67172715367946]]],["desert-1",[9,3],25196,25190,[[25153,null,null,null],[null,null,25206,25180]],"A",[[1,1889.2409747981383],[1,116.77962489355338]]],["desert-1",[10,0],25115,25242,[[25172,null,null,null],[null,null,null,25304]],"A",[[1,2357.8144974041516],[1,824.7864162010437]]],["desert-1",[10,1],25130,25307,[[25166,null,null,null],[null,null,25263,25284]],"A",[[1,1485.996935688684],[1,174.07874767459123]]],["desert-1",[10,2],25135,25102,[[25169,25151,null,null],[null,null,25121,25129]],"A",[[1,157.89482692015022],[1,88.33568327081817]]],["desert-1",[10,3],25169,25143,[[25248,null,25277,25361],[null,null,25191,25138]],"A",[[1,735.8798616686282],[1,382.04023560609653]]],["desert-1",[10,4],25205,25223,[[25232,null,null,25262],[null,null,25278,25168]],"A",[[1,170.0461697895727],[1,104.17123558139969]]],["desert-1",[10,5],25175,25206,[[25169,null,null,null],[null,null,25209,25187]],"B",[[1,141.1896681537393],[1,166.8494421160342]]],["desert-1",[10,6],25147,25295,[[25133,null,null,null],[null,null,25412,25295]],"A",[[1,584.4993650557525],[1,98.65582039209272]]],["desert-1",[10,7],25159,25206,[[25169,null,null,null],[null,null,25116,25178]],"A",[[1,768.930499696171],[1,80.10577782337975]]],["desert-1",[11,0],25205,25162,[[25145,25149,null,null],[null,null,25241,25143]],"B",[[1,81.04602533387985],[1,148.8561955523116]]],["desert-1",[11,1],25141,25130,[[25155,null,null,null],[null,null,25301,25144]],"A",[[1,479.6074821146492],[1,411.1576957201337]]],["desert-1",[11,2],25132,25139,[[25155,25215,null,null],[25389,null,25232,25129]],"A",[[1,414.69947928485897],[1,137.79336033908822]]],["desert-1",[11,3],25176,25178,[[25178,25227,null,null],[null,null,25234,25178]],"A",[[1,227.90394555335567],[1,159.679532389104]]],["desert-1",[11,4],25192,25233,[[25204,25178,null,null],[null,null,25426,25233]],"B",[[1,28.930476922172453],[1,91.71855824857565]]],["desert-1",[11,6],25192,25167,[[25148,25251,null,null],[null,null,25245,25145]],"A",[[1,165.52677102817103],[1,138.32406194763072]]],["desert-1",[11,7],25211,25213,[[25167,25130,null,null],[25199,25233,25227,25224]],"B",[[1,171.02938642402785],[1,358.49154720826874]]],["summer-5",[7,1],49810,49755,[[49878,49819,null,null],[null,null,49759,49784]],"A",[[1,8.485323202172475],[1,5.276582799914984]]],["summer-5",[7,2],49944,49774,[[49775,49774,null,null],[null,null,null,49801]],"B",[[1,29.160205106995885],[1,34.358276108302306]]],["summer-5",[7,3],49849,49920,[[49795,49811,null,null],[null,null,49802,49760]],"A",[[1,2.2116013298322126],[1,2.145302251793071]]],["summer-5",[7,4],49840,49803,[[49824,49788,null,null],[null,49798,49800,49830]],"A",[[1,3.4193506498182913],[1,1.5634593489887254]]],["summer-5",[7,5],49788,49790,[[49774,50041,null,null],[null,null,49807,49761]],"A",[[1,5.43224385730333],[1,3.648210390670016]]],["summer-5",[7,6],49846,49800,[[49793,null,null,null],[null,null,49738,49775]],"A",[[1,27.350584793610583],[1,15.880903693893096]]],["summer-5",[7,7],49875,49757,[[50012,49768,null,null],[null,null,49851,49798]],"A",[[1,11.304776973028062],[1,-0.07985473946591226]]],["summer-5",[8,0],49775,49788,[[49796,49790,null,null],[null,null,null,49768]],"A",[[1,10.327284347553165],[1,3.3366692720269486]]],["summer-5",[8,2],49756,49800,[[49817,49787,null,null],[null,null,null,49814]],"B",[[1,25.86097990608253],[1,28.473629593906153]]],["summer-5",[8,3],49763,49787,[[49958,null,null,null],[null,null,49796,49767]],"A",[[1,18.015477785081227],[1,10.333014538318103]]],["summer-5",[8,4],49760,49780,[[49750,49768,null,null],[null,null,49853,49772]],"B",[[1,4.043526514129367],[1,6.641539594921083]]],["summer-5",[8,5],49899,49772,[[49781,49767,null,null],[49848,49869,49753,49777]],"A",[[1,4.0643175650275385],[1,1.467665386143599]]],["summer-5",[8,6],49794,49792,[[49786,49837,null,null],[null,null,null,49803]],"A",[[1,39.80187624301369],[1,39.2924815373757]]],["summer-5",[8,7],49763,49835,[[49790,49785,null,null],[null,null,49763,49856]],"B",[[1,1.5573520973285844],[1,5.700732206379335]]],["summer-5",[9,0],49821,49988,[[49860,49771,null,null],[null,null,49823,49817]],"A",[[1,35.207148086583594],[1,5.6406182850379425]]],["summer-5",[9,1],49834,49748,[[49975,null,null,null],[null,null,49786,49834]],"B",[[1,25.373776993987903],[1,25.54141005065658]]],["summer-5",[9,2],49789,49801,[[49854,49840,null,null],[null,null,49783,49784]],"A",[[1,21.008713014635614],[1,5.540326252596278]]],["summer-5",[9,3],49792,49769,[[49756,null,null,null],[null,null,null,49764]],"A",[[1,4909.4986044074185],[1,12.870035755696675]]],["summer-5",[9,4],49756,49772,[[49892,49763,null,null],[null,null,49775,49780]],"A",[[1,5.635746336596991],[1,1.8406465143345876]]],["summer-5",[9,5],49848,49799,[[49783,49854,null,null],[null,null,49912,49789]],"A",[[1,40.89027551369633],[1,33.16864517712452]]],["summer-5",[9,6],49770,49755,[[49825,49779,null,null],[null,null,49796,49823]],"B",[[1,2.8669447794525174],[1,5.030895058383578]]],["summer-5",[9,7],49773,49785,[[49845,49860,null,null],[null,null,49777,49871]],"B",[[1,0.5690309180717974],[1,2.774040584698557]]],["summer-5",[10,0],49834,49885,[[49840,49805,null,null],[null,null,49824,49769]],"B",[[1,1.7908089622193115],[1,5.489783143951204]]],["summer-5",[10,1],49956,49806,[[49782,49794,null,null],[null,null,null,49812]],"A",[[1,39.46595431791612],[1,17.067916839250415]]],["summer-5",[10,2],49902,49767,[[49797,49823,null,null],[null,null,null,49764]],"B",[[1,12.595043368961884],[1,16.7688405629128]]],["summer-5",[10,3],49800,49777,[[49931,49791,null,null],[null,null,null,49849]],"A",[[1,24.106642207695085],[1,12.515424949680572]]],["summer-5",[10,4],49767,49793,[[49760,49782,null,null],[null,null,49997,49774]],"B",[[1,27.61312310415947],[1,30.466973984479782]]],["summer-5",[10,5],49776,49807,[[49788,49830,null,null],[null,null,null,49967]],"A",[[1,29.481631516654357],[1,16.864597228082015]]],["summer-5",[10,6],49760,49786,[[49969,49779,null,null],[null,null,50038,49799]],"B",[[1,3.468549267796571],[1,10.40327557278814]]],["summer-5",[10,7],49784,49803,[[49818,49771,49771,49864],[null,null,null,49789]],"A",[[1,40.19544647564513],[1,28.584266871433634]]],["summer-5",[11,0],49823,49790,[[49770,49830,null,null],[null,null,49752,49762]],"A",[[1,1.2363819286951545],[1,1.1884875761873792]]],["summer-5",[11,1],49892,49821,[[49766,49764,null,null],[null,null,49752,49774]],"A",[[1,15.503300601831796],[1,5.614800576211317]]],["summer-5",[11,2],49775,49796,[[49758,49812,null,null],[null,null,null,49738]],"B",[[1,14.076867379960579],[1,20.995967376219554]]],["summer-5",[11,3],49835,49825,[[49938,49954,null,null],[null,49791,49785,49792]],"A",[[1,2.872296504251063],[1,2.275522867962393]]],["summer-5",[11,4],49779,49760,[[49849,49770,null,null],[null,null,null,49782]],"B",[[1,67.83530418243619],[1,71.84021257445819]]],["summer-5",[11,5],49763,49765,[[49799,49757,null,null],[49797,49816,49972,49797]],"B",[[1,3.4430745194750205],[1,10.70659452611083]]],["summer-5",[11,6],49801,49799,[[49765,49779,null,null],[null,null,49996,49786]],"A",[[1,16.352525394154505],[1,11.542979373708752]]],["summer-5",[11,7],49764,49742,[[49776,49785,null,null],[null,null,50011,49774]],"B",[[1,1.270763253658784],[1,2.7278045545925442]]],["summer-7",[7,0],31205,31367,[[31191,31232,null,31326],[null,null,31186,31390]],"B",[[1,-2.5132140805355743],[1,76.74164052813738]]],["summer-7",[7,3],31212,31182,[[31358,31187,null,31178],[null,null,31213,31149]],"A",[[1,15.5863830983157],[1,13.851336684027508]]],["summer-7",[7,5],31129,31167,[[31129,31359,null,31210],[null,null,31191,31234]],"A",[[1,159.78126533387993],[1,9.488009143842891]]],["summer-7",[7,6],31228,31177,[[31167,null,null,null],[31301,null,null,31190]],"B",[[1,80.0728585733068],[1,227.24981956653053]]],["summer-7",[8,0],31185,31217,[[null,31199,null,31318],[null,null,null,31341]],"B",[[1,48.92902785333419],[1,49.56094924247868]]],["summer-7",[8,1],31129,31183,[[null,31182,null,null],[null,null,31174,31233]],"A",[[1,70.51900290758029],[1,46.97193683258409]]],["summer-7",[8,2],31129,31180,[[31173,31379,31350,null],[null,null,31171,31324]],"A",[[1,10.444790354727914],[1,-5.830024389968667]]],["summer-7",[8,4],31129,31195,[[31184,31301,null,null],[null,null,null,31357]],"A",[[1,101.06949606525353],[1,29.73608231964555]]],["summer-7",[8,5],31129,31217,[[null,null,null,null],[null,null,null,null]],"A",[[1,365.6060630568306],[1,12.3291159125928]]],["summer-7",[8,6],31129,31165,[[31129,31170,null,null],[31220,null,31163,31182]],"A",[[1,99.48448993361201],[1,21.29251058938225]]],["summer-7",[8,7],31205,31172,[[31190,31182,31279,null],[null,null,null,31300]],"B",[[1,-4.046660549387443],[1,118.54375557081592]]],["summer-7",[9,4],31152,31194,[[31371,null,31324,null],[null,null,31181,31292]],"A",[[1,184.96760323809002],[1,69.32583991361983]]],["summer-7",[10,0],31159,31191,[[31129,31349,31188,31204],[null,null,31181,31169]],"B",[[1,26.26597003990855],[1,32.08286239576628]]],["summer-7",[10,1],31220,31308,[[31164,31334,null,null],[null,null,null,31191]],"A",[[1,175.4087502277122],[1,46.478450307116475]]],["summer-7",[10,3],31129,31195,[[31129,31233,31349,31305],[31232,31211,31162,31261]],"B",[[1,29.79381649442795],[1,130.6152446350708]]],["summer-7",[10,4],31129,31189,[[31129,31259,null,null],[null,31227,null,31393]],"B",[[1,15.941070306306882],[1,19.45354341083539]]],["summer-7",[10,7],31174,31182,[[31184,31361,null,31222],[null,null,31197,null]],"A",[[1,151.44672491754284],[1,136.9694569491813]]],["summer-7",[11,0],31289,31179,[[31187,31195,31232,null],[null,null,31170,null]],"B",[[1,75.55118023322026],[1,115.66718616239937]]],["summer-7",[11,1],31288,31302,[[31319,31177,null,null],[null,null,31212,null]],"A",[[1,88.06914963653156],[1,13.194830349548564]]],["summer-7",[11,2],31173,31202,[[31187,null,null,null],[null,null,31427,null]],"A",[[1,186.83935650997796],[1,153.76385060645202]]],["summer-7",[11,3],31129,31198,[[31345,null,31197,31185],[null,null,31215,null]],"A",[[1,46.21975358594311],[1,11.028170782462336]]],["summer-7",[11,4],31129,31193,[[31129,31306,null,null],[null,null,31171,31245]],"A",[[1,17.419717662821213],[1,12.29516691882936]]],["summer-7",[11,6],31129,31220,[[31129,31171,31320,null],[null,null,null,31404]],"A",[[1,79.05530682881593],[1,28.639704846051863]]],["summer-7",[11,7],31129,31197,[[31198,31217,null,null],[31269,31362,31217,31189]],"B",[[1,35.0821124297754],[1,111.09070913568114]]],["winter-3",[7,0],34394,34356,[[34394,34400,null,null],[null,null,null,34538]],"A",[[1,52.66976763637522],[1,44.30629628819755]]],["winter-3",[7,1],34414,34410,[[34399,34406,null,null],[null,null,34478,34555]],"B",[[1,44.99519648636571],[1,67.54512084438129]]],["winter-3",[7,4],34392,34365,[[null,34400,null,null],[null,null,34450,34415]],"B",[[1,20.56731406316827],[1,98.33523427598647]]],["winter-3",[7,5],34408,34433,[[34400,34462,null,null],[null,null,34426,34424]],"B",[[1,36.47000248361769],[1,66.98844792262514]]],["winter-3",[7,7],34410,34438,[[34422,34410,null,null],[null,null,34419,null]],"B",[[1,13.831055594451872],[1,58.12653909276358]]],["winter-3",[8,1],34441,34514,[[null,null,null,null],[null,null,34609,34369]],"A",[[1,100.34893803472319],[1,27.19848842581703]]],["winter-3",[8,2],34429,34414,[[34423,null,null,null],[null,null,34409,34402]],"B",[[1,12.666734035504868],[1,12.89436604110328]]],["winter-3",[8,5],34401,34417,[[34407,34434,null,null],[null,null,null,34409]],"B",[[1,41.25932778000314],[1,69.81109733877449]]],["winter-3",[8,7],34429,34428,[[34433,null,null,null],[null,null,null,34422]],"A",[[1,73.6662568163753],[1,45.68617042377488]]],["winter-3",[9,0],34431,34418,[[34401,null,null,null],[null,null,34449,null]],"A",[[1,107.97627183815894],[1,77.94366429543463]]],["winter-3",[9,2],34475,34414,[[34425,34374,null,null],[null,null,34417,34435]],"B",[[1,0.8176978310382114],[1,13.261698736315953]]],["winter-3",[9,4],34394,34426,[[null,null,null,null],[null,null,34403,34383]],"A",[[1,52.35246998458965],[1,29.72418567836329]]],["winter-3",[9,5],34391,34430,[[34430,34459,null,null],[null,null,34401,34416]],"B",[[1,33.066162530761005],[1,48.93034107015579]]],["winter-3",[9,6],34397,34415,[[34428,34404,null,null],[null,null,null,34418]],"B",[[1,25.645936339275085],[1,38.19066281277401]]],["winter-3",[10,3],34657,34382,[[34379,34502,null,null],[null,null,34408,34433]],"B",[[1,32.27323495876677],[1,75.66775884237124]]],["winter-3",[10,5],34391,34425,[[34439,34381,null,null],[null,null,34472,34427]],"A",[[1,72.79211904886807],[1,72.34882365402407]]],["winter-3",[10,6],34411,34444,[[34665,null,null,null],[null,null,null,34457]],"A",[[1,635.5021105878295],[1,171.22496442693023]]],["winter-3",[10,7],34434,34381,[[34434,34413,null,null],[null,null,null,34420]],"A",[[1,89.45401942848247],[1,29.911913885613174]]],["winter-3",[11,0],34398,34374,[[34387,34423,null,null],[null,null,34397,34409]],"A",[[1,32.79186761761038],[1,7.451946596675075]]],["winter-3",[11,3],34387,34483,[[34390,null,null,null],[null,null,34404,34400]],"A",[[1,569.5386267339849],[1,48.81482898341279]]],["winter-3",[11,4],34399,34409,[[34394,34408,null,null],[null,null,null,null]],"B",[[1,12.313993212272052],[1,32.434199653995904]]],["winter-3",[11,5],34404,34373,[[34411,34659,null,null],[null,null,null,null]],"B",[[1,16.444187220489383],[1,42.16224778661506]]],["winter-3",[11,7],34421,34416,[[34402,34422,null,null],[null,null,34416,null]],"B",[[1,22.584612467428013],[1,56.17654812595308]]],["winter-5",[7,2],18306,18418,[[18306,null,null,null],[null,null,null,null]],"A",[[1,1534.201599284562],[1,729.204004071647]]],["winter-5",[7,4],18306,18476,[[18306,null,null,null],[18485,null,18519,null]],"A",[[1,333.3478469907958],[1,231.6862915484539]]],["winter-5",[7,5],18306,18354,[[18306,null,null,null],[null,null,18416,null]],"A",[[1,384.1606353137172],[1,236.72185832694709]]],["winter-5",[8,6],18306,18520,[[18306,null,null,null],[null,null,null,null]],"A",[[1,112.64368071920723],[1,32.86852079737274]]],["winter-5",[9,6],18306,18388,[[18306,null,null,null],[null,null,null,null]],"A",[[1,870.4232965506004],[1,663.736684092832]]],["winter-5",[10,2],18306,18315,[[18306,18383,18554,null],[null,null,null,null]],"A",[[1,31.360966922136452],[1,10.194362759582617]]],["winter-5",[11,5],18306,18310,[[18306,18532,null,null],[null,null,18544,null]],"B",[[1,243.7429235346046],[1,307.6587858995068]]]]],[[["desert-2",[0],28154,28166,[[28169,null,null,null],[null,null,null,28187]],"B",[[1,58.76711281830968],[1,1263.4534694493457]]],["desert-2",[1],28164,28135,[[28141,null,null,null],[null,null,null,28131]],"B",[[1,165.50547902355356],[1,289.33598023262584]]],["desert-2",[2],28136,28195,[[28141,null,null,null],[null,null,null,28177]],"B",[[1,105.60729671930015],[1,1742.57240075355]]],["desert-2",[3],28178,28144,[[28161,28143,null,null],[null,null,null,28147]],"B",[[1,41.00449271686526],[1,109.20619728352446]]],["desert-2",[4],28141,28157,[[28161,28150,null,null],[null,null,null,28143]],"B",[[1,10.63588311321881],[1,149.76460553544487]]],["desert-2",[5],28120,28162,[[28129,null,null,null],[null,null,null,28160]],"B",[[1,89.50477173453808],[1,1696.1048511805275]]],["desert-2",[6],28141,28155,[[28146,28166,null,null],[null,null,28168,28139]],"A",[[1,12.497931712880424],[1,10.449699039422365]]],["desert-2",[7],28141,28147,[[28141,null,null,null],[null,null,null,28140]],"B",[[1,180.5128794080556],[1,306.64959908982684]]],["desert-4",[0],21687,21761,[[21687,null,null,null],[null,null,null,21726]],"B",[[1,336.09799678082067],[1,4916.768558880993]]],["desert-4",[1],21687,21724,[[21687,21708,null,null],[null,null,21712,21715]],"B",[[1,21.04577784385513],[1,34.09078448936522]]],["desert-4",[2],21687,21696,[[21706,21691,null,null],[null,null,21808,21720]],"B",[[1,15.076249729512703],[1,15.707205597227233]]],["desert-4",[3],21687,21697,[[21687,21739,null,null],[null,null,21745,21701]],"B",[[1,21.31259533560193],[1,29.972781558109983]]],["desert-4",[4],21687,21712,[[21687,21938,null,null],[null,null,null,21697]],"B",[[1,75.40500732745282],[1,4744.538305794758]]],["desert-4",[6],21687,21698,[[21687,21704,null,null],[null,null,21745,21717]],"B",[[1,7.336850964919813],[1,11.056776230022026]]],["desert-4",[7],21687,21715,[[21687,21802,null,null],[null,null,21909,21693]],"A",[[1,16.761180867224677],[1,10.507933073452815]]],["desert-5",[0],28990,29110,[[null,29084,null,null],[null,null,29073,29022]],"B",[[1,3.2998931267449123],[1,46.59595184577515]]],["desert-5",[1],29025,28992,[[29098,29049,null,null],[null,28976,null,29057]],"B",[[1,25.27280085625788],[1,81.77751950553281]]],["desert-5",[2],29037,28987,[[null,29046,null,null],[null,null,null,29066]],"A",[[1,12.92253939345536],[1,8.660514350513257]]],["desert-5",[3],29054,29010,[[29014,null,null,null],[null,null,29031,28990]],"B",[[1,10.367855722288297],[1,13.166913272800802]]],["desert-5",[5],28996,28990,[[null,29094,29009,28968],[null,null,null,29026]],"B",[[1,20.129955620031314],[1,35.271028197515825]]],["desert-5",[6],29009,28979,[[28981,null,null,null],[29016,null,28968,28993]],"A",[[1,7.61674212414859],[1,-5.748129775597868]]],["summer-1",[1],22058,22181,[[22035,null,null,null],[null,null,null,22198]],"B",[[1,297.1281405971723],[1,3008.985553067601]]],["summer-1",[2],22054,22061,[[22127,22052,null,null],[null,null,22138,22064]],"B",[[1,26.58416010870471],[1,94.59205470580096]]],["summer-1",[7],22062,22075,[[22035,22083,null,null],[null,null,null,22075]],"B",[[1,131.15587437282426],[1,352.79633368380667]]],["summer-2",[0],15163,15213,[[15163,null,null,null],[null,null,null,15218]],"B",[[1,2144.5722955800325],[1,5050.354373355864]]],["summer-2",[1],15163,15365,[[15163,null,null,null],[null,null,null,15401]],"B",[[1,963.8176728251005],[1,8317.057347129788]]],["summer-2",[2],15163,15244,[[15163,15223,null,null],[null,null,null,15228]],"B",[[1,85.26229390630945],[1,262.7268100264085]]],["summer-2",[3],15163,15338,[[15163,null,null,null],[null,null,null,15292]],"B",[[1,1337.9096843637333],[1,8328.607529623592]]],["summer-2",[4],15163,15189,[[15163,null,null,null],[null,null,null,15185]],"B",[[1,429.4720266257077],[1,4971.654781377025]]],["summer-2",[5],15163,15293,[[15163,null,null,null],[null,null,null,15274]],"B",[[1,3259.036326356883],[1,8188.689725878389]]],["summer-2",[6],15163,15220,[[15163,15202,null,null],[null,null,null,15210]],"B",[[1,106.34002911378752],[1,323.7283423175933]]],["summer-2",[7],15163,15187,[[15162,15215,null,null],[null,null,15206,15181]],"A",[[1,146.85992154460774],[1,31.49639330772137]]],["summer-3",[0],20225,20301,[[20225,null,null,null],[null,null,20274,20294]],"A",[[1,5203.669612455125],[1,11.655812939885628]]],["summer-3",[1],20288,20272,[[20326,null,null,null],[null,null,null,20245]],"A",[[1,2831.139902879832],[1,22.910191808302816]]],["summer-3",[2],20225,20266,[[20225,20290,null,null],[null,null,null,20280]],"B",[[1,14.055265425170969],[1,35.9397417923246]]],["summer-3",[3],20225,20317,[[20225,null,null,20297],[null,20284,null,20296]],"A",[[1,1015.9160221412537],[1,30.534962858601492]]],["summer-3",[5],20308,20277,[[20316,null,null,null],[null,null,null,20293]],"A",[[1,5499.866918635077],[1,95.28317278626827]]],["summer-3",[6],20225,20291,[[20225,20281,null,null],[null,null,20304,20294]],"A",[[1,15.339219192575788],[1,4.054711204628432]]],["summer-3",[7],20260,20280,[[20305,null,null,null],[null,null,20291,20293]],"A",[[1,964.3954407579769],[1,8.896739693453828]]],["summer-6",[4],37152,37058,[[36987,null,null,null],[null,null,null,null]],"B",[[1,143.7126632588039],[1,1906.9600715008105]]],["winter-2",[0],26803,26782,[[26792,null,26817,26793],[26793,26773,null,26768]],"B",[[1,630.8397868359546],[1,644.2088185771994]]],["winter-2",[1],26749,26739,[[26760,null,null,26813],[null,null,26771,26778]],"A",[[1,218.76457446652196],[1,-10.845165524923136]]],["winter-2",[2],26754,26774,[[26754,26795,null,null],[26801,26862,26778,26803]],"A",[[1,5.833406155394794],[1,3.370978878211841]]],["winter-2",[3],26754,26802,[[26754,26781,26793,26790],[27034,null,26802,26781]],"B",[[1,1.3947382420776018],[1,9.068567086962664]]],["winter-2",[4],26754,26791,[[26754,26812,null,null],[26807,26814,26799,26778]],"A",[[1,52.76474835601011],[1,7.270754933654861]]],["winter-2",[5],26754,26797,[[26754,26800,26814,26796],[26793,26783,26839,26791]],"B",[[1,7.011665355269764],[1,13.330413622986999]]],["winter-2",[6],26796,26790,[[26756,26795,26795,26860],[null,26823,26815,26796]],"B",[[1,4.224368391252958],[1,18.582265371378874]]],["winter-2",[7],26754,26833,[[26754,26790,null,null],[null,26874,26837,26790]],"B",[[1,11.266590900452057],[1,20.763229602255073]]],["winter-4",[0],19294,19406,[[19294,null,null,null],[null,null,null,19429]],"A",[[1,73.10150038237826],[1,18.9897629886664]]],["winter-4",[2],19294,19419,[[19294,19321,19332,19354],[null,null,19333,19418]],"B",[[1,15.354742497362437],[1,32.921211724174256]]],["winter-4",[3],19294,19411,[[19294,null,null,null],[null,null,null,null]],"B",[[1,149.50015880566286],[1,3780.057500864561]]],["winter-4",[4],19324,19429,[[19349,19414,null,19392],[null,null,null,19313]],"B",[[1,12.370727451322677],[1,104.95205954030719]]],["winter-4",[6],19294,19399,[[19294,19497,null,null],[null,null,19372,19325]],"B",[[1,32.94246937411408],[1,43.83838421412906]]],["winter-4",[7],19294,19309,[[19294,null,null,19343],[null,null,null,19304]],"A",[[1,137.13649411576455],[1,40.24239528287822]]]],[["desert-2",[0],28154,28166,[[28156,null,null,null],[null,null,null,28170]],"B",[[1,58.76711281830968],[1,1263.4534694493457]]],["desert-2",[1],28164,28135,[[28164,null,null,null],[null,null,null,28147]],"B",[[1,165.50547902355356],[1,289.33598023262584]]],["desert-2",[2],28136,28195,[[28137,null,null,null],[null,null,null,28185]],"B",[[1,105.60729671930015],[1,1742.57240075355]]],["desert-2",[3],28178,28144,[[28178,28175,null,null],[null,null,null,28183]],"B",[[1,41.00449271686526],[1,109.20619728352446]]],["desert-2",[4],28141,28157,[[28161,28150,null,null],[null,null,null,28143]],"B",[[1,10.63588311321881],[1,149.76460553544487]]],["desert-2",[5],28120,28162,[[28117,null,null,null],[null,null,null,28159]],"B",[[1,89.50477173453808],[1,1696.1048511805275]]],["desert-2",[6],28141,28155,[[28146,28166,null,null],[null,null,28168,28139]],"A",[[1,12.497931712880424],[1,10.449699039422365]]],["desert-2",[7],28141,28147,[[28141,null,null,null],[null,null,null,28140]],"B",[[1,180.5128794080556],[1,306.64959908982684]]],["desert-4",[0],21687,21761,[[21687,null,null,null],[null,null,null,21726]],"B",[[1,336.09799678082067],[1,4916.768558880993]]],["desert-4",[1],21687,21724,[[21687,21708,null,null],[null,null,21712,21715]],"B",[[1,21.04577784385513],[1,34.09078448936522]]],["desert-4",[2],21687,21696,[[21706,21691,null,null],[null,null,21808,21720]],"B",[[1,15.076249729512703],[1,15.707205597227233]]],["desert-4",[3],21687,21697,[[21687,21739,null,null],[null,null,21745,21701]],"B",[[1,21.31259533560193],[1,29.972781558109983]]],["desert-4",[4],21687,21712,[[21687,21938,null,null],[null,null,null,21697]],"B",[[1,75.40500732745282],[1,4744.538305794758]]],["desert-4",[6],21687,21698,[[21687,21704,null,null],[null,null,21745,21717]],"B",[[1,7.336850964919813],[1,11.056776230022026]]],["desert-4",[7],21687,21715,[[21687,21802,null,null],[null,null,21909,21693]],"A",[[1,16.761180867224677],[1,10.507933073452815]]],["desert-5",[0],28990,29110,[[29012,29016,null,null],[null,null,29013,null]],"B",[[1,3.2998931267449123],[1,46.59595184577515]]],["desert-5",[1],29025,28992,[[29034,29181,null,null],[null,null,29095,29089]],"B",[[1,25.27280085625788],[1,81.77751950553281]]],["desert-5",[2],29037,28987,[[29039,null,null,null],[null,null,null,29036]],"A",[[1,12.92253939345536],[1,8.660514350513257]]],["desert-5",[3],29054,29010,[[29043,29068,null,null],[null,null,29098,null]],"B",[[1,10.367855722288297],[1,13.166913272800802]]],["desert-5",[5],28996,28990,[[28996,29067,null,29162],[null,null,29076,29021]],"B",[[1,20.129955620031314],[1,35.271028197515825]]],["desert-5",[6],29009,28979,[[29021,null,null,null],[29035,29027,29009,29018]],"A",[[1,7.61674212414859],[1,-5.748129775597868]]],["summer-1",[1],22058,22181,[[22058,null,null,null],[null,null,null,22187]],"B",[[1,297.1281405971723],[1,3008.985553067601]]],["summer-1",[2],22054,22061,[[22054,22070,null,null],[null,null,22097,22084]],"B",[[1,26.58416010870471],[1,94.59205470580096]]],["summer-1",[7],22062,22075,[[22062,22104,null,null],[null,null,null,22094]],"B",[[1,131.15587437282426],[1,352.79633368380667]]],["summer-2",[0],15163,15213,[[15163,null,null,null],[null,null,null,15218]],"B",[[1,2144.5722955800325],[1,5050.354373355864]]],["summer-2",[1],15163,15365,[[15163,null,null,null],[null,null,null,15401]],"B",[[1,963.8176728251005],[1,8317.057347129788]]],["summer-2",[2],15163,15244,[[15163,15223,null,null],[null,null,null,15228]],"B",[[1,85.26229390630945],[1,262.7268100264085]]],["summer-2",[3],15163,15338,[[15163,null,null,null],[null,null,null,15292]],"B",[[1,1337.9096843637333],[1,8328.607529623592]]],["summer-2",[4],15163,15189,[[15163,null,null,null],[null,null,null,15185]],"B",[[1,429.4720266257077],[1,4971.654781377025]]],["summer-2",[5],15163,15293,[[15163,null,null,null],[null,null,null,15274]],"B",[[1,3259.036326356883],[1,8188.689725878389]]],["summer-2",[6],15163,15220,[[15163,15202,null,null],[null,null,null,15210]],"B",[[1,106.34002911378752],[1,323.7283423175933]]],["summer-2",[7],15163,15187,[[15162,15215,null,null],[null,null,15206,15181]],"A",[[1,146.85992154460774],[1,31.49639330772137]]],["summer-3",[0],20225,20301,[[20225,null,null,null],[null,null,20274,20294]],"A",[[1,5203.669612455125],[1,11.655812939885628]]],["summer-3",[1],20288,20272,[[20288,null,null,null],[null,null,null,20265]],"A",[[1,2831.139902879832],[1,22.910191808302816]]],["summer-3",[2],20225,20266,[[20225,20290,null,null],[null,null,null,20280]],"B",[[1,14.055265425170969],[1,35.9397417923246]]],["summer-3",[3],20225,20317,[[20225,null,null,20297],[null,20284,null,20296]],"A",[[1,1015.9160221412537],[1,30.534962858601492]]],["summer-3",[5],20308,20277,[[20308,null,null,null],[null,null,null,20282]],"A",[[1,5499.866918635077],[1,95.28317278626827]]],["summer-3",[6],20225,20291,[[20225,20281,null,null],[null,null,20304,20294]],"A",[[1,15.339219192575788],[1,4.054711204628432]]],["summer-3",[7],20260,20280,[[20260,null,null,null],[null,null,20261,20252]],"A",[[1,964.3954407579769],[1,8.896739693453828]]],["summer-6",[4],37152,37058,[[null,null,null,null],[null,null,null,null]],"B",[[1,143.7126632588039],[1,1906.9600715008105]]],["winter-2",[0],26803,26782,[[26803,null,26832,26798],[26798,26803,null,26784]],"B",[[1,630.8397868359546],[1,644.2088185771994]]],["winter-2",[1],26749,26739,[[26748,null,26796,26808],[null,null,26825,26771]],"A",[[1,218.76457446652196],[1,-10.845165524923136]]],["winter-2",[2],26754,26774,[[26754,26795,null,null],[26801,26862,26778,26803]],"A",[[1,5.833406155394794],[1,3.370978878211841]]],["winter-2",[3],26754,26802,[[26754,26781,26793,26790],[27034,null,26802,26781]],"B",[[1,1.3947382420776018],[1,9.068567086962664]]],["winter-2",[4],26754,26791,[[26754,26812,null,null],[26807,26814,26799,26778]],"A",[[1,52.76474835601011],[1,7.270754933654861]]],["winter-2",[5],26754,26797,[[26754,26800,26814,26796],[26793,26783,26839,26791]],"B",[[1,7.011665355269764],[1,13.330413622986999]]],["winter-2",[6],26796,26790,[[26796,26806,26791,26964],[26836,26802,26836,26795]],"B",[[1,4.224368391252958],[1,18.582265371378874]]],["winter-2",[7],26754,26833,[[26754,26790,null,null],[null,26874,26837,26790]],"B",[[1,11.266590900452057],[1,20.763229602255073]]],["winter-4",[0],19294,19406,[[19294,null,null,null],[null,null,null,19429]],"A",[[1,73.10150038237826],[1,18.9897629886664]]],["winter-4",[2],19294,19419,[[19294,19321,19332,19354],[null,null,19333,19418]],"B",[[1,15.354742497362437],[1,32.921211724174256]]],["winter-4",[3],19294,19411,[[19294,null,null,null],[null,null,null,null]],"B",[[1,149.50015880566286],[1,3780.057500864561]]],["winter-4",[4],19324,19429,[[19323,19453,null,null],[null,null,null,19308]],"B",[[1,12.370727451322677],[1,104.95205954030719]]],["winter-4",[6],19294,19399,[[19294,19497,null,null],[null,null,19372,19325]],"B",[[1,32.94246937411408],[1,43.83838421412906]]],["winter-4",[7],19294,19309,[[19294,null,null,19343],[null,null,null,19304]],"A",[[1,137.13649411576455],[1,40.24239528287822]]]],[["desert-2",[0],28154,28166,[[28159,null,null,null],[null,null,null,28160]],"B",[[1,58.76711281830968],[1,1263.4534694493457]]],["desert-2",[1],28164,28135,[[28170,null,null,null],[null,null,null,28134]],"B",[[1,165.50547902355356],[1,289.33598023262584]]],["desert-2",[2],28136,28195,[[28187,null,null,null],[null,null,null,28178]],"B",[[1,105.60729671930015],[1,1742.57240075355]]],["desert-2",[3],28178,28144,[[28159,28166,null,null],[null,null,null,28136]],"B",[[1,41.00449271686526],[1,109.20619728352446]]],["desert-2",[4],28141,28157,[[28180,28130,null,null],[null,null,null,28152]],"B",[[1,10.63588311321881],[1,149.76460553544487]]],["desert-2",[5],28120,28162,[[null,null,null,null],[null,null,null,28162]],"B",[[1,89.50477173453808],[1,1696.1048511805275]]],["desert-2",[6],28141,28155,[[28166,28157,null,null],[null,null,null,28155]],"A",[[1,12.497931712880424],[1,10.449699039422365]]],["desert-2",[7],28141,28147,[[28145,null,null,null],[null,null,null,28147]],"B",[[1,180.5128794080556],[1,306.64959908982684]]],["desert-4",[0],21687,21761,[[21722,null,null,null],[null,null,null,21749]],"B",[[1,336.09799678082067],[1,4916.768558880993]]],["desert-4",[1],21687,21724,[[21720,21713,null,null],[null,null,21732,21724]],"B",[[1,21.04577784385513],[1,34.09078448936522]]],["desert-4",[2],21687,21696,[[21703,21701,null,null],[null,null,21875,21696]],"B",[[1,15.076249729512703],[1,15.707205597227233]]],["desert-4",[3],21687,21697,[[21717,21740,null,null],[null,null,21717,21692]],"B",[[1,21.31259533560193],[1,29.972781558109983]]],["desert-4",[4],21687,21712,[[21717,null,null,null],[null,null,null,21712]],"B",[[1,75.40500732745282],[1,4744.538305794758]]],["desert-4",[6],21687,21698,[[21690,21704,null,null],[null,null,21754,21698]],"B",[[1,7.336850964919813],[1,11.056776230022026]]],["desert-4",[7],21687,21715,[[21708,21714,null,null],[null,null,21802,21705]],"A",[[1,16.761180867224677],[1,10.507933073452815]]],["desert-5",[0],28990,29110,[[29109,29157,null,null],[null,null,null,29109]],"B",[[1,3.2998931267449123],[1,46.59595184577515]]],["desert-5",[1],29025,28992,[[28998,null,null,null],[null,28960,null,null]],"B",[[1,25.27280085625788],[1,81.77751950553281]]],["desert-5",[2],29037,28987,[[29047,29032,null,null],[null,null,null,null]],"A",[[1,12.92253939345536],[1,8.660514350513257]]],["desert-5",[3],29054,29010,[[29103,29117,null,null],[null,null,null,null]],"B",[[1,10.367855722288297],[1,13.166913272800802]]],["desert-5",[5],28996,28990,[[28983,null,28997,29055],[null,null,29068,null]],"B",[[1,20.129955620031314],[1,35.271028197515825]]],["desert-5",[6],29009,28979,[[null,null,null,null],[29028,29040,28982,null]],"A",[[1,7.61674212414859],[1,-5.748129775597868]]],["summer-1",[1],22058,22181,[[22110,null,null,null],[null,null,null,22173]],"B",[[1,297.1281405971723],[1,3008.985553067601]]],["summer-1",[2],22054,22061,[[22054,22057,null,null],[null,null,22083,22058]],"B",[[1,26.58416010870471],[1,94.59205470580096]]],["summer-1",[7],22062,22075,[[22073,null,null,null],[null,null,null,22075]],"B",[[1,131.15587437282426],[1,352.79633368380667]]],["summer-2",[0],15163,15213,[[15193,null,null,null],[null,null,null,15209]],"B",[[1,2144.5722955800325],[1,5050.354373355864]]],["summer-2",[1],15163,15365,[[15188,null,null,null],[null,null,null,15359]],"B",[[1,963.8176728251005],[1,8317.057347129788]]],["summer-2",[2],15163,15244,[[15181,15251,null,null],[null,null,null,15225]],"B",[[1,85.26229390630945],[1,262.7268100264085]]],["summer-2",[3],15163,15338,[[null,null,null,null],[null,null,null,15287]],"B",[[1,1337.9096843637333],[1,8328.607529623592]]],["summer-2",[4],15163,15189,[[15181,null,null,null],[null,null,null,15187]],"B",[[1,429.4720266257077],[1,4971.654781377025]]],["summer-2",[5],15163,15293,[[15282,null,null,null],[null,null,null,15293]],"B",[[1,3259.036326356883],[1,8188.689725878389]]],["summer-2",[6],15163,15220,[[15176,15194,null,null],[null,null,null,15207]],"B",[[1,106.34002911378752],[1,323.7283423175933]]],["summer-2",[7],15163,15187,[[15169,15206,null,null],[null,null,15199,15186]],"A",[[1,146.85992154460774],[1,31.49639330772137]]],["summer-3",[0],20225,20301,[[20348,null,null,null],[null,null,20255,20297]],"A",[[1,5203.669612455125],[1,11.655812939885628]]],["summer-3",[1],20288,20272,[[20293,null,null,null],[null,null,null,20267]],"A",[[1,2831.139902879832],[1,22.910191808302816]]],["summer-3",[2],20225,20266,[[20262,20304,null,null],[null,null,20286,20266]],"B",[[1,14.055265425170969],[1,35.9397417923246]]],["summer-3",[3],20225,20317,[[20291,null,null,null],[null,20325,20267,20315]],"A",[[1,1015.9160221412537],[1,30.534962858601492]]],["summer-3",[5],20308,20277,[[20281,null,null,null],[null,null,null,20272]],"A",[[1,5499.866918635077],[1,95.28317278626827]]],["summer-3",[6],20225,20291,[[20294,20277,null,null],[null,null,20302,20291]],"A",[[1,15.339219192575788],[1,4.054711204628432]]],["summer-3",[7],20260,20280,[[20322,null,null,null],[null,null,20299,20280]],"A",[[1,964.3954407579769],[1,8.896739693453828]]],["summer-6",[4],37152,37058,[[37011,null,null,null],[null,null,null,null]],"B",[[1,143.7126632588039],[1,1906.9600715008105]]],["winter-2",[0],26803,26782,[[26818,null,26808,26784],[26786,26778,null,26782]],"B",[[1,630.8397868359546],[1,644.2088185771994]]],["winter-2",[1],26749,26739,[[26781,null,26791,26793],[null,null,26763,26739]],"A",[[1,218.76457446652196],[1,-10.845165524923136]]],["winter-2",[2],26754,26774,[[26799,26800,null,null],[26786,null,26775,26774]],"A",[[1,5.833406155394794],[1,3.370978878211841]]],["winter-2",[3],26754,26802,[[26780,26794,26809,26795],[null,null,26813,26800]],"B",[[1,1.3947382420776018],[1,9.068567086962664]]],["winter-2",[4],26754,26791,[[26789,null,null,null],[26799,null,26808,26790]],"A",[[1,52.76474835601011],[1,7.270754933654861]]],["winter-2",[5],26754,26797,[[26807,26810,26797,26791],[26821,26808,26903,26797]],"B",[[1,7.011665355269764],[1,13.330413622986999]]],["winter-2",[6],26796,26790,[[26797,26789,26777,26899],[26898,26790,26831,26790]],"B",[[1,4.224368391252958],[1,18.582265371378874]]],["winter-2",[7],26754,26833,[[26836,26807,null,null],[26805,26873,26804,26833]],"B",[[1,11.266590900452057],[1,20.763229602255073]]],["winter-4",[0],19294,19406,[[19322,null,null,19475],[null,null,null,19406]],"A",[[1,73.10150038237826],[1,18.9897629886664]]],["winter-4",[2],19294,19419,[[19419,19395,19375,19486],[null,null,19425,19419]],"B",[[1,15.354742497362437],[1,32.921211724174256]]],["winter-4",[3],19294,19411,[[19415,null,null,null],[null,null,null,19411]],"B",[[1,149.50015880566286],[1,3780.057500864561]]],["winter-4",[4],19324,19429,[[19426,19416,null,19451],[null,null,null,19429]],"B",[[1,12.370727451322677],[1,104.95205954030719]]],["winter-4",[6],19294,19399,[[19388,19427,null,null],[null,null,19393,19397]],"B",[[1,32.94246937411408],[1,43.83838421412906]]],["winter-4",[7],19294,19309,[[19316,19314,null,19365],[null,null,null,19309]],"A",[[1,137.13649411576455],[1,40.24239528287822]]]]],[[["desert-1",[0],25009,25241,[[25009,null,null,null],[null,null,null,25282]],"A",[[1,135.86177882476062],[1,49.35338517712591]]],["desert-1",[1],25009,25194,[[25009,null,null,null],[25231,25242,25298,null]],"B",[[1,152.6825418258207],[1,177.64931376325262]]],["desert-1",[3],25103,25150,[[25081,null,null,null],[null,null,null,25186]],"A",[[1,264.1935227277087],[1,146.17735986069573]]],["desert-1",[5],25009,25294,[[25070,25295,null,null],[null,null,null,null]],"B",[[1,72.94807533404239],[1,240.94494134776184]]],["desert-1",[6],25009,25252,[[25009,null,null,null],[null,null,null,25255]],"A",[[1,427.3529592374948],[1,96.99857639618239]]],["desert-1",[7],25009,25186,[[25009,25228,null,null],[null,null,25284,null]],"B",[[1,125.06071110781107],[1,187.85256832060213]]],["desert-2",[0],28154,28158,[[28247,28208,null,28172],[null,null,28252,28154]],"A",[[1,122.37240263943772],[1,60.25570374151948]]],["desert-2",[2],28132,28148,[[28062,28200,null,null],[null,null,null,null]],"B",[[1,40.73439078310621],[1,108.02705571664163]]],["desert-2",[3],28062,28194,[[28062,28267,null,null],[null,null,28205,28140]],"A",[[1,67.87525196039101],[1,2.6865596382423185]]],["desert-2",[4],28218,28178,[[28178,28132,null,null],[null,null,null,28137]],"B",[[1,10.862091548652725],[1,1782.6496958585308]]],["desert-2",[5],28062,28274,[[28062,null,null,null],[null,null,null,28215]],"B",[[1,251.81212003854517],[1,357.5557439214406]]],["desert-2",[6],28062,28316,[[28062,null,null,null],[null,null,null,null]],"A",[[1,165.9374918583919],[1,84.8137712732134]]],["desert-2",[7],28062,28163,[[28062,null,null,null],[null,null,null,28282]],"B",[[1,29.510210450128373],[1,116.40037138658745]]],["desert-4",[0],21640,21716,[[21640,21708,null,null],[null,null,null,21683]],"B",[[1,5.517320400886077],[1,17.64680855158569]]],["desert-4",[1],21640,21688,[[21640,null,null,null],[null,null,21829,21664]],"B",[[1,4.584499591923377],[1,9.185645738413506]]],["desert-4",[2],21640,21711,[[21640,null,null,null],[null,null,null,21692]],"B",[[1,50.168361373187146],[1,4236.967703350694]]],["desert-4",[4],21640,21698,[[21640,null,null,null],[null,null,null,21759]],"B",[[1,68.08057812590997],[1,3807.2625840066503]]],["desert-4",[5],21640,21699,[[21640,21738,null,null],[null,null,21735,21729]],"B",[[1,3.943976371829411],[1,8.946847728897144]]],["desert-4",[6],21640,21713,[[21640,21679,null,null],[null,null,21696,21685]],"A",[[1,26.866032986433478],[1,23.35774560893253]]],["desert-4",[7],21640,21702,[[21640,null,null,null],[null,null,null,21701]],"B",[[1,464.506547920578],[1,2529.884707253871]]],["desert-5",[0],28939,29002,[[28911,null,null,null],[null,null,null,null]],"B",[[1,21.5988193645542],[1,28.12550039100909]]],["desert-5",[1],29198,28990,[[null,28998,null,null],[null,null,29031,29013]],"A",[[1,19.54377775866565],[1,3.204149252492922]]],["desert-5",[6],29172,28956,[[29167,null,null,null],[null,null,null,null]],"B",[[1,58.92199917830244],[1,1259.3627310577554]]],["summer-1",[1],22010,22197,[[22010,null,null,null],[null,null,null,22190]],"A",[[1,3503.2653672102024],[1,2634.8633318561015]]],["summer-1",[2],22010,22153,[[22010,null,null,null],[null,null,null,22172]],"A",[[1,3533.5352173919964],[1,2660.8516270400646]]],["summer-1",[3],22100,22215,[[22050,null,null,null],[null,null,null,null]],"A",[[1,4240.6968183227755],[1,2850.1069680809005]]],["summer-1",[5],22010,22176,[[22010,null,null,null],[null,null,null,22139]],"A",[[1,3638.5551205046527],[1,2686.0732103254404]]],["summer-2",[0],15152,15230,[[15152,null,null,null],[null,null,null,15239]],"B",[[1,2075.6910636783514],[1,5018.219444872138]]],["summer-2",[1],15152,15257,[[15152,null,null,null],[null,null,null,15262]],"B",[[1,1479.0684044433658],[1,8354.452711333353]]],["summer-2",[2],15152,15180,[[15152,null,null,null],[null,null,null,15185]],"B",[[1,450.60319593743213],[1,1408.1745845604787]]],["summer-2",[3],15152,15203,[[15152,null,null,null],[null,null,15238,15205]],"B",[[1,328.5081590257374],[1,446.76980525022725]]],["summer-2",[4],15152,15358,[[15152,null,null,null],[null,null,null,15312]],"B",[[1,5304.037584525773],[1,8882.995535717637]]],["summer-2",[5],15152,15170,[[15152,15166,null,null],[null,null,null,15178]],"B",[[1,12.89219238642471],[1,531.6986117732254]]],["summer-2",[6],15152,15248,[[15152,15347,null,null],[null,null,null,15223]],"B",[[1,32.010664116858266],[1,1818.645154757094]]],["summer-2",[7],15152,15218,[[15152,null,null,null],[null,null,null,15221]],"B",[[1,1404.404279858261],[1,5489.115095723288]]],["summer-3",[0],20166,20209,[[20246,null,null,null],[null,null,20416,20235]],"B",[[1,14.869506213276104],[1,79.94497530701851]]],["summer-3",[1],20152,20290,[[20152,null,null,null],[null,null,null,20280]],"A",[[1,2391.240755228951],[1,1118.623574426134]]],["summer-3",[3],20152,20206,[[20152,null,null,null],[null,null,null,20253]],"B",[[1,1030.4489750399582],[1,3124.438499926014]]],["summer-3",[4],20152,20216,[[20152,null,null,null],[null,null,null,20273]],"B",[[1,1628.9483063737734],[1,1776.2188488347547]]],["summer-3",[5],20152,20350,[[20152,null,null,null],[null,null,null,20252]],"B",[[1,958.8918933892531],[1,1696.207602003267]]],["summer-3",[7],20152,20231,[[20152,20239,null,null],[null,null,null,20309]],"B",[[1,54.90431149620743],[1,2001.8024716926786]]],["summer-5",[0],49622,49653,[[49752,49688,null,null],[null,null,null,49722]],"A",[[1,35.76196509794984],[1,25.83422569004323]]],["summer-5",[1],49623,49614,[[49652,49789,null,null],[null,null,null,49686]],"A",[[1,5.347795248342817],[1,2.6566998787272214]]],["summer-5",[2],49625,49696,[[49668,49716,null,null],[null,null,null,49735]],"A",[[1,7.163833247596269],[1,4.28362467574699]]],["summer-5",[3],49729,49624,[[49599,49715,null,null],[null,null,null,49728]],"B",[[1,61.413806866949265],[1,83.36767990749223]]],["summer-5",[4],49867,49692,[[49659,49639,null,null],[null,null,null,49721]],"A",[[1,24.419177610328283],[1,8.614801780584244]]],["summer-5",[6],49802,49622,[[49665,49686,null,null],[null,null,49681,49773]],"A",[[1,2.262705276523584],[1,2.170718750779972]]],["summer-6",[1],37066,36988,[[null,null,null,null],[null,null,null,37140]],"B",[[1,10.851635706472226],[1,17.459643758134042]]],["summer-6",[2],37087,37216,[[null,null,null,null],[null,null,null,null]],"A",[[1,585.2397060918162],[1,309.3200309213878]]],["summer-6",[5],37087,37107,[[null,37106,null,null],[null,null,null,null]],"B",[[1,2.8685654081884735],[1,17.513344144384305]]],["winter-2",[0],26715,26793,[[26762,26707,26716,26725],[26714,26758,26716,26727]],"A",[[1,14.983524055348902],[1,14.329410772816997]]],["winter-2",[1],26669,26701,[[26669,26728,null,null],[null,26750,null,26701]],"A",[[1,7.346526116416989],[1,4.027575256842601]]],["winter-2",[3],26669,26705,[[26669,null,null,26717],[26775,null,26781,26726]],"A",[[1,169.05426076370463],[1,6.667257630149668]]],["winter-2",[4],26691,26702,[[26711,26726,null,null],[null,null,26772,null]],"B",[[1,0.5261835534616708],[1,1.8888539483557216]]],["winter-2",[5],26669,26745,[[26669,26776,26708,26747],[null,null,26730,26841]],"A",[[1,7.163405723417068],[1,3.980963774530373]]],["winter-2",[6],26669,26841,[[26669,26733,null,null],[null,null,26756,26736]],"B",[[1,14.708457022915084],[1,38.419692040430995]]],["winter-2",[7],26669,26760,[[26669,null,null,null],[null,null,26810,26818]],"A",[[1,38.91547745734862],[1,36.76920097356131]]],["winter-4",[0],19246,19498,[[19246,null,null,null],[null,null,null,19477]],"B",[[1,163.76848503854188],[1,1985.9380093135878]]],["winter-4",[1],19246,19380,[[19246,null,null,null],[null,null,null,19380]],"A",[[1,3057.7717161676037],[1,293.6947826953105]]],["winter-4",[2],19246,19366,[[19246,null,null,null],[null,null,19422,19360]],"A",[[1,3247.6881091443693],[1,249.31768461851777]]],["winter-4",[4],19246,19331,[[19246,null,null,19419],[null,null,null,19350]],"A",[[1,3678.220442049102],[1,930.421032986014]]],["winter-4",[5],19246,19376,[[19246,null,null,null],[null,null,null,19268]],"A",[[1,6858.833989047603],[1,3938.9738504114957]]],["winter-4",[7],19246,19307,[[19246,null,null,null],[null,null,null,19307]],"A",[[1,9456.892790912918],[1,3524.6585592519323]]],["winter-5",[0],18148,18447,[[18148,null,null,null],[null,null,null,null]],"B",[[1,130.372503622983],[1,304.7487365546111]]],["winter-5",[1],18148,18292,[[18148,18437,null,null],[null,null,null,18257]],"B",[[1,312.3328632612913],[1,668.1743863503475]]],["winter-5",[2],18148,18253,[[18148,null,null,null],[null,null,null,18248]],"A",[[1,18880.214354668857],[1,1995.6478794645948]]],["winter-5",[5],18148,18429,[[18148,null,null,null],[null,null,null,18408]],"A",[[1,455.00133859490944],[1,445.414821531436]]],["winter-5",[6],18148,18211,[[18148,null,null,null],[null,null,null,18213]],"A",[[1,9589.947762453568],[1,1797.3901553665378]]],["winter-5",[7],18148,18298,[[18148,null,null,null],[null,null,null,18294]],"A",[[1,18808.015764255004],[1,2135.138007128881]]]]]]</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const panels = JSON.parse($("data").textContent);
+const keys = ["AA","AB","BA","BB"];
+const labels = ["Free","First 4 s","Last 4 s","Both"];
+const full = ["Different choices allowed","Same first four seconds","Same last four seconds","Same eight seconds"];
+const seconds = t => (t / 1000).toFixed(3);
+const trackName = key => key[0].toUpperCase() + key.slice(1).replace("-"," ");
+const sortPair = i => {
+  const [track, id] = rows[i];
+  const name = id.length === 2 ? "Seed "+id[0]+" · Worker "+id[1] : "Replicate "+id[0];
+  return trackName(track)+" · "+name;
+};
+let rule = 1, policy = 3, before = false;
+const policies = ["Own","Coin","Fast","Probe"];
+const policyTitles = ["Own windows","Fair coin, expected","Faster lap’s ending","Two short replays"];
+const countWins = (r, cells) => Number(r[4][0][cells[0]]!==null) + Number(r[4][1][cells[1]]!==null);
+const commonLast = donor => donor==="A"?[0,2]:[1,3];
+function presearch(r,i){
+  const fast = r[2]<=r[3]?"A":"B";
+  if(i===0) return [[0,3]];
+  if(i===1) return [commonLast("A"),commonLast("B")];
+  return [commonLast(i===2?fast:r[5])];
+}
+function amount(r,i){
+  const choices=presearch(r,i);
+  return choices.reduce((v,j)=>v+countWins(r,j),0)/choices.length;
+}
+const candidate = (r, k) => k===0 ? amount(r,3)!==amount(r,0)
+    : k===3?amount(r,3)!==amount(r,2) : amount(r,k)<amount(r,0);
+const displayRank = x=>x[0]===0?"finished in "+seconds(x[1])+" s":x[0]===2?"stopped":x[1].toFixed(2);
+function view(b){
+  before=b;
+  $("upper").setAttribute("aria-pressed",String(!b));
+  $("before").setAttribute("aria-pressed",String(b));
+  $("heading").textContent=b?"Select an ending before replanning":"Most finishes possible with hindsight";
+  $("hint").textContent=b?"Each car starts with its own first block. Compare keeping both own endings with sharing one. Search work differs across rules.":"Select the part that must be identical for both openings. Each pair can choose its own best assignment.";
+  $("chart").setAttribute("aria-label",b?"Choice of ending after own first block":"Required agreement on assigned controls");
+  $("legend").textContent="Times in seconds. A dash means no finish. "+(b?
+    "The outlined assignments use the selected rule, even when they fail.":
+    "The two outlined cells show one best allowed choice. A conflict means the cars can finish separately but cannot both finish under this rule.");
+  readRule();
+}
+let rows = [], pairIndex = 0, option = 0, best = [], count = [], deadlines = [];
+function matchTimes(r,k){
+  const menu = pos=>{
+    const options=[];
+    for(let a=0;a<4;a++) for(let b=0;b<4;b++){
+      if(keys[a][pos]!==keys[b][pos]) continue;
+      const times=[r[4][0][a],r[4][1][b]];
+      options.push({pick:[a,b],times,wins:countWins(r,[a,b]),sum:(times[0]||0)+(times[1]||0)});
+    }
+    return options.sort((a,b)=>b.wins-a.wins||a.sum-b.sum);
+  };
+  const targets=menu(k-1), replacements=menu(2-k);
+  let worst=null;
+  for(const x of targets){
+    let best=null;
+    for(const y of replacements){
+      const delta=x.times.map((t,j)=>t===null?0:y.times[j]===null?Infinity:Math.max(0,y.times[j]-t));
+      const lag=Math.max(...delta);
+      if(!best || lag<best.lag) best={lag,x,y};
+    }
+    if(!worst || best.lag>worst.lag) worst=best;
+  }
+  return worst;
+}
+function timeDetails(){
+  $("timing").hidden=before || rule===0 || rule===3;
+  if($("timing").hidden) return;
+  const results=deadlines.map(d=>d[rule-1]);
+  const {lag,x,y}=results[pairIndex];
+  const name=rule===1?"First":"Last", swap=rule===1?"Last":"First";
+  const zero=results.filter(a=>a.lag===0).length;
+  const loss=results.findIndex(a=>!Number.isFinite(a.lag));
+  const missed=results.filter(a=>!Number.isFinite(a.lag)).length;
+  const max=Math.max(0,...results.filter(a=>Number.isFinite(a.lag)).map(a=>a.lag));
+  const slow=results.findIndex(a=>a.lag===max && max>0);
+  const verdict=lag===0?"Yes":!Number.isFinite(lag)?"No, a finish is lost":"No, it takes "+lag+" ms extra";
+  $("timingQuestion").textContent="Can "+swap+" match every "+name+" result on time? "+verdict+".";
+  const late=results.length-zero-missed;
+  const sampleSize=n=>n+" pair"+(n===1?"":"s");
+  $("timingTotals").textContent="Across the selection, "+swap+" can match "+name+" without delay in "+zero+" of "+sampleSize(results.length)+
+    ". "+(late?"Matching requires extra time in "+sampleSize(late)+". ":"")+
+    (missed?"At least one finish is lost in "+sampleSize(missed)+".":"Every finish can be preserved.");
+  $("timingRows").replaceChildren();
+  for(const [what,obj] of [[name+" (target)",x],[swap+" (best match)",y]]){
+    const row=$("timingRows").insertRow(), heading=document.createElement("th");
+    heading.scope="row";heading.textContent=what;row.append(heading);
+    obj.times.forEach((t,j)=>{
+      const cell=row.insertCell(), tag=document.createElement("small");
+      tag.textContent=keys[obj.pick[j]];
+      cell.append(tag,document.createTextNode(t===null?"—":seconds(t)));
+    });
+  }
+  $("timingVerdict").textContent=lag===0?(x.wins?
+    "Every target finish can be matched or beaten. The replacement can differ by target.":
+    "No choice finished on either opening. There is no time to match."):
+    !Number.isFinite(lag)?"Even the best replacement loses a finish.":
+    "The smallest allowance that preserves every target is "+lag+" ms. An improvement on one car cannot offset a delay on the other.";
+  $("timingVerdict").dataset.delay=String(lag);
+  $("delayExample").hidden=slow<0;
+  $("lossExample").hidden=loss<0;
+  $("delayExample").disabled=slow===pairIndex;
+  $("lossExample").disabled=loss===pairIndex;
+  $("delayExample").textContent="Largest finite delay ("+max+" ms)";
+  $("delayExample").onclick=()=>{if(slow>=0)readPair(slow);};
+  $("lossExample").onclick=()=>{if(loss>=0)readPair(loss);};
+}
+function optimum(r,k){
+  let high = -1, choices = [];
+  for(let a=0;a<4;a++) for(let b=0;b<4;b++){
+    if((k&1) && keys[a][0] !== keys[b][0]) continue;
+    if((k&2) && keys[a][1] !== keys[b][1]) continue;
+    const n = Number(r[4][0][a] !== null) + Number(r[4][1][b] !== null);
+    if(n > high){high=n; choices=[];}
+    if(n === high) choices.push([a,b]);
+  }
+  return {high,choices};
+}
+function readPanel(){
+  const choices = panels[Number($("panel").value)];
+  const list = choices[0];
+  const guides=["Starting lap","Standard","Once"];
+  $("guide").replaceChildren(...choices.map((_,i)=>new Option(guides[i],String(i))));
+  $("guide").disabled=choices.length===1;
+  $("track").replaceChildren(new Option("All tracks",""));
+  [...new Set(list.map(row=>row[0]))].forEach(t=>$("track").add(new Option(trackName(t),t)));
+  readTrack();
+}
+function readTrack(keep=false){
+  const t=$("track").value;
+  rows=panels[Number($("panel").value)][Number($("guide").value)].filter(r=>!t||r[0]===t);
+  best=rows.map(r=>labels.map((_,k)=>optimum(r,k)));
+  deadlines=rows.map(r=>[matchTimes(r,1),matchTimes(r,2)]);
+  count=labels.map((_,k)=>best.reduce((n,x)=>n+x[k].high,0));
+  $("sample").textContent=rows.length+" pair"+(rows.length===1?"":"s")+" · "+(2*rows.length)+" openings";
+  $("pair").replaceChildren();
+  rows.forEach((_,i)=>$("pair").add(new Option(sortPair(i),String(i))));
+  if(!keep) pairIndex=0;
+  readRule();
+}
+function readRule(){
+  const total=2*rows.length;
+  const tally = before ? policies.map((_,j)=>rows.reduce((n,r)=>n+amount(r,j),0)) : count;
+  (before?policies:labels).forEach((label,i)=>{
+    const button=$("bar"+i);
+    button.firstChild.textContent=label;
+    button.setAttribute("aria-pressed",String(i===(before?policy:rule)));
+    button.setAttribute("aria-label",(before?policyTitles:full)[i]+", "+tally[i]+" of "+total+" finishes");
+    button.querySelector(".fill").style.width=(100*tally[i]/total)+"%";
+    button.querySelector(".number").textContent=tally[i]+" / "+total;
+  });
+  if(before){
+    const note=[
+      "Each car plays its own window before replanning.",
+      "Assign either ending to both cars with equal probability.",
+      "Both cars use the ending from the faster saved lap.",
+      "Test each car with the other’s ending. The lower scoring car borrows. The other keeps its own ending."
+    ];
+    $("rule").textContent=policyTitles[policy];
+    $("total").textContent=(tally[policy]*100/total).toFixed(1)+"%";
+    $("cost").textContent=note[policy];
+    $("compare").textContent="With hindsight, a common first block permits "+count[1]+" finishes and a common last block permits "+count[2]+".";
+    readPair(pairIndex);
+    return;
+  }
+  $("rule").textContent=full[rule];
+  $("total").textContent=(count[rule]*100/total).toFixed(1)+"%";
+  const lost=count[0]-count[rule];
+  $("cost").textContent=lost===0?"No finishes lost versus separate choices.":
+    "This costs one finish in "+lost+" pair"+(lost===1?"":"s")+". "+count[rule]+" of "+total+" can still finish.";
+  const own=rows.reduce((n,r)=>n+Number(r[4][0][0]!==null)+Number(r[4][1][3]!==null),0);
+  let ref="Using each car’s own two blocks gave "+own+" of "+total+".";
+  if(rule===1||rule===2){
+    let fast=0;
+    for(const r of rows){
+      const a=r[2]<=r[3];
+      const [j,k]=rule===1?(a?[0,1]:[2,3]):(a?[0,2]:[1,3]);
+      fast+=Number(r[4][0][j]!==null)+Number(r[4][1][k]!==null);
+    }
+    ref="Sharing the faster lap’s "+(rule===1?"first":"last")+" block and using each car’s own controls for the other gave "+fast+" of "+total+".";
+  }
+  $("compare").textContent=ref;
+  readPair(pairIndex);
+}
+function readPair(i){
+  pairIndex=i;
+  option=0;
+  $("pair").value=String(i);
+  $("prev").disabled=i===0;
+  $("next").disabled=i===rows.length-1;
+  $("conflict").textContent=before?["Next change vs Probe","Next loss vs Own","Next loss vs Own","Next change vs Fast"][policy]:"Next conflict";
+  $("conflict").disabled=!best.some((x,j)=>j!==i&&(before?candidate(rows[j],policy):x[rule].high<x[0].high));
+  $("pairInfo").textContent="Saved laps   ·   A "+seconds(rows[i][2])+" s  ·  B "+seconds(rows[i][3])+" s";
+  renderChoice();
+  timeDetails();
+}
+function renderChoice(){
+  const r=rows[pairIndex], b=best[pairIndex], x=b[rule];
+  const chosen=(before?presearch(r,policy):x.choices)[option];
+  $("times").replaceChildren();
+  const sets=[];
+  r[4].forEach((times,i)=>{
+    const row=$("times").insertRow();
+    const head=document.createElement("th");
+    head.scope="row";head.textContent=i?"B":"A";row.appendChild(head);
+    const active=new Set();
+    times.forEach((time,j)=>{
+      const cell=row.insertCell();
+      cell.textContent=time===null?"—":seconds(time);
+      cell.className=(time===null?"":"win ")+(chosen[i]===j?"chosen":"");
+      cell.setAttribute("aria-label",(time===null?"No finish":seconds(time)+" seconds")+(chosen[i]===j?", selected":""));
+      if(time!==null) active.add(rule===1?keys[j][0]:rule===2?keys[j][1]:keys[j]);
+    });
+    sets.push([...active].sort());
+  });
+  const summary=document.createElement("b");
+  if(before){
+    const n=countWins(r,chosen);
+    summary.textContent=n+" finish"+(n===1?"":"es")+" with "+keys[chosen[0]]+" on A and "+keys[chosen[1]]+" on B.";
+    const why=[
+      "Neither opening borrows. A failed edit can be discarded in favour of the saved lap.",
+      "The coin gives "+amount(r,1)+" expected "+(amount(r,1)===1?"finish":"finishes")+" for this pair. Showing the "+(option?"B":"A")+" ending.",
+      (r[2]===r[3]?"The saved times tie. A supplies":(r[2]<r[3]?"A":"B")+" is faster and supplies")+" the ending.",
+      "Score against the starting lap (lower is better) · A borrowing "+displayRank(r[6][0])+" · B borrowing "+displayRank(r[6][1])+". "+r[5]+" supplies the common ending."
+    ];
+    $("pairResult").replaceChildren(summary,document.createTextNode(why[policy]));
+    $("alternate").hidden=policy!==1;
+    $("alternate").disabled=policy!==1;
+    $("alternate").textContent="Show "+(option?"A":"B")+" ending";
+    return;
+  }
+  $("alternate").hidden=false;
+  summary.textContent=x.high+" finish"+(x.high===1?"":"es")+" with "+keys[chosen[0]]+" on A and "+keys[chosen[1]]+" on B.";
+  const no=sets.map(z=>z.length===0);
+  let why;
+  if(no[0]&&no[1]) why="Neither opening finished on any recorded window.";
+  else if(no[0]||no[1]) why="Opening "+(no[0]?"A":"B")+" never finished, even when chosen separately.";
+  else if(rule===0) why="The two openings are free to choose different windows.";
+  else {
+    const joint=sets[0].filter(k=>sets[1].includes(k));
+    const what=rule===3?"window":rule===1?"first block":"last block";
+    why=joint.length?"Both can finish with the same "+what+". Common choices include "+joint.join(" and ")+"."
+      :"The winning choices conflict. Opening A needs "+sets[0].join(" or ")+". Opening B needs "+sets[1].join(" or ")+".";
+  }
+  $("pairResult").replaceChildren(summary,document.createTextNode(why));
+  $("alternate").textContent=x.choices.length===1?"Only best choice":"Best choice "+(option+1)+" of "+x.choices.length+" →";
+  $("alternate").disabled=x.choices.length===1;
+}
+labels.forEach((v,k)=>{
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="bar";btn.id="bar"+k;
+  const name=document.createElement("span");name.textContent=v;
+  const rail=document.createElement("span"), fill=document.createElement("span"), number=document.createElement("span");
+  rail.className="rail";fill.className="fill";number.className="number";
+  rail.appendChild(fill);btn.append(name,rail,number);$("chart").append(btn);
+  btn.addEventListener("click",()=>{if(before)policy=k;else rule=k;readRule();});
+});
+const panelNames=["Five original tracks","Nine further tracks","Fastest starting laps"];
+panels.forEach((_,i)=>$("panel").add(new Option(panelNames[i],String(i))));
+if(panels.length>2) $("status").textContent+=" The first two panels use the slowest archived lap on each layout. We developed the sharing rules after seeing their outcomes. For Fastest we used the fastest archived lap on each of the same layouts, using fresh streams. We fixed the comparison before generation and the choices before replanning. Only tracks with qualifying pairs can be inspected.";
+$("before").addEventListener("click",()=>view(true));
+$("upper").addEventListener("click",()=>view(false));
+$("panel").addEventListener("change",readPanel);
+$("track").addEventListener("change",()=>readTrack());
+$("guide").addEventListener("change",()=>readTrack(true));
+$("pair").addEventListener("change",()=>readPair(Number($("pair").value)));
+$("prev").addEventListener("click",()=>readPair(pairIndex-1));
+$("next").addEventListener("click",()=>readPair(pairIndex+1));
+$("conflict").addEventListener("click",()=>{
+  for(let j=1;j<rows.length;j++){
+    const i=(pairIndex+j)%rows.length;
+    if(before?candidate(rows[i],policy):best[i][rule].high<best[i][0].high){readPair(i);break;}
+  }
+});
+$("alternate").addEventListener("click",()=>{option=(option+1)%(before?2:best[pairIndex][rule].choices.length);renderChoice();});
+readPanel();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+\newstudy{Paying to discover a pair of finishes}\label{read:discover}
+
+The \quick{cost}{earlier calculation} prices the two successful trials
+once we know which to use. How much would a search have to spend to
+find out whether both cars can finish? We reconstructed an ordered
+search after observing all results. A query pays for a whole attempt
+on one opening with one eight-second window. Its outcome becomes
+available only after payment. We assume that changing the order
+or skipping other queries leaves each attempted trial unchanged. We
+use the usual \href{https://doi.org/10.1016/j.artint.2005.09.002}{depth-first evaluation of an AND--OR tree}. Here the trials can be dependent.
+
+\topic{A rule using saved times}
+Try sharing the faster saved lap's block first, A on a tie. Try the
+recipient before the donor. On each opening, try its own controls for
+the free block first, the other lap's only on failure. If neither works
+on that opening, abandon this supplier. If both cars finish, stop.
+Otherwise try the opposite supplier, exchanging the two cars' roles.
+
+\resulttable{certificate-orders}{Two four-second blocks, starting guide.
+Yes and No count decisions. Trials counts all attempts paid for.
+Yes cost and No cost sum the charges in millions of steps. Share
+gives their sum as a percentage of the cost of all eight trials per
+pair. Mean and Random give millions of steps per pair for this rule
+and a uniform order. R0 is Fresh and R1--R3 repeat it.}
+
+On Desert~2 replicate~4 in Nine, Last first tried BA and AA on B.
+Both failed. Switching to B's ending, AB on A and BB on B worked.
+Four trials cost 29,023,013 steps. The last two alone cost 17,680,413.
+First could rule out both suppliers in four failures costing 3,930,785.
+Last took fewer queries but more steps on all six sets. Many failures were cheap.
+
+\topic{How much evidence suffices?}
+For arbitrary binary outcomes a yes needs just two successes with
+a common supplier. A no needs, for each supplier, both failures on
+at least one opening. Otherwise some completion of the unqueried
+cells permits two finishes. An order starting with the cheapest
+sufficient evidence always attains its cost, but choosing that order
+can require knowing outcomes before testing.
+
+\detail{These decisions concern only the measured trials and streams.
+They need not preserve a single success when two are impossible,
+or find the fastest pair of finishes.}
+
+\newstudy{Does the order of trying windows matter?}\label{read:orders}
+
+The seven binary decisions on ordering the tests give 128 orders,
+counting unused choices. After checking the stated rule, the uniform
+mean and different orders per pair, we compared all $128^2$ choices
+of one fixed order per constraint across pairs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/certificate.pdf}
+\Description{Percentage of pairs with two verified finishes within the allowed work. The worst fixed Last order meets or exceeds the best fixed First order on Nine and all four Fresh rounds at every step allowance. On Five the bands overlap and First can lead by two pairs.}
+\caption{Lines use the rule on page~\pageref{read:discover}.
+Bands span all fixed orders by saved speed. Only two finishes count.
+Plotting code by OpenAI Codex.}
+\label{fig:orders}
+\end{figure}
+
+\resulttable{certificate-caps}{A/B and Speed count order combinations
+where Last matches or beats First at every step cap, numbering both
+laps by identity or saved speed. Same uses identical Speed orders.
+Worst gives the minimum gap for Speed. Pairs allows any order per
+pair. Trials repeats the Speed count using query caps. Select and
+Equal give the stated rule's lowest gap in counts with one pair per
+Standard prefix and in points with equal prefix weights.}
+
+First could lead 5--3 at 15,595,923 steps on Five or 5--1 at two
+queries on Fresh. With equal track weights all Speed comparisons
+held for steps on R0. With equal prefix weights 15,616 held and
+First could lead by 1.39 points. We checked each breakpoint and
+each rank in the sorted lists of costs of positive decisions.

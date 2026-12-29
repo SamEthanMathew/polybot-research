@@ -1,0 +1,46 @@
+\newstudy{When can one more decision suffice?}
+
+\topic{A rule derived from the original extension outcomes}
+On the five original tracks, consider the 385 timeouts reached without
+intermediate cutoffs. At $L$ decline a further attempt unless every
+checkpoint has been crossed on time. Otherwise try aligned playback,
+accepting any finish within the extension. If it fails, restore the state at
+$L$, make a single Standard decision and execute that choice for up to one
+second. If still unfinished, align again and follow the starting lap for
+the remaining 700\,ms. We derived this rule after seeing all the outcomes.
+
+\resulttable{tail-play-first}{Tried counts extensions admitted. All admits every
+timeout, Complete requires every checkpoint and On time also checks the crossing
+times. Play credits aligned finishes. Search counts additional decisions and
+Add their new finishes. Fin totals the rule's finishes. The last two columns
+give extension steps on the same admitted histories.}
+
+\topic{Why the recorded decisions identify these results}
+For 303 attempts Standard made a second choice. Its rollout and its
+commitment then had the \emph{same} remaining length. All eight successes
+among them selected the first, unedited candidate. On the 295 failures
+that candidate must also fail, since a finish outranks any nonfinish.
+Thus executing the freshly aligned candidate directly would preserve
+the finish status at the second decision, under deterministic replay.
+The path taken on a failure could differ.
+
+Of the 19 admitted cases needing search, seven would finish within the
+first commitment and five on realignment. The rule would preserve the
+90 finishes of Standard. Accepting the first aligned finish would keep
+72 finish times and delay 18 by 1--836\,ms, a total of 908\,ms. The rule
+trades time for work when only completion matters.
+
+\topic{Three denominators for the cost}
+We charge the first aligned rollout again when searching. On the same 97
+admissions, the rule saves 48.5\% of extension steps relative to Standard.
+Including replay of the reference and fixed inputs for those 97 histories
+reduces this to 28.4\%. Reconstruction and independent checks are separate.
+Against Standard at all 385 timeouts it saves 95.8\% of extension steps.
+Even the latter saving is below 0.7\% when including the 13.925 billion
+steps spent obtaining the initial 976 outcomes.
+
+\detail{As a check on the timing contrast, we also read all 1,701 common
+finish thresholds on the two measured branches in Table~\ref{supp:tail-offsets}.
+Even choosing a branch separately with hindsight, the minimum change in
+the gap was $114/244$ or 46.7 points, first reached at $T+858$\,ms.
+This comparison leaves earlier choices fixed.}

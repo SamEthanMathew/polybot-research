@@ -1,0 +1,28 @@
+# ACG interim review, 28 December 2026
+
+**Weak accept on the current evidence.** The reciprocal design, checks on the actual game worker and complete accounting of unsuccessful searches give this paper a credible [ACG 2027](https://easychair.org/cfp/acg2027) contribution in game search and game data analysis. I would reserve a stronger recommendation for a clear test of when reopening search helps and how much the result depends on the reference lap. The outstanding studies had no assumed outcomes in this review.
+
+## What the paper adds
+
+Failed handovers at centimetre separation and successful repair after fixed playback already appear in the Trackmania [Scorpion Loop](https://github.com/vjeux/trackmania-tas/blob/ee7de0255fad0f349d94c25d1a36f121c7c02f7b/296482-scorpion-loop/README.md) and [repair](https://github.com/vjeux/trackmania-tas/blob/e349e8498ec44fbeb256897e00ecf99449473035/267460-impossible-mini-trial-2/ENDING.md) reports. [Ren et al., Appendix B.6](https://arxiv.org/html/2610.02339) compare replay and policy takeover after imperfect joins. [Wang et al., Appendix D.1](https://arxiv.org/html/2611.41170) modify one action chunk under matched continuation seeds. Their prefix is in frequency space. [Brausen et al. at ACG](https://sites.ualberta.ca/~hayward/papers/blunder.pdf) measure the consequences of inserting random moves. [Gaina et al., Section III-E](https://rdgain.github.io/assets/pdf/papers/gaina2020rhea.pdf) discuss filtering shifted plans.
+
+Make the distinction explicit at the end of Related Work. Each verified solution supplies both a receiving prefix and a control window. Crossing them estimates compatibility under a fixed replanner. Tracing every rejected candidate then lets us intervene at a specific decision and measure the consequences. This gives game researchers a reusable diagnostic. Keep the opening example and Figures 2–3. Cut the unrelated catalogue of search applications.
+
+## Spend the remaining 1.5 pages
+
+1. **About 0.6 page on forecast rejection.** The introduction already promises a scoring intervention. Report unconditional short scoring alongside fallback only when the ordinary pool empties. For the 281 original empty pools, show intervention, threatened checkpoint reached on time, ordinary pool finite again, verified additional finishes and extra work. Separate first failures (40 inside the action, 100 later in forecast) from 141 later failures. The expected 241 eligible actions follow from existing traces. The checkpoint, restoration and finish counts are the scientific results. Keep separate denominators for 306 fresh executions including 19 controls and six playback exits, and 670 unchanged paths carried forward. Preserving previous successes follows from the rule under deterministic uncapped computation.
+2. **About 0.6 page on layouts and guidance.** Give qualification among all 72 attempted pairs, layouts including zeros and whole exchanges. A small table can show absolute completions and both gaps with each guide held fixed within each pair (starting, Standard, Once). A gap can shrink when own performance falls. Then compare the donor and receiver guides on borrowed attempts, counting reversals in both directions. The nine layouts were previously used for other work. Alternative guides reveal future solutions and jointly change alignment, proposals and score.
+3. **About 0.3 page on two competing explanations.** Replace the selected two-case pilot with the fixed-history extension after the original final cap. Distinguish pure replay from further search. Report paired early-only versus late-only borrowing successes at identical scheduled handoff. Changing blocks also changes the keys and road segment. Move score transfer and editing details to the companion. Preserve the incumbent comparison since readers need to know that 220 own finishes give just 13 improvements over the best of three available laps.
+
+## Quantitative checks and corrections
+
+I independently convolved the signed quantities `100 x_i − q n_i` from `transitions/labels.csv` over 40 draws. At 42.400 points the strict and inclusive cumulative probabilities are .024984 and .025386. At 58.203125 they are .974888 and .975070. Both endpoints are correct for the pooled ratio, with labels contributing 2–10 receivers. Call this the central 95% range under empirical label resampling. Exact enumeration removes Monte Carlo error. Population coverage would require additional sampling assumptions. Shared guides, seven Standard prefixes, selection on two successes and fixed tracks all matter. Retain equal-track and prefix sensitivity. State explicitly that Eq. 2 gives a proportion and tables multiply by 100.
+
+* Page 6 should say “same scheduled handoff and remaining allowance if reached” because six assignments end early. Page 7 should qualify the replaceable forecast statement with “In those 100 cases”. Page 8 should attach 78.6% to those 244 eight-second borrowed cases.
+* Page 9 should specify that both **gain** differences reverse without Summer 5. Give Table S12's gain baseline as the starting lap, since S11 uses the receiver.
+* The [call](https://easychair.org/cfp/acg2027) specifies a named English LNCS PDF of up to 12 pages including references. It gives no separate appendix allowance. Remove the claim of exemption on companion page 1 and keep the main argument self-contained. On page 10 distinguish Kodub's permission for game research from attribution of TAS recordings.
+
+Reviewed PDF SHA-256 digests
+
+* Paper, 11 pages — `16a5d3dccfac8014f095737d6e8bcc8c4511eee41f2cc613bdbd8a8c767dcbc6`
+* Companion, 10 pages — `5b99f9d39c338dbb6bd3388014a2343acab95a9d8a2659cb8036b8184fefe3a0`

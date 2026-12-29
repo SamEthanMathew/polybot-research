@@ -1,0 +1,70 @@
+\newstudy{Placing the borrowed controls on nine more tracks}
+
+Repeat OB (borrow late) and BO (borrow early) on all 108 additional
+receivers under the starting guide. The handoff is scheduled for $b+8$\,s
+with the original search stream. We knew the earlier placement, probe
+and immediate results. Include all exits.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/blocks.pdf}
+\Description{Each track gives the outcomes after borrowing just the first or last four seconds of an eight-second window. The counts on the left partition all receivers by whether both, one or neither placement led to a finish. On the original five tracks, 176 finished borrowing late and 23 finished borrowing early. On the nine further tracks, 52 finished borrowing late and 14 borrowing early.}
+\caption{Finish counts and percentages by track. Early and Late count
+receivers finishing only under that placement. Add Both to obtain the
+corresponding percentage numerator. A dot within an open circle marks
+equal rates. Each shaded row combines receivers in one panel.
+Plotting code by OpenAI Codex.}
+\label{supp:mixed}
+\end{figure}
+
+The OO and BB controls reuse the original starting-guide attempts.
+All 216 further attempts played all 4,000 borrowed ticks. In 30 pairs
+late borrowing produced more finishes, in 22 it tied and in two it
+produced fewer.
+
+\resulttable{blocks-orders}{Nine further tracks. Exit counts playback
+stops, First and Later count empty pools and Limit counts timeouts.
+Fin counts all finishes. T counts improvements on the starting lap.
+I and ms give improvements over the fastest compatible prior lap and
+their positive sum. Best compares to the fastest of all three laps if
+restart is allowed. Steps are millions of search ticks without verification.}
+
+\newstudy{Which receivers and which controls changed?}
+
+\resulttable{blocks-paired}{Nine further tracks. Compare late (OB) with
+early borrowing (BO) on the same receiving prefix. The last row instead
+pairs by scheduled mixed controls. The gap is OB minus BO in percentage
+points. The rows after All regroup the same assignments.}
+
+Early cut keeps the 50 pairs whose disputed second ended at one or two
+seconds. Both changed requires some difference in each of the two
+assigned blocks. For More late and More early the indicated block has
+more ticks with at least one changed input bit. Equal requires identical
+counts of changed ticks across the two blocks.
+
+Full borrowed requires playing all 4,000 borrowed ticks in \emph{both}
+conditions. Full window requires reaching the scheduled handoff in
+both. Each restriction uses observations after the intervention.
+All 108 received the full borrowed block either way. Only BO had
+playback exits, all 13 after returning to own controls. In the
+post-hoc full-window subset 45 finished under OB and 14 under BO
+at fixed receiver. At fixed mixed tape the corresponding count
+was 46 versus 14 in a different set of 95 comparisons.
+
+\resulttable{blocks-exposure}{Borrowed ticks actually executed. Full counts
+receivers executing all 4,000. The following three columns describe those
+ticks across all attempts. Same counts receivers executing no changed
+ticks. The final four columns describe executed ticks different from own.}
+
+\topic{Matching by planned mixture}
+Compare A receiving AB with B receiving AB, then B receiving BA with A
+receiving BA. Each comparison holds the scheduled mixed tape fixed.
+As before, the marginal difference must agree with matching by prefix.
+On these 108 receivers even the disagreement counts coincided.
+The 35.2-point difference became 33.4 with equal track weights
+and 20.9 giving the 19 track-specific Standard prefixes equal
+weights. Leaving out one track at a time gave 28.7--38.0 points.
+
+\detail{Proximity, position on the track, time to the next checkpoint and
+the control bits themselves can all differ between the two substitutions.
+A placement contrast is specific to the selected pairs and the planner.}

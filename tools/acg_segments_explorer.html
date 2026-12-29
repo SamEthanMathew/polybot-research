@@ -1,0 +1,612 @@
+<style>
+#blockMode {margin-top:15px; width:fit-content}
+summary:focus-visible {outline:3px solid var(--accent);outline-offset:1px}
+#blockMode button {font-size:.93rem}
+#fourPairs,#fourTools {display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+#fourTracks select {flex:1;min-width:10rem}
+#fourScope {margin-left:auto}
+#quarters .grid {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:32px; align-items:start}
+#quarters h2 {margin-bottom:5px}
+#quarters .mode h2 {margin:0}
+#quarters [hidden] {display:none}
+#fourTests table {width:100%;border-collapse:collapse;text-align:right;font-size:.92rem}
+#fourTests th {font-weight:600}
+#fourTests th:first-child {text-align:left}
+#fourTests th,#fourTests td {padding:5px 6px;border-bottom:1px solid var(--line)}
+#fourTests thead th {color:var(--note);font-size:.83rem}
+#fourTests tbody button {font-size:.87rem;font-weight:550;min-width:6em;padding:4px 7px}
+#fourTests tbody button[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:var(--panel)}
+#fourTests .selected {background:var(--tint);color:var(--accent);font-weight:600}
+#fourTests .grid {align-items:center}
+#testResult {border-left:1px solid var(--line);padding-left:26px}
+#testLead {font:600 1.9rem/1.25 Georgia,serif;color:var(--accent);margin:3px 0 7px}
+#testWork,#testGuide {margin-top:9px}
+#testRecord {margin:5px 0 6px}
+#fourChart {display:grid;gap:3px}
+#fourChart button, .fourKey {width:100%; display:grid; grid-template-columns:6rem 1fr 2.2rem 2.2rem; align-items:center; gap:8px}
+#fourChart button {text-align:left; padding:5px; border-color:transparent}
+#fourChart button[aria-pressed=true] {background:var(--tint);border-color:var(--accent);font-weight:650}
+#fourChart button:enabled:hover {border-color:var(--accent)}
+#fourChart .rail {display:block; height:11px; position:relative}
+#fourChart .fill {background:var(--bar); opacity:.45}
+#fourChart .fastbar {position:absolute; inset-block:0; left:0; background:var(--accent)}
+#fourChart button>span:nth-child(n+3), .fourKey span[aria-hidden] {text-align:right}
+.fourKey {padding:0 6px 5px;font-size:.8rem;color:var(--note)}
+.fourKey span:last-child {color:var(--accent)}
+.slotMark, #fourToggles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
+.slotMark {max-width:148px}
+.slotMark>span {background:var(--faint);border-radius:3px;line-height:1.58}
+.slotMark>span.required {font-weight:650;background:var(--accent);color:var(--panel)}
+#fourToggles {margin:9px 0 19px;gap:6px}
+#fourToggles button {padding:7px 1px;font-size:.9rem}
+#fourToggles button span {display:block;font-size:.75rem}
+#fourToggles button[aria-pressed=true] {font-weight:600;background:var(--accent);color:var(--panel);border-color:var(--accent)}
+#fourResult {border-left:1px solid var(--line);padding-left:26px}
+#fourTotal {font:600 1.75rem/1.2 Georgia,serif;color:var(--accent);margin:2px 0 7px}
+#fourOld {margin-top:7px}
+#fourNote {margin-top:10px}
+#fourPairs {margin:12px 0}
+#fourPair {flex:1;max-width:100%}
+#fourPairInfo {font-weight:600;color:var(--accent);margin-bottom:8px}
+#fourPairs button,#fourTools button {font-size:.88rem}
+#fourWitness {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center;gap:24px}
+#fourWitness table,#fourDetails table {text-align:center; width:100%;border-collapse:collapse;margin:5px 0 8px}
+#fourWitness table {min-width:0}
+#fourWitness th,#fourDetails th {font-weight:600}
+#fourWitness th:first-child,#fourDetails th:first-child {text-align:left}
+#fourWitness th,#fourWitness td,#fourDetails td,#fourDetails th {border-bottom:1px solid var(--line); padding:7px 4px}
+#fourWitness th,#fourWitness td {text-align:right}
+#fourWitness th:nth-child(2) {text-align:center}
+#fourWitness .slotMark {margin:auto}
+#fourWitness .columnLabels {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:148px;margin:auto}
+#fourCount {display:block;margin-bottom:4px;font-size:1.04rem}
+#fourBill {margin-top:7px}
+#fourTools {margin:10px 0}
+#fourTools .switch {width:auto;flex-wrap:wrap}
+#fourNeeds {margin:16px 0 8px}
+#fourOptions {display:flex; flex-wrap:wrap;align-items:center;gap:7px}
+#fourOptions button {font-size:.88rem}
+#fourDetails {padding-top:14px;border-top:1px solid var(--line)}
+#fourDetails summary {color:var(--accent)}
+#fourDetails table {color:var(--ink);font-size:.93rem}
+#fourDetails .newgroup td,#fourDetails .newgroup th {border-top:2px solid var(--note)}
+#fourDetails .pick {box-shadow:inset 0 0 0 2px var(--ink)}
+#fourDetails .ok {background:var(--tint);color:var(--accent);font-weight:600}
+#fourDetails .omitted {color:var(--note);background:transparent;font-weight:400}
+#fourDetails .ms {text-align:right;padding-right:6px}
+#fourDetails .word {font-family:ui-monospace,monospace;letter-spacing:.08em}
+@media(max-width:810px){
+  #quarters .grid,#fourWitness {grid-template-columns:minmax(0,1fr);gap:16px}
+  #fourResult,#testResult {border:0;padding:0}
+  #testResult {grid-row:1}
+  #testLead {display:inline;margin-left:6px;font-size:1.4rem}
+  #fourToggles {margin-bottom:10px}
+  #fourPair {flex-basis:100%}
+}
+@media(max-width:510px){
+  #blockMode {width:100%}
+  #blockMode button {flex:1; padding:5px 2px; font-size:.86rem}
+  #fourTracks label {width:100%}
+  #fourScope {margin:0}
+  #fourMode {width:100%;gap:3px}
+  #fourMode button {flex:1;font-size:.82rem;line-height:1.3;padding:5px 3px}
+  #fourTests th,#fourTests td {padding:4px 2px}
+  #fourTests table,#fourTests thead th {font-size:.8rem}
+  #fourTests tbody button {min-width:0;width:100%;font-size:.8rem;padding:4px}
+  #testLead {display:block;margin-left:0}
+  #fourChart button,.fourKey {grid-template-columns:4.5rem 1fr 2rem 2rem; gap:3px}
+  #fourChart button {font-size:.9rem}
+  #fourPairs {gap:6px}
+  #fourPairs button,#fourTools button {font-size:.83rem; padding:6px}
+  #fourToggles button,#fourWitness table,#fourDetails table {font-size:.84rem}
+  #fourWitness .slotMark,#fourWitness .columnLabels {gap:2px}
+  #fourWitness .slotMark>span {min-width:1.16rem}
+  #fourWitness td,#fourDetails td,#fourWitness th,#fourDetails th {padding:6px 2px}
+  #fourWitness th:first-child {width:22%}
+}
+@media print {#quarters button {break-inside:avoid} #quarters .sheet {break-inside:auto}}
+</style>
+<!-- section -->
+<div class="switch" id="blockMode" role="group" aria-label="Division of eight seconds">
+ <button id="viewHalves" aria-controls="halves" aria-pressed="true" type="button">Two 4 s blocks</button>
+ <button id="viewQuarters" aria-controls="quarters" aria-pressed="false" type="button">Four 2 s blocks</button>
+</div>
+<!-- section -->
+<div id="quarters" hidden>
+ <div class="controls" id="fourTracks">
+  <label>Panel <select id="fourPanel" aria-label="Four-block study panel"></select></label>
+  <label>Track <select id="fourTrack" aria-label="Track within four-block panel"></select></label>
+  <p id="fourScope" class="notes"><span id="fourGuide"></span> &nbsp;·&nbsp; <span id="fourN"></span></p>
+ </div>
+ <div class="sheet">
+  <section>
+   <div class="mode">
+    <h2 id="fourHeading">Where can both openings agree?</h2>
+    <div class="switch" id="fourMode" role="group" aria-label="Four-block comparison">
+     <button id="fourShared" type="button" aria-controls="fourSharing" aria-pressed="true">Shared blocks</button>
+     <button id="fourKeep" type="button" aria-controls="fourTests" aria-pressed="false">Keep 1 vs 2</button>
+     <button id="fourSwap" type="button" aria-controls="fourTests" aria-pressed="false">Swap windows</button>
+    </div>
+   </div>
+   <div id="fourSharing">
+   <p class="notes">Select a row to share two blocks. Best counts pairs where both cars can finish. Fast counts pairs where both finish by using the faster saved lap for the shared blocks and each car’s own inputs elsewhere.</p>
+   <div class="grid">
+    <div>
+     <div class="fourKey"><span>Shared</span><span></span><span aria-hidden="true">Best</span><span aria-hidden="true">Fast</span></div>
+     <div id="fourChart" role="group" aria-label="Share four of eight seconds"></div>
+    </div>
+    <div id="fourResult">
+     <small>Change which blocks must agree</small>
+     <div id="fourToggles" role="group" aria-label="Shared two-second positions"></div>
+     <div aria-live="polite">
+      <small id="fourPosition"></small>
+      <p id="fourTotal"></p>
+      <p id="fourScore"></p>
+      <p id="fourOld" class="notes"></p>
+     </div>
+    </div>
+   </div>
+   <p id="fourNote" class="notes"></p>
+   </div>
+   <div id="fourTests" hidden>
+    <p id="testInstructions" class="notes"></p>
+    <div class="grid">
+     <table aria-labelledby="fourHeading" aria-describedby="testGuide">
+      <thead><tr><th id="testKey" scope="col">Menu</th><th id="testCount" scope="col">Per car</th><th scope="col">Pairs</th><th scope="col">Steps</th></tr></thead>
+      <tbody id="testRows"></tbody>
+     </table>
+     <div id="testResult" aria-live="polite">
+      <small id="testLabel"></small>
+      <p id="testLead"></p>
+      <p id="testSplit"></p>
+      <p id="testWork" class="notes"></p>
+     </div>
+    </div>
+    <p id="testGuide" class="notes"></p>
+   </div>
+  </section>
+  <hr>
+  <section id="fourInspector">
+   <h2 id="fourInspectHeading">Inspect the two windows</h2>
+   <div id="fourPairs">
+    <select id="fourPair" aria-label="Pair for the four-block comparison"></select>
+    <button type="button" id="fourPrev">Previous</button>
+    <button type="button" id="fourNext">Next</button>
+    <button type="button" id="fourConflict">Next conflict</button>
+   </div>
+   <p id="fourPairInfo"></p>
+   <p class="notes">A is Standard. B is Once. Letters show which lap supplies each block. Shading marks required agreement. An unshaded position may also agree.</p>
+   <p id="testRecord" aria-live="polite" hidden></p>
+   <div id="fourWitness">
+    <table aria-label="Chosen windows, supplier by block and finish time">
+     <thead><tr><th scope="col">Opening</th><th scope="col"><span class="columnLabels"><span>1</span><span>2</span><span>3</span><span>4</span></span></th><th scope="col">Time (s)</th></tr></thead>
+     <tbody id="chosenFour"></tbody>
+    </table>
+    <div aria-live="polite">
+     <strong id="fourCount"></strong>
+     <p id="fourNumbers"></p>
+     <p id="fourBill" class="notes"></p>
+    </div>
+   </div>
+   <div id="fourTools">
+    <div id="fourChoice" class="switch" role="group" aria-label="Choice of windows">
+     <button type="button" id="fourBest" aria-pressed="true">Best with hindsight</button>
+     <button type="button" id="fourFast" aria-pressed="false">Faster saved lap</button>
+    </div>
+    <button type="button" id="fourAlternatives">Another best choice</button>
+   </div>
+   <div id="fourExceptions">
+    <p id="fourNeeds"></p>
+    <div id="fourOptions" role="group" aria-label="Minimal sets of positions allowed to differ"></div>
+   </div>
+   <details id="fourDetails">
+    <summary>All 32 outcomes for this pair</summary>
+    <p>Rows list every planned window. Group lists its letters in the shared positions. Outlines mark the chosen window on each opening. A dash means no finish. <span id="fourLegend"></span></p>
+    <table aria-label="Windows grouped by the letters in the shared positions">
+     <thead><tr><th scope="col">Window</th><th scope="col">Group</th><th class="ms" scope="col">A (s)</th><th class="ms" scope="col">B (s)</th></tr></thead>
+     <tbody id="fourAll"></tbody>
+    </table>
+    <p id="fourChanges"></p>
+   </details>
+  </section>
+ </div>
+ <details>
+  <summary>How the four-block study works</summary>
+  <p>The original four windows per opening were AAAA, AABB, BBAA and BBBB. We tested the twelve others at the same cut with the same eight seconds of scheduled playback, guide, deadlines and proposal stream. After playback the car replans with a limit 300 ms beyond the starting lap’s time. A deadline exit counts as a failure.</p>
+  <p>On Nine we predicted that sharing blocks 3 and 4 would permit both cars to finish on strictly more pairs than any other two positions. We designed the Keep and Swap comparisons after seeing these 54 pairs.</p>
+  <p id="freshMethods">Fresh uses the same 69 pairs as round 0 of “Fastest starting laps”. We knew their four original windows and repeated searches. Before testing the remaining twelve, we predicted that Keep 1 would give more pairs with two finishes in the menu test and more individual finishes in the swap test. Track subsets are descriptive. An opening may occur in several pairs.</p>
+  <p>With shared blocks 3 and 4, Keep 1 and Keep 2 both retain the same two original windows per opening. Overlap fixes both early blocks to the car’s own controls and allows all four endings. Original lets each four-second half use either supplier throughout that half. Each window counts by label even if its controls coincide with another’s.</p>
+  <p>Fast uses A on tied saved times. Best maximises finishes over the available outcomes. Its example costs just the two displayed trials. For the Keep comparison, work includes every retained trial, even after a success. For Swap and its retries, work includes the attempts used by that rule. All charges include direct replay checks and exclude the game verifier’s internal steps.</p>
+ </details>
+</div>
+<!-- section -->
+<script type="application/json" id="fourData">__BLOCK_DATA__</script>
+<script>
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const text = (id, s) => {el(id).textContent = s;};
+  const all = Array.from({length:16}, (_,i) => i);
+  const bits = [8,4,2,1], letters = ["A","B"];
+  const exact = [12,10,9,6,5,3]; // 12, 13, 14, 23, 24 and 34
+  const older = [0,3,12,15];
+  const positions = r => bits.map((b,i)=>b&r?i+1:"").filter(Boolean);
+  const group = (r,w) => bits.map(b=>b&r?(b&w?"B":"A"):"").join("");
+  const windows = all.map(w => group(15,w));
+  const display = r => positions(r).join(", ") || "none";
+  const count = (value,word) => value+" "+word+(value===1?"":word==="finish"?"es":"s");
+  const asTime = t => t===null?"—":seconds(t);
+  const format = n => n.toLocaleString("en-US");
+  const title = t => trackName(t.track)+" · Replicate "+t.rep;
+  const toggle = (btn, active) => btn.setAttribute("aria-pressed", String(active));
+  const menus = {
+    keep1:allFor(8), keep2:allFor(4), intersection:allFor(12),
+    original:[older,older], all:[all,all]
+  };
+  const labels = {
+    keep1:"Keep 1",keep2:"Keep 2",intersection:"Overlap",original:"Original",all:"Full",
+    fast:"Fast",retry1:"Retry 1",retry2:"Retry 2"
+  };
+  const choices = {keep:Object.keys(menus),swap:["keep1","keep2","fast","retry1","retry2"]};
+  function allFor(fixed){
+    return [0,15].map(own=>all.filter(w=>((own^w)&fixed)===0));
+  }
+  function child(root, tag, str, klass=""){
+    const obj=document.createElement(tag);
+    if(str!==null) obj.textContent=str;
+    if(klass) obj.className=klass;
+    root.appendChild(obj);
+    return obj;
+  }
+  function make(root, s, action){
+    const b=child(root,"button",s);
+    b.type="button";
+    b.addEventListener("click",action);
+    return b;
+  }
+  function prepare([track,rep,timeA,timeB,changes,matrix]){
+    const donor=timeA<=timeB?0:15;
+    const n=(a,b)=>Number(matrix[0][a][0]!==null)+Number(matrix[1][b][0]!==null);
+    const bill=trials=>trials.reduce((s,list,d)=>s+list.reduce((v,w)=>v+matrix[d][w][1],0),0);
+    function search(r,trials){
+      let joint=0, zero=0, choices=0, best=-1, winners=[], original=false;
+      for(const a of trials[0]){
+        for(const b of trials[1]){
+          if((a^b)&r)continue;
+          const hit=n(a,b);
+          choices++;
+          if(hit===2){
+            joint++;
+            if(older.includes(a)&&older.includes(b))original=true;
+          }
+          if(!hit)zero++;
+          if(hit>best){best=hit;winners=[];}
+          if(hit===best)winners.push([a,b]);
+        }
+      }
+      const fast=[donor&r,(donor&r)|(15^r)];
+      return {joint,zero,choices,best,winners,fast,fastHits:n(...fast),original,
+              trials,steps:bill(trials)};
+    }
+    const rules=all.map(r=>search(r,menus.all));
+    const keep={all:rules[3]};
+    for(const key of choices.keep)if(key!=="all")keep[key]=search(3,menus[key]);
+    // F supplies both ending blocks. The reciprocal rules exchange two entire
+    // windows. A retry pays for Fast first and replaces only its failed cells.
+    const ending=donor&3, fast=rules[3].fast;
+    const swap={};
+    function fixed(trials){
+      const pick=trials.map(v=>v[v.length-1]);
+      const hits=pick.map((w,d)=>matrix[d][w][0]!==null);
+      return {trials,steps:bill(trials),winners:[pick],best:n(...pick),hits};
+    }
+    swap.fast=fixed(fast.map(w=>[w]));
+    for(const [k,starts] of [[1,[4,8]],[2,[8,4]]]){
+      const windows=starts.map(w=>w|ending);
+      swap["keep"+k]=fixed(windows.map(w=>[w]));
+      swap["retry"+k]=fixed(fast.map((w,d)=>swap.fast.hits[d]?[w]:[w,windows[d]]));
+    }
+    const possible=all.filter(d=>rules[15^d].best===2);
+    const minimal=possible.filter(d=>!possible.some(e=>e!==d&&(d&e)===e))
+      .sort((x,y)=>positions(x).length-positions(y).length||y-x);
+    const must=possible.length?possible.reduce((x,y)=>x&y):null;
+    return {track,rep,timeA,timeB,changes,matrix,rules,minimal,must,keep,swap};
+  }
+
+  const groups=JSON.parse(el("fourData").textContent);
+  const specimens=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.map(prepare)]));
+  const summary=(sample,r)=>{
+    const rows=sample.map(x=>x.rules[r]);
+    const sum=f=>rows.reduce((s,x)=>s+Number(f(x)),0);
+    return {joint:sum(x=>x.best===2),fin:sum(x=>x.best),fast:sum(x=>x.fastHits===2),
+            fastFin:sum(x=>x.fastHits),old:sum(x=>x.original)};
+  };
+  const intro=el("description").textContent;
+  function pane(show){
+    toggle(el("viewQuarters"),show);
+    toggle(el("viewHalves"),!show);
+    el("halves").hidden=show;
+    el("quarters").hidden=!show;
+    text("description",show?"Split eight seconds into four blocks. Explore where the cars can agree and which controls each should keep.":intro);
+  }
+  el("viewQuarters").addEventListener("click",()=>pane(true));
+  el("viewHalves").addEventListener("click",()=>pane(false));
+
+  let sample=[],r=3,i=0,turn=0,fast=false,mode="share";
+  const active={keep:"keep1",swap:"keep1"};
+  const rule=()=>mode==="share"?r:3;
+  function tile(target,word,shared){
+    const block=child(target,"span",null,"slotMark");
+    bits.forEach((b,j)=>{
+      child(block,"span",word?word[j]:(shared&b?String(j+1):"·"),shared&b?"required":"");
+    });
+  }
+  const switches=bits.map((b,j)=>{
+    const button=make(el("fourToggles"),"Block "+(j+1),()=>setRule(r^b));
+    child(button,"span",(2*j)+"–"+(2*j+2)+" s");
+    return button;
+  });
+  const chart=exact.map(m=>{
+    const button=make(el("fourChart"),null,()=>setRule(m));
+    button.dataset.positions=positions(m).join("");
+    tile(button,null,m);
+    const rail=child(button,"span",null,"rail");
+    const best=child(rail,"span",null,"fill");
+    const automatic=child(rail,"span",null,"fastbar");
+    const n=child(button,"span",null), f=child(button,"span",null);
+    return {button,best,automatic,n,f};
+  });
+  function showMode(next){
+    mode=next;
+    const shared=mode==="share";
+    toggle(el("fourShared"),shared);
+    toggle(el("fourKeep"),mode==="keep");
+    toggle(el("fourSwap"),mode==="swap");
+    el("fourSharing").hidden=!shared;
+    el("fourTests").hidden=shared;
+    el("fourExceptions").hidden=!shared;
+    el("fourChoice").hidden=!shared;
+    el("fourTools").hidden=mode==="swap";
+    el("testRecord").hidden=shared;
+    text("fourHeading",shared?"Where can both openings agree?":
+      mode==="keep"?"Which early block should each car keep?":"What if the cars swap windows?");
+    text("fourConflict",shared?"Next conflict":"Next difference");
+    text("fourLegend",shared?"Two successes can go together exactly when they have the same group.":
+      "Parentheses mark attempts outside the selected "+(mode==="keep"?"menu.":"rule."));
+    if(shared)setRule(r);
+    else drawTest();
+  }
+  function chooseTest(key){
+    active[mode]=key;
+    for(const row of el("testRows").rows){
+      const chosen=row.dataset.choice===key;
+      row.classList.toggle("selected",chosen);
+      toggle(row.querySelector("button"),chosen);
+    }
+    select(i);
+  }
+  function drawTest(){
+    const keep=mode==="keep", size=sample.length;
+    const totals={};
+    const tbody=el("testRows");
+    tbody.replaceChildren();
+    text("testKey",keep?"Menu":"Rule");
+    text("testCount",keep?"Per car":"Cars");
+    text("testInstructions",keep?
+      "Both cars share blocks 3 and 4. The supplier can change between them. Fix each car’s own block 1 (0–2 s) or block 2 (2–4 s) and test every remaining window.":
+      "F is the faster saved lap. Keep 1 gives ABFF to A and BAFF to B. Keep 2 swaps those same windows. Each car borrows one early block and both use F’s ending.");
+    for(const key of choices[mode]){
+      const trials=sample.map(x=>x[mode][key]);
+      const sum=fn=>trials.reduce((s,x)=>s+Number(fn(x)),0);
+      const z={two:sum(x=>x.best===2),fin:sum(x=>x.best),steps:sum(x=>x.steps)};
+      totals[key]=z;
+      const row=child(tbody,"tr",null);
+      row.dataset.choice=key;
+      const head=child(row,"th",null);
+      head.scope="row";
+      const b=make(head,labels[key],()=>chooseTest(key));
+      b.setAttribute("aria-controls","fourInspector");
+      child(row,"td",keep?trials[0].trials[0].length:z.fin);
+      child(row,"td",z.two);
+      child(row,"td",format(z.steps));
+    }
+    const a=totals.keep1, b=totals.keep2;
+    text("testLabel","Keep 1 vs Keep 2 · "+(keep?"pairs with two finishes":"individual finishes"));
+    if(keep){
+      const wins=sample.filter(x=>x.keep.keep1.best===2&&x.keep.keep2.best<2).length;
+      const losses=sample.filter(x=>x.keep.keep2.best===2&&x.keep.keep1.best<2).length;
+      const share=z=>(100*z.steps/totals.all.steps).toFixed(1)+"%";
+      text("testLead",a.two+" vs "+b.two);
+      text("testSplit","Of "+count(size,"pair")+", "+wins+" worked only with Keep 1 and "+
+        losses+" only with Keep 2. The two menus tied in "+(size-wins-losses)+".");
+      text("testWork","The full menu allowed two finishes in "+count(totals.all.two,"pair")+
+        ". Keep 1 used "+share(a)+" of the full menu’s steps and Keep 2 used "+share(b)+".");
+      text("testGuide","Choose a row to inspect the best result after testing its windows. Each row shows windows per car, pairs with two finishes and total steps. Overlap keeps both early blocks from each car’s own lap. Original uses the four windows from the two-block study.");
+    }else{
+      const hits=[0,0,0,0];
+      for(const x of sample)for(const d of [0,1]){
+        hits[2*Number(x.swap.keep1.hits[d])+Number(x.swap.keep2.hits[d])]++;
+      }
+      text("testLead",a.fin+" vs "+b.fin);
+      text("testSplit","Of "+(2*size)+" openings, "+hits[2]+" finished only with Keep 1, "+
+        hits[1]+" only with Keep 2, "+hits[3]+" with both and "+hits[0]+" with neither.");
+      const baseline=totals.fast;
+      const delta=z=>count(z.fin-baseline.fin,"finish")+" for "+format(z.steps-baseline.steps)+" extra steps";
+      text("testWork","On the "+count(2*size-baseline.fin,"Fast failure")+
+        ", retrying with Keep 1 added "+delta(totals.retry1)+". Keep 2 added "+delta(totals.retry2)+".");
+      text("testGuide","Fast keeps both early blocks from each car’s own lap. Retry 1 and Retry 2 keep every Fast success. Choose a rule to inspect its windows. Rows show individual finishes, pairs with two finishes and total steps including retries and direct checks.");
+    }
+    chooseTest(active[mode]);
+  }
+  function panel(){
+    const key=el("fourPanel").value;
+    const names=[...new Set(specimens[key].map(x=>x.track))].sort();
+    el("fourTrack").replaceChildren(new Option("All "+names.length+" tracks",""));
+    for(const k of names)el("fourTrack").add(new Option(trackName(k),k));
+    text("fourGuide",key==="Nine"?"Starting guide":"Starting guide · Round 0");
+    track();
+  }
+  function track(){
+    const cohort=specimens[el("fourPanel").value];
+    sample=cohort.filter(x=>!el("fourTrack").value||x.track===el("fourTrack").value);
+    el("fourPair").replaceChildren(...sample.map((x,j)=>new Option(title(x),String(j))));
+    text("fourN",count(sample.length,"pair"));
+    chart.forEach((bar,j)=>{
+      const mask=exact[j];
+      const z=summary(sample,mask);
+      bar.best.style.width=100*z.joint/sample.length+"%";
+      bar.automatic.style.width=100*z.fast/sample.length+"%";
+      bar.n.textContent=z.joint;
+      bar.f.textContent=z.fast;
+      bar.button.setAttribute("aria-label","Share "+display(mask)+". Best "+z.joint+" and Fast "+z.fast+" out of "+sample.length+" pairs");
+    });
+    i=0;
+    showMode(mode);
+  }
+  function setRule(mask){
+    r=mask;
+    chart.forEach((x,j)=>toggle(x.button,exact[j]===r));
+    switches.forEach((btn,j)=>toggle(btn,!!(bits[j]&r)));
+    const a=summary(sample,r);
+    text("fourPosition",r?"Shared blocks "+display(r):"No agreement required");
+    text("fourTotal",a.joint+" of "+sample.length+" pairs");
+    text("fourScore","Fast finishes both in "+a.fast+". Counting individual finishes, Best gives "+a.fin+" and Fast "+a.fastFin+" out of "+2*sample.length+".");
+    text("fourOld",older.includes(r)?"With the four original windows, both could finish in "+count(a.old,"pair")+".":"This splits a block from the original study.");
+    const lost=sample.filter(x=>conflict(x)).length;
+    text("fourNote","Requiring agreement costs one finish in "+count(lost,"pair")+".");
+    if(lost===0)text("fourNote","No pair loses a possible finish under this restriction.");
+    select(i);
+  }
+  function conflict(x){
+    if(mode==="keep")return (x.keep.keep1.best===2)!==(x.keep.keep2.best===2);
+    if(mode==="swap")return x.swap.keep1.hits.some((v,d)=>v!==x.swap.keep2.hits[d]);
+    return x.rules[0].best===2&&x.rules[r].best<2;
+  }
+  function select(j){
+    i=(j+sample.length)%sample.length;
+    turn=0;
+    el("fourPair").value=i;
+    el("fourPrev").disabled=el("fourNext").disabled=sample.length===1;
+    el("fourConflict").disabled=!sample.some((x,k)=>k!==i&&conflict(x));
+    const z=sample[i];
+    text("fourPairInfo","Saved times  ·  A "+seconds(z.timeA)+" s    /    B "+seconds(z.timeB)+" s");
+    const shared=mode==="share";
+    text("fourInspectHeading",shared?"Inspect the two windows":
+      "Inspect a pair · "+labels[active[mode]]);
+    if(!shared){
+      const v=z[mode];
+      const outcome=x=>x.best===2?"both cars finish":x.best===0?"neither car finishes":
+        mode==="keep"?"one car finishes":"only "+(x.hits[0]?"A":"B")+" finishes";
+      text("testRecord","With Keep 1, "+outcome(v.keep1)+". With Keep 2, "+outcome(v.keep2)+".");
+    }
+    const choices=el("fourOptions");
+    choices.replaceChildren();
+    if(z.minimal.length===0){
+      text("fourNeeds","Even without a sharing requirement, no choice finishes both openings.");
+    } else {
+      const k=positions(z.minimal[0]).length;
+      if(!k){
+        text("fourNeeds","A single window can work on both openings.");
+      } else {
+        text("fourNeeds","For two finishes, at least "+count(k,"block")+" must differ. "+
+          (z.must?"Every joint success differs at "+display(z.must)+".":"No particular position is compulsory.")+
+          " The options below are minimal. Removing any listed difference rules out a second finish.");
+      }
+      for(const d of z.minimal){
+        const b=make(choices,d?"Allow differences in "+display(d):"Show a common window",()=>{
+          fast=false;
+          setRule(15^d);
+          const focus=el("fourOptions").querySelector('[data-allowed="'+d+'"]');
+          if(focus)focus.focus({preventScroll:true});
+        });
+        b.dataset.allowed=String(d);
+      }
+    }
+    const distinct=2**z.changes.filter(Boolean).length;
+    text("fourChanges","Differing ticks in blocks 1 to 4, out of 2,000 each, are "+z.changes.join(", ")+". The 16 labels describe "+
+      count(distinct,"distinct planned window")+" on either opening.");
+    render();
+  }
+  function render(){
+    const z=sample[i],mask=rule(),shared=mode==="share",automatic=shared&&fast;
+    const v=shared?z.rules[mask]:z[mode][active[mode]];
+    const pair=automatic?v.fast:v.winners[turn];
+    const winners=automatic?v.fastHits:v.best;
+    toggle(el("fourFast"),fast);
+    toggle(el("fourBest"),!fast);
+    el("fourAlternatives").hidden=automatic||mode==="swap";
+    el("fourAlternatives").disabled=v.winners.length<2;
+    const tbody=el("chosenFour");
+    tbody.replaceChildren();
+    let cost=0;
+    pair.forEach((w,arm)=>{
+      const tr=child(tbody,"tr",null);
+      child(tr,"th",letters[arm]).scope="row";
+      const td=child(tr,"td",null);
+      td.setAttribute("aria-label",windows[w]+" from opening "+letters[arm]);
+      tile(td,windows[w],mask);
+      const [time,bill]=z.matrix[arm][w];
+      child(tr,"td",asTime(time));
+      cost+=bill;
+    });
+    const choice=automatic?"Fast":mode==="swap"?labels[active.swap]:"Best choice "+(turn+1)+" of "+v.winners.length;
+    text("fourCount",count(winners,"finish")+" · "+choice);
+    if(mode==="swap"){
+      const retry=active.swap.startsWith("retry");
+      const note=retry?" "+v.trials.map((trials,j)=>letters[j]+(trials.length===2?" retried":" kept Fast")).join(". ")+".":"";
+      text("fourNumbers",(z.timeA<=z.timeB?"A":"B")+" supplies both ending blocks."+note);
+    }else{
+      text("fourNumbers","Both finish in "+v.joint+" of "+v.choices+" assignments. Neither finishes in "+v.zero+".");
+    }
+    const spent=v.trials[0].length+v.trials[1].length;
+    text("fourBill",shared?format(cost)+" steps for these two attempts.":
+      format(v.steps)+" steps across "+count(spent,"trial")+" for this pair.");
+    const allRows=el("fourAll");
+    allRows.replaceChildren();
+    let last=null;
+    const sorted=all.slice().sort((a,b)=>(a&mask)-(b&mask)||a-b);
+    for(const w of sorted){
+      const prefix=group(mask,w);
+      const tr=child(allRows,"tr",null,last!==null&&last!==prefix?"newgroup":"");
+      child(tr,"th",windows[w],"word").scope="row";
+      child(tr,"td",prefix||"All","word");
+      for(const arm of [0,1]){
+        const ms=z.matrix[arm][w][0];
+        const used=v.trials[arm].includes(w), chosen=w===pair[arm];
+        const td=child(tr,"td",used?asTime(ms):"("+asTime(ms)+")",
+          "ms"+(used?(ms!==null?" ok":""):" omitted")+(chosen?" pick":""));
+        td.setAttribute("aria-label",(ms===null?"No finish":asTime(ms)+" seconds")+
+          (chosen?", selected":!used?", excluded":""));
+      }
+      last=prefix;
+    }
+  }
+  for(const key of Object.keys(specimens)){
+    el("fourPanel").add(new Option(key==="Nine"?"Nine further tracks":"Fresh · fastest laps",key));
+  }
+  el("fourPanel").disabled=!specimens.Fresh;
+  el("freshMethods").hidden=!specimens.Fresh;
+  el("fourPanel").addEventListener("change",panel);
+  el("fourShared").addEventListener("click",()=>showMode("share"));
+  el("fourKeep").addEventListener("click",()=>showMode("keep"));
+  el("fourSwap").addEventListener("click",()=>showMode("swap"));
+  el("fourTrack").addEventListener("change",track);
+  el("fourPair").addEventListener("change",()=>select(Number(el("fourPair").value)));
+  el("fourNext").addEventListener("click",()=>select(i+1));
+  el("fourPrev").addEventListener("click",()=>select(i-1));
+  el("fourConflict").addEventListener("click",()=>{
+    for(let j=1;j<sample.length;j++){
+      const k=(i+j)%sample.length;
+      if(conflict(sample[k])){select(k);break;}
+    }
+  });
+  el("fourFast").addEventListener("click",()=>{fast=true;render();});
+  el("fourBest").addEventListener("click",()=>{fast=false;turn=0;render();});
+  el("fourAlternatives").addEventListener("click",()=>{
+    const z=sample[i], v=mode==="share"?z.rules[r]:z[mode][active[mode]];
+    turn=(turn+1)%v.winners.length;
+    render();
+  });
+  panel();
+})();
+</script>

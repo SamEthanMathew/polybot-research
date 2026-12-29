@@ -1,0 +1,54 @@
+\section{Introduction}
+
+In PolyTrack time trials, consider two offline simulations on
+Desert~1. One second in, the cars are 1.08\,cm apart and their next
+1,444 inputs, one per millisecond, are identical. With their own
+\emph{continuations}, the timed controls from this point on, they
+finish in 25.161 and 25.216\,s. The starting lap took 25.139\,s.
+With two seconds of slack neither exchanged continuation finishes.
+At 24.139\,s the cars are 5.63\,m apart and one exchange finishes
+in 26.340\,s. This is the first qualifying pair (seed 7, worker 0).
+
+When should a planner keep a continuation after changing an action?
+In rolling-horizon search a plan may survive even if its first
+move was never played~\cite{rhea}. We compare equal-duration playback
+of two successful sequences followed by fresh search. We also test
+editing before acting, and scoring progress against a recorded lap.
+
+\section{Related Work}
+
+\subsubsection{Reusing Play in Games.}
+Ohto and Tanaka~\cite{curling} exploit similarity between good shots
+in nearby curling states. Murphy's \emph{playfun} replays shared
+futures after alternative moves or revisions to earlier play~\cite[Sects.~3.5--3.6]{murphy}.
+Cazenave~\cite{kakuro} retains the best assignment sequence in
+Kakuro, and Neller et al.~\cite{tubstap} evolve full turns in
+TUBSTAP. Gaina et al.\ study seeding a population with plans from
+other searches~\cite{seeding}. Their discussion of shifting a
+population forward explicitly considers discarding plans that
+disagreed on the executed action~\cite[Sec.~III-E]{rhea}. A shifted
+plan remains editable. This motivates testing editing separately
+from direct execution.
+
+\subsubsection{Interventions and Joins.}
+Brausen et al.~\cite{blunder} insert a random move at a specified
+stage in Go or Hex and measure its cost under continued play.
+Goyal~\cite{chunk} perturbs robot actions and measures error
+propagation with playback or replanning. Wang et al.~\cite{lowfreq}
+evaluate modified action chunks from restored robot states with a
+common continuation policy. Ren et al.~\cite[App.~B.6]{needle}
+test replay and policy takeover after imperfect robot transitions,
+each against its own control. We exchange two verified continuations in both
+directions and vary how long they play before search resumes.
+
+\subsubsection{Speedrunning and Racing.}
+In Trackmania, vjeux reports eleven failed same-tick handovers
+between drivers. On another track a local search recovered a perturbed
+lap after nearly three seconds of fixed playback~\cite{weld}.
+The optimiser for \emph{N} checks velocity
+and contact when joining traces and searches for repairs~\cite{splice}.
+Fujinuma et al.~\cite[Sec.~5.2]{speedrun} report a successful merge
+in a Mario speedrun.
+Racing controllers can use completed laps to estimate remaining
+cost~\cite{lmpc}. Our final experiment changes two
+mismatch penalties while keeping the matching procedure fixed.

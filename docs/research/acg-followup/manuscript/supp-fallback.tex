@@ -1,0 +1,99 @@
+\newstudy{Short scoring only when ordinary search has no move}
+
+At each decision keep the original winner if at least one candidate has a
+finite long score. During those same rollouts also record each candidate's
+score one commitment ahead. If the long rule has no choice, use the best
+finite short score, retaining the same tie order. If neither rule can choose,
+stop. At the next decision try the long rule first again. The secondary score
+does not require another simulation.
+
+\resulttable{fallback}{Start with the 281 original empty pools. Act counts cases
+with an additional commitment and Long those with a later finite long score.
+Moves sums all extra commitments. Empty, Limit and Finish partition each row
+by the final result. Gain sums improvements over $T$ in ms. Extra gives
+additional work in millions of steps. The later rows regroup the same cases.}
+
+\topic{Where the comparison starts}
+Among the 140 original first failures, 40 expired during the commitment.
+In the other 100, and in 141 later failures, the commitment could be scored
+before the predicted stop. The expected count of 241 cases with a fallback
+action follows from these earlier traces. The next question is whether the
+car subsequently passes the checkpoint, recovers a finite ordinary choice
+or finishes. Those events are distinct.
+
+\resulttable{policies}{All eight-second trials with 244 receivers per
+condition. Own gives finishes. The remaining outcome columns describe
+borrowed playback. Act counts a new commitment. The next five columns
+partition the cases. Cut enables checkpoint cutoffs. Steps are in millions.}
+
+\detail{Each fallback changes the state seen by the next pool of
+proposals. The fallback may be used more than once.}
+
+\newstudy{From a predicted stop to an observed crossing}
+
+\resulttable{fallback-crossings}{First counts the initial fallback choice for each
+case in which one could be made. All includes subsequent fallback choices.
+The first three outcome columns refer to the checkpoint pending when choosing.
+The final three refer to the checkpoint at which the selected rollout
+predicted a stop. Entries are actual crossings by the deadline, crossings
+afterwards and checkpoints never reached before the attempt ended.}
+
+The committed car and the simulated candidate agree through the action.
+Later controls can differ. An unvisited checkpoint is a censored observation
+of its eventual crossing time. A single car can contribute several choices
+involving the same checkpoint. Their outcomes are dependent.
+
+\resulttable{fallback-cost}{Three policies evaluated on the original assignments.
+The first three policy columns give finish counts. The last three give work
+in billions of steps. Off disables the intermediate checkpoint rule throughout.
+The finish limit stays fixed.}
+
+\topic{Combining carried and repeated assignments}
+The policy cannot alter an earlier path which never ran out of candidates.
+We kept 670 such paths and ran 306 fresh attempts. The latter comprise
+281 prior empty pools, six playback stops and 19 controls (13 finishes and
+six final limits). This counts each of the 976 assigned cases once. The
+comparison assumes identical replay and no binding computation limit.
+Preserving the prior finishes follows from the decision rule.
+
+\newstudy{A forecast that replanning overturned}\label{read:forecast}
+
+On Summer~5, seed~11, worker~2, the Once receiver kept its first
+second and then played Standard's next three. After two ordinary
+commitments all 129 rollouts at 6\,s failed. Each missed the
+first checkpoint at the same tick. The short score chose slot 38.
+It too had been rejected by the long rule.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/replanned-crossing.pdf}
+\Description{At 6 seconds all 129 long candidates expire at 9.624 seconds. The car plays a single short-scored action and replans at 7 seconds. Six long candidates now survive. The car crosses checkpoint one at 7.828 seconds. After three further short-scored actions beginning at 12 seconds, search stops at 15 seconds with no action.}
+\caption{One recovered checkpoint. Each column begins at the tick above
+its left edge. Long and Short count finite scores out of 129.
+The darker intervals use the long score (L), the lighter ones the short
+score (S). The hatched part is the forecast after the proposed action.
+Crosses mark predicted stops. The car itself stopped at 15\,s.
+Plotting code by OpenAI Codex.}
+\label{supp:replanned}
+\end{figure}
+
+\topic{One second later}
+At 7\,s six ordinary rollouts reached the long horizon. The planner
+chose slot 31 and crossed checkpoint one 828\,ms into the new action,
+1,795\,ms before the deadline. At 12, 13 and 14\,s it again needed the
+fallback. At 15\,s even the first seconds of all 129 candidates failed.
+The second checkpoint deadline was 15.235\,s.
+
+\topic{How often did this happen?}
+Across all 281 prior empty decisions, 241 cases gained a commitment.
+They played 637 fallback actions. Only this case recovered any ordinary
+choices, all five between 7 and 12\,s. Thus the 642 extra commitments
+included a recorded crossing of a threatened checkpoint but no new finish.
+The extra simulation work was 127,576,452 steps.
+
+\detail{The distinction between the pending and threatened checkpoints
+matters. Of the 241 first fallback commitments, 11 led to an on-time
+crossing of the checkpoint pending when chosen. Ten crossed it
+during the chosen second, and the forecast concerned a later checkpoint.
+Only this case crossed the checkpoint at which the chosen rollout had
+predicted failure. We selected this example after examining the outcomes.}

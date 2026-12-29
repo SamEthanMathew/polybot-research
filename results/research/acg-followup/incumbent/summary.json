@@ -1,0 +1,1272 @@
+{
+  "exploratory": true,
+  "input_sha256": {
+    "acg-extension/development.json": "13e862f7c9b5b8a5f2f1b0fbd8b00f40f5c18748fcb90c22f6f8ee356f9361ce",
+    "acg-dec24/swap-desert-1.json": "53adf5785c98e7401e22cc27403a451addcdd2fdf8820f549cb4140e507824f2",
+    "acg-dec24/swap-summer-5.json": "d970b1e7c99155d8b2188a1517083db2e4f38882932a4abf006eceb2d661fa25",
+    "acg-dec24/swap-summer-7.json": "10675bdbf7cfea581d200bba9ed4912396822e7b0efafcaa3aa544a557566e0c",
+    "acg-dec24/swap-winter-3.json": "987759b14134c19a5128c1735459924583ff21c8816d65b7b94f1bb85956b330",
+    "acg-dec24/swap-winter-5.json": "4dc4e079208d8e8d34e585f11f84f629d6ce32a534f918d0f9f463224ee53311",
+    "acg-exchange/late-desert-1.json": "292d210cbba8143ec520b77c5c89c332e860e4b3cfb0eeebdd6dc8dd5f3a904d",
+    "acg-exchange/late-summer-5.json": "e9be40cf09117438d9fe4be27eb476ecad83881eaf7faea6c982666164b24064",
+    "acg-exchange/late-summer-7.json": "00bbe8b9df98ac2b9d2b89818c4f685ca9b0f9040da2cedbfb4aed796dc41474",
+    "acg-exchange/late-winter-3.json": "f65b1bc61713c857f19d73d1be11a533657f2e2897a1f15428028820c97b8f03",
+    "acg-exchange/late-winter-5.json": "ea38807544d42a5b1f99616609c79271ff11174051d60ef2be0dfc1dfa04cd8b",
+    "acg-exchange/release.json": "55e96c7432a82038f25a91cdc8bd1e2b5c036d66b8ce6802cb6979e758f3946e",
+    "acg-exchange/immediate.json": "be557b6ba2c7f2de129ec499a92f846a94448c1801864733693f4ed51863fe91",
+    "acg-exchange/editable.json": "91f979b1b272ec9cae2b6ac7c941cc5e389161f4f72c45570f982671687a63bc",
+    "acg-exchange/clock.json": "efd3d3ecb29a58feb2782fc868a595fe7b8307ebaf7f08b442f7672be5d85ec9"
+  },
+  "analysis_plan_sha256": "ebd03ef3b6b1fd2580b0754ca4c2cb433f4c6473d4baa7b79b1a542d37b2c9e1",
+  "pairs": 122,
+  "receivers": 244,
+  "distinct_track_prefixes": 129,
+  "saved_vs_start": {
+    "n": 244,
+    "faster": 22,
+    "ties": 23,
+    "slower": 199,
+    "failed": 0,
+    "retained_ms": 246,
+    "mean_retained_ms": 1.008197,
+    "max_retained_ms": 37
+  },
+  "pair_prior_beats_start": 21,
+  "generation_work": {
+    "all_200_pairs": {
+      "attempts": 400,
+      "reference": 12697200,
+      "search": 6148694158,
+      "total": 6161391358,
+      "verification_replays_outside_total": 20868352
+    },
+    "selected_122_pairs": {
+      "attempts": 244,
+      "reference": 8622192,
+      "search": 4279174938,
+      "total": 4287797130,
+      "verification_replays_outside_total": 17266472
+    }
+  },
+  "excluded_control_work": {
+    "attempts": 10,
+    "candidate_slots": 40506,
+    "reference": 317430,
+    "playback": 10000,
+    "rollouts": 151468042,
+    "commitments": 307988,
+    "search": 151776030,
+    "total": 152103460,
+    "verification_replays_outside_total": 635976
+  },
+  "conditions": {
+    "immediate": {
+      "own": {
+        "n": 244,
+        "faster": 78,
+        "ties": 10,
+        "slower": 124,
+        "failed": 32,
+        "retained_ms": 3629,
+        "mean_retained_ms": 14.872951,
+        "max_retained_ms": 240,
+        "ties_identical_input": 9
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 42,
+        "ties": 13,
+        "slower": 157,
+        "failed": 32,
+        "retained_ms": 1472,
+        "mean_retained_ms": 6.032787,
+        "max_retained_ms": 114
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 9,
+        "ties": 12,
+        "slower": 191,
+        "failed": 32,
+        "retained_ms": 84,
+        "mean_retained_ms": 0.344262,
+        "max_retained_ms": 34
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 9,
+        "ties": 12,
+        "slower": 96,
+        "failed": 5,
+        "retained_ms": 84,
+        "mean_retained_ms": 0.688525,
+        "max_retained_ms": 34
+      },
+      "layout": {
+        "n": 244,
+        "faster": 1,
+        "ties": 12,
+        "slower": 199,
+        "failed": 32,
+        "retained_ms": 2,
+        "mean_retained_ms": 0.008197,
+        "max_retained_ms": 2
+      },
+      "work": {
+        "attempts": 244,
+        "candidate_slots": 1075473,
+        "reference": 8622192,
+        "playback": 250000,
+        "rollouts": 4060283184,
+        "commitments": 8199939,
+        "search": 4068483123,
+        "total": 4077355315,
+        "verification_replays_outside_total": 15340670
+      },
+      "at_handoff": {
+        "n": 244,
+        "faster": 42,
+        "ties": 13,
+        "slower": 157,
+        "failed": 32,
+        "retained_ms": 1472,
+        "mean_retained_ms": 6.032787,
+        "max_retained_ms": 114
+      },
+      "matches_own_window": 244,
+      "pre_handoff_exits": 0,
+      "no_compatible_lap_at_handoff": 0
+    },
+    "own_1": {
+      "own": {
+        "n": 244,
+        "faster": 76,
+        "ties": 10,
+        "slower": 120,
+        "failed": 38,
+        "retained_ms": 4004,
+        "mean_retained_ms": 16.409836,
+        "max_retained_ms": 243,
+        "ties_identical_input": 9
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 39,
+        "ties": 13,
+        "slower": 154,
+        "failed": 38,
+        "retained_ms": 1806,
+        "mean_retained_ms": 7.401639,
+        "max_retained_ms": 243
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 8,
+        "ties": 12,
+        "slower": 186,
+        "failed": 38,
+        "retained_ms": 69,
+        "mean_retained_ms": 0.282787,
+        "max_retained_ms": 20
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 7,
+        "ties": 12,
+        "slower": 95,
+        "failed": 8,
+        "retained_ms": 67,
+        "mean_retained_ms": 0.54918,
+        "max_retained_ms": 20
+      },
+      "layout": {
+        "n": 244,
+        "faster": 0,
+        "ties": 12,
+        "slower": 194,
+        "failed": 38,
+        "retained_ms": 0,
+        "mean_retained_ms": 0.0,
+        "max_retained_ms": 0
+      },
+      "work": {
+        "attempts": 244,
+        "candidate_slots": 1041417,
+        "reference": 8622192,
+        "playback": 494000,
+        "rollouts": 3926433992,
+        "commitments": 7935624,
+        "search": 3934369616,
+        "total": 3943485808,
+        "verification_replays_outside_total": 14989378
+      },
+      "at_handoff": {
+        "n": 244,
+        "faster": 39,
+        "ties": 13,
+        "slower": 154,
+        "failed": 38,
+        "retained_ms": 1806,
+        "mean_retained_ms": 7.401639,
+        "max_retained_ms": 243
+      },
+      "matches_own_window": 244,
+      "pre_handoff_exits": 0,
+      "no_compatible_lap_at_handoff": 0
+    },
+    "borrowed_1": {
+      "own": {
+        "n": 244,
+        "faster": 93,
+        "ties": 1,
+        "slower": 119,
+        "failed": 31,
+        "retained_ms": 4860,
+        "mean_retained_ms": 19.918033,
+        "max_retained_ms": 230,
+        "ties_identical_input": 0
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 58,
+        "ties": 0,
+        "slower": 155,
+        "failed": 31,
+        "retained_ms": 2813,
+        "mean_retained_ms": 11.528689,
+        "max_retained_ms": 198
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 10,
+        "ties": 0,
+        "slower": 203,
+        "failed": 31,
+        "retained_ms": 146,
+        "mean_retained_ms": 0.598361,
+        "max_retained_ms": 29
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 9,
+        "ties": 0,
+        "slower": 106,
+        "failed": 7,
+        "retained_ms": 135,
+        "mean_retained_ms": 1.106557,
+        "max_retained_ms": 29
+      },
+      "layout": {
+        "n": 244,
+        "faster": 1,
+        "ties": 0,
+        "slower": 212,
+        "failed": 31,
+        "retained_ms": 1,
+        "mean_retained_ms": 0.004098,
+        "max_retained_ms": 1
+      },
+      "work": {
+        "attempts": 244,
+        "candidate_slots": 1043094,
+        "reference": 8622192,
+        "playback": 494000,
+        "rollouts": 3931642554,
+        "commitments": 7948429,
+        "search": 3939590983,
+        "total": 3948707175,
+        "verification_replays_outside_total": 15502638
+      },
+      "at_handoff": {
+        "n": 33,
+        "faster": 6,
+        "ties": 0,
+        "slower": 27,
+        "failed": 0,
+        "retained_ms": 440,
+        "mean_retained_ms": 13.333333,
+        "max_retained_ms": 136
+      },
+      "matches_own_window": 32,
+      "pre_handoff_exits": 0,
+      "no_compatible_lap_at_handoff": 211
+    },
+    "own_3": {
+      "own": {
+        "n": 244,
+        "faster": 82,
+        "ties": 9,
+        "slower": 120,
+        "failed": 33,
+        "retained_ms": 4086,
+        "mean_retained_ms": 16.745902,
+        "max_retained_ms": 240,
+        "ties_identical_input": 9
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 46,
+        "ties": 12,
+        "slower": 153,
+        "failed": 33,
+        "retained_ms": 1933,
+        "mean_retained_ms": 7.922131,
+        "max_retained_ms": 204
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 8,
+        "ties": 13,
+        "slower": 190,
+        "failed": 33,
+        "retained_ms": 72,
+        "mean_retained_ms": 0.295082,
+        "max_retained_ms": 16
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 8,
+        "ties": 13,
+        "slower": 96,
+        "failed": 5,
+        "retained_ms": 72,
+        "mean_retained_ms": 0.590164,
+        "max_retained_ms": 16
+      },
+      "layout": {
+        "n": 244,
+        "faster": 0,
+        "ties": 12,
+        "slower": 199,
+        "failed": 33,
+        "retained_ms": 0,
+        "mean_retained_ms": 0.0,
+        "max_retained_ms": 0
+      },
+      "work": {
+        "attempts": 244,
+        "candidate_slots": 979110,
+        "reference": 8622192,
+        "playback": 982000,
+        "rollouts": 3675821288,
+        "commitments": 7451471,
+        "search": 3683272759,
+        "total": 3692876951,
+        "verification_replays_outside_total": 15196342
+      },
+      "at_handoff": {
+        "n": 244,
+        "faster": 46,
+        "ties": 12,
+        "slower": 153,
+        "failed": 33,
+        "retained_ms": 1933,
+        "mean_retained_ms": 7.922131,
+        "max_retained_ms": 204
+      },
+      "matches_own_window": 244,
+      "pre_handoff_exits": 0,
+      "no_compatible_lap_at_handoff": 0
+    },
+    "borrowed_3": {
+      "own": {
+        "n": 244,
+        "faster": 48,
+        "ties": 3,
+        "slower": 86,
+        "failed": 107,
+        "retained_ms": 2533,
+        "mean_retained_ms": 10.381148,
+        "max_retained_ms": 178,
+        "ties_identical_input": 0
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 33,
+        "ties": 2,
+        "slower": 102,
+        "failed": 107,
+        "retained_ms": 1525,
+        "mean_retained_ms": 6.25,
+        "max_retained_ms": 178
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 8,
+        "ties": 0,
+        "slower": 129,
+        "failed": 107,
+        "retained_ms": 107,
+        "mean_retained_ms": 0.438525,
+        "max_retained_ms": 36
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 8,
+        "ties": 0,
+        "slower": 85,
+        "failed": 29,
+        "retained_ms": 107,
+        "mean_retained_ms": 0.877049,
+        "max_retained_ms": 36
+      },
+      "layout": {
+        "n": 244,
+        "faster": 2,
+        "ties": 0,
+        "slower": 135,
+        "failed": 107,
+        "retained_ms": 25,
+        "mean_retained_ms": 0.102459,
+        "max_retained_ms": 15
+      },
+      "work": {
+        "attempts": 244,
+        "candidate_slots": 825471,
+        "reference": 8622192,
+        "playback": 982000,
+        "rollouts": 3111028838,
+        "commitments": 6246040,
+        "search": 3117274878,
+        "total": 3126879070,
+        "verification_replays_outside_total": 10554078
+      },
+      "at_handoff": {
+        "n": 0,
+        "faster": 0,
+        "ties": 0,
+        "slower": 0,
+        "failed": 0,
+        "retained_ms": 0,
+        "mean_retained_ms": null,
+        "max_retained_ms": null
+      },
+      "matches_own_window": 0,
+      "pre_handoff_exits": 0,
+      "no_compatible_lap_at_handoff": 244
+    },
+    "own_8": {
+      "own": {
+        "n": 244,
+        "faster": 88,
+        "ties": 18,
+        "slower": 114,
+        "failed": 24,
+        "retained_ms": 3706,
+        "mean_retained_ms": 15.188525,
+        "max_retained_ms": 278,
+        "ties_identical_input": 13
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 51,
+        "ties": 17,
+        "slower": 152,
+        "failed": 24,
+        "retained_ms": 1683,
+        "mean_retained_ms": 6.897541,
+        "max_retained_ms": 171
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 13,
+        "ties": 14,
+        "slower": 193,
+        "failed": 24,
+        "retained_ms": 84,
+        "mean_retained_ms": 0.344262,
+        "max_retained_ms": 25
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 12,
+        "ties": 14,
+        "slower": 95,
+        "failed": 1,
+        "retained_ms": 79,
+        "mean_retained_ms": 0.647541,
+        "max_retained_ms": 25
+      },
+      "layout": {
+        "n": 244,
+        "faster": 1,
+        "ties": 14,
+        "slower": 205,
+        "failed": 24,
+        "retained_ms": 4,
+        "mean_retained_ms": 0.016393,
+        "max_retained_ms": 4
+      },
+      "work": {
+        "attempts": 244,
+        "candidate_slots": 822504,
+        "reference": 8622192,
+        "playback": 2202000,
+        "rollouts": 3049461619,
+        "commitments": 6237356,
+        "search": 3055698975,
+        "total": 3066523167,
+        "verification_replays_outside_total": 15902298
+      },
+      "at_handoff": {
+        "n": 244,
+        "faster": 69,
+        "ties": 19,
+        "slower": 132,
+        "failed": 24,
+        "retained_ms": 2506,
+        "mean_retained_ms": 10.270492,
+        "max_retained_ms": 278
+      },
+      "matches_own_window": 244,
+      "pre_handoff_exits": 0,
+      "no_compatible_lap_at_handoff": 0
+    },
+    "borrowed_8": {
+      "own": {
+        "n": 244,
+        "faster": 3,
+        "ties": 0,
+        "slower": 20,
+        "failed": 221,
+        "retained_ms": 49,
+        "mean_retained_ms": 0.20082,
+        "max_retained_ms": 34,
+        "ties_identical_input": 0
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 2,
+        "ties": 0,
+        "slower": 21,
+        "failed": 221,
+        "retained_ms": 15,
+        "mean_retained_ms": 0.061475,
+        "max_retained_ms": 14
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 0,
+        "ties": 0,
+        "slower": 23,
+        "failed": 221,
+        "retained_ms": 0,
+        "mean_retained_ms": 0.0,
+        "max_retained_ms": 0
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 0,
+        "ties": 0,
+        "slower": 22,
+        "failed": 100,
+        "retained_ms": 0,
+        "mean_retained_ms": 0.0,
+        "max_retained_ms": 0
+      },
+      "layout": {
+        "n": 244,
+        "faster": 0,
+        "ties": 0,
+        "slower": 23,
+        "failed": 221,
+        "retained_ms": 0,
+        "mean_retained_ms": 0.0,
+        "max_retained_ms": 0
+      },
+      "work": {
+        "attempts": 244,
+        "candidate_slots": 189630,
+        "reference": 8622192,
+        "playback": 2195604,
+        "rollouts": 668228040,
+        "commitments": 1250508,
+        "search": 669478548,
+        "total": 680296344,
+        "verification_replays_outside_total": 1440016
+      },
+      "at_handoff": {
+        "n": 0,
+        "faster": 0,
+        "ties": 0,
+        "slower": 0,
+        "failed": 0,
+        "retained_ms": 0,
+        "mean_retained_ms": null,
+        "max_retained_ms": null
+      },
+      "matches_own_window": 0,
+      "pre_handoff_exits": 6,
+      "no_compatible_lap_at_handoff": 238
+    }
+  },
+  "envelopes": {
+    "without_borrowing": {
+      "own": {
+        "n": 244,
+        "faster": 132,
+        "ties": 15,
+        "slower": 89,
+        "failed": 8,
+        "retained_ms": 6335,
+        "mean_retained_ms": 25.963115,
+        "max_retained_ms": 278
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 84,
+        "ties": 18,
+        "slower": 134,
+        "failed": 8,
+        "retained_ms": 3766,
+        "mean_retained_ms": 15.434426,
+        "max_retained_ms": 243
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 23,
+        "ties": 18,
+        "slower": 195,
+        "failed": 8,
+        "retained_ms": 222,
+        "mean_retained_ms": 0.909836,
+        "max_retained_ms": 34
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 22,
+        "ties": 18,
+        "slower": 81,
+        "failed": 1,
+        "retained_ms": 217,
+        "mean_retained_ms": 1.778689,
+        "max_retained_ms": 34
+      },
+      "layout": {
+        "n": 244,
+        "faster": 2,
+        "ties": 17,
+        "slower": 217,
+        "failed": 8,
+        "retained_ms": 6,
+        "mean_retained_ms": 0.02459,
+        "max_retained_ms": 4
+      },
+      "work": {
+        "attempts": 976,
+        "candidate_slots": 3918504,
+        "reference": 34488768,
+        "playback": 3928000,
+        "rollouts": 14712000083,
+        "commitments": 29824390,
+        "search": 14741824473,
+        "total": 14780241241,
+        "verification_replays_outside_total": 61428688
+      }
+    },
+    "borrowing": {
+      "own": {
+        "n": 244,
+        "faster": 106,
+        "ties": 4,
+        "slower": 113,
+        "failed": 21,
+        "retained_ms": 5552,
+        "mean_retained_ms": 22.754098,
+        "max_retained_ms": 230
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 70,
+        "ties": 2,
+        "slower": 151,
+        "failed": 21,
+        "retained_ms": 3248,
+        "mean_retained_ms": 13.311475,
+        "max_retained_ms": 198
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 17,
+        "ties": 0,
+        "slower": 206,
+        "failed": 21,
+        "retained_ms": 251,
+        "mean_retained_ms": 1.028689,
+        "max_retained_ms": 36
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 16,
+        "ties": 0,
+        "slower": 102,
+        "failed": 4,
+        "retained_ms": 240,
+        "mean_retained_ms": 1.967213,
+        "max_retained_ms": 36
+      },
+      "layout": {
+        "n": 244,
+        "faster": 3,
+        "ties": 0,
+        "slower": 220,
+        "failed": 21,
+        "retained_ms": 26,
+        "mean_retained_ms": 0.106557,
+        "max_retained_ms": 15
+      },
+      "work": {
+        "attempts": 732,
+        "candidate_slots": 2058195,
+        "reference": 25866576,
+        "playback": 3671604,
+        "rollouts": 7710899432,
+        "commitments": 15444977,
+        "search": 7726344409,
+        "total": 7755882589,
+        "verification_replays_outside_total": 27496732
+      }
+    },
+    "all_seven": {
+      "own": {
+        "n": 244,
+        "faster": 151,
+        "ties": 17,
+        "slower": 74,
+        "failed": 2,
+        "retained_ms": 7673,
+        "mean_retained_ms": 31.446721,
+        "max_retained_ms": 278
+      },
+      "at_cut": {
+        "n": 244,
+        "faster": 100,
+        "ties": 18,
+        "slower": 124,
+        "failed": 2,
+        "retained_ms": 4633,
+        "mean_retained_ms": 18.987705,
+        "max_retained_ms": 243
+      },
+      "free_receiver": {
+        "n": 244,
+        "faster": 36,
+        "ties": 17,
+        "slower": 189,
+        "failed": 2,
+        "retained_ms": 430,
+        "mean_retained_ms": 1.762295,
+        "max_retained_ms": 36
+      },
+      "free_pair": {
+        "n": 122,
+        "faster": 33,
+        "ties": 17,
+        "slower": 71,
+        "failed": 1,
+        "retained_ms": 391,
+        "mean_retained_ms": 3.204918,
+        "max_retained_ms": 36
+      },
+      "layout": {
+        "n": 244,
+        "faster": 5,
+        "ties": 17,
+        "slower": 220,
+        "failed": 2,
+        "retained_ms": 32,
+        "mean_retained_ms": 0.131148,
+        "max_retained_ms": 15
+      },
+      "work": {
+        "attempts": 1708,
+        "candidate_slots": 5976699,
+        "reference": 60355344,
+        "playback": 7599604,
+        "rollouts": 22422899515,
+        "commitments": 45269367,
+        "search": 22468168882,
+        "total": 22536123830,
+        "verification_replays_outside_total": 88925420
+      }
+    }
+  },
+  "free_pairs_nonborrowed_vs_borrowed": {
+    "both": 5,
+    "left_only": 17,
+    "right_only": 11,
+    "neither": 89,
+    "left_larger": 18,
+    "right_larger": 14,
+    "extra_ms_adding_right": 174
+  },
+  "free_pairs_own_vs_borrowed": {
+    "1": {
+      "both": 1,
+      "left_only": 6,
+      "right_only": 8,
+      "neither": 107,
+      "left_larger": 6,
+      "right_larger": 8,
+      "extra_ms_adding_right": 115
+    },
+    "3": {
+      "both": 4,
+      "left_only": 4,
+      "right_only": 4,
+      "neither": 110,
+      "left_larger": 5,
+      "right_larger": 7,
+      "extra_ms_adding_right": 81
+    },
+    "8": {
+      "both": 0,
+      "left_only": 12,
+      "right_only": 0,
+      "neither": 110,
+      "left_larger": 12,
+      "right_larger": 0,
+      "extra_ms_adding_right": 0
+    }
+  },
+  "tracks": {
+    "desert-1": {
+      "pair": {
+        "n": 30,
+        "faster": 9,
+        "ties": 0,
+        "slower": 21,
+        "failed": 0,
+        "retained_ms": 120,
+        "mean_retained_ms": 4.0,
+        "max_retained_ms": 34
+      },
+      "layout_prior_ms": 25102,
+      "layout_best_new_ms": 25105,
+      "layout_gain_ms": 0,
+      "attempts": 420,
+      "faster_attempts": 0,
+      "fastest_improvements": [],
+      "winning_conditions": {}
+    },
+    "summer-5": {
+      "pair": {
+        "n": 38,
+        "faster": 20,
+        "ties": 0,
+        "slower": 18,
+        "failed": 0,
+        "retained_ms": 237,
+        "mean_retained_ms": 6.236842,
+        "max_retained_ms": 36
+      },
+      "layout_prior_ms": 49742,
+      "layout_best_new_ms": 49727,
+      "layout_gain_ms": 15,
+      "attempts": 532,
+      "faster_attempts": 5,
+      "fastest_improvements": [
+        {
+          "receiver": "standard",
+          "mode": "exchange",
+          "h": 3000
+        }
+      ],
+      "winning_conditions": {
+        "immediate": 1,
+        "borrowed_1": 1,
+        "borrowed_3": 2,
+        "own_8": 1
+      }
+    },
+    "summer-7": {
+      "pair": {
+        "n": 24,
+        "faster": 0,
+        "ties": 10,
+        "slower": 13,
+        "failed": 1,
+        "retained_ms": 0,
+        "mean_retained_ms": 0.0,
+        "max_retained_ms": 0
+      },
+      "layout_prior_ms": 31129,
+      "layout_best_new_ms": 31129,
+      "layout_gain_ms": 0,
+      "attempts": 336,
+      "faster_attempts": 0,
+      "fastest_improvements": [],
+      "winning_conditions": {}
+    },
+    "winter-3": {
+      "pair": {
+        "n": 23,
+        "faster": 4,
+        "ties": 0,
+        "slower": 19,
+        "failed": 0,
+        "retained_ms": 34,
+        "mean_retained_ms": 1.478261,
+        "max_retained_ms": 19
+      },
+      "layout_prior_ms": 34356,
+      "layout_best_new_ms": 34359,
+      "layout_gain_ms": 0,
+      "attempts": 322,
+      "faster_attempts": 0,
+      "fastest_improvements": [],
+      "winning_conditions": {}
+    },
+    "winter-5": {
+      "pair": {
+        "n": 7,
+        "faster": 0,
+        "ties": 7,
+        "slower": 0,
+        "failed": 0,
+        "retained_ms": 0,
+        "mean_retained_ms": 0.0,
+        "max_retained_ms": 0
+      },
+      "layout_prior_ms": 18306,
+      "layout_best_new_ms": 18306,
+      "layout_gain_ms": 0,
+      "attempts": 98,
+      "faster_attempts": 0,
+      "fastest_improvements": [],
+      "winning_conditions": {}
+    }
+  },
+  "editing_supplement": {
+    "immediate": {
+      "clock": {
+        "own": {
+          "n": 244,
+          "faster": 90,
+          "ties": 9,
+          "slower": 116,
+          "failed": 29,
+          "retained_ms": 4235,
+          "mean_retained_ms": 17.356557,
+          "max_retained_ms": 229,
+          "ties_identical_input": 9
+        },
+        "at_cut": {
+          "n": 244,
+          "faster": 47,
+          "ties": 12,
+          "slower": 156,
+          "failed": 29,
+          "retained_ms": 2089,
+          "mean_retained_ms": 8.561475,
+          "max_retained_ms": 221
+        },
+        "free_receiver": {
+          "n": 244,
+          "faster": 9,
+          "ties": 13,
+          "slower": 193,
+          "failed": 29,
+          "retained_ms": 80,
+          "mean_retained_ms": 0.327869,
+          "max_retained_ms": 19
+        },
+        "free_pair": {
+          "n": 122,
+          "faster": 8,
+          "ties": 13,
+          "slower": 97,
+          "failed": 4,
+          "retained_ms": 75,
+          "mean_retained_ms": 0.614754,
+          "max_retained_ms": 19
+        },
+        "layout": {
+          "n": 244,
+          "faster": 1,
+          "ties": 12,
+          "slower": 202,
+          "failed": 29,
+          "retained_ms": 4,
+          "mean_retained_ms": 0.016393,
+          "max_retained_ms": 4
+        },
+        "work": {
+          "attempts": 244,
+          "candidate_slots": 1074441,
+          "reference": 8622192,
+          "playback": 250000,
+          "rollouts": 4056811323,
+          "commitments": 8193206,
+          "search": 4065004529,
+          "total": 4073876721,
+          "verification_replays_outside_total": 15628836
+        },
+        "at_handoff": {
+          "n": 244,
+          "faster": 47,
+          "ties": 12,
+          "slower": 156,
+          "failed": 29,
+          "retained_ms": 2089,
+          "mean_retained_ms": 8.561475,
+          "max_retained_ms": 221
+        },
+        "matches_own_window": 244,
+        "pre_handoff_exits": 0,
+        "no_compatible_lap_at_handoff": 0
+      },
+      "partner": {
+        "own": {
+          "n": 244,
+          "faster": 86,
+          "ties": 10,
+          "slower": 107,
+          "failed": 41,
+          "retained_ms": 4169,
+          "mean_retained_ms": 17.086066,
+          "max_retained_ms": 246,
+          "ties_identical_input": 10
+        },
+        "at_cut": {
+          "n": 244,
+          "faster": 51,
+          "ties": 12,
+          "slower": 140,
+          "failed": 41,
+          "retained_ms": 2003,
+          "mean_retained_ms": 8.209016,
+          "max_retained_ms": 208
+        },
+        "free_receiver": {
+          "n": 244,
+          "faster": 11,
+          "ties": 12,
+          "slower": 180,
+          "failed": 41,
+          "retained_ms": 124,
+          "mean_retained_ms": 0.508197,
+          "max_retained_ms": 33
+        },
+        "free_pair": {
+          "n": 122,
+          "faster": 11,
+          "ties": 12,
+          "slower": 95,
+          "failed": 4,
+          "retained_ms": 124,
+          "mean_retained_ms": 1.016393,
+          "max_retained_ms": 33
+        },
+        "layout": {
+          "n": 244,
+          "faster": 1,
+          "ties": 11,
+          "slower": 191,
+          "failed": 41,
+          "retained_ms": 1,
+          "mean_retained_ms": 0.004098,
+          "max_retained_ms": 1
+        },
+        "work": {
+          "attempts": 244,
+          "candidate_slots": 1065540,
+          "reference": 8622192,
+          "playback": 250000,
+          "rollouts": 4025404088,
+          "commitments": 8121846,
+          "search": 4033525934,
+          "total": 4042398126,
+          "verification_replays_outside_total": 14778080
+        },
+        "at_handoff": {
+          "n": 244,
+          "faster": 51,
+          "ties": 12,
+          "slower": 140,
+          "failed": 41,
+          "retained_ms": 2003,
+          "mean_retained_ms": 8.209016,
+          "max_retained_ms": 208
+        },
+        "matches_own_window": 244,
+        "pre_handoff_exits": 0,
+        "no_compatible_lap_at_handoff": 0
+      },
+      "clock_vs_partner": {
+        "both": 0,
+        "left_only": 9,
+        "right_only": 11,
+        "neither": 224,
+        "left_larger": 9,
+        "right_larger": 11,
+        "extra_ms_adding_right": 124
+      }
+    },
+    "borrowed_3": {
+      "clock": {
+        "own": {
+          "n": 244,
+          "faster": 53,
+          "ties": 0,
+          "slower": 82,
+          "failed": 109,
+          "retained_ms": 2470,
+          "mean_retained_ms": 10.122951,
+          "max_retained_ms": 149,
+          "ties_identical_input": 0
+        },
+        "at_cut": {
+          "n": 244,
+          "faster": 36,
+          "ties": 0,
+          "slower": 99,
+          "failed": 109,
+          "retained_ms": 1354,
+          "mean_retained_ms": 5.54918,
+          "max_retained_ms": 149
+        },
+        "free_receiver": {
+          "n": 244,
+          "faster": 5,
+          "ties": 1,
+          "slower": 129,
+          "failed": 109,
+          "retained_ms": 61,
+          "mean_retained_ms": 0.25,
+          "max_retained_ms": 24
+        },
+        "free_pair": {
+          "n": 122,
+          "faster": 5,
+          "ties": 1,
+          "slower": 89,
+          "failed": 27,
+          "retained_ms": 61,
+          "mean_retained_ms": 0.5,
+          "max_retained_ms": 24
+        },
+        "layout": {
+          "n": 244,
+          "faster": 0,
+          "ties": 0,
+          "slower": 135,
+          "failed": 109,
+          "retained_ms": 0,
+          "mean_retained_ms": 0.0,
+          "max_retained_ms": 0
+        },
+        "work": {
+          "attempts": 244,
+          "candidate_slots": 838629,
+          "reference": 8622192,
+          "playback": 982000,
+          "rollouts": 3146132891,
+          "commitments": 6346636,
+          "search": 3152479527,
+          "total": 3162083719,
+          "verification_replays_outside_total": 10303262
+        },
+        "at_handoff": {
+          "n": 0,
+          "faster": 0,
+          "ties": 0,
+          "slower": 0,
+          "failed": 0,
+          "retained_ms": 0,
+          "mean_retained_ms": null,
+          "max_retained_ms": null
+        },
+        "matches_own_window": 0,
+        "pre_handoff_exits": 0,
+        "no_compatible_lap_at_handoff": 244
+      },
+      "partner": {
+        "own": {
+          "n": 244,
+          "faster": 44,
+          "ties": 1,
+          "slower": 85,
+          "failed": 114,
+          "retained_ms": 2221,
+          "mean_retained_ms": 9.102459,
+          "max_retained_ms": 183,
+          "ties_identical_input": 0
+        },
+        "at_cut": {
+          "n": 244,
+          "faster": 29,
+          "ties": 1,
+          "slower": 100,
+          "failed": 114,
+          "retained_ms": 1370,
+          "mean_retained_ms": 5.614754,
+          "max_retained_ms": 183
+        },
+        "free_receiver": {
+          "n": 244,
+          "faster": 5,
+          "ties": 1,
+          "slower": 124,
+          "failed": 114,
+          "retained_ms": 83,
+          "mean_retained_ms": 0.340164,
+          "max_retained_ms": 47
+        },
+        "free_pair": {
+          "n": 122,
+          "faster": 5,
+          "ties": 1,
+          "slower": 82,
+          "failed": 34,
+          "retained_ms": 83,
+          "mean_retained_ms": 0.680328,
+          "max_retained_ms": 47
+        },
+        "layout": {
+          "n": 244,
+          "faster": 1,
+          "ties": 0,
+          "slower": 129,
+          "failed": 114,
+          "retained_ms": 26,
+          "mean_retained_ms": 0.106557,
+          "max_retained_ms": 26
+        },
+        "work": {
+          "attempts": 244,
+          "candidate_slots": 824439,
+          "reference": 8622192,
+          "playback": 982000,
+          "rollouts": 3096131215,
+          "commitments": 6235328,
+          "search": 3102366543,
+          "total": 3111970735,
+          "verification_replays_outside_total": 10002176
+        },
+        "at_handoff": {
+          "n": 0,
+          "faster": 0,
+          "ties": 0,
+          "slower": 0,
+          "failed": 0,
+          "retained_ms": 0,
+          "mean_retained_ms": null,
+          "max_retained_ms": null
+        },
+        "matches_own_window": 0,
+        "pre_handoff_exits": 0,
+        "no_compatible_lap_at_handoff": 244
+      },
+      "clock_vs_partner": {
+        "both": 0,
+        "left_only": 5,
+        "right_only": 5,
+        "neither": 234,
+        "left_larger": 5,
+        "right_larger": 5,
+        "extra_ms_adding_right": 83
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "arm_count": 4,
+  "audit_script_sha256": "6cb06389d309a9221a6b8b49c551110af5f3f6363c55aac5ba721d68daf95acf",
+  "eligible_pairs": 1,
+  "fresh_verified_finishes": 3,
+  "jobs": [
+    {
+      "arm": "standard",
+      "finish_ms": 20444,
+      "first_split": 0,
+      "input_sha256": "2b836d12fbf4e9097b4e1027d09d83ece13c095a98b613d2a3e0dc0c80d08add",
+      "stream": 740000000,
+      "terminal": "finish",
+      "ticks": 9838304,
+      "track": "desert-3"
+    },
+    {
+      "arm": "once",
+      "finish_ms": 20439,
+      "first_split": 0,
+      "input_sha256": "cdff527440f5569534f119a09f11192051186666dc3ce1aad3db56401dc0e85d",
+      "stream": 740000000,
+      "terminal": "finish",
+      "ticks": 9835645,
+      "track": "desert-3"
+    },
+    {
+      "arm": "standard",
+      "finish_ms": null,
+      "first_split": 1000,
+      "input_sha256": null,
+      "stream": 740001000,
+      "terminal": "limit",
+      "ticks": 8183756,
+      "track": "winter-1"
+    },
+    {
+      "arm": "once",
+      "finish_ms": 17016,
+      "first_split": 1000,
+      "input_sha256": "b4d6ef87038558f3381885829a4923d639a129b9bd568e9a5176340eae6075c4",
+      "stream": 740001000,
+      "terminal": "finish",
+      "ticks": 8051868,
+      "track": "winter-1"
+    }
+  ],
+  "manifest_sha256": "f8d5a4953590ce6b3af2087ea38274277e216effda151e667f0edd73bc3d975b",
+  "pairs": [
+    {
+      "base_ms": 20320,
+      "eligible": true,
+      "exclusion_reasons": [],
+      "pair": {
+        "b": 1000,
+        "distance_m": 0.037335855229834486,
+        "future_3s_different": true,
+        "future_8s_different": true,
+        "heading_deg": 0.02967752132167334,
+        "once_checkpoint": 0,
+        "once_prefix_sha256": "adb30e9ba4ca1430ac7b387bbf0cf1ea4beacaadcdc1f0e9fc34b027967eb6ea",
+        "split": 0,
+        "standard_checkpoint": 0,
+        "standard_prefix_sha256": "bee94c730ad233df07c676e2eb9d8d433b83563fddbbc5b28689f6bbd5b018f3"
+      },
+      "track": "desert-3"
+    },
+    {
+      "base_ms": 16996,
+      "eligible": false,
+      "exclusion_reasons": [
+        "standard_no_finish"
+      ],
+      "pair": null,
+      "track": "winter-1"
+    }
+  ],
+  "pilot_sha256": "b193cf16f9cb8e6737980ed8d046b7e1a5c288d53f84e5d60901c6662df47b39",
+  "scope": "post-acquisition same-engine replay and assessment; not independent physics",
+  "source_count": 2
+}

@@ -1,0 +1,188 @@
+% Standalone numerical supplement to the paper. Not part of the LNCS article.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage[varvw]{newtxmath}
+\usepackage{booktabs,graphicx,fancyhdr,xcolor,float}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Part of a Racing Plan Can Two Branches Share? Numerical supplement},
+            pdfauthor={Sam Ethan Mathew},pdfsubject={Additional experiments and audit of the PolyTrack study}}
+\definecolor{ink}{HTML}{132B3C}
+\definecolor{soft}{HTML}{425E6A}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\textbf{PolyTrack}\quad Continuation exchange}
+\fancyhead[R]{\sffamily\small\color{soft}Numerical supplement}
+\fancyfoot[L]{\sffamily\small\color{soft}Sam Ethan Mathew\quad\textbullet\quad Carnegie Mellon University}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{2.1em}}
+\makeatother
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{ink}\large #1\par}}
+\newcommand{\detail}[1]{\par{\small\color{soft}#1\par}}
+\newcommand{\newstudy}[1]{\clearpage\section{#1}}
+\newcommand{\resulttable}[2]{\begin{table}[H]\caption{#2}\label{supp:#1}\input{tables/#1}\end{table}}
+\newcommand{\groupentry}[1]{\par\addvspace{6pt}{\sffamily\bfseries\color{soft}#1\par}\nobreak}
+\newcommand{\quick}[2]{\hyperref[read:#1]{\textbf{#2} (p.~\pageref*{read:#1})}}
+\newcommand{\nextindex}{\clearpage\pdfbookmark[1]{Studies on additional and repeated tracks}{secondindex}%
+{\LARGE\sffamily\bfseries\color{ink}Additional experiments and checks\par}
+\smallskip
+\begin{minipage}{\linewidth}
+\setlength{\parskip}{4pt}
+Five and Nine use separate tracks. The \quick{prospective}{faster laps} reuse them.
+\end{minipage}\par\smallskip\setlength{\baselineskip}{10.65pt}}
+\newcommand{\studygroup}[1]{\addtocontents{toc}{\protect\groupentry{#1}}}
+\makeatletter
+\newcommand{\studyindex}{\@starttoc{toc}}
+\makeatother
+\newwrite\altfile
+\immediate\openout\altfile=AppendixDescriptionTexts.txt
+\newcommand{\Description}[1]{\immediate\write\altfile{\detokenize{#1}}}
+\begin{document}
+
+{\sffamily\color{ink}\LARGE\bfseries Which Part of a Racing Plan Can Two Branches Share?\par}
+{\large Sam Ethan Mathew\quad\textit{Carnegie Mellon University}\par}
+
+\pdfbookmark[1]{Reading guide}{guide}
+\topic{What must stay specific to each opening?}
+In the \quick{example}{Desert 1 example}, two laps supply four ways to
+play eight seconds of controls. Each can be tried on either opening before
+replanning. The same eight outcomes answer two different questions. Which
+choices remain when both openings have to start alike? Which remain when
+they only have to end alike?
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/sharing-example.pdf}
+\Description{Desert 1. The same eight outcomes, grouped by first and last supplier. Neither first block can take both openings to a finish. Sharing either last block can.}
+\caption{Each opening is a row. Finish times are in seconds. Dashes
+mark failures. Multiply the counts within each group to count joint
+assignments finishing both cars. Plotting code by OpenAI Codex.}
+\end{figure}
+
+\topic{From hindsight to a decision}
+The \quick{weights}{weighting checks} address repeated openings.
+The \quick{flip}{Desert 5 reversal} shows how changing just the guiding
+lap can reverse the ordering. Compare the \quick{rule}{choices possible
+before search} with the \quick{targets}{lap-time comparison} and
+\quick{cost}{work limits}.
+
+The \quick{prospective}{fresh experiment} uses the fastest archived
+starting laps on the same tracks. We call this set Fastest here and Fresh
+in the article. Of 112 attempted pairs, 69 qualified. Last allowed 99
+finishes and First 75, counting both openings. Taking the faster saved
+lap's ending gave 88. Trying two replays to choose an ending gave 82,
+contrary to prediction. Keeping each lap's own controls gave 122.
+
+On Nine we also tried \quick{segments}{all six ways} of sharing
+two out of four two-second blocks. Both cars could finish on 17--19
+pairs when sharing the first block and 39--42 when free to differ
+there. Just two pairs separated the two highest totals. We then
+tested \quick{keep}{two smaller searches} with a common ending and
+\quick{swap}{a swap of the same two windows}.
+
+With \quick{rounds}{new search draws}, reusing any of the first round's
+best Last choices still beat First optimised anew on each of three
+repeats. The \quick{map}{pair-by-pair results} show where the choice
+had to change to keep winning. The \quick{overlap}{selection checks}
+show why counting repeated openings differently can change the answer.
+
+\topic{What readers can verify}
+The \quick{joint}{counts of working choices} distinguish the chance
+of two finishes from the mean number of finishes. The
+\quick{discover}{ordered search} also pays to find them. Follow
+\quick{forecast}{one rejected forecast} through an attempted repair,
+check the \quick{records}{repeat replays} and see
+\quick{access}{how to recompute the numerical evidence}.
+
+\detail{This companion is separate from the conference article. The
+article's disclosures apply throughout. Each index entry links to its study.}
+
+\clearpage
+\pdfbookmark[1]{Early experiments and further layouts}{firstindex}
+{\LARGE\sffamily\bfseries\color{ink}Experiments and controls\par}
+\smallskip
+The original five layouts and the nine further layouts form separate
+samples. The first studies ask whether a planner can recover after an
+exchange of controls. Later studies ask which block can work on both cars.
+
+{\small\setlength{\parskip}{0pt}\setlength{\baselineskip}{11.4pt}\studyindex}
+
+\clearpage
+\studygroup{Exchange, recovery and editing}
+\input{supp-original}
+\input{supp-related}
+\input{supp-orders}
+
+\studygroup{Checkpoint cutoffs, decisions and search budgets}
+\input{supp-screen-figure}
+\input{supp-search}
+\input{supp-timing}
+\input{supp-bounds}
+\input{supp-savings}
+\input{supp-slots}
+\input{supp-horizons}
+\input{supp-fallback}
+\input{supp-screen}
+\input{supp-restarts}
+
+\studygroup{Extra time after the original limit}
+\input{supp-tail}
+\input{supp-tail-policy}
+
+\studygroup{Source selection and additional layouts}
+\input{supp-prior}
+\input{supp-layouts}
+\input{supp-new-orders}
+\studygroup{Which parts of a plan can be shared?}
+\input{supp-sharing}
+\input{supp-sharing-weights}
+\input{supp-mixed-guides}
+\addtocontents{toc}{\protect\nextindex}
+\studygroup{Shared endings and shorter blocks}
+\input{supp-endings}
+\input{supp-segments}
+\studygroup{Guidance, retention and extra attempts}
+\input{supp-guide-bounds}
+\input{supp-guides}
+\input{supp-policies}
+\input{supp-new-retries}
+\input{supp-finish}
+
+\studygroup{Faster starting laps and repeated searches}
+\input{supp-fast}
+\input{supp-streams}
+\studygroup{Choosing which two seconds to keep}
+\input{supp-keep}
+\studygroup{Recipient outcomes, work limits and ties}
+\input{supp-recipient}
+\input{supp-sharing-work}
+\input{supp-certificate}
+\input{supp-sharing-times}
+\input{supp-counts}
+
+\studygroup{Verification and access}
+\input{supp-trace}
+\input{supp-records}
+\input{supp-stock}
+\input{supp-browser}
+\input{supp-checks}
+
+\immediate\closeout\altfile
+\end{document}

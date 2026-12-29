@@ -1,0 +1,33 @@
+When Can Search Reuse a Fast Racing Replay?
+Sam Ethan Mathew, Carnegie Mellon University
+
+Build the review manuscript from paper.tex using pdfLaTeX and BibTeX. Use
+the included class and bibliography style. These unmodified files come
+from the Springer LNCS template, version 2.25 dated 3 September 2026.
+https://link.springer.com/series/558/information-for-authors-and-editors
+
+On a system with latexmk, TeX Live including newtx, booktabs, graphicx,
+url and hyperref, run the following from the extracted directory.
+
+    make
+
+Without make, use this command instead.
+
+    latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build paper.tex
+
+The PDF, bibliography and new description text are in build/. For reference,
+generated/paper.bbl and generated/DescriptionTexts.txt match the paper at
+packaging time. Leave these copies in generated/ during editing so BibTeX
+will pick up changes to references.bib. When preparing an updated version,
+use the regenerated files in build/. For an editor set up for BibTeX, select
+paper.tex as the main file. There are
+no online build steps or dependencies on the simulator, Python or private
+logs. Figure data and their generating programs are in replication.zip.
+Keep all section files, the bibliography, tables and figure directories
+together. The repository's optional check and artifacts targets require
+the larger project tree.
+
+The review copy includes the author's identity, affiliation and declarations.
+This author draft has not been submitted. Regenerate all files after
+substantive author review, revision and approval. Do not include internal
+review materials in the submission.

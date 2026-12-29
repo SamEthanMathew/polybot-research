@@ -1,0 +1,36 @@
+\subsection{Exchanges Near the Finish}
+
+Repeat the exchange at $T-8$\,s, $T-3$\,s and $T-1$\,s, playing
+each car's own controls to the cut. At the last cut the actual
+times still needed by the originals ranged from 963 to 1,279\,ms.
+At each cut the cars agreed on the next checkpoint. All 244 exchanges
+at every cut changed an input before the earlier of the receiver's
+original finish and the end of the exchanged run. Median delays
+to the first change were 325.5\,ms at $b$, then 41, 4 and 1.5\,ms.
+
+\begin{table}[tb]
+\caption{Finishes in 244 cases per cut and policy. Cross gives all
+exchanges, split into Near (within 2\,m and $30^\circ$) and Other.
+Distance is the median at the cut. Kept counts exchanges still
+beating $T$ among 22 previously improved laps. The last columns
+give the two simple actions.}
+\label{tab:late}
+\input{tables/late}
+\end{table}
+
+At the last cut 176 exchanges finished, including 134 of 188
+outside the tolerance region (Table~\ref{tab:late}). At least
+one direction finished in 121 of 122 pairs. Of these 176 finishes,
+76 tied the receiver's original time. None of the 273 successful
+late exchanges beat it. Tightening the final limit to $T+300$\,ms
+leaves 0, 2, 91 and 174 finishes at the four cuts.
+
+Would a simple action do as well? In an exploratory check we
+either repeated the receiver's last input (Hold) or applied
+only throttle with neutral steering (Throttle). Both had the same
+$T+2$\,s limit. With one second left, a pairwise comparison found
+75 finishes with exchange but not Hold and 29 with Hold but not exchange.
+With three seconds
+left, the exchange gave 94 finishes, Hold two and Throttle none.
+Neither simple action finished in any of those 94 cases. Comparing
+cuts also changes the road location and the cars' states.

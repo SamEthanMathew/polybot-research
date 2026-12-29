@@ -1,5 +1,11 @@
 # Exploration research: toward optimal PolyTrack laps
 
+**December 17 update** — [Paper directions and related work](paper-directions-2026-12-17.md) · [Completed mechanism study](mech-eval-report.md) · [Current claims](../paper/outline.md)
+
+**The current ACG 2027 manuscript is [Can Nearby Racing States Share a Continuation?](acg-followup/README.md)** The [research record](acg-followup/work-log-28.md) tracks the new comparisons. The [earlier paper](../paper/acg2027/extension/README.md) used the [300-job comparison](../../results/research/acg2027/) and [offline checks](../../results/research/acg-audit/).
+
+## Original programme
+
 Started 2026-11-03. Target track: **Summer 5** (world record 49.815 s, top-50
 spread 0.69 s, 1,644,842 leaderboard entries on export day).
 

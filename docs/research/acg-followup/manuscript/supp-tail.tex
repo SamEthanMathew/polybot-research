@@ -1,0 +1,117 @@
+\newstudy{Allowing more time after exactly the same drive}
+
+Giving a search more time at the outset can change its earlier choices.
+Instead take all 976 three- and eight-second assignments with intermediate
+cutoffs disabled. Regenerate the selected actions from the logged choices.
+Retain all 591 finishes. For each of the other 385 attempts preserve every
+input through $L=T+300$\,ms. The extension can only change what follows.
+
+\resulttable{tail-outcomes}{Each row has 244 assignments. Old counts the
+finishes already obtained. The four columns after Limit partition the
+original timeouts by their late finishes under aligned playback (A) and
+further Standard search (S). The final columns add these finishes to Old.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth]{figures/late-finishes.pdf}
+\Description{Among three-second timeouts, aligned replay and Standard add 16 and 17 own finishes and 29 and 38 borrowed finishes. At eight seconds they add 11 and 11 own finishes and 22 and 24 borrowed finishes.}
+\caption{Cumulative late finishes against time beyond $T$, in milliseconds.
+Curves start at the original $300$\,ms allowance. Each branch runs towards
+$T+2{,}000$\,ms. Earlier reporting thresholds read the same trajectories.
+Plotting code by OpenAI Codex.}
+\label{supp:tails}
+\end{figure}
+
+The aligned branch follows the starting lap continuously from $L$, using
+the nearest position within four seconds initially and 60\,ms thereafter.
+Standard begins a new decision there and can make one more after one
+second. It resumes the original draw stream. Both branches retain the
+game checkpoints, omit intermediate timeouts and get 1,700 additional
+milliseconds of game time. Only executed finishes count. The 78 aligned finishes also succeeded with
+Standard. In 74 of these, the aligned candidate could finish in the first
+commitment. Standard had to choose a finish at least as fast in those cases.
+
+\newstudy{How much could the final choice change the gap?}
+
+\resulttable{tail-stages}{Eight borrowed seconds. Group the attempts without
+intermediate cutoffs by where their historical counterparts \emph{with}
+cutoffs stopped. Old and Limit describe the unguarded attempts. The
+remaining columns have the same meaning as in Table~\ref{supp:tail-outcomes}.}
+
+Let $O_h$ and $X_h$ be finish counts for own and borrowed playback.
+The numerator of the change in the gap, with denominator 244, is
+\[
+  C=O_8-X_8-O_3+X_3=220-23-211+137=123 .
+\]
+Retaining earlier finishes, even if all 33 remaining $O_3$ attempts
+succeed, at least 90 of the 221 remaining $X_8$ attempts must finish to
+erase this difference. Any extra $O_8$ or $X_3$ finish raises the number
+required. This is a necessary count, independent of the extension policies.
+
+\resulttable{tail-offsets}{Inclusive allowance after $T$ in ms. A and S give
+the numerator with each extension applied throughout. Min and Max give
+its extrema on choosing either branch separately for each timeout.
+The right columns convert counts to percentage points.}
+
+For the minimum, count an added finish for the positive terms only if
+both branches finish. For the negative terms count either branch. Reverse
+these choices for the maximum. Each discordant timeout expands this range
+by one. These bounds allow hindsight over two measured continuations,
+without giving either control over earlier decisions.
+
+\resulttable{tail-bounds}{At the final allowance of 2,000\,ms. Here N is
+the number of receivers in the group. Old, A, S, Min and Max give signed
+numerators before and after extension. Divide by the group size and multiply
+by 100 for percentage points.}
+
+\newstudy{Which timeouts were close to a finish?}
+
+\topic{Progress through the checkpoints}
+After seeing the extension results, we examined all the strictly timed
+crossings in the reconstructed histories. A crossing is late if its
+tick exceeds the starting lap's corresponding tick by more than 2,000.
+This comparison uses actual crossing times even though the search
+ignored intermediate cutoffs. Missing means at least one checkpoint
+remained at $L$. No extension crossed another checkpoint.
+
+\resulttable{tail-checkpoints}{All 385 timeouts, across both durations and
+assignments. Early, First, Later and Limit locate the end of the original
+run \emph{with} cutoffs. Same counts identical sequences of decision times,
+selected indices and draw totals with and without cutoffs. A and S count
+the two branches' new finishes.}
+
+Of 98 original final-limit cases, one took a different path without
+cutoffs. On Winter~3, seed~10, worker~5, the Standard receiver borrowed
+for three seconds. At 24,000\,ms the selected index changed from 40
+to 53. The fifth checkpoint came at 28,024\,ms against a deadline of
+27,896. Neither extension finished.
+
+\topic{An arithmetic limit on extension without further crossings}
+Among the 33 own timeouts at three seconds, 20 had passed all checkpoints.
+Among 221 borrowed timeouts at eight seconds, 36 had. Even if every one
+of those cases could finish, and no other cell improved, the numerator
+would be at least $123-20-36=67$, or 27.5 percentage points. This bound
+assumes no new checkpoint crossings. More generally, the 90 additional
+eight-second borrowed finishes needed to erase the contrast must include
+at least $90-36=54$ of the 185 still missing a checkpoint.
+
+\topic{Reconstruction and cost}
+We regenerated the candidates at each logged choice and executed the recorded
+winner. The 591 earlier successes matched their full saved inputs. The 385
+timeouts had no archived full-input digests. Their reconstructions replayed
+uninterrupted from zero to the same exposed endpoint. This checks internal
+consistency. It cannot establish identity with an unavailable historical
+recording.
+
+We also rescored the full earlier search without cutoffs for five
+preselected timeouts and, post hoc, all 98 whose guarded attempts
+had reached the limit. In this second set all 2,298 choices and
+2,826,008 executed inputs matched the reconstruction, including the
+histories of every late finish. The other 282 timeouts use the logged
+winners and direct replay.
+
+The extensions shared 26,075,080 setup steps. Both began from the same
+saved linear memory and car record. The snapshot omits JavaScript globals.
+Aligned playback used another 544,324 steps and Standard 97,528,018.
+Additional replay cost 53,227,736 steps plus 168 verifier calls. There were
+108 distinct late solutions by track, time and inputs.

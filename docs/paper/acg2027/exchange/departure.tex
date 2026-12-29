@@ -1,0 +1,25 @@
+\subsection{Exchanging Two Edited Laps}
+
+Does the opening failure depend on Standard keeping the unedited
+segment? At each of the 200 splits take one representative of each
+distinct edit whose inputs differ from the unedited segment, whose
+rollout has a finite score and ends inside the tolerance region
+(median 85 edits). \emph{Forced} chooses Standard's
+best of these. \emph{Uniform} draws one uniformly on a separate
+stream. Both use Standard at every other decision.
+
+\begin{table}[htbp]
+\caption{One pass per choice rule on the same 200 track--stream pairs. Gains
+include zeros. The last column gives wins, ties and losses on retained
+gain for Once against the row.}
+\label{tab:departure}
+\input{tables/departure}
+\end{table}
+
+Once and Forced chose different inputs in all 200 cases but tied on
+retained gain in 176 (Table~\ref{tab:departure}). The difference
+summed to 23\,ms, with opposing signs on Summer~5 and Desert~1.
+Both finished in 112 pairs, sharing 104 Once laps with the earlier
+study. Their median separation at $b$ was 1.19\,cm. We repeated
+the opening exchange with the same $T+2$\,s limit. All 224 originals
+reproduced, including 24 that improved. No exchange finished.

@@ -1,0 +1,52 @@
+\newstudy{Which decisions account for the saving?}
+
+The checkpoint rule can end one candidate simulation early. When every
+candidate stops before the scoring boundary, it also ends the pass.
+These effects have different implications for computation. We examined the
+step counts after seeing the outcomes.
+
+\topic{An accounting identity}
+Pair two attempts with the same assigned controls, receiver and search
+stream. Let $A_0$ and $A_1$ contain the scheduled ticks at which a
+decision was attempted without and with cutoffs respectively. For a shared
+tick $a\in A_0\cap A_1$, let $R_i(a)$ be the rollout steps for 129
+candidates and $C_i(a)$ the steps replaying the selected action, zero
+when the pool is empty. The recorded steps per call are
+$W_i(a)=R_i(a)+C_i(a)$. With $\Delta$ denoting the value without
+cutoffs minus the value with cutoffs, the total difference is
+\[
+ \Delta W = \Delta P
+ + \sum_{a\in A_0\cap A_1}\!\!\bigl(\Delta R(a)+\Delta C(a)\bigr)
+ + \sum_{a\in A_0\setminus A_1}\!\!W_0(a)
+ - \sum_{a\in A_1\setminus A_0}\!\!W_1(a).
+\]
+$P$ measures fixed playback. Reference construction cancels. Recover $C_i(a)$
+from the selected index, commitment length and actual end tick.
+Subtract this from the logged call cost to recover $R_i(a)$. We checked
+the identity for each assignment.
+
+\resulttable{cost-long}{Ordinary scoring. Both, Off and On count decision times
+shared or reached only with cutoffs disabled or enabled, respectively.
+Roll and Act give the two differences at shared times, in millions of steps.
+Later gives the net difference at unshared times in the same units.
+The final column is Later as a percentage of all steps saved.}
+
+\topic{Eight seconds of borrowed playback}
+There were 1,470 calls in common. The extra work there was 37,402,445
+simulation steps for rollouts and 189,000 for commitments. Fixed playback
+contributed 6,396. The 5,173 additional decisions cost 2,459,855,892
+steps. This last component dominates even though every shared time with an
+empty pool counts in the shared column, including its 129 failed candidates.
+
+\topic{How far does the accounting reach?}
+Of 21,835 shared decision times in the four conditions, both policies chose
+an action at 21,554. In 41 of these the selected slot numbers differed.
+These changes occurred in seven attempts, all failures either way. Excluding
+the seven changes the aggregate share attributable to additional decisions
+from 98.19\% to 98.23\%. Equal slot numbers need not mean identical states or
+controls. An early stop on an unedited rollout can change the template for
+edits. The comparison measures net work at shared times, including any
+changes in the simulated trajectories.
+
+\detail{See \texttt{transitions/work-partition.csv}, the exact totals in
+\texttt{transitions/work-partition.json} and the independent review.}

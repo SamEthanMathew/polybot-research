@@ -1,0 +1,137 @@
+\section{Exchange on Nine Further Tracks}\label{sec:additional}
+
+Nine excludes Summer~4 used for tuning and Desert~3 and
+Winter~1 for pilots. We required distinct prefixes, two
+finishes with over eight seconds left after $b$ and no
+checkpoint over two seconds late. All 54 double successes
+in 72 pairs (eight per track) qualified. All were nearby
+without filtering (median 2.69\,cm). Cuts at 1--4\,s gave
+19 Standard and 54 Once prefixes. All 108 originals and no
+whole exchanges finished by $T+2$\,s.
+
+All 216 mixed attempts played four borrowed seconds.
+Late gave 52 finishes versus 14 early. Equal Standard prefix
+weights reduced the 35.2-point gap to 20.9. In 52 pairs each
+opening had a success. A common window lost a finish in 37.
+Last restored it in 22, First in none. Probe beat Fast on ten
+pairs and lost on two, using 7.35\% more work.
+
+\begin{table}[b]
+\caption{Changing the guiding lap on Desert~5, replicate~1.
+From A and From B list successful windows. The last columns
+give First/Last finish counts across all 108 receivers and
+the 44 with three distinct guides.}
+\label{tab:flip}
+\input{tables/guide-example}
+\end{table}
+
+\subsubsection{Changing the Goal or Guide.}
+A tie can hide a cost. On Summer~7 in Five (seed~10,
+worker~4), First kept both fastest finishes. Last cost at
+least 130\,ms on A. On Nine changing only the guide for
+proposals, matching and scoring kept Last ahead overall
+but reversed one pair on Desert~5 (Table~\ref{tab:flip}).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/agreement.pdf}
+\Description{Two shared positions out of four. On Nine, sharing the first position permits 17 to 19 pairs with two finishes, against 39 to 42 when the first may differ. For two four-second blocks on Fresh, the full range of fixed-order results for Last lies at or above First. Last reaches 31 pairs, First seven.}
+\caption{(a) Pairs permitting two finishes when the numbered
+two-second blocks must agree. Bars show fractions of each set.
+(b) Fresh, two four-second blocks. Bands span 128 fixed search
+orders per restriction including the cost of failures.
+Plotting code by OpenAI Codex.}
+\label{fig:agreement}
+\end{figure}
+
+\subsubsection{Which Two of Four?}
+Split eight seconds into four two-second blocks. Knowing four
+of 16 windows per opening, we predicted sharing positions 3 and 4
+would allow both to finish on strictly more pairs than any
+other two positions. Each restriction permits 64 joint choices
+(Fig.~\ref{fig:agreement}a). After testing the other twelve windows,
+sharing 3 and 4 led sharing 2 and 4 by 42 to 40 pairs (three
+gains, one loss). Omitting Summer~1 erased the lead.
+Of 35 pairs permitting two finishes but lacking a common
+window, 33 required each car's own first two seconds.
+
+To halve the trials with positions 3 and 4 shared, fix position~1
+to each car's own inputs. This retained 41 of 42 pairs at
+71\% of the steps. Fixing position~2 retained 38 at 54\%
+(both post hoc).
+
+\section{Predictions on Fresh Searches}\label{sec:faster}
+
+Before generation we predicted more finishes under Last than
+First, more under Probe than Fast and a Coin expectation above First.
+On the same 14 tracks we used each track's fastest archived lap,
+eight fresh stream pairs and the eligibility rules from Nine. Of 112
+pairs, 69 qualified on 12 tracks (median 1.77\,cm). Twelve
+of 18 Standard prefixes recurred from earlier work, covering
+57 pairs. No Once prefix recurred. No whole exchange finished
+by $T+2$\,s. Laps, streams and selection changed together.
+
+Last beat First in 24 pairs across ten tracks without a loss
+(Table~\ref{tab:sharing}). Its 17.4-point lead was 15.9 weighting
+tracks equally and 17.6 weighting Standard prefixes equally.
+Last led 17 to 14 in the 12 pairs with two new prefixes.
+Coin also beat First in expectation.
+
+All 138 probes reached handoff. We fixed both rules' choices
+before replanning. Fast preserved two finishes in 17 of the 24
+pairs, Probe in 14. Overall Probe beat Fast in six pairs
+and lost in eleven, once by two finishes. It used 1.23\% less
+work and improved 21 receivers' saved times against 14 for
+Fast and 33 for Own.
+
+\subsubsection{Can We Keep the Same Choice?}
+After observing Fresh (round~0) we predicted Last would lead
+in each of three repeats varying only the replanning draws.
+It did, by 24, 24 and 21 finishes. Probe led Fast by seven,
+trailed by four, then led by two. Of 552 cells, 79 changed
+success status. Even the worst choices tied for Last's maximum
+on each pair in round~0 beat First optimised anew by 8, 8 and
+7 finishes in total (post hoc). Last led in all four rounds
+on 16 pairs, on 13 with one assignment.
+
+\subsubsection{Two Smaller Searches.}
+Knowing all four original windows, we recorded two predictions
+before trying the other twelve per opening on the 69 pairs
+with round~0 draws. Both cars share an ending chosen from
+AA, AB, BA or BB. Keeping position~1
+should permit both to finish more often than keeping position~2.
+Each search tries eight windows per opening, including the same
+two old ones, before selecting the best common ending. The totals
+were 43 and 39 pairs (four gains, 65 ties, no losses) against 44
+in full, costing 71.1\% and 56.7\% of all steps.
+
+We also predicted more individual finishes keeping position~1
+with a fixed ending. For faster supplier F, give ABFF to A and
+BAFF to B or swap these two windows. This gave 31 versus nine
+finishes out of 138 (26 gains, four losses). With one pair per
+Standard prefix the menu comparison could tie and the swap
+comparison reverse.
+
+\subsubsection{Paying to Find Two Finishes.}
+Search each two-block table depth first~\cite{orders}.
+Try either shared supplier (OR), requiring both openings
+(AND) to finish with either supplier of the free block (OR).
+Stop each test as soon as decided. In this retrospective
+calculation pay each trial's full cost before using its result.
+Assume order leaves outcomes and charges unchanged.
+
+Order the shared suppliers, openings per supplier and free
+suppliers per opening and shared supplier. These seven binary
+choices give 128 orders. Fix one per constraint across pairs,
+labelling laps by saved time (A first on ties). At every
+per-pair step cap on Nine and each Fresh round, even the worst
+Last order found at least as many pairs finishing both cars as
+the best First order (Fig.~\ref{fig:agreement}b). We checked all breakpoints.
+First could lead 5--3 on Five. With equal weights per Standard
+prefix on Fresh, First could lead by 1.39 points.
+
+Try the faster supplier first, recipient before donor and
+each car's own free block first. On Fresh, Last found 31 pairs in
+236 trials, First seven in 271. Last cost more (989 versus
+490 million steps). Capping trials at two instead let some
+orders give First five pairs to Last's one.

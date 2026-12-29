@@ -1,0 +1,107 @@
+\section{Experimental Design}\label{sec:methods}
+
+\paragraph{Task and verification.}
+The car must clear the checkpoints and finish as fast as possible
+using four binary controls (left, right, brake, throttle) every 1\,ms.
+Reset is disabled. We run PolyTrack 0.6.3's simulation worker and
+WebAssembly physics in Node.js. Search saves linear memory and the
+JavaScript car record. Before accepting an improvement, the coordinator
+checks its time by replay from tick zero without saved states and calls
+the game's verification routine on the serialised inputs. Both checks
+run headlessly.
+
+\paragraph{Starting laps.}
+We start with the fastest Summer~5 lap in our leaderboard snapshot
+(49\,815\,ms). Its source does not establish how it was driven.
+A frozen PolyTAS collection~\cite{polytas} supplies 37 laps on 17
+tracks. For transfer we select the four largest gaps between a track's
+slowest and fastest laps outside Summer~5. The proposal and score
+tests add Summer~5. Each starts from the slowest TAS lap on its track
+(49\,763\,ms on Summer~5). The two Summer~5 starts have identical
+inputs for the first 31\,570 ticks. We had inspected the faster targets
+and used the Summer~5 target in an earlier study. Here they establish
+achievable gains and supply no inputs, states or stopping rule.
+
+\paragraph{Fixed continuation (A0).}
+Following replay editing in Trackmania~\cite{tmi}, a worker samples a
+window length uniformly from 100--1499\,ms and a uniform start leaving
+over 50\,ms after the window. It saves the state at the start, tries up
+to 300 mutations and replays the unchanged suffix at its original times.
+It abandons a trial when an outstanding checkpoint is over 200\,ms late
+relative to the incumbent or a faster finish becomes impossible. A faster
+finish or a changed incumbent ends the batch.
+
+An edit selects left, right, brake or throttle with probabilities
+$(.3,.3,.3,.1)$. It shifts a key transition by 1--20\,ms in either
+direction (50\%), inverts the key for 5--100\,ms (35\%) or removes a
+press (15\%). Edits stay within the window and unavailable operations
+revert to inversion. A0 makes one edit and continues after edit $k$ if
+a fresh Poisson$(1)$ draw is at least $k$. M1 draws the count
+$1+\mathrm{Poisson}(1)$ once per candidate.
+
+\paragraph{Forward search (M1).}
+Each pass fixes the incumbent as reference and plans from tick zero in
+1\,s segments. At each boundary we simulate a position-aligned continuation
+and 128 mutations of its first segment, each with up to 3\,s of further
+aligned replay. Alignment applies the key state following the nearest
+reference position in three dimensions. The first lookup searches
+$\pm4$\,s around elapsed time. Later lookups search $\pm60$\,ms around
+the previous match advanced one tick. Each edited continuation restarts
+alignment after its segment. Checkpoint slack is 2\,s and the pass ends
+by reference duration $R$ plus 300\,ms.
+
+Finishes rank first by time. For an unfinished rollout at time $t$,
+the standard score to minimise is
+\[
+  J=t-u+100d+20\max(0,v_u-v)+5\theta .
+\]
+Here $u$ is the time of the nearest reference position within $\pm4$\,s
+of $t$ (times in ms), $d$ the distance in metres, $v_u$ and $v$ the
+reference and current speeds in m/s, and $\theta$ the absolute wrapped
+heading difference in degrees. We discard truncated rollouts, abandon
+the pass if none remain, and otherwise commit only the winning segment
+before replanning. The variants below implement this loop as beam search
+with width one. We retained this width after exploratory comparisons
+with wider beams on a Summer~4 TAS lap and the Summer~5 leaderboard lap.
+
+\paragraph{Proposal controls.}
+\emph{Pulse} draws $1+\mathrm{Poisson}(0.5)$ operations, each on a
+uniformly placed 50--500\,ms subwindow. With probabilities $(.5,.15,.15)$
+it perturbs steering, brake or throttle duty by a uniform $[-.3,.3]$
+increment, clipping to the feasible range. Duty is the fraction of ticks
+pressed, with steering measured as left minus right. The selected key
+is pulsed with a uniform 4--40\,ms period, carrying rounding error
+across periods. The remaining 20\% of operations shift the steering
+pattern by 1--5\,ms in either direction. \emph{Solid} uses one block per
+duty update and retains shifts. \emph{Coloured} uses the same window and
+count distributions but adds standardised Brownian noise (scale $0.43$)
+before requantising per-tick controls, adapting the correlated sampling
+idea~\cite{icem}. It selects steering, brake and throttle with probabilities
+$(.7,.15,.15)$. \emph{Key mix} uses M1 edits with key probabilities
+$(.35,.35,.15,.15)$ and converts throttle removals to inversions.
+Offline calibration (4000 proposals per base per variant) gave about
+73, 73, 74, 88 and 114 changed ticks per candidate for Pulse, Solid,
+Coloured, Key mix and M1 respectively. Pulse and Solid left inputs
+unchanged in 19\% of trials each, Coloured in under 1\%.
+
+\paragraph{Terminal scores.}
+Tracking already estimates time to go. $J+R$ is
+$t+(R-u)$ plus three penalties. With Pulse fixed, we vary the match
+and penalties, drawing on learning model predictive control~\cite{lmpc}.
+\emph{Single} stores only the reference. \emph{Multi} retains every
+reference seen by the worker and its own replayable finished passes,
+charging for trace construction. We use the nearest stored position
+within 2\,m and $30^\circ$ of heading, breaking ties by shorter time
+to go $q$. A hit scores $t+q+20\max(0,v_{\rm match}-v)$, a miss
+$J+R+1$. On the same row, Single removes exactly $100d+5\theta$ from
+$J+R$. We tried three settings on the two development starts.
+
+\paragraph{Cost.}
+Sixteen asynchronous workers share an incumbent and a budget of
+$3\cdot10^9 T/49\,815$ ticks rounded to the nearest $10^7$, for base
+time $T$ in ms. We charge worker simulation steps including reference
+construction, prefixes, rollouts and committed segments. Snapshot copies,
+score computation and coordinator verification fall outside this count.
+Workers report ticks in batches. For worker $i=0,\ldots,15$ and seed $s$,
+the random stream starts at $1000s+i$. Scheduling affects when a
+worker sees a new incumbent.

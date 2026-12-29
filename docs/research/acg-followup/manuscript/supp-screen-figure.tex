@@ -1,0 +1,37 @@
+\newstudy{What happened to the 244 borrowed windows?}
+
+After eight seconds of the other lap's controls, six playbacks have
+already passed a deadline. On a further 140 openings the first pool
+has no finite score. Only the remaining 98 commit a new action.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/screening.pdf}
+\Description{Among 244 cases after eight borrowed seconds, six stop in playback and the first pool empties for 40 during the proposal and 100 during its forecast. Of 98 that act, 49 later lose every candidate, 26 reach the limit and 23 finish. Cutoffs save 78.6 percent of simulation steps here, 3.0 percent for own playback, and 17.7 and 2.6 percent for shorter borrowed and own playback.}
+\caption{Left, outcomes after eight borrowed seconds. Cases above
+the line never commit a new action. Shading splits the same
+receivers by outcome after three borrowed seconds. Right, work
+per 244 attempts, including steps saved by cutoffs.
+Plotting code by OpenAI Codex.}
+\label{fig:comp-screening}
+\end{figure}
+
+\topic{Why the first pool can be empty}
+In 40 pools on Summer~5 every slot expired 624\,ms into the action.
+In the other 100, all proposals survived the first second but failed
+in the forecast, 1.416--3.729\,s after handoff. Shortening lookahead to
+one second let all 100 act. Within three commitments, every slot
+again expired at the predicted checkpoint and tick.
+
+\topic{An upper bound for intervening only at empty pools}
+Suppose we change the policy only where no slot scores and a first
+second is playable among the 129 proposals. Even granting a finish in
+all 100 forecast failures and all 49 later empty pools, the count
+could reach at most $23+100+49=172$. The 220 successes after own
+playback never need this intervention. The remaining gap is at least
+$48/244$ or 19.7 points. With equal track weights it is at least
+7.4 points.
+
+\detail{These counts concern borrowing the entire assigned window
+on Five. A policy changing earlier choices, adding proposals before an
+empty pool or allowing a checkpoint miss falls outside this bound.}

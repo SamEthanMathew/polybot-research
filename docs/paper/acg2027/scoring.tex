@@ -1,0 +1,135 @@
+\section{Which Changes Improve Forward Search?}\label{sec:score}
+
+\subsection{Proposals and Terminal Scores}
+
+\paragraph{Initial tests.}
+Pulse beat M1 in 17 of 25 pairs (median $+8$\,ms, 95\% interval
+$[0,14]$, $p<.0001$). Comparing to M1 edits inside the Pulse
+planning loop gave 17 wins and $+5$\,ms $[0,18]$. The comparisons
+share Pulse results and 16 of the 25 pairs of control recordings were
+byte-identical. With Pulse fixed, Multi beat
+Standard in 18 pairs ($+11$\,ms $[3,37]$, $p=.0301$). We used
+fresh seeds to test which features of these changes mattered.
+
+\begin{table}[t]
+\caption{Verified time saved relative to each TAS start in the fresh round.
+Cells show the median in ms over five runs, with the number strictly
+improving in parentheses. The first four columns use tracking score $J$.
+Standard combines Pulse and $J$. The last three columns use Pulse.}
+\label{tab:gains}
+\input{tables/gains}
+\end{table}
+
+\begin{table}[t]
+\caption{Wins, ties, losses and median paired $\Delta$ (ms) for the
+first method over 25 pairs. Pulse and Standard name the same control.
+$p_H$ follows the original paired analysis, $p_T$ uses exact tied
+ranks, $p_L$ permutes method labels within tracks and $p_B$ flips whole
+track means. The first three $p$ columns use Holm adjustment within
+each block except for the descriptive row ($^*$).}
+\label{tab:tests}
+\input{tables/tests}
+\end{table}
+
+\paragraph{Fresh comparisons.}
+Table~\ref{tab:gains} reports absolute gains and
+Table~\ref{tab:tests} the paired differences. The intervals and tests concern this fixed panel. We check dependence
+from recurring seeds below. Pulse beat Key mix 17 times without a
+loss but missed the rule against Coloured and Solid. Matching mean
+numbers of changed inputs leaves their distributions different.
+
+Multi again beat Standard, by a median 27\,ms, winning 19 pairs.
+The comparison with Single yielded 12 wins, eight losses and five ties.
+This fails to establish a benefit from retaining additional laps.
+Fallback accounted for 55.9\% of Single and 49.9\% of Multi score
+calls, counting finished and truncated rollouts in the denominator.
+
+Single improved in all 25 runs. Standard (seed 8) exceeded the known
+gap on Desert~1, saving 135\,ms where the target showed 130\,ms.
+
+\subsection{Finishes and Improvements Can Rank Methods Differently}
+
+On Winter~5 Single reduced the median share of passes finishing from
+79.7\% to 11.7\% yet won all five pairs by a median 54\,ms
+(Fig.~\ref{fig:score}). On Desert~1 the share fell from 87.5\% to
+18.5\% and Single lost all five by a median 38\,ms. Single won five
+pairs each on Winter~3 and Summer~7 and three on Summer~5. These rates
+include passes interrupted at shutdown. Later incumbents differ.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/scores.pdf}
+\Description{Dots and squares show paired time savings with the two alternative scores relative to Standard. Single wins every pair on both winter tracks and Summer 7, but loses every pair on Desert 1. The right panel shows lower median completion under Single than Standard on every track.}
+\caption{Fresh score comparisons with Pulse. (a) One mark per seed.
+Positive differences favour the alternative score. Slight vertical
+offsets separate close values. (b) Median over five per-run percentages
+of search passes that reached the finish.}
+\label{fig:score}
+\end{figure}
+
+\paragraph{Before any history is available.}
+On the first pass each worker uses the starting lap and the same
+initial random stream across methods (Table~\ref{tab:passes}).
+Single and Multi store only that lap. Their 400 logged outcomes agree.
+
+Reconstructing all 400 Standard--Single pairs from their seeds
+matched 255 failures and 545 finishes. The finishes passed replay
+from tick zero and offline verification. With equal pass counts
+Standard used 6.16 billion ticks and Single 6.02 billion.
+
+\begin{table}[t]
+\caption{First passes on fresh seeds. Of 80 workers per track and
+score, Fin.\ counts finishes, Tie and Gain count finishes equal to or
+faster than the base respectively. At right, win/tie/loss counts compare
+the best of the 16 first passes per run (base retained) and the final
+verified result, each across five paired seeds.}
+\label{tab:passes}
+\input{tables/passes}
+\end{table}
+
+Standard improved on 21 of 360 finishes (5.8\%) and Single on 33 of
+185 (17.8\%). The two scores select different sets of finishes.
+Counting all 400 attempts per arm gives improvement rates of
+5.25\% and 8.25\%.
+
+Standard copied every input in 108 of its 111 ties. These include
+all 70 ties among 72 finishes on Winter~5. On Winter~3 all 62
+finishes were slower. Standard never improved on either track.
+Single improved twice and twelve times respectively. On Desert~1
+the improvement count fell from 13 of 80 to five under Single.
+
+\subsection{How Dependent Are the Results on the Analysis?}
+
+\paragraph{Pairing and ties.}
+Repeating five Standard seeds each on Summer~5 and Winter~3 gave
+identical final times in five of ten searches. Within-seed standard
+deviations, estimated by dividing the standard deviation of differences
+by $\sqrt{2}$, were 5.54 and 3.26\,ms. Over all matchings within tracks,
+Pulse beats Key mix 15--17 times and Multi beats Standard 16--20 times.
+
+The original signed-rank calculation uses an untied null distribution.
+Enumerating signs of nonzero midranks changes no decision. We also
+combine the distributions of summed differences over all 252 assignments
+of five runs per arm on each track. Both positive results survive this
+check assuming exchangeable labels within track and independent
+permutations across tracks.
+
+\paragraph{Shared streams.}
+The same worker seeds recur across tracks. Dependence could undermine
+the independence assumptions of the paired tests, bootstrap and label
+permutations. Averaging over tracks separately at each seed, Pulse
+gained 7.0--37.4\,ms over Key mix and Multi gained 15.0--28.2\,ms over
+Standard. All five seed means favour each tested method. Flipping
+the signs of whole seed groups gives a two-sided $p=.0625$ for both,
+the smallest attainable with five groups.
+
+\paragraph{Track and clock sensitivity.}
+For Multi versus Standard, flipping track means gives $p=.1875$.
+Excluding the development track Summer~5 leaves 15 wins, one tie
+and four losses (median $+31$\,ms). Omitting Winter~3 instead reduces
+the mean gain from 20.72 to 11.50\,ms ($p=.113$ unadjusted).
+To include costs outside the tick budget, we truncated all 30 fresh runs per track
+at the shortest recorded wall duration on that track. Multi still
+won 18 of 25 pairs against Standard (median $+25$\,ms). Pulse versus
+Key mix weakened to 13 wins ($+2$\,ms). Machine contention limits the
+interpretation of this retrospective clock comparison.

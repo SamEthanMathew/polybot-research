@@ -1,0 +1,52 @@
+\newstudy{Checking rejected choices without restoring a snapshot}
+
+The game verifier cannot check a rejection. We implemented a second
+calculation of proposals and scores and drove fresh cars from the start.
+This shares the offline game engine, decoder and edit primitives.
+
+\topic{Every original first rejection}
+The schedule contains the 140 empty first pools after eight borrowed
+seconds, the six assignments ending before that decision and ten positive
+controls. The controls use both receiving directions of the first eligible
+pair in seed and worker order on each track, playing their own windows.
+We drove the full history from tick zero on a fresh car per slot.
+All 18,060 rejections reproduced the logged checkpoint, stopping tick and
+reason. Work and draw counts agreed. All six early stops and ten positive
+choices matched, including each positive commitment.
+
+\topic{How many actions were distinct?}
+Count different planned one-second inputs within each pool, then count
+again using only the part simulated before a stop. In the 100 pools
+expiring in the forecast, 12,900 slots gave 8,877 different actions by
+either count. In the 40 Summer~5 pools, 5,160 slots gave 4,215 planned
+and 3,484 simulated. Of 5,120 edits there, 906 matched the unedited
+sequence throughout the planned second. Another 706 differed only
+after the stop. The 140 pools tested 56--116 distinct action prefixes
+each. Equal action prefixes can lead to different forecasts.
+
+\topic{A technical stop and a revised check}
+The second positive control stopped before any of the target failures had
+run. A digest of the returned state buffer after the identifier changed
+across cars. A separate diagnostic used 129 fresh handoffs on that case.
+The decoded record ended at byte 208 of a 227-byte allocation. Relative
+to the first handoff, all 128 others agreed after the identifier through
+the final control field. The 19 trailing bytes differed in 126 comparisons.
+
+We retained the initial attempt and repeated the schedule using the actual
+record length at each step. That length varies with contacts, flags and
+impulses. All 19,210 repeated comparisons agreed on the used bytes
+after the identifier. Trailing bytes differed in 2,906. This check does not
+cover hidden memory. Repeating all 156 cases took 226,179,528 steps.
+Work before the interruption is bounded for the failed case.
+
+\topic{Independent calculation for short scoring}
+Before seeing the complete short experiment, we chose one pair per track
+by label order. Both receivers, both assignments and both cutoff settings
+gave 40 runs. Rescoring 82,431 slots from saved states reproduced all
+639 decisions, including 83 ties for best and 17 empty pools. Direct replay
+matched all 40 paths (17 empty stops, 19 timeouts and four finishes).
+
+At the final decision in each run, fresh cars from tick zero reproduced
+all 5,160 slot evaluations of the second implementation. This check and
+the reconstruction used 209,199,036 steps. The original logs permit
+comparison of choices and charges only, without the full score vectors.

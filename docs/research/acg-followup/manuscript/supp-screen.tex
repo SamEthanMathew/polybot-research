@@ -1,0 +1,34 @@
+\newstudy{Should the planner start searching?}
+
+At handoff $t$, match the nearest starting-lap position at tick $u$ within
+4,000 ticks of $t$. Traversing the rest of this lap in the recorded time gives
+an estimate $t+(T-u)$. We ask when a planner could decline a pass at this point.
+All admitted searches follow the original rule with checkpoint cutoffs.
+
+\resulttable{screen-original}{Five original tracks. Of $N$ playback assignments,
+At reach a decision and Fin finish under ordinary search. Stop counts searches
+declined. Lost gives finishes foregone. Wins and ms give improvements on $T$
+foregone and their total. Steps are millions saved. Saved is a percentage of
+the measured cost including reference and playback. All includes the 488 own
+assignments, none of which was declined.}
+
+\topic{Two fixed tests and a comparison at equal counts}
+Lag stops if $t-u>300$\,ms. Score stops if $J>300$\,ms using the starting lap.
+Because penalties are nonnegative, Score rejects every case Lag rejects.
+Rank declines the highest scores within each track, duration and assignment
+type, matching the Lag count in each group. Ties favour earlier seeds, then
+workers and Standard receivers. Rank needs a batch of handoffs.
+
+\resulttable{screen-original-tracks}{After eight borrowed seconds. Each rule gives
+the number declined, finishes lost and percentage of steps saved.}
+
+Lag and Rank agreed on 152 rejections and each denied six others.
+Neither lost a finish. Score denied 34 more than Lag, including five finishes
+slower than $T$. Of 158 Lag denials, 139 were first empty pools, 13 later empty
+pools and six timeouts. Desert~1 contributed 73.85 of the 110.75 million steps
+saved. On Winter~3 the baseline had no borrowed finish to lose.
+
+Seeing these data motivated the test on additional layouts. Declining to search
+gives up the attempt. No screen guarantees that the car cannot finish.
+
+\detail{See \texttt{transitions/screen.csv} and \texttt{layouts/screen-plan.md}.}

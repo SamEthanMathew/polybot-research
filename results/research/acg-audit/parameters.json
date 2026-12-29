@@ -1,0 +1,345 @@
+{
+ "442cdde272bb89f7292928c6480bef8b57d4a44e4194292875e58c79f3bbb136": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "start": "frame0",
+  "candidates": 128,
+  "log_candidates": null
+ },
+ "167a48132aedb027e08b886c4c71ab7e6d40579bfa06f70009f55d3c7cc0d23a": {
+  "window_ms": [
+   100,
+   1500
+  ],
+  "candidates_per_window": 300,
+  "shift_ms": 20,
+  "flip_ms": [
+   5,
+   100
+  ],
+  "op_probs": {
+   "shift": 0.5,
+   "flip": 0.35,
+   "remove": 0.15
+  },
+  "key_probs": [
+   [
+    8,
+    0.3
+   ],
+   [
+    2,
+    0.3
+   ],
+   [
+    4,
+    0.3
+   ],
+   [
+    1,
+    0.1
+   ]
+  ],
+  "extra_edits_poisson_mean": 1,
+  "checkpoint_slack_ms": 200,
+  "prune_lag_ms": 0,
+  "log_lag": false
+ },
+ "90d49826ba2b8ae6bdc5a76c9b52b5c5dc249515a6557b91a2be068b21dfe2f8": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "start": "frame0",
+  "candidates": 128,
+  "log_candidates": "runs/research/summer-5/phase4/p4b/logs/m1-seed8",
+  "ranker": null,
+  "pool": null,
+  "top": null,
+  "edit_params": "phase2"
+ },
+ "b64dc9192a63a98d7d420650265a1813a551613ecd60cc48d03e23270674cfe8": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "start": "frame0",
+  "candidates": 128,
+  "log_candidates": "runs/research/summer-5/phase4/p4b/logs/m1-seed9",
+  "ranker": null,
+  "pool": null,
+  "top": null,
+  "edit_params": "phase2"
+ },
+ "608b31a35f3b90c9f9efe342bfb3566cdfd22365e48a5e5ca1d9b69d357eea96": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "start": "frame0",
+  "candidates": 128,
+  "log_candidates": "runs/research/summer-5/phase4/p4b/logs/m1-seed10",
+  "ranker": null,
+  "pool": null,
+  "top": null,
+  "edit_params": "phase2"
+ },
+ "a17c73dfb15d51cfdcd50ee0087853ef79cdf0400b111ea09d3221c354fcd3b2": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "start": "frame0",
+  "candidates": 128,
+  "log_candidates": "runs/research/summer-5/phase4/p4b/logs/m1-seed11",
+  "ranker": null,
+  "pool": null,
+  "top": null,
+  "edit_params": "phase2"
+ },
+ "c505861be618f3df15e36e5cced531c35020b8dd72eb096561a281e897e7c592": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "start": "frame0",
+  "candidates": 128,
+  "log_candidates": "runs/research/summer-5/phase4/p4b/logs/m1-seed12",
+  "ranker": null,
+  "pool": null,
+  "top": null,
+  "edit_params": "phase2"
+ },
+ "eb4346b87e430d895c1e60daabe4ceeeaede59cb47abb302decdfdd2cd958551": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "start": "frame0",
+  "candidates": 128,
+  "log_candidates": null,
+  "ranker": null,
+  "pool": null,
+  "top": null,
+  "edit_params": "phase2"
+ },
+ "dfc5742bb3eec78e6ea72c200c29660369d7799cdf8a8177cf47799c987b6984": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "beam": 1,
+  "proposals": "pulse",
+  "candidates": 128,
+  "pulse": {
+   "windowMs": [
+    50,
+    500
+   ],
+   "periodMs": [
+    4,
+    40
+   ],
+   "dutyDelta": 0.3,
+   "phaseMs": 5,
+   "opProbs": {
+    "steer": 0.5,
+    "phase": 0.2,
+    "down": 0.15,
+    "up": 0.15
+   },
+   "extraOpsPoissonMean": 0.5
+  }
+ },
+ "a95c82b9022db2481c32b70b8b0743cd4c9a5a3547522e4cea79a4074b0c197a": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "beam": 1,
+  "proposals": "random",
+  "candidates": 128,
+  "pulse": null
+ },
+ "228b79c7716f7e3a426f494223a1287328d75436dde2728b0b1648f7d6a7bd17": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "beam": 1,
+  "proposals": "pulse",
+  "candidates": 128,
+  "pulse": {
+   "windowMs": [
+    50,
+    500
+   ],
+   "periodMs": [
+    4,
+    40
+   ],
+   "dutyDelta": 0.3,
+   "phaseMs": 5,
+   "opProbs": {
+    "steer": 0.5,
+    "phase": 0.2,
+    "down": 0.15,
+    "up": 0.15
+   },
+   "extraOpsPoissonMean": 0.5
+  },
+  "value": "safeset",
+  "safeset": {
+   "radius": 2,
+   "headingTolDeg": 30
+  }
+ },
+ "d04370d34219fcb5c07d3f818bcd043b5965cf244a5046a5ecaca392067888cb": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "beam": 1,
+  "proposals": "colored",
+  "candidates": 128,
+  "pulse": null,
+  "colored": {
+   "windowMs": [
+    50,
+    500
+   ],
+   "sigma": 0.43,
+   "opProbs": {
+    "steer": 0.7,
+    "down": 0.15,
+    "up": 0.15
+   },
+   "extraOpsPoissonMean": 0.5
+  }
+ },
+ "4315a0fde070e265245930a432308525f19c8789b8d2d5d1cf45d4e512ffbbe4": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "beam": 1,
+  "proposals": "keymix",
+  "candidates": 128,
+  "pulse": null,
+  "keymix": {
+   "window_ms": [
+    100,
+    1500
+   ],
+   "shift_ms": 20,
+   "flip_ms": [
+    5,
+    100
+   ],
+   "op_probs": {
+    "shift": 0.5,
+    "flip": 0.35,
+    "remove": 0.15
+   },
+   "key_probs": [
+    [
+     8,
+     0.35
+    ],
+    [
+     2,
+     0.35
+    ],
+    [
+     4,
+     0.15
+    ],
+    [
+     1,
+     0.15
+    ]
+   ],
+   "extra_edits_poisson_mean": 1,
+   "no_remove_bits": 1
+  }
+ },
+ "45e6ed2975de6c654f8349bf4fe92324901ac9f6126c0991c6ed47642c8a4fd5": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "beam": 1,
+  "proposals": "solid",
+  "candidates": 128,
+  "pulse": null,
+  "solid": {
+   "windowMs": [
+    50,
+    500
+   ],
+   "periodMs": [
+    4,
+    40
+   ],
+   "dutyDelta": 0.3,
+   "phaseMs": 5,
+   "opProbs": {
+    "steer": 0.5,
+    "phase": 0.2,
+    "down": 0.15,
+    "up": 0.15
+   },
+   "extraOpsPoissonMean": 0.5,
+   "solid": true
+  }
+ },
+ "c0dcfd17a96c555cd416028c5c17f1673474a1289a91d2e335f4aa09df14481b": {
+  "segment": 1000,
+  "horizon": 3000,
+  "metrePenaltyMs": 100,
+  "speedPenaltyMs": 20,
+  "headingPenaltyMs": 5,
+  "beam": 1,
+  "proposals": "pulse",
+  "candidates": 128,
+  "pulse": {
+   "windowMs": [
+    50,
+    500
+   ],
+   "periodMs": [
+    4,
+    40
+   ],
+   "dutyDelta": 0.3,
+   "phaseMs": 5,
+   "opProbs": {
+    "steer": 0.5,
+    "phase": 0.2,
+    "down": 0.15,
+    "up": 0.15
+   },
+   "extraOpsPoissonMean": 0.5
+  },
+  "value": "tube",
+  "safeset": {
+   "radius": 2,
+   "headingTolDeg": 30
+  }
+ }
+}

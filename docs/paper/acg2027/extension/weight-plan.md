@@ -1,0 +1,15 @@
+# How much of the tracking penalty changes a decision?
+
+**Exploratory calculation, 17 December 2026 at 22:26 UTC.** The [timing check](timing-plan.md) found that a small timing correction changed 162 of 400 Relaxed commitments. Standard kept all 400. The two rules remained different throughout. This suggests looking directly at two margins in each original pool. The 400 pools were selected as the first disagreement on each original five-track stream. Every result below is conditional on these exact pools, with no interpolation, follow-up search or access to the new eleven-track outcomes. No score will be selected for further testing on that panel.
+
+## Vary the penalty continuously
+
+For each finite unfinished candidate, let K be its recorded Relaxed score, J the Standard score, and P = J − K. At a retained fraction w in [0,1] of the two gated penalties, the line is K + wP. This is the straight line between the stored floating-point scores. Keep distances, eligibility, matching, speed and proposal sets fixed. If candidate indices tie, prefer the earlier one. Use exact rational comparisons on the archived binary numbers to avoid ambiguity at ties.
+
+Calculate the entire lower envelope of the 129 score lines. Distinguish a candidate index from its class of identical committed bytes. Report the first boundary leaving the Relaxed choice as w increases from zero and the last boundary entering the Standard choice. Count intermediate choices on nonempty intervals and report outcomes exactly at the endpoints even if there is a tie. A tie only at a boundary should not inflate the count of choices on intervals. Check the envelope against direct minimisation in each open interval, and check candidates at w = 0, .001, .01, .05, .10, .25, .50, .75, 1 directly, including tie order. Tabulate choices matching either endpoint’s inputs and all other choices. Show all streams and each track with medians and quartiles for switching boundaries. If multiple indices give the same inputs but different scores, keep every line in the minimisation and report such pools separately.
+
+## Margins against a change of inputs
+
+For each original winner, compute the score gap to the best candidate committing different inputs, allowing exact ties. If this gap exceeds 1 ms, changing every matched time by at most 0.5 ms cannot change the committed inputs. This is a sufficient condition. Count protected choices for both rules. Count tied best choices with different inputs and compare each class to the [actual rerankings](../../../../results/research/acg-extension/timing_cases.csv). Preserve the original time experiment, including the comparison of its original two candidates. Separately show how many of the 162 observed changes came from the 311 pools with a one-tick lead in matched time.
+
+This diagnostic describes the local decision under alternative weighting, without claiming improved finish times, calibrated uncertainty, a universal threshold or a recommended parameter. All five tracks use the same stream labels. The archived files suffice and the calculation costs no simulation steps.

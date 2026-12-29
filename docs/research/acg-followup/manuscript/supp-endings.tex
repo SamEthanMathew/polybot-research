@@ -1,0 +1,68 @@
+\newstudy{Choosing an ending before search}\label{read:rule}
+
+Hold each car's first block fixed to its own. If we choose A's ending,
+the assigned windows on A and B are AA and BA. If we choose B's,
+the windows are AB and BB. Only one car borrows in either case.
+Own keeps the original windows. Fast chooses the ending of the faster
+saved lap, with A first on a tie.
+
+\topic{Two short replays}
+For Probe, test A borrowing B's ending and B borrowing A's. Read the
+unrounded Standard score $J$ against the starting lap at handoff.
+The lower-scoring \emph{borrower} takes the other's ending. The other
+car keeps its own. In the Desert~1 example the scores were 102.76 on A
+and 276.62 on B, so both use B's ending. Fast would use A's.
+Both rules give two finishes on this pair.
+
+We fixed the rule and choices after seeing the starting-guide results,
+while the added mixed guides were still running. Keep those choices
+under every guide. All 352 late borrowers reached handoff. No scores tied.
+
+\resulttable{ending-results}{Individual finishes. A and B always use the
+indicated ending. Low and High choose the worse and better ending in
+each pair with hindsight. First and Last give the maxima if only the named
+block must agree. Diff restricts Nine to the 22 pairs in which all three
+guides differ.}
+
+\topic{A fair choice}
+Coin chooses a common ending by fair coin. Each receiver therefore
+borrows late half the time. Under starting guidance, expected finishes
+were $(220+176)/2=198$ and $(103+52)/2=77.5$. Both exceed First.
+Coin minus First was $+14.55$ and $+0.71$ percentage points weighting
+Standard openings equally. First exceeded Coin on six individual tracks.
+
+In the 22 pairs with distinct guides, Coin fell below First under Start
+and Once. Probe exceeded Fast under each of the three guides, yet stayed
+below Own. Under Once guidance, Probe gave 26 finishes and Fast
+21 on these pairs, below First's 28. Across all nine tracks under
+Once, Coin minus First was $+4.63$ points with equal pair weights
+but $-5.17$ points with equal Standard opening weights. The average
+ordering of these pre-search rules depends on the cases given weight.
+
+\detail{To compute the distribution over independent draws, start with
+mass one at zero. For each pair split each mass equally between adding
+the two possible counts. This assumes no independence of racing states.}
+
+\newstudy{Which pairs benefit from probing?}
+
+\resulttable{ending-tracks}{Starting guide. Diff counts donor switches.
+Win, Tie and Loss compare Probe with Fast by finishes per pair.
+Add and Drop count finishes gained and lost by Probe against Own.}
+
+On the five tracks two switches added two finishes each. On the further
+tracks one switch lost two. Probe minus Fast was $+2.05$ and $+6.48$
+percentage points with equal pair weights, $+0.92$ and $+6.22$ with equal
+track weights and $+4.01$ and $+5.73$ with equal Standard prefix weights.
+Fast gained nine and lost 27 against Own on the five tracks. It gained
+two and lost 29 on the further tracks.
+
+\resulttable{ending-cost}{Starting guide. Better, Equal, Slower and Fail
+compare with the receiver's saved lap. Gain sums positive improvements
+in ms. Search includes references, playback and replanning on the two
+assigned branches. Test charges both probes from zero under reuse of the
+starting trace. Check adds $T+3F$ for a finish at $F$. Work columns
+count millions of steps, rounded separately.}
+
+\detail{Probe used 0.71\% and 7.35\% more charged steps than Fast.
+This includes differences in search. Totals omit generation, unused
+alternatives and opaque verification.}

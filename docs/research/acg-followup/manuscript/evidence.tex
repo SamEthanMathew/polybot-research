@@ -1,0 +1,727 @@
+% Private author companion. This report is separate from the ACG manuscript.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{booktabs,graphicx,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reading the PolyTrack Exchange Results},pdfauthor={Sam Ethan Mathew}}
+\definecolor{ink}{HTML}{143F46}
+\definecolor{grey}{HTML}{485559}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyhead[L]{\sffamily\small\color{ink}\textbf{PolyTrack}\quad Controlled replay exchanges}
+\fancyhead[R]{\sffamily\small\color{grey}Sam Ethan Mathew}
+\fancyfoot[L]{\sffamily\small\color{grey}Author review copy\quad\textbullet\quad Outside the conference manuscript}
+\fancyfoot[R]{\sffamily\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\newcommand{\subject}[1]{\par{\sffamily\bfseries\color{ink}\LARGE #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{ink}\large #1\par}}
+\newcommand{\detail}[1]{\par{\small\color{grey}#1\par}}
+\newcommand{\plotfile}[1]{\par\smallskip\begingroup\centering\includegraphics[width=.94\linewidth]{figures/#1.pdf}\par\endgroup}
+\input{evidence-data}
+\begin{document}
+\ifdefined\workedTable
+\subject{One disputed second on Desert 1}
+This guide follows the experiment in \emph{Can Nearby Racing States Share
+a Continuation?} Start with the first eligible pair (seed 7, worker 0).
+The starting recording takes 25.139\,s. Standard and Once independently
+finish in 25.161 and 25.216\,s. Both cars can replay their own
+remaining keys. Swapping those keys after one second leaves both short
+of the finish even with two seconds of slack.
+
+\topic{Give the planner another chance}
+\plotfile{timeline}
+\detail{Every row begins with the first second of the Once lap.
+Play zero, one, three or eight more seconds of fixed inputs. Then
+make fresh decisions. Bar length is elapsed race time. A cross marks
+a failure. The cutoff in these searches is 25.439\,s.}
+
+\topic{Read the same example in both directions}
+\workedTable
+\detail{Handoff is the time since starting the lap. Own and Other give
+the finish after replanning. Distance and heading compare two cars
+using the same donor's controls at handoff. Steps give simulation work
+in millions of ticks for own and exchanged runs, in order.}
+
+Within three seconds of playback only 27 of the 3,000 input ticks
+differ. At four seconds the Once car following Standard is just
+12.1\,cm from its donor. Only its own assignment leads to a finish.
+At nine seconds its borrowed path leaves no candidate alive in
+the first decision. The Standard car borrowing from Once can still
+act, but runs out of time. All these rows describe one pair.
+
+\topic{Guide to the comparisons}
+\textbf{Pages 2--5} cover the original exchanges, simple actions and
+input changes. \textbf{Pages 6--9} analyse recovery, proximity and
+checkpoint deadlines. \textbf{Pages 10--13} compare editing rules
+and distinguish available actions from chosen ones.
+\textbf{Pages 14--18} cover alternative choices, repeated search,
+sensitivity to shared openings and verification.
+\clearpage
+\fi
+
+\ifdefined\openingTable
+\subject{One continuation from two different states}
+Both cars start from the same recording. Standard (A) charges for distance
+and heading error. Once (B) waives these costs within 2\,m and $30^\circ$
+until the first decision that changes the inputs. It uses Standard
+thereafter. At the end of the disputed second, can we exchange the
+remaining keys without further edits?
+
+\topic{Which pairs supply two continuations?}
+\openingTable
+\detail{Each track has 40 opportunities. The counts in the four middle
+columns are mutually exclusive. $T$ is the starting time. The last two
+columns give the median separation and heading difference at the cut
+among pairs with two finishes.}
+
+\plotfile{crossing}
+\detail{Each grey point at right
+is the distance between two recipients of the same continuation at the
+same elapsed tick. Points are offset horizontally for visibility. Black marks show
+medians and the middle half. The dashed line marks 2\,m.}
+
+\topic{What do the zeros exclude?}
+The 122 successes in each diagonal cell follow from the selection rule.
+The 244 original runs represent 227 distinct combinations of track,
+cut and applied controls. All 244 exchanged combinations were distinct.
+They used only seven Standard prefixes and 122 Once prefixes. These
+are dependent cases.
+
+The 69 other available continuations also failed on transfer. A
+nearest qualifying row moved only four starting ticks in the paired
+set. Repeated position alignment changed all 244 transferred sequences.
+Neither retiming procedure produced a finish by $T+2$\,s. Both omit
+intermediate deadlines. Other forms of retiming and repair remain open.
+\fi
+
+\ifdefined\cutsTable
+\clearpage
+\subject{Moving the exchange towards the finish}
+At each cut use both original laps up to the stated time, measured on
+the common starting clock. Exchange all subsequent controls. The
+absolute tick stays fixed. Beyond the donor's original finish, hold its
+last key. Every direction uses the same final limit of $T+2$\,s.
+
+\topic{Finished exchanges by track}
+\cutsTable
+\detail{Entries give all finishes, then the counts for Standard and Once
+receivers in parentheses. Each supplies $n/2$ directions per column.
+The opening cut is one or two seconds into play. Late labels give the
+time left on the starting lap.}
+
+\topic{Were the two cars in similar states?}
+\geometryTable
+\detail{One observation per pair at each cut. Distance and absolute
+differences in wrapped heading and speed are medians. Near counts pairs
+within both 2\,m and $30^\circ$. Same CP counts identical next-checkpoint
+indices. Time left gives the range of actual durations to the two
+original finishes.}
+
+\topic{Counting the pairs instead of the directions}
+\latePairTable
+\detail{None, one and both count pairs by number of successful crosses.
+Delay is the median time to the first changed key. Tied and Faster
+compare a transfer with the receiver's original finish. A gain compares
+its time with the starting recording.}
+
+A substitution counts as changed only when the keys differ before
+the first of the receiver's original finish and the end of the crossed
+run. All 976 directed substitutions met this test. Of the 176
+finishes at the last cut, 76 tied the receiver's original time.
+Sixteen of the 22 previously improved laps kept a gain over the
+starting recording. No exchange beat the receiver's original time.
+
+Each stage uses the same selected pairs. The road, remaining choices
+and relative states also change. These observations cannot establish
+a duration at which reuse would always be safe.
+\fi
+
+\ifdefined\simpleTable
+\clearpage
+\subject{Is a late exchange better than a simple action?}
+Keep the receiver's preceding inputs. Then play the other continuation
+(Exchange), repeat the last applied control mask (Hold), or apply
+only throttle with neutral steering and no brake (Throttle).
+Use every one of the 244 receiving cases at each cut. No planner
+or intermediate deadline intervenes.
+
+\topic{Completions and changes to the original lap}
+\simpleTable
+\detail{Finished allows until $T+2$\,s. Tight only counts finishes by
+$T+300$\,ms. Changed counts alterations before the earlier of the
+receiver's original finish and the end of this run. Of these counts
+finishes among changed cases. Faster compares with the receiver's own
+time. A gain compares with $T$. All but Tight use the longer allowance.}
+
+\topic{Who finishes when the other action fails?}
+\simplePairs
+\detail{Rows compare two outcomes on the same receiver by $T+2$\,s.
+The gap is Exchange minus the stated control in percentage points.
+The same exchanges appear in both comparisons.}
+
+These exploratory controls cost \simpleSteps\ ticks across 122 pairs,
+including the two opening measurements per pair. Of 1,952 simple
+attempts, \simpleSuccesses\ produced a verified finish. The original
+exchanges were reused. The comparison asks whether a particular
+borrowed sequence helps beyond a simple action at that point on the
+track. It cannot tell us how an optimised driver would finish.
+\fi
+
+\ifdefined\speedTable
+\clearpage
+\subject{How different are the opening states and inputs?}
+Reconstruct both laps in each of the 122 pairs. The following
+measurements use the original states up to the end of the disputed
+second and the two input sequences from that tick onwards.
+
+\topic{Motion at the initial exchange}
+\speedTable
+\detail{The first three rows use the game's scalar speed field.
+For the remaining rows, divide each car's last 10\,ms of
+three-dimensional displacement by 0.010\,s. The first two of
+these rows describe the lengths of the resulting vectors. The
+last gives the length of their difference.}
+
+The four recorded wheel-contact flags agreed in \contactMatches\
+of 122 pairs. In \allContact\ pairs all four flags were set for both
+cars. The speed field and estimated motion may differ. The estimates
+average over ten ticks. These checks leave angular velocity,
+contact forces and other state variables unresolved.
+
+\topic{How many controls change?}
+\maskTable
+\detail{Count differing input ticks in the planned window, once
+per pair. Each tick contributes at most one, even if several of its
+four bits change. The complete planned window also counts for an
+attempt that stops early. Q1 and Q3 span the middle half of the pairs.}
+
+\topic{Finishing after a short substitution}
+\splitTable
+\detail{Lower includes all pairs at or below the sample median number
+of changes for that duration. Upper contains the rest. Each pair
+supplies two receiving cases. The gap is own minus other in percentage
+points under the fresh planner with intermediate deadlines.}
+
+The split describes the specific sequences available in this study.
+Track, driving state and which key changes can all affect the result.
+The analysis does not estimate the effect of changing one extra tick.
+\fi
+
+\ifdefined\releaseTable
+\clearpage
+\subject{Giving control back to the planner}
+At the opening cut run a fresh Standard pass, either immediately or
+after a fixed interval of own or exchanged controls. All checkpoint
+and finish deadlines apply during playback and search.
+
+\plotfile{recovery}
+\detail{Left, completion among 244 receivers. Right, $D(h)$ is the
+completion gap (own minus other) in percentage points. Parentheses
+give pair counts. The bar shows the 95\% interval over stream labels.}
+
+\topic{Accounting for all 1,708 attempts}
+\releaseTable
+\detail{Early counts a missed checkpoint deadline during playback. Empty
+counts runs whose first or a later decision has no surviving candidate. Limit counts
+attempts that reached $T+300$\,ms without finishing. Saved ms sums
+positive gains over the starting time. Failures, ties and slower
+finishes save zero. Steps are millions of charged simulator ticks.}
+
+\topic{Same receiver and same time before replanning}
+\binaryTable
+\detail{Each row partitions the receiving cases. In the one-second
+window 16 pairs have identical inputs under both assignments.
+The changed-only row removes these 32 cases. Every longer interval
+differs in every pair.}
+
+Compare equal durations. Waiting longer leaves fewer decisions for
+search. The complete exchange on page 2 uses different deadlines.
+\fi
+
+\ifdefined\effectTable
+\clearpage
+\subject{How stable is the recovery contrast?}
+The 3\,s and 8\,s columns give own and other finishes. The gaps
+are percentage-point differences. Change gives $D(8)-D(3)$.
+
+\effectTable
+\detail{The receiver supplies the prefix. The overall row weights each
+direction of each pair equally.}
+
+\topic{Weighting and sensitivity}
+\weightTable
+\detail{Omitting a track also removes every corresponding assignment.
+The equal-track row averages the five track means. The interval uses
+20,000 resamples of the 40 seed and worker labels with replacement,
+retaining every track and direction belonging to each drawn label.
+It describes these repeated streams on the selected tracks.}
+
+\topic{Can a close car recover?}
+\proximityTable
+\detail{Finishes over attempts after exchanged controls. At release
+we compare the two cars executing the same controls. Near requires
+both 2\,m and $30^\circ$. Early exits have no observed release state.}
+
+\topic{Which cases changed between three and eight seconds?}
+\transitionTable
+\detail{Rows follow the same 244 receivers. Both means a finish at both
+durations under that assignment.}
+\fi
+
+\ifdefined\handoffTable
+\clearpage
+\subject{What stops the planner at handoff?}
+In each assignment, compare the car after borrowed playback with
+the donor under its own controls at that same tick. Near requires
+both 2\,m and $30^\circ$. Early means that playback ended before
+we could make a comparison.
+
+\topic{Paired outcomes within each proximity group}
+\handoffTable
+\detail{The four central columns partition the cases by which assignments
+finish. Acted counts cases where the planner committed at least one
+new action after borrowed playback. All groups are defined by the
+exchanged run. Consequently, they can select different receivers
+at different times.}
+
+\topic{After eight borrowed seconds}
+\closeTable
+\detail{Early, First, Later, Limit and Finish partition the cases. First
+and Later count failures to find a finite candidate at the first or
+a later decision. Tick offset gives the elapsed milliseconds to the
+first pool's truncation from handoff. Beyond counts first pools
+truncated only after the proposed one-second action.}
+
+We replayed all six early exits and all 140 cases with no surviving
+first candidate. We recorded the tick and next checkpoint before
+restoring each branch. All \stoppedChoices\ candidates in these
+pools missed a checkpoint deadline. Within a pool, every candidate
+stopped at the same tick. For \lookaheadCount\ pools this occurred
+during the subsequent lookahead. Search rejected the action on
+the basis of a future trajectory it would have had a chance to
+revise. The replay cost \forensicSteps\ ticks and added no observations.
+
+\topic{Same controls on different prefixes}
+\donorTable
+\detail{The first table fixes the receiving prefix. Here, for each
+near exchange, pair it with the donor's own replan after the same
+playback. This exploratory comparison changes the prefix and adds
+no attempts.}
+\fi
+
+\ifdefined\cutoffTable
+\clearpage
+\subject{Removing intermediate deadlines}
+Assign the same controls to the same scheduled handoff, then search
+on the same stream. Six original runs stopped before the eight-second
+handoff. Remove the intermediate cutoffs throughout playback and
+search. A finish still requires the game's checkpoints and must occur
+by $T+300$\,ms. This exploratory experiment follows the original
+results. None of the 976 new passes replaces an earlier observation.
+
+\topic{Old and new outcomes, 244 cases per row}
+\cutoffTable
+\detail{Old and New count finishes. Only gives new-only and old-only
+finishes in that order. Acted counts new passes committing an action.
+Saved ms and Steps each give old followed by new. Steps are in millions.
+W/T/L counts wins, ties and losses of the new policy on retained gain.
+Zero includes failures and finishes no faster than $T$.}
+
+\topic{Does the widening of the gap persist?}
+\noCutoffTable
+\detail{Each duration shows own and borrowed finishes without
+intermediate deadlines, followed by their percentage-point gaps.
+The change is the gap at eight seconds minus that at three, with
+and without those deadlines. A and B denote Standard and Once as
+the receiver. These two rows regroup the same cases.}
+
+\topic{Revisiting all 244 cases after eight borrowed seconds}
+\stopChangeTable
+\detail{Group by the outcome under the old rule. Acted counts new
+attempts that committed at least one action. First, Later, Limit
+and Finish partition the new outcomes. A gain counts strict
+improvements over the starting lap.}
+
+The revised search spent \sensitivityWork\ simulator ticks.
+Removing the deadlines can change the set of candidates and the
+winner, even when the original search would have acted. Work increased
+in 973 of 976 runs and was equal in three. This comparison leaves the final time limit,
+the method of following the reference and the search depth fixed.
+\fi
+
+\ifdefined\editableTable
+\clearpage
+\subject{Can the planner use the donor's inputs as edits?}
+The ordinary search (Base) edits an aligned reference segment. Partner keeps its
+first 64 edits and centres the other 64 on the partner's future keys at
+the same ticks. Both have an unedited aligned option and use the same
+random operations, score and rollout policy. The two tables refer to
+the same 244 cases at different times of release.
+
+\topic{Let search choose from the first action at the cut}
+\immediateTable
+\detail{A and B denote the Standard and Once prefixes. Base and Partner give
+finish counts. The next two columns count exclusive finishes.
+The gap is Partner minus Base in percentage points. Net ms gives the
+difference in total retained gains.}
+
+\topic{Require three seconds of the same exchanged controls first}
+\editableTable
+\detail{The next decision is three seconds later than in the first
+table. Both arms have executed the same controls until then or both
+have already failed. The two rows by prefix are a second breakdown
+of the five track rows.}
+
+\topic{How much time did the two searches save?}
+\editableGainTable
+\detail{W/T/L compares Partner with Base on retained time, with zero
+gain for a tied, slower or failed lap. Steps include reference
+construction, applied prefix, rollouts and commitments. They exclude
+verification.}
+\clearpage
+\subject{Which actions did the planner actually use?}
+Proposing different actions is distinct from selecting them. At each
+decision of the Partner policy, use the same random operations on the
+ordinary segment to reconstruct the pool the original method would
+consider from this very state. The reconstruction adds no opportunities
+to affect the search.
+
+\topic{From different proposals to different actions}
+\usageTable
+\detail{Counts sum over decisions. Cases count the receiving assignments
+with at least one occurrence, out of 244 in each column. A dash indicates
+that the incidence is not tabulated. New segments are counted once per
+distinct segment per pool.}
+
+A changed slot differs from the ordinary proposal with the same
+operation draws. A new choice must differ from every member of the
+ordinary pool, including the unedited option. A mutation must also
+change the donor segment itself. Full-segment tests include keys
+that could be unused after finishing. Applied tests compare all
+candidates over the actual number of ticks executed.
+
+A new choice at one visited state does not establish that the car
+would have failed without it. Partner removes some
+alternatives as it adds others. Later decisions can encounter
+different states.
+
+\topic{Does the same policy finish more often at both cuts?}
+\editTransition
+\detail{Each receiving case appears once. Rows describe immediate
+editing. Columns describe editing after the three-second exchange.
+A tie means both searches finish or both fail.}
+
+The difference between the paired completion gaps (immediate minus
+after three seconds) is \editEffectDifference\ percentage points.
+This comparison is descriptive. Postponing control changes the state,
+the number of search opportunities and the risk of a failure before the
+first editable action.
+
+The immediate comparison was added to the local plan while early
+runs were underway, before analysis of these outcomes. Partner
+consults an extra verified continuation. These two comparisons also
+change the timing rule and the diversity of the available actions.
+The next analysis controls for timing.
+\fi
+
+\ifdefined\clockNowTable
+\clearpage
+\subject{Holding the timing of edits fixed}
+Base edits the position-aligned segment. Clock instead centres edits
+65--128 on the starting recording at the current tick. Partner uses
+the other successful lap at that tick. Clock and Partner share the
+unedited candidate, the first 64 edits and the same stream. They can
+visit different states after their first differing decision.
+
+\topic{Replan immediately}
+\clockNowTable
+\detail{Base, Clock and Partner count finishes. C/B gives the exclusive
+finishes for Clock and Base in order. P/C does the same for Partner
+and Clock. Gap is Partner minus Clock in percentage points. Net ms
+is the difference in total retained gains for that comparison.}
+
+\topic{Replan after the same three borrowed seconds}
+\clockWaitTable
+\detail{All three policies start from the same playback in this
+comparison. The two rows labelled A and B refer to the prefix from
+Standard and Once. The comparison with Clock holds timing fixed
+while changing the source of the last 64 edits.}
+
+\topic{Retained time and work}
+\timingGainTable
+\detail{Gains, saved milliseconds and charged simulation steps describe
+Clock. The last columns give wins, ties and losses on retained gain
+for Clock against Base and Partner against Clock.}
+
+The comparisons reuse the previously observed Base and Partner
+outcomes. Giving the planner alternative actions changes its choices
+and the states available later in the pass. A change in completion
+cannot be attributed to a single selected action.
+\fi
+
+\ifdefined\selectionTable
+\clearpage
+\subject{Which choices require the partner's controls?}
+Reconstruct the proposal pools on every state reached by Partner,
+including those that Base and Clock may never reach. For each
+choice compare the keys actually used to every candidate truncated
+to the same length. Include the unedited option. These are local
+comparisons of availability.
+
+\topic{When is a different key sequence first executed?}
+\selectionTable
+\detail{First counts receiving cases with an absent choice at the
+initial decision. Ever counts those with one or more such choices
+among all 244. Delay is the median seconds to first use among those
+cases. Actions counts all such choices. Both means absent from each
+comparison pool. Both and edited also requires an executed key
+differing from the donor template.}
+
+\topic{What was available at the first decision?}
+\offerTable
+\detail{Count cases with a full second of keys absent from both
+other pools. Was such an action proposed, scored finitely, better
+than the unedited option, or chosen? Tied and Best split the cases
+in which such actions attained the best Partner score according to
+whether a nonexclusive Partner action also attained that score.
+The planner breaks ties by proposal order.}
+
+\topic{When the source is identical}
+\sourceChecks
+\detail{In 19 of the 244 cases the donor matched the starting
+recording from the cut onwards, holding the final key. C/B only
+gives exclusive finishes by Clock and Base, respectively. The final
+column compares their total retained gains.}
+
+On these 19 cases Partner and Clock followed identical paths at
+each handoff. All 19 selected at least one action unavailable to
+Base in each condition. The absolute timing of a segment can
+therefore change what is chosen even when its source contributes
+no new keys. Reconstructing \poolsVisited\ decisions cost
+\rebuildSteps\ simulator ticks. Scoring the first pools again took
+\workOffers\ more. Neither check adds outcomes to the comparisons.
+\fi
+
+\ifdefined\departureTable
+\clearpage
+\subject{Requiring the planner to edit}
+At each of the 200 original disagreements, list each distinct, finite,
+changed segment whose rollout ends within the tolerance region.
+Forced picks Standard's best eligible edit. Uniform takes a single
+pseudorandom draw from that list. Both, like Once, use Standard
+thereafter. The rows in the table use the same starting
+tracks and proposal streams. Each arm receives one pass per case.
+
+\topic{Finishes and improvements}
+\departureTable
+\detail{Each cell gives finishes and strict improvements, in that order.
+W/T/L compares Once with Forced using retained gains. The last column
+is the total difference in retained milliseconds on the stated track.}
+
+\topic{What is the size of the difference?}
+\choiceTable
+\detail{Positive differences favour Once. The median includes all zero
+differences. An equal gain can be a shared failure, two slower times
+or identical improvements. Step counts are for the comparator alone.}
+
+\topic{Exchanging two edited continuations}
+\editedTable
+\detail{Only Once and Forced pairs with two successful passes qualify.
+Replay their whole continuations in both directions at the same opening
+tick as before. The finish limit is $T+2$\,s without checkpoint deadlines.
+The third column gives median separation at the cut. Distinct counts
+pairs with different continuations.
+Original gains count donors whose own time improved over the starting
+lap. Kept counts those also beating that starting time after transfer.}
+
+Uniform used a separate random stream. It agreed with Once four times
+and with Forced five times, reproducing the corresponding outcomes
+and charges. We kept these ties. Of 112 Once and Forced pairs, 104
+share an original Once lap with the Standard and Once comparison.
+Neither this comparison nor the additional exchanges enlarge the
+recovery study.
+\fi
+
+\ifdefined\scoreTable
+\clearpage
+\subject{Changing the score across whole searches}
+Each additional track has five pairs of jobs. Both rules use a
+common track-specific simulation cap and update only on a verified
+strict gain. Relaxed waives the distance and heading costs near the
+same reference row. It keeps the speed and time terms.
+
+\plotfile{transfer}
+\detail{Final time of Standard minus final time of Relaxed. Each track
+has five circles and one diamond at its mean. Positive differences
+favour Relaxed. D, S and W stand for Desert, Summer and Winter.}
+
+\topic{Where did the gains occur?}
+\scoreTable
+\detail{Cap per job is in millions of ticks. Each numbered column gives
+one paired difference in ms. Omit gives the overall mean in ms without
+that track. The last column gives the two-sided whole-track sign-flip
+probability after that omission. These omissions are diagnostic.}
+
+\topic{Pass outcomes under the same nominal budgets}
+\copyTable
+\detail{A copy matches the incumbent's applied inputs through the finish.
+Other ties have identical times but different inputs. Interruptions
+consume ticks and are separate from complete attempts.}
+
+The planned sign-flip test assumes independent sign symmetry of
+track differences. It weights the magnitudes as well as their signs.
+A descriptive 95\% interval for the mean difference was
+$[15.85,20.75]$\,ms resampling five replicate pairs within each fixed
+track, and $[5.33,34.80]$\,ms resampling whole tracks (20,000 draws each).
+A two-sided sign-only test on six positive and one negative track
+gives $p=.125$. Four tracks have only ties. These are distinct
+questions about a small, fixed panel.
+\fi
+\ifdefined\prefixTable
+\clearpage
+\subject{How much do repeated openings matter?}
+A Standard prefix identifies a track, a cut tick and the input sequence
+up to that tick. There are only seven such prefixes, each shared with
+between one and 37 Once partners. In contrast, the 122 Once prefixes
+are distinct. A receiving case also specifies the partner and the
+stream used to replan.
+
+\topic{Give each Standard opening its own row}
+\prefixTable
+\detail{Each row keeps both directions for every pair with that Standard
+opening. The three playback columns show own and borrowed finishes.
+Change is the widening of the completion gap, $D(8)-D(3)$, in
+percentage points. Omit gives the estimate on all other pairs.}
+
+Giving each opening equal weight yields \equalPrefixes\ percentage
+points. The main comparison weights the 122 pairs equally. This
+exploratory reweighting puts as much weight on a single Summer~5 pair
+at two seconds as on all 37 pairs on that track at one second.
+It changes which openings count most. It cannot create new states
+or resolve dependence between partners.
+
+\topic{How to read the interval}
+For each draw, sample 40 seed and worker labels with replacement. A
+label brings all qualifying pairs on every track, with both directions.
+Since the number of pairs per label differs, the denominator can
+change on every draw. Average over the pairs included in that draw.
+The interval uses the 2.5th and 97.5th percentiles of 20,000 such means.
+It describes variation over the labels within this experiment.
+
+\topic{Two earlier sensitivity checks}
+Refining the matched reference time within a tick at the first
+disagreement changed 84 of the 200 Once decisions. A finish time or
+failure status changed in 80 cases, but only 12 retained gains changed.
+The refined rule won six, tied 188 and lost six, with a mean
+difference of $-0.145$\,ms. We reused all 116 identical choices.
+This intervention was chosen after inspecting timing sensitivity.
+
+On the eleven score tracks, 44 separate pools at six or twelve
+seconds to go yielded 4,410 distinct finite candidates after
+deduplication within pools. Playing out a single match or continually
+realigning produced no gain for any of them. Limited replanning of
+selected choices with 16 proposals gave 90 distinct subsequent
+searches, also without a gain. The ties leave these local scoring
+comparisons unresolved.
+\fi
+
+\ifdefined\referenceTable
+\clearpage
+\subject{How much playback copies the reference?}
+The 122 retained pairs each contain two verified finishes. The opening
+cut follows their first differing one-second commitment. The starting
+lap is the reference for both the original searches and later replanning.
+For each pair and duration, compare each successful continuation's
+planned input window with that lap at the same ticks. A match requires
+identical controls at every tick. Include the planned window when
+playback stops early.
+In the comparisons below, success means finishing by the starting
+lap time plus 300\,ms while meeting intermediate checkpoint deadlines.
+A run that stops before replanning counts as a failure.
+
+\topic{Reference-matching windows}
+\referenceTable
+\detail{A is Standard and B is Once. Each slash separates two counts,
+not a fraction. Each cell counts matching windows
+among the stated number of pairs. Every Standard prefix through the
+opening cut matched the starting lap. Each planned window is assigned
+once to its own prefix and once to the other prefix. Six of the 244
+borrowed eight-second runs stopped before handoff.}
+
+\topic{When both eight-second windows differ from the reference}
+\referenceSubsetTable
+\detail{These 48 pairs contribute 96 receivers at each duration,
+each tested under both assignments.
+The restriction is exploratory and defined by the full planned
+eight-second windows; three of the 96 borrowed eight-second runs
+stopped before handoff.
+Both, Own only, Borrowed only and Neither refer to the receiver's
+replans after its own or borrowed controls.}
+
+In \subgroupMatching\ of the 48 pairs, the Standard window still
+matched the reference for the first three seconds. The restriction
+does not establish independence from the reference. Desert~1 and
+Winter~3 supply 36 of the 48 pairs; Winter~5 supplies none.
+
+\topic{Near comparisons after the same three seconds}
+\donorReferenceTable
+\detail{Across all 122 pairs, re-pair the 216 exchanged runs whose
+position and heading are within 2\,m and $30^\circ$ of the donor's
+own run after three seconds, using the same playback controls.
+Replans use the same random draws at every decision both reach;
+states and candidate inputs can differ.
+Reference and Different describe the donor's three-second
+window. These groups consist of Standard and Once donors respectively,
+so they do not isolate the effect of matching the starting lap.}
+\fi
+
+\ifdefined\runtimeTable
+\clearpage
+\subject{Which results can we reproduce?}
+The original searches run under Node.js with V8. For a second
+runtime check we loaded the unmodified worker and physics files
+in SpiderMonkey 115 through GJS 1.80.2. The worker received its
+normal offline verification message. The harness supplied local file
+loading and synchronous WebAssembly compilation. For each original
+TAS recording, we also asked about two deliberately incorrect times.
+
+\topic{Decisions of the offline verifier}
+\runtimeTable
+\detail{One millisecond is one tick. The first three rows count requests
+across the 17 tracks. The remaining groups count outputs, with repeated
+inputs linked to the same check. The last row counts each distinct
+combination of track, finish tick and executed input sequence once.
+The starting TAS entries are checked separately.}
+
+\topic{What the checks cover}
+The verifier reads an encoded lap from the start, without access to
+planning snapshots. The two runtimes share the game code. This
+check cannot validate an unsuccessful trajectory or establish what
+would happen in a live game. An earlier browser test through a
+modified control bridge diverged on both a reference run and a search
+result. That path remains unresolved.
+
+Separately, ten replans with the original streams reproduced the
+recorded decisions, random draw counts, charges and final inputs.
+Two full searches repeated on Summer~2 agreed on every non-timing
+field over 52 passes and 363,498,182 charged ticks. Both checks
+are outside the reported sample.
+
+The game and the raw recordings are outside the numerical archive.
+The reported flags, checksums and reduced inputs to each analysis are
+included. An exact numerical rebuild tests the reductions and the
+outputs. Independently repeating the simulated races requires separate
+access to the local engine and the same controls.
+
+Kodub permitted research use of PolyTrack on condition that automated
+runs stay off the leaderboard. No automated run was submitted.
+\fi
+\end{document}

@@ -1,0 +1,646 @@
+\newcommand{\workedTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Prefix & Handoff & Own (s) & Other (s) & Metres & Degrees & Steps (M) \\
+\midrule
+Once & 2 s & 25.219 & 25.219 & 0.037 & 0.057 & 11.27/11.27 \\
+Once & 4 s & 25.229 & Limit & 0.121 & 0.077 & 10.26/10.27 \\
+Once & 9 s & 25.221 & Empty & 80.382 & 27.180 & 7.67/0.52 \\
+\midrule
+Standard & 2 s & 25.189 & 25.189 & 0.037 & 0.057 & 11.27/11.27 \\
+Standard & 4 s & 25.189 & 25.190 & 0.125 & 0.073 & 10.24/10.23 \\
+Standard & 9 s & 25.130 & Limit & 10.967 & 0.830 & 7.64/7.74 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\openingTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Track & $T$ (s) & Pairs & Both & A only & B only & Neither & cm & Degrees \\
+\midrule
+Desert~1 & 25.139 & 40 & 30 & 10 & 0 & 0 & 0.94 & 0.057 \\
+Summer~5 & 49.763 & 40 & 38 & 1 & 1 & 0 & 1.09 & 0.089 \\
+Summer~7 & 31.129 & 40 & 24 & 10 & 4 & 2 & 4.89 & 0.358 \\
+Winter~3 & 34.378 & 40 & 23 & 7 & 7 & 3 & 4.65 & 0.653 \\
+Winter~5 & 18.306 & 40 & 7 & 28 & 1 & 4 & 3.89 & 0.772 \\
+\midrule
+All & --- & 200 & 122 & 56 & 13 & 9 & 1.25 & 0.103 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\cutsTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Track & $n$ & Opening & 8 s left & 3 s left & 1 s left \\
+\midrule
+Desert~1 & 60 & 0 (0+0) & 1 (1+0) & 13 (6+7) & 31 (19+12) \\
+Summer~5 & 76 & 0 (0+0) & 1 (1+0) & 38 (16+22) & 76 (38+38) \\
+Summer~7 & 48 & 0 (0+0) & 0 (0+0) & 9 (4+5) & 37 (23+14) \\
+Winter~3 & 46 & 0 (0+0) & 1 (1+0) & 29 (15+14) & 25 (13+12) \\
+Winter~5 & 14 & 0 (0+0) & 0 (0+0) & 5 (1+4) & 7 (6+1) \\
+\midrule
+All & 244 & 0 (0+0) & 3 (3+0) & 94 (42+52) & 176 (99+77) \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\geometryTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Cut & cm & Degrees & m/s & Near & Same CP & Time left (s) \\
+\midrule
+Opening & 1.25 & 0.103 & 0.002 & 122 & 122 & 17.306--48.988 \\
+8 s left & 154.50 & 0.229 & 0.227 & 76 & 122 & 7.963--8.279 \\
+3 s left & 283.94 & 0.222 & 0.583 & 42 & 122 & 2.963--3.279 \\
+1 s left & 396.03 & 0.192 & 0.678 & 28 & 122 & 0.963--1.279 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\latePairTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Cut & None & One & Both & Delay (ms) & Tied & Faster & A gain \\
+\midrule
+Opening & 122 & 0 & 0 & 325.5 & 0 & 0 & 0 \\
+8 s left & 119 & 3 & 0 & 41.0 & 0 & 0 & 0 \\
+3 s left & 43 & 64 & 15 & 4.0 & 28 & 0 & 7 \\
+1 s left & 1 & 66 & 55 & 1.5 & 76 & 0 & 16 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\simpleTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Cut & Action & Finished & Tight & Changed & Of these & Faster & A gain \\
+\midrule
+Opening & Exchange & 0 & 0 & 244 & 0 & 0 & 0 \\
+ & Hold & 0 & 0 & 244 & 0 & 0 & 0 \\
+ & Throttle & 0 & 0 & 244 & 0 & 0 & 0 \\
+\midrule
+8 s left & Exchange & 3 & 2 & 244 & 3 & 0 & 0 \\
+ & Hold & 0 & 0 & 244 & 0 & 0 & 0 \\
+ & Throttle & 0 & 0 & 244 & 0 & 0 & 0 \\
+\midrule
+3 s left & Exchange & 94 & 91 & 244 & 94 & 0 & 7 \\
+ & Hold & 2 & 0 & 244 & 2 & 0 & 0 \\
+ & Throttle & 0 & 0 & 244 & 0 & 0 & 0 \\
+\midrule
+1 s left & Exchange & 176 & 174 & 244 & 176 & 0 & 16 \\
+ & Hold & 130 & 117 & 244 & 130 & 0 & 12 \\
+ & Throttle & 128 & 123 & 244 & 128 & 0 & 14 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\simplePairs}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Cut & Control & Both & Exchange only & Control only & Neither & Gap (pp) \\
+\midrule
+Opening & Hold & 0 & 0 & 0 & 244 & 0.0 \\
+Opening & Throttle & 0 & 0 & 0 & 244 & 0.0 \\
+8 s left & Hold & 0 & 3 & 0 & 241 & 1.2 \\
+8 s left & Throttle & 0 & 3 & 0 & 241 & 1.2 \\
+3 s left & Hold & 0 & 94 & 2 & 148 & 37.7 \\
+3 s left & Throttle & 0 & 94 & 0 & 150 & 38.5 \\
+1 s left & Hold & 101 & 75 & 29 & 39 & 18.9 \\
+1 s left & Throttle & 105 & 71 & 23 & 45 & 19.7 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\simpleSteps}{72,647,028}
+\newcommand{\simpleSuccesses}{260}
+\newcommand{\speedTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Speed or difference (m/s) & Lower quartile & Median & Upper quartile \\
+\midrule
+Standard speed & 18.9110 & 18.9643 & 18.9643 \\
+Once speed & 18.9202 & 18.9610 & 18.9629 \\
+Absolute speed difference & 0.0011 & 0.0017 & 0.0099 \\
+Standard, last 10 ms & 18.8315 & 18.8828 & 18.8828 \\
+Once, last 10 ms & 18.8397 & 18.8799 & 18.8813 \\
+Distance between velocity estimates & 0.0213 & 0.0344 & 0.1853 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\contactMatches}{122}
+\newcommand{\allContact}{122}
+\newcommand{\maskTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Interval & Zeros & Minimum & Q1 & Median & Q3 & Maximum \\
+\midrule
+1 s & 16 & 0 & 3.00 & 21.00 & 102.75 & 237 \\
+3 s & 0 & 4 & 28.00 & 65.00 & 181.75 & 745 \\
+8 s & 0 & 35 & 230.50 & 436.50 & 704.75 & 3313 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\splitTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Interval & Group & Cases & Both & Own only & Other only & Neither & Gap (pp) \\
+\midrule
+1 s & Lower & 126 & 121 & 3 & 1 & 1 & 1.6 \\
+1 s & Upper & 118 & 67 & 15 & 24 & 12 & $-7.6$ \\
+3 s & Lower & 126 & 83 & 38 & 3 & 2 & 27.8 \\
+3 s & Upper & 118 & 40 & 50 & 11 & 17 & 33.1 \\
+8 s & Lower & 122 & 4 & 106 & 1 & 11 & 86.1 \\
+8 s & Upper & 122 & 17 & 93 & 1 & 11 & 75.4 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\releaseTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Use & Finished & Early & Empty & Limit & Gains & Saved ms & Steps \\
+\midrule
+Immediate & 212 & 0 & 13 & 19 & 9 & 129 & 4077 \\
+1 s own & 206 & 0 & 15 & 23 & 9 & 95 & 3943 \\
+1 s other & 213 & 0 & 14 & 17 & 10 & 153 & 3949 \\
+3 s own & 211 & 0 & 14 & 19 & 8 & 79 & 3693 \\
+3 s other & 137 & 0 & 65 & 42 & 8 & 110 & 3127 \\
+8 s own & 220 & 0 & 13 & 11 & 16 & 122 & 3067 \\
+8 s other & 23 & 6 & 189 & 26 & 0 & 0 & 680 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\binaryTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Interval & Cases & Both & Own only & Other only & Neither & Gap (pp) \\
+\midrule
+1 s & 244 & 188 & 18 & 25 & 13 & $-2.9$ \\
+1 s changed & 212 & 156 & 18 & 25 & 13 & $-3.3$ \\
+3 s & 244 & 123 & 88 & 14 & 19 & 30.3 \\
+8 s & 244 & 21 & 199 & 2 & 22 & 80.7 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\effectTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Group & Cases & 3 s & 8 s & $D(1)$ & $D(3)$ & $D(8)$ & Change \\
+\midrule
+Desert~1 & 60 & 60/31 & 60/7 & 3.3 & 48.3 & 88.3 & 40.0 \\
+Summer~5 & 76 & 74/62 & 76/3 & 1.3 & 15.8 & 96.1 & 80.3 \\
+Summer~7 & 48 & 33/29 & 39/12 & $-22.9$ & 8.3 & 56.2 & 47.9 \\
+Winter~3 & 46 & 35/14 & 38/0 & $-4.3$ & 45.7 & 82.6 & 37.0 \\
+Winter~5 & 14 & 9/1 & 7/1 & 21.4 & 57.1 & 42.9 & $-14.3$ \\
+\midrule
+A receives & 122 & 112/67 & 116/13 & 4.9 & 36.9 & 84.4 & 47.5 \\
+B receives & 122 & 99/70 & 104/10 & $-10.7$ & 23.8 & 77.0 & 53.3 \\
+\midrule
+All & 244 & 211/137 & 220/23 & $-2.9$ & 30.3 & 80.7 & 50.4 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\weightTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Contrast & $D(1)$ & $D(3)$ & $D(8)$ & Change (pp) \\
+\midrule
+Omit Desert~1 & $-4.9$ & 24.5 & 78.3 & 53.8 \\
+Omit Summer~5 & $-4.8$ & 36.9 & 73.8 & 36.9 \\
+Omit Summer~7 & 2.0 & 35.7 & 86.7 & 51.0 \\
+Omit Winter~3 & $-2.5$ & 26.8 & 80.3 & 53.5 \\
+Omit Winter~5 & $-4.3$ & 28.7 & 83.0 & 54.3 \\
+Equal tracks & $-0.2$ & 35.1 & 73.2 & 38.2 \\
+\midrule
+Label interval & --- & --- & --- & [42.4, 58.3] \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\proximityTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Interval & Near & Outside & Early exits \\
+\midrule
+1 s & 213/241 & 0/3 & 0 \\
+3 s & 137/216 & 0/28 & 0 \\
+8 s & 7/26 & 16/212 & 6 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\transitionTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Assignment & Both & 3 s only & 8 s only & Neither \\
+\midrule
+Own & 199 & 12 & 21 & 12 \\
+Other & 18 & 119 & 5 & 102 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\handoffTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Interval & Group & Cases & Both & Own only & Other only & Neither & Acted \\
+\midrule
+1 s & Near & 241 & 188 & 16 & 25 & 12 & 241 \\
+1 s & Outside & 3 & 0 & 2 & 0 & 1 & 3 \\
+3 s & Near & 216 & 123 & 63 & 14 & 16 & 216 \\
+3 s & Outside & 28 & 0 & 25 & 0 & 3 & 28 \\
+8 s & Near & 26 & 7 & 16 & 0 & 3 & 26 \\
+8 s & Outside & 212 & 14 & 178 & 2 & 18 & 72 \\
+8 s & Early & 6 & 0 & 5 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\closeTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Track & Early & First & Tick offset & Beyond & Later & Limit & Finish \\
+\midrule
+Desert~1 & 0 & 38 & 2729--3729 & 38 & 6 & 9 & 7 \\
+Summer~5 & 1 & 40 & 624 & 0 & 29 & 3 & 3 \\
+Summer~7 & 0 & 11 & 1416 & 11 & 13 & 12 & 12 \\
+Winter~3 & 5 & 41 & 2976 & 41 & 0 & 0 & 0 \\
+Winter~5 & 0 & 10 & 1604 & 10 & 1 & 2 & 1 \\
+\midrule
+All & 6 & 140 & 624--3729 & 100 & 49 & 26 & 23 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\lookaheadCount}{100}
+\newcommand{\stoppedChoices}{18,060}
+\newcommand{\forensicSteps}{47,216,962}
+\newcommand{\freeTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Interval & Both & Exchange only & Immediate only & Neither \\
+\midrule
+1 s & 191 & 22 & 21 & 10 \\
+3 s & 124 & 13 & 88 & 19 \\
+8 s & 21 & 2 & 191 & 30 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\donorTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Interval & Near & Both & Donor only & Other only & Neither \\
+\midrule
+1 s & 241 & 190 & 14 & 23 & 14 \\
+3 s & 216 & 126 & 64 & 11 & 15 \\
+8 s & 26 & 7 & 19 & 0 & 0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\cutoffTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Playback & Old & New & Only & Acted & Saved ms & W/T/L & Steps \\
+\midrule
+3 s Own & 211 & 211 & 0/0 & 244 & 79/79 & 0/244/0 & 3693/3790 \\
+3 s Other & 137 & 137 & 0/0 & 244 & 110/110 & 0/244/0 & 3127/3797 \\
+8 s Own & 220 & 220 & 0/0 & 244 & 122/122 & 0/244/0 & 3067/3160 \\
+8 s Other & 23 & 23 & 0/0 & 244 & 0/0 & 0/244/0 & 680/3178 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\noCutoffTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Group & Cases & 3 s & 8 s & $D(3)$ & $D(8)$ & Old change & New change \\
+\midrule
+Desert~1 & 60 & 60/31 & 60/7 & 48.3 & 88.3 & 40.0 & 40.0 \\
+Summer~5 & 76 & 74/62 & 76/3 & 15.8 & 96.1 & 80.3 & 80.3 \\
+Summer~7 & 48 & 33/29 & 39/12 & 8.3 & 56.2 & 47.9 & 47.9 \\
+Winter~3 & 46 & 35/14 & 38/0 & 45.7 & 82.6 & 37.0 & 37.0 \\
+Winter~5 & 14 & 9/1 & 7/1 & 57.1 & 42.9 & $-14.3$ & $-14.3$ \\
+\midrule
+A receives & 122 & 112/67 & 116/13 & 36.9 & 84.4 & 47.5 & 47.5 \\
+B receives & 122 & 99/70 & 104/10 & 23.8 & 77.0 & 53.3 & 53.3 \\
+\midrule
+All & 244 & 211/137 & 220/23 & 30.3 & 80.7 & 50.4 & 50.4 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\stopChangeTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Old result & Cases & Acted & First & Later & Limit & Finish & A gain \\
+\midrule
+Early & 6 & 6 & 0 & 0 & 6 & 0 & 0 \\
+First pool & 140 & 140 & 0 & 0 & 140 & 0 & 0 \\
+Later pool & 49 & 49 & 0 & 0 & 49 & 0 & 0 \\
+Final limit & 26 & 26 & 0 & 0 & 26 & 0 & 0 \\
+Finish & 23 & 23 & 0 & 0 & 0 & 23 & 0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\sensitivityWork}{13,924,635,505}
+\newcommand{\immediateTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Group & Cases & Base & Partner & Base only & Partner only & Gap (pp) & Net ms \\
+\midrule
+Desert~1 & 60 & 59 & 59 & 0 & 0 & 0.0 & $-33$ \\
+Summer~5 & 76 & 75 & 74 & 2 & 1 & $-1.3$ & 48 \\
+Summer~7 & 48 & 34 & 30 & 13 & 9 & $-8.3$ & 0 \\
+Winter~3 & 46 & 36 & 34 & 9 & 7 & $-4.3$ & 7 \\
+Winter~5 & 14 & 8 & 6 & 2 & 0 & $-14.3$ & 0 \\
+\midrule
+A receives & 122 & 112 & 107 & 13 & 8 & $-4.1$ & 16 \\
+B receives & 122 & 100 & 96 & 13 & 9 & $-3.3$ & 6 \\
+\midrule
+All & 244 & 212 & 203 & 26 & 17 & $-3.7$ & 22 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\editableTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Group & Cases & Base & Partner & Base only & Partner only & Gap (pp) & Net ms \\
+\midrule
+Desert~1 & 60 & 31 & 31 & 2 & 2 & 0.0 & $-2$ \\
+Summer~5 & 76 & 62 & 59 & 4 & 1 & $-3.9$ & $-23$ \\
+Summer~7 & 48 & 29 & 26 & 9 & 6 & $-6.2$ & 0 \\
+Winter~3 & 46 & 14 & 13 & 5 & 4 & $-2.2$ & 7 \\
+Winter~5 & 14 & 1 & 1 & 0 & 0 & 0.0 & 0 \\
+\midrule
+A receives & 122 & 67 & 66 & 8 & 7 & $-0.8$ & $-59$ \\
+B receives & 122 & 70 & 64 & 12 & 6 & $-4.9$ & 41 \\
+\midrule
+All & 244 & 137 & 130 & 20 & 13 & $-2.9$ & $-18$ \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\editableGainTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Release & Search & Gains & Total ms & Mean ms & Steps & W/T/L \\
+\midrule
+Immediate & Base & 9 & 129 & 0.529 & 4,077,355,315 & --- \\
+Immediate & Partner & 15 & 151 & 0.619 & 4,042,398,126 & 14/222/8 \\
+After 3 s & Base & 8 & 110 & 0.451 & 3,126,879,070 & --- \\
+After 3 s & Partner & 7 & 92 & 0.377 & 3,111,970,735 & 7/230/7 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\usageTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Measurement & Immediate & Cases & After 3 s & Cases \\
+\midrule
+Decisions reached & 8,260 & --- & 6,391 & --- \\
+Donor-centred proposals & 528,640 & --- & 409,024 & --- \\
+Changed at the same index & 488,054 & 244 & 400,029 & 244 \\
+New segments across pools & 416,589 & --- & 340,256 & --- \\
+Selected from donor slots & 1,989 & 229 & 1,671 & 230 \\
+New choice, full segment & 1,738 & 229 & 1,602 & 229 \\
+New choice, applied keys & 1,738 & 229 & 1,602 & 229 \\
+New and mutated, full segment & 1,699 & 228 & 1,578 & 229 \\
+New and mutated, applied keys & 1,699 & 228 & 1,578 & 229 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\editTransition}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Immediate / after 3 s & Base only & Tie & Partner only & Total \\
+\midrule
+Base only & 3 & 22 & 1 & 26 \\
+Tie & 15 & 178 & 8 & 201 \\
+Partner only & 2 & 11 & 4 & 17 \\
+\midrule
+Total & 20 & 211 & 13 & 244 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\editEffectDifference}{$-0.8$}
+\newcommand{\clockNowTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Group & Cases & Base & Clock & Partner & C/B & P/C & Gap & Net ms \\
+\midrule
+Desert~1 & 60 & 59 & 59 & 59 & 0/0 & 0/0 & 0.0 & $-17$ \\
+Summer~5 & 76 & 75 & 76 & 74 & 1/0 & 0/2 & $-2.6$ & 35 \\
+Summer~7 & 48 & 34 & 36 & 30 & 9/7 & 3/9 & $-12.5$ & 0 \\
+Winter~3 & 46 & 36 & 38 & 34 & 5/3 & 4/8 & $-8.7$ & 7 \\
+Winter~5 & 14 & 8 & 6 & 6 & 0/2 & 1/1 & 0.0 & 0 \\
+\midrule
+A receives & 122 & 112 & 115 & 107 & 7/4 & 3/11 & $-6.6$ & 7 \\
+B receives & 122 & 100 & 100 & 96 & 8/8 & 5/9 & $-3.3$ & 18 \\
+\midrule
+All & 244 & 212 & 215 & 203 & 15/12 & 8/20 & $-4.9$ & 25 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\clockWaitTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Group & Cases & Base & Clock & Partner & C/B & P/C & Gap & Net ms \\
+\midrule
+Desert~1 & 60 & 31 & 31 & 31 & 2/2 & 2/2 & 0.0 & $-24$ \\
+Summer~5 & 76 & 62 & 58 & 59 & 1/5 & 3/2 & 1.3 & 48 \\
+Summer~7 & 48 & 29 & 28 & 26 & 11/12 & 6/8 & $-4.2$ & 0 \\
+Winter~3 & 46 & 14 & 17 & 13 & 4/1 & 0/4 & $-8.7$ & 7 \\
+Winter~5 & 14 & 1 & 1 & 1 & 0/0 & 0/0 & 0.0 & 0 \\
+\midrule
+A receives & 122 & 67 & 67 & 66 & 11/11 & 8/9 & $-0.8$ & $-30$ \\
+B receives & 122 & 70 & 68 & 64 & 7/9 & 3/7 & $-3.3$ & 61 \\
+\midrule
+All & 244 & 137 & 135 & 130 & 18/20 & 11/16 & $-2.0$ & 31 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\timingGainTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Release & Gains & Saved ms & Steps & C vs B & P vs C \\
+\midrule
+Immediate & 11 & 126 & 4,073,876,721 & 11/224/9 & 14/219/11 \\
+After 3 s & 5 & 61 & 3,162,083,719 & 5/231/8 & 7/232/5 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\selectionTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Release & Absent from & First & Ever & Delay (s) & Actions \\
+\midrule
+Immediate & Base & 10 & 229 & 7 & 1738 \\
+ & Clock & 1 & 208 & 9 & 1482 \\
+ & Both & 1 & 208 & 9 & 1479 \\
+ & Both and edited & 1 & 207 & 10 & 1447 \\
+\midrule
+After 3 s & Base & 108 & 229 & 1 & 1602 \\
+ & Clock & 74 & 194 & 1 & 1327 \\
+ & Both & 74 & 194 & 1 & 1326 \\
+ & Both and edited & 74 & 194 & 1 & 1313 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\offerTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Release & Cases & Offered & Finite & Better & Tied & Best & Chosen \\
+\midrule
+Immediate & 244 & 106 & 106 & 1 & 0 & 1 & 1 \\
+After 3 s & 244 & 123 & 123 & 119 & 0 & 74 & 74 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\workOffers}{270,770,140}
+\newcommand{\sourceChecks}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Release & Cases & Base & Clock & Partner & C/B only & C minus B (ms) \\
+\midrule
+Immediate & 19 & 8 & 6 & 6 & 3/5 & 0 \\
+After 3 s & 19 & 9 & 9 & 9 & 1/1 & 0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\poolsVisited}{14,651}
+\newcommand{\rebuildSteps}{88,183,096}
+\newcommand{\departureTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Track & Standard & Once & Forced & Uniform & W/T/L & Net ms \\
+\midrule
+Desert~1 & 40/6 & 30/4 & 39/2 & 28/4 & 4/35/1 & 49 \\
+Summer~5 & 39/4 & 39/6 & 39/10 & 39/5 & 5/25/10 & $-70$ \\
+Summer~7 & 34/0 & 28/0 & 29/0 & 29/0 & 0/40/0 & 0 \\
+Winter~3 & 30/0 & 30/4 & 29/0 & 29/0 & 4/36/0 & 44 \\
+Winter~5 & 35/0 & 8/0 & 11/0 & 9/0 & 0/40/0 & 0 \\
+\midrule
+All & 178/10 & 135/14 & 147/12 & 134/9 & 13/176/11 & 23 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\choiceTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Comparator & Total ms & Steps & W/T/L & Mean diff. & Median diff. \\
+\midrule
+Standard & 88 & 3,091,446,275 & 14/177/9 & 0.470 & 0.0 \\
+Once & 182 & 3,069,945,083 & --- & --- & --- \\
+Forced & 159 & 3,082,896,352 & 13/176/11 & 0.115 & 0.0 \\
+Uniform & 94 & 3,051,002,116 & 14/178/8 & 0.440 & 0.0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\editedTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Track & Pairs & cm & Distinct & Tested & Finished & Original gains & Kept \\
+\midrule
+Desert~1 & 30 & 0.93 & 30 & 60 & 0 & 6 & 0 \\
+Summer~5 & 38 & 1.09 & 38 & 76 & 0 & 15 & 0 \\
+Summer~7 & 18 & 2.52 & 18 & 36 & 0 & 0 & 0 \\
+Winter~3 & 21 & 4.50 & 21 & 42 & 0 & 3 & 0 \\
+Winter~5 & 5 & 7.21 & 5 & 10 & 0 & 0 & 0 \\
+\midrule
+All & 112 & 1.19 & 112 & 224 & 0 & 24 & 0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\scoreTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Track & Cap & 1 & 2 & 3 & 4 & 5 & Mean & Omit & $p$ \\
+\midrule
+Desert~2 & 338 & 13 & 10 & 18 & 21 & 3 & 13.0 & 18.92 & 0.0625 \\
+Desert~3 & 244 & $-20$ & 29 & 24 & 38 & $-1$ & 14.0 & 18.82 & 0.0625 \\
+Desert~4 & 262 & 5 & 18 & 10 & 6 & 18 & 11.4 & 19.08 & 0.0625 \\
+Desert~5 & 348 & 40 & 56 & 22 & 51 & 46 & 43.0 & 15.92 & 0.0625 \\
+Summer~1 & 266 & 0 & 0 & $-1$ & 0 & $-2$ & $-0.6$ & 20.28 & 0.03125 \\
+Summer~2 & 182 & 0 & 0 & 0 & 0 & 0 & 0.0 & 20.22 & 0.03125 \\
+Summer~3 & 244 & 0 & 0 & 0 & 0 & 0 & 0.0 & 20.22 & 0.03125 \\
+Summer~6 & 446 & 0 & 0 & 0 & 0 & 0 & 0.0 & 20.22 & 0.03125 \\
+Winter~1 & 204 & 0 & 0 & 0 & 0 & 0 & 0.0 & 20.22 & 0.03125 \\
+Winter~2 & 322 & 77 & 103 & 84 & 80 & 67 & 82.2 & 12.00 & 0.0625 \\
+Winter~4 & 232 & 22 & 46 & 51 & 30 & 47 & 39.2 & 16.30 & 0.0625 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\copyTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Rule & Complete & Failed & Slower & Copies & Other ties & Updates & Interrupted \\
+\midrule
+Standard & 1360 & 159 & 434 & 735 & 1 & 31 & 55 \\
+Relaxed & 1394 & 476 & 781 & 3 & 13 & 121 & 47 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\prefixTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Track & Cut & Pairs & 1 s & 3 s & 8 s & Change & Omit \\
+\midrule
+Desert~1 & 1 s & 28 & 56/56 & 56/31 & 56/7 & 42.9 & 52.7 \\
+Desert~1 & 2 s & 2 & 3/1 & 4/0 & 4/0 & 0.0 & 51.2 \\
+Summer~5 & 1 s & 37 & 74/73 & 72/60 & 74/3 & 79.7 & 37.6 \\
+Summer~5 & 2 s & 1 & 2/2 & 2/2 & 2/0 & 100.0 & 50.0 \\
+Summer~7 & 1 s & 24 & 29/40 & 33/29 & 39/12 & 47.9 & 51.0 \\
+Winter~3 & 1 s & 23 & 34/36 & 35/14 & 38/0 & 37.0 & 53.5 \\
+Winter~5 & 1 s & 7 & 8/5 & 9/1 & 7/1 & $-14.3$ & 54.3 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\equalPrefixes}{41.9}
+\newcommand{\referenceTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Track & Pairs & 1 s A/B & 3 s A/B & 8 s A/B \\
+\midrule
+Desert~1 & 30 & 29/17 & 29/0 & 11/0 \\
+Summer~5 & 38 & 38/0 & 38/0 & 35/0 \\
+Summer~7 & 24 & 24/0 & 24/0 & 15/0 \\
+Winter~3 & 23 & 23/0 & 23/0 & 6/0 \\
+Winter~5 & 7 & 7/0 & 7/0 & 7/0 \\
+\midrule
+All & 122 & 121/17 & 121/0 & 74/0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\referenceSubsetTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Interval & Both & Own only & Borrowed only & Neither \\
+\midrule
+3 s & 41 & 44 & 6 & 5 \\
+8 s & 10 & 75 & 1 & 10 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\subgroupMatching}{47}
+\newcommand{\donorReferenceTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Donor window & Cases & Both & Donor only & Other prefix only & Neither \\
+\midrule
+Reference & 107 & 66 & 31 & 4 & 6 \\
+Different & 109 & 60 & 33 & 7 & 9 \\
+\bottomrule
+\end{tabular*}\par\endgroup}
+\newcommand{\runtimeTable}{%
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Group & Targets & Accepted & Rejected \\
+\midrule
+Original TAS times & 37 & 37 & 0 \\
+Original times less one tick & 37 & 0 & 37 \\
+Original times plus one tick & 37 & 0 & 37 \\
+\midrule
+Standard and Once finishes & 313 & 313 & 0 \\
+Successful full exchanges & 273 & 273 & 0 \\
+Fresh recovery finishes & 1222 & 1222 & 0 \\
+Editing after the three-second exchange & 130 & 130 & 0 \\
+Editing immediately at the opening cut & 203 & 203 & 0 \\
+Forced and Uniform finishes & 281 & 281 & 0 \\
+Successful Once and Forced exchanges & 0 & 0 & 0 \\
+Final laps in the score comparison & 110 & 110 & 0 \\
+Hold after the four cuts & 132 & 132 & 0 \\
+Throttle after the four cuts & 128 & 128 & 0 \\
+Editing at the original ticks with Clock & 350 & 350 & 0 \\
+Search without intermediate deadlines & 591 & 591 & 0 \\
+\midrule
+Distinct outputs across the study groups & 2587 & 2587 & 0 \\
+\bottomrule
+\end{tabular*}\par\endgroup}

@@ -1,0 +1,84 @@
+\newstudy{Trying playback first on additional layouts}
+
+The earlier extension suggested a completion-first rule. We fixed it before
+the qualification and recovery phases on the additional layouts. Use only
+the starting-guide assignments. The earlier solver enforced intermediate
+cutoffs here. The five-track analysis used the histories without those
+cutoffs. The two sets of final-limit cases need not be alike.
+
+\topic{Two decisions, one decision or none}
+Keep all inputs through $L=T+300$\,ms. The allowance now ends at
+$T+2{,}000$\,ms. Standard can decide twice, at $L$ and one second later.
+Aligned follows the starting lap continuously by nearest position. Play
+first tries Aligned and accepts any finish. If that attempt fails, restore
+the cutoff state and make the same first decision as Standard. Commit its
+chosen action. If still unfinished start alignment afresh and follow the
+remaining 700\,ms directly. No second search is made.
+
+Screen requires that all mandatory checkpoints have already been crossed
+by $L$ and no crossing was more than two seconds later than the starting
+lap's. The proposed rule applies Screen and then Play first. We compare
+it with Standard applied to all timeouts. The screen itself has no
+simulator steps. For every search following a failed aligned attempt
+we charge the unedited rollout again.
+
+\resulttable{finish-rules}{Tried counts extensions, Fin their successes.
+The four outcome columns compare with Standard across all timeouts.
+Only means success by the listed rule alone and S only success by
+Standard alone. Steps counts work after $L$. Saved is the percentage
+of Standard's post-limit work saved.}
+
+\topic{What the rule saved}
+Of the 432 assignments, 280 finished, 135 stopped early and 17 reached
+the cap unfinished. Aligned alone added the same nine finishes as
+Standard. Five tied Standard and four were slower, losing 62\,ms in total.
+The planned screen and playback rule saved 63.8\% of post-limit steps.
+Including prior search and direct checks reduces the saving to 0.09\%.
+There were no additional finishes from editing after a failed playback.
+
+\topic{Why some finishes are guaranteed}
+If the first aligned attempt finishes within one second it also supplies
+Standard with a finish in its first commitment. Standard can tie or
+improve on it. After a failed first attempt the direct 700\,ms action
+is also Standard's unedited second candidate whenever the first choice
+does not finish. An edited winner can still add a finish or improve its
+time. An aligned success after the first second need not survive a fresh
+decision. Recording outcomes on both branches separates these effects.
+
+\newstudy{Separating screening from the cost of finishing}
+
+\resulttable{finish-groups}{Additional layouts, starting guide. $N$ is the
+number of assigned cases. Old counts earlier finishes. Limit counts
+timeouts and Test the subset passing the screen. S gives Standard's added
+finishes without screening. Play and Add partition the proposed rule's
+late finishes by playback and further search. Only and S only are the
+discordant cases in the same order as Table~\ref{supp:finish-rules}.
+Saved uses post-limit work. A dash indicates no denominator.}
+
+\topic{Which cases can still be missing a checkpoint?}
+On seven layouts the last checkpoint deadline comes at least 782\,ms
+before the old finish limit. A forecast still missing that checkpoint
+at expiry can stop a pass before it reaches $L$. Only on Desert~4 and
+Summer~6 is that deadline later than $L$, by 87 and 275\,ms respectively.
+A crossing one tick late can also escape the online cutoff.
+The prior search thus selects which cases face our stricter screen.
+
+\topic{Recreating the same endpoint}
+The additional study saves the complete applied controls for these
+timeouts. We check their digests at the split, after the assigned window
+and at $L$. The original search constructs three guides. The extension
+constructs one, so object identifiers can differ. At handoff and $L$
+we compare the serialised state fields after the identifier through
+the final control, excluding unused bytes. Within the extension we
+check the entire exposed record and restored WebAssembly memory at
+the start of each branch. No check covers all JavaScript globals.
+
+The direct continuation following a failed aligned attempt uses a
+separate selection loop. It must match the first Standard decision,
+its timing, draw count, rollout work and the inputs actually committed.
+We replay every branch from zero and verify every finish. The cost
+comparison charges only the steps needed for a given rule.
+
+\detail{Successful immediate edits and terminal extensions have separate
+GJS and Chrome checks. The numerical report records the work of measuring
+all branches, reconstructing timeouts and verifying finishes.}

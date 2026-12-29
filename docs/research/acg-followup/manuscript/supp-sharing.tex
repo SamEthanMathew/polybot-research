@@ -1,0 +1,76 @@
+\newstudy{Which blocks work on both openings?}\label{read:example}
+
+Let A be Standard and B Once. Use the starting guide throughout. For each
+receiver the four columns AA, AB, BA and BB always give the \emph{donors}
+of the first and last four seconds. Thus column AB borrows late on opening A
+but early on opening B. Removing this change of labels is essential when
+asking whether both receivers can take the same controls.
+
+\topic{A worked example}
+In the first qualifying Desert~1 pair, the eight-second replay and replanning
+gave the following times in ms. A dash indicates failure.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Opening & AA & AB & BA & BB \\
+\midrule
+A & 25,130 & 25,168 & --- & --- \\
+B & --- & --- & 25,217 & 25,221 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row can finish but no column serves both. Any common first block allows
+only one finish. Either common last block permits two. For example, a common
+A ending gives AA to A and BA to B. The cases differ in the first block and
+the planner can act differently after the handoff.
+
+\resulttable{sharing}{Counts out of $N$ receivers. Own replays the original
+eight seconds and then replans. Free, Both, First and Last are the best
+counts after seeing the outcomes, requiring no agreement, both blocks in
+common, just the first or just the last. F1 and F2 use the faster saved
+lap for the common first or last block. Low and High are the extrema for
+a common last block after playing the first block own.}
+
+\detail{The analysis followed the original results and the mixed orders on
+both panels. An independent calculation on the first panel prompted the
+Low and High check. The additional tracks had finished the two mixed
+orders when we recorded these questions. Their intact recovery runs were
+in progress. These counts reuse observations throughout.}
+
+\newstudy{Calculating the cost of a common choice}
+
+For each receiver $i$ let $S_i$ be the subset of AA, AB, BA and BB that
+finished. For a required shared part $R$, form $U_i$ by projecting each
+element of $S_i$ onto $R$. If $R$ is the last block, for instance,
+AB and BB map to B. The best attainable count for the pair is
+\[
+     \mathbf{1}\{U_A\cup U_B\ne\varnothing\}
+     +\mathbf{1}\{U_A\cap U_B\ne\varnothing\}.
+\]
+If either receiver can finish we can give it a winning sequence and the
+other receiver any sequence agreeing on $R$. A second finish is possible
+exactly when two wins agree on $R$. This argument also covers identical
+controls under different names. We checked equal outcomes in duplicated
+columns. The maximum over a finite menu bounds the expected count of any
+randomised choice from it. A separate check enumerates the allowed
+assignments for all 256 binary tables.
+
+\resulttable{sharing-rules}{Each policy picks one window per receiver,
+before observing its new search. F1 and F2 leave the other block own and
+share the faster saved lap's block, Standard on a tie. Compare with simply
+keeping the receiving lap. Fin counts attempted finishes, partitioned by
+time relative to that lap. Gain sums positive improvements in ms.
+Search and Replay give millions of measured simulator steps and
+standardised direct checks ($T+3F$ for a finish at $F$).}
+
+\resulttable{sharing-intact}{Choose from just two intact windows.
+Free lets each receiver choose its window. Shared requires both to agree.
+Lost counts pairs in which the only two finishes are both own or both
+borrowed. Any grants each receiver the best guide for its assigned window
+in hindsight. The remaining rows fix a guide throughout each comparison.}
+
+\detail{No policy here needs to replace a better saved solution in an
+offline editor. The counts concern the success of the attempted edit.
+The ceilings assume access to the outcomes without charging for acquiring
+them. They impose no limit on a new set of controls or an earlier switch
+to search.}

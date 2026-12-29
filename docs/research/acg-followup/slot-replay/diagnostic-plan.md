@@ -1,0 +1,5 @@
+# Inspecting the first technical stop
+
+On 28 December 2026 the second positive control stopped before returning a result. Two new Desert 1 Standard cars at the same handoff yielded identical recorded release metrics, pending checkpoint and observations, but a different SHA-256 over bytes 4 onward of the returned state array. The first control had completed. Preserve this dispatch, output and error. No target misses have started. The first control used 1,709,158 ticks and the incomplete attempt is bounded by the same 1,709,158 ticks.
+
+Use one separate offline diagnostic on the interrupted case, bounded by T + 129(H + 4,000) = 1,702,139 ticks. Compare fresh handoffs as the first candidate pool progresses. Classify any different bytes by whether they lie in the four-byte identifier, the variable-length fields read by the repository's state decoder, or the unused end of the returned allocation. The field length depends on the finish flag, impulse count and wheel contacts. Keep offsets and digests private. This check cannot determine the contents or equality of unexposed engine memory. Investigate any differing decoded field before resuming.

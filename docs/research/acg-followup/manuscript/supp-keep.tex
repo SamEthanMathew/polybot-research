@@ -1,0 +1,216 @@
+\newstudy{Which two seconds should a smaller search keep?}\label{read:keep}
+
+Split each eight-second window into four positions. Each block lasts
+two seconds. Write ABBA for A's inputs followed by B's, B's and A's,
+all at their original ticks. We require both cars to use the same
+ending, the suppliers at positions 3 and 4. The ending can be AA,
+AB, BA or BB. We can halve the number of trials in two ways.
+
+\textbf{Keep 1} fixes position 1 to each car's own supplier. A can
+start AA or AB and B can start BA or BB. \textbf{Keep 2} fixes
+position 2 instead. A can start AA or BA and B can start AB or BB.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/keep.pdf}
+\Description{On Desert 2 replicate 5, Keep 1 permits AAAA for A and BAAA for B. Keep 2 cannot finish both. On Winter 4 replicate 7, Keep 2 permits BABB for A and BBBB for B. Keep 1 cannot finish both.}
+\caption{Two disagreements from Nine. Join each row's Start to a
+column's Ending. A dot marks a finish. Keep tells which searches try
+that row. A column with a dot for each car among the rows kept by one
+search permits two finishes. Plotting code by OpenAI Codex.}
+\label{fig:keep}
+\end{figure}
+
+\topic{Checking the examples}
+On Desert~2 the ending AA works with AAAA for A and BAAA for B.
+The second car needs the other lap's second block to make this join.
+Keep~2 leaves B with only the ending BB, which never works on A.
+
+On Winter~4, BABB for A and BBBB for B work with Keep~2. Keeping
+the first two seconds instead leaves A with just the ending AA,
+which never works on B. This pair also admits BBBB on both cars
+when neither starting position is fixed.
+
+\detail{The left example is the first pair in track and replicate order
+that favoured Keep~1. The right example is the only one on Nine that
+favoured Keep~2. Both were chosen after seeing the outcomes.}
+
+\newstudy{Two searches with the same number of trials}\label{read:menus}
+
+On Nine we had already measured all 16 windows per opening when
+we compared the two smaller searches. We then recorded a prediction
+for Fresh. Keep~1 would permit two finishes on strictly more pairs
+than Keep~2. A tie fails the prediction. We knew all the results for
+the original four windows and their repeats on Fresh.
+
+\topic{Counting without reusing a trial as new evidence}
+There are four possible endings. For each one, each opening has four
+starts in the full search and two in either smaller search. This
+gives $4\times4^2=64$ possible joint choices in full and
+$4\times2^2=16$ in each smaller search. It takes only 32 or
+16 individual trials respectively. Once outcomes are known, form
+each opening's list of successful endings. Count a joint success
+if the lists intersect. Retain a trial even if a deadline stops
+playback.
+
+\resulttable{keep-search}{Joint counts pairs allowing both to finish
+out of 54 or 69. Fin gives the maximum individual finishes out of
+108 or 138. Added counts joint successes beyond Both own and Miss
+counts losses relative to Full. Steps are millions of simulator steps.
+Share is a percentage of Full's work.}
+
+Coarse permits only AAAA, AABB, BBAA and BBBB on either opening.
+Both own is the intersection of the two smaller searches. It fixes
+the first two positions to each car's inputs, leaving all four endings
+available. On A, both smaller searches retain AAAA and AABB from Coarse.
+On B both retain BBAA and BBBB. Thus the earlier measurements alone
+cannot favour one smaller search.
+
+\topic{Which pairs change?}
+On Nine, Keep~1 gained four pairs over Keep~2, tied on 49 and
+lost one. Coarse and Both own both gave 37 joint successes but
+exchanged two cases. Only Both own worked for Desert~2 replicate~0.
+Only Coarse worked for Winter~4 replicate~7.
+
+On Fresh, Keep~1 permitted both to finish on 43 pairs and Keep~2 on 39. The four gains occurred on four pairs, with 65 ties and no losses. Full permitted both on 44. Keep~1 cost 71.1\% of Full and Keep~2 cost 56.7\%.
+
+\detail{Charges sum all recorded trials in each set, including direct
+checks and all failures. Every trial is run even after a success.
+These totals omit the initial generation of the two solutions.}
+
+\newstudy{Swapping two windows with the ending fixed}\label{read:swap}
+
+Take the ending FF from the faster saved lap, A on a tie. Each
+car receives one of two eight-second sequences. Keep~1 assigns
+ABFF to A and BAFF to B. Keep~2 assigns BAFF to A and ABFF to B.
+Thus each sequence and opening occurs on both sides of the comparison.
+All four labels per pair were new on Fresh. Four of the 276
+planned reciprocal sequences repeated earlier inputs, and four
+applied histories also coincided. We retained these cases.
+
+The secondary prediction was more individual finishes for Keep~1
+than Keep~2 on Fresh. A tie fails it. With each opening and each
+absolute sequence used once per side, the difference cancels any
+additive effect of the opening or sequence. It can reflect an
+interaction. A disturbance at position 1 also has two more seconds
+to propagate before the common handoff.
+
+\resulttable{keep-reciprocal}{Fin counts individual successes.
+Joint counts pairs finishing both cars. Exits counts trials that
+ended before all eight seconds elapsed. Play and Borrow give seconds
+of actual playback and use of the other car's supplier. Steps are
+millions of simulator steps including direct checks.}
+
+\topic{Who switched?}
+On Nine, 10 of 108 receivers finished both ways, 34 only with Keep~1,
+three only with Keep~2 and 61 with neither. On seven pairs the first
+assignment gained both finishes. The two assignments prescribe the
+same amount of borrowing. Borrowing includes FF when F is the other
+lap. Early exits reduce actual exposure.
+
+On Fresh, five receivers finished both ways, 26 only with Keep~1, four only with Keep~2 and 103 with neither. Keep~1 gained both finishes on four pairs and lost both on one. Fast retained 88 individual finishes against 31 and nine under the swaps.
+
+\topic{One extra try}
+Fast assigns AAFF to A and BBFF to B. Retry~1 keeps every Fast success.
+Only a failed receiver tries its Keep~1 sequence, with the same
+proposal stream. Retry~2 does the same with Keep~2. Count the
+original attempt and every retry. On Nine the two policies recovered
+seven and one of the 32 Fast failures.
+
+The two retries added four and one individual finishes over Fast on Fresh. They cost 986.55 and 945.37 million steps in total, including the original 862.35 million. Every retry uses the original proposal stream.
+
+\newstudy{Do repeated openings decide either comparison?}\label{read:keepweights}
+
+Nine contains 54 pairs on nine tracks and 19 Standard prefixes.
+Fresh contains 69 on 12 tracks and 18 Standard prefixes. Each
+prefix groups a track, the cut tick and the inputs through that
+tick. The earlier Fresh results and all new tests reuse exactly
+these pairs, openings and round-0 proposal streams.
+
+\resulttable{keep-sensitivity}{Keep~1 minus Keep~2. Win, Tie and Loss
+compare the two searches within pairs. Menu counts pairs permitting
+both to finish. Swap counts individual finishes. Pairs, Tracks and
+Prefixes are percentage point differences under equal weights.
+Low and High are attainable differences in counts using one pair
+per Standard prefix. New uses neither opening from Five or Nine.}
+
+For each weighting take the mean of group means. Divide the swap
+difference by two within a pair. For the representative ranges,
+sum the smallest or largest count difference in each group.
+The two tests can reach their extremes on different selections.
+
+\resulttable{keep-layouts}{Fresh by track. N counts pairs. Base,
+K1, K2 and All count joint successes with Both own, Keep~1,
+Keep~2 and Full. A1, A2 and Fast count individual finishes with
+fixed assignments. R1 and R2 include retries. New is a subset
+of All. D, S and W mean Desert, Summer and Winter.}
+
+Omitting any one track left Keep~1 ahead by two to four pairs for the menus and 16 to 22 individual finishes for the swaps. Selecting one pair per Standard prefix could tie the menu result or reverse the swap result. The new openings still use familiar tracks.
+
+\newstudy{Sharing other positions on the faster starting laps}\label{read:keepother}
+
+The same 32 trials per pair allow us to ask about any two shared
+positions. The choice can depend on trial outcomes, or the faster
+saved lap can supply both shared positions before search. The
+comparison of all six possible pairs of positions had a prediction
+on Nine. These rankings on Fresh are descriptive.
+
+\resulttable{keep-restrictions}{Share gives the two required common
+positions. Joint counts pairs permitting two finishes and Fin the
+maximum individual finishes. Pairs, Tracks and Prefixes give Joint
+as a percentage with equal weights. Fast and Two count individual
+and joint finishes for the faster supplier with the rest unchanged.}
+
+\topic{Which positions have to differ?}
+Call a position mandatory when every successful choice of two
+windows differs there. With just two suppliers, all successes on A
+then use one supplier at that position and all successes on B
+use the other. Otherwise both could finish using a common supplier
+there. The orientation has to be checked separately.
+
+\resulttable{keep-map}{Free counts pairs permitting two finishes,
+Full those permitting two with an entire common window. Conflict
+is their difference. Position counts give overlapping sets of
+mandatory differences. Any counts conflicts without a mandatory
+position. Short counts pairs for which one or both cars lack a finish.}
+
+Every mandatory difference required each opening to use its own supplier. The four coarse windows gave 59 feasible pairs and seven common windows. All 16 gave 62 feasible pairs, ten permitting a complete common window, and 52 conflicts.
+
+\detail{An empty intersection of successful windows can arise without
+any single compulsory difference. The two counterexamples from Nine
+are on page~\pageref{read:exceptions}.}
+
+\newstudy{Changing one supplier at a time}\label{read:toggle}
+
+Hold the receiving opening and three suppliers fixed. Compare
+choosing this opening's own supplier at the remaining position with
+choosing the other supplier. There are $2\times2^3=16$ comparisons
+per position and pair. Each trial occurs in all four rows for its set.
+
+\resulttable{keep-toggle}{Both, Own alone, Other alone and Fail partition
+864 or 1,104 comparisons per position. Gap gives the own-minus-other
+finish difference in percentage points and Equal weights Standard
+prefixes equally. Win, Tie and Loss count pairs by the sign of the
+sum of the 16 differences.}
+
+On Nine, changing just position~1 to the car's own inputs recovered
+364 finishes and lost 26. These differences include cases in which a
+deadline or a failed search prevents a finish. An earlier change has
+more time to affect the car before the handoff.
+
+On Fresh, choosing own controls at position~1 recovered 359 finishes and lost 28. The gains at positions 2, 3 and 4 were smaller. These are dependent contrasts of the same trials.
+
+\topic{Acquisition and checks}
+\resulttable{keep-actual}{Earlier comprises AAAA, AABB, BBAA and BBBB.
+Added comprises the other 12. Fin counts finishes, Exits playback
+deadline stops and Late late checkpoint crossings on finishes.
+Search covers traces, playback and replanning. Checks adds $T+3F$
+per finish. Work is in millions of simulator steps.}
+
+All 1,656 added trials completed. They cost 5,614,332,707 steps including 30,823,678 direct-checking steps. There were 270 finishes and no late crossings. Sixty-eight pairs had 16 distinct planned windows and one had eight. Coincident sequences and early histories were retained. Both offline runtimes accepted all 270 stated finish times and
+rejected all 540 neighbouring ticks each, including repeated recordings.
+
+\detail{The reduced tables retain the original labels. The verification
+runs in extra runtimes and the internals of the finish verifier lie
+outside this count. The supplied analysis checks each joint choice
+both by grouping successful endings and by enumerating the choices.}

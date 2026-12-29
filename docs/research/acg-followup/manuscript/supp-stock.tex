@@ -1,0 +1,40 @@
+\newstudy{Verifying successful outputs in a second runtime}
+
+We tested the reported tick and its two immediate neighbours in the
+unmodified PolyTrack 0.6.3 verifier under offline GJS.
+
+\resulttable{stock-replay}{Finishes counts recorded successes in fresh
+executions, including controls. Distinct groups use track, finish tick and
+the digest of the applied controls. Earlier counts groups already checked
+among the 2,587 historical output identities. Targets counts accepted
+finish requests. Offsets counts rejected neighbouring requests.}
+
+\topic{Why the totals differ}
+Distinct and Earlier count unions across batches. Check each encoding
+per identity and batch. Other layouts includes generation, whole exchange
+and crossed recovery. The five further batches below test all successes,
+including duplicates, in both runtimes.
+
+\resulttable{worker-checks}{Immediate replanning, extended passes, mixed
+blocks, three fresh streams and mixed blocks with the two other guides
+on the nine further tracks.
+$N$ counts finishes, Distinct counts different track, time and control
+combinations. GJS and Chrome count acceptances at the stated tick.
+Early and Late count rejections one tick before and after.}
+
+\topic{Faster starting laps}
+The original 171 generation, 138 whole-play and 179 replanning
+successes yielded 248 distinct recordings. The extra rounds gave
+535 finishes in 395 distinct recordings. Both runtimes accepted all
+248 and 395 stated ticks and rejected all 496 and 790 neighbours
+respectively. These counts are separate from the tables.
+
+On Nine both also accepted 363 further four-block successes.
+On Fresh both accepted all 270 added four-block successes and
+rejected all 540 neighbouring times per runtime. This makes
+$1{,}021+358+248+395+363+270=2{,}655$ subsequent
+requests at claimed finish times per runtime, including repeats.
+
+\detail{The runtimes share game logic. Offset checks test sensitivity to the
+claimed time. They do not establish that a snapshot restored every hidden state.
+The recordings used for the audit remain private.}

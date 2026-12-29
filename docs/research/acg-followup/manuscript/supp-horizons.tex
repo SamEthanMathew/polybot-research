@@ -1,0 +1,77 @@
+\newstudy{Looking only as far as the next commitment}
+
+The long rule compares 129 rollouts after a one-second candidate action and up to
+three more seconds of reference following. The short rule stops each rollout and
+scores at the end of the candidate action. Both horizons are clipped at $T+300$\,ms.
+We used both rules with and without intermediate checkpoint cutoffs. The long
+runs come from the original ledgers. The short experiment adds
+$122\times2\times2\times2=976$ passes after eight seconds of assigned playback.
+It keeps the same opening, playback, skipped draws and verification procedure.
+
+\resulttable{panel}{Each row has 244 assigned cases. Early means the checkpoint rule stopped
+playback. First and Later are empty pools at the first decision or after an action.
+Limit means unfinished at $T+300$\,ms. Wins are finishes faster than $T$ and ms
+sums the improvements, assigning zero otherwise. Steps count reference construction,
+playback, rollouts and commitments.}
+
+\resulttable{horizon-transitions}{Switch one setting at a time on the same receiver.
+The comparison gives score, assigned controls and cutoff setting, in that order.
+Both, First only, Second only and Neither partition the 244 assigned outcomes
+by finishing. The final columns compare times and control digests among joint
+finishes.}
+
+\detail{Under short scoring the own and borrowed finish counts were 17 and one.
+Winter~5 supplied the borrowed finish and all five new own finishes.
+Own results there rose from seven to 12 of 14. Counting both cutoff settings
+gives 36 finishes, representing 12 distinct laps by track, time and control
+digest. None improved on $T$.}
+
+\newstudy{What becomes of the predicted miss?}
+
+Keep the 140 eight-second transfers whose first long decision returned no action
+with cutoffs enabled. These cases were selected by the original outcome. The
+remaining 104 transfers include six playback stops and 98 cases that already
+committed an action. They remain in the complete comparison on the preceding page.
+
+\resulttable{forecast}{Short scoring on the original first failures. Act indicates a
+commitment. Pass counts those that crossed the checkpoint pending at handoff.
+In time requires crossing by its original deadline. Same counts empty pools
+where all 129 final slots expired at the original tick, checkpoint and deadline.
+Empty, Limit and Finish partition each row. Other columns overlap.}
+
+\topic{The cost of postponing an empty decision}
+Let $\Delta$ be the number of simulated steps to the original predicted stop
+and let $m$ be the number of full short actions played before all slots stop
+at that same absolute tick. If every preceding short slot reached its full
+one-second horizon, the new rollout cost is
+\[
+  129\left(1{,}000m+\Delta-1{,}000m\right)=129\Delta .
+\]
+Only the $1{,}000m$ steps replaying the winners are extra. This accounting
+requires that the stated conditions hold. It does not follow from equality
+of the final checkpoint numbers alone. The car can take a different path.
+
+All 100 forecast cases met these conditions. Of these, 21 committed once,
+45 twice and 34 three times. The total charge rose from 41,376,345 to
+41,589,345 steps, exactly the 213,000 extra commitment ticks. No selected
+path reached the threatened checkpoint with cutoffs enabled. Without
+cutoffs seven reached it, all late.
+
+\resulttable{cost-short}{Short scoring. Both, Off and On count decision times reached
+by both policies, only without cutoffs and only with cutoffs. Roll and Act
+give the differences without minus with cutoffs at shared times, in millions
+of steps. Later is the net difference at unshared times. The last column
+gives its percentage of total steps saved, including fixed playback.}
+
+\topic{Did cutoffs ever filter only some of the candidates?}
+With short scoring and cutoffs, all 129 slots had finite scores in 4,193
+decisions. No slot had one in the other 413. Every nonempty decision
+matched the corresponding cutoff-free call on tick, chosen index, number
+of finite slots, draws and cost. This comparison cannot identify the full
+unrecorded controls. With long scoring the index sometimes differed
+at the same tick (Table~\ref{supp:cost-long}).
+
+In a post-hoc check of the 413 short empty pools, every slot expired
+on the first forbidden tick for the current checkpoint. Without cutoffs,
+only 20 counterpart runs reached that checkpoint, all 101--31,138\,ms
+late. The unedited action template can also change when a cutoff is removed.

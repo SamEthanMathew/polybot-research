@@ -1,0 +1,93 @@
+\section{Game and Search}\label{sec:method}
+
+\subsubsection{Task.}
+In PolyTrack 0.6.3, the player steers a car through checkpoints
+to a finish. A lap is a sequence of four binary controls (left,
+right, brake and throttle) sampled every millisecond, with reset
+disabled. We run the game worker and its WebAssembly physics
+offline in Node.js 24.11.1. A snapshot of linear memory and the car
+record lets us branch. A solution must replay from tick zero without
+snapshots and pass the game's verifier on the encoded recording.
+Let $T$ be the duration of the starting recording and $F$ the
+finish time of an attempt, in ms. The retained gain is
+$\max(0,T-F)$, with zero for a failure.
+
+\subsubsection{Tracks.}
+We start from the slowest tool-assisted speedrun (TAS) per track in a
+frozen collection of 37 recordings across 17 tracks~\cite{polytas}.
+The five development tracks comprise Summer~5 and the four other
+tracks with the largest spread in recorded times. Their spreads
+are 100--186\,ms. We used eleven other tracks for the score
+comparison in Sect.~\ref{sec:score}. Summer~4 served in earlier
+tuning. The collection and times were known. Search receives no
+faster TAS entry or target time from that collection.
+
+\subsubsection{One Forward Pass.}
+Fix the current best lap, of duration $R$, as reference.
+Initially $R=T$. Every second generate a segment by following the
+reference and try 128 edits of it. Simulate each of these 129
+candidates through its segment and up to three more seconds of
+reference following. To follow, take the key after the nearest
+recorded 3D position, first within $\pm4$\,s of elapsed time, then
+within $\pm60$\,ms of the previous match advanced one tick.
+Use the first key at the start of the lap. Start a fresh lookup
+after an edited segment. Stop a rollout if its next checkpoint is
+unpassed more than two seconds after its reference time. Cap the
+pass at $R+300$\,ms.
+
+Each edit draws $1+\mathrm{Poisson}(0.5)$ operations. Each uses
+a uniformly located window of length drawn uniformly from
+50--500\,ms, clipped to the segment. With probabilities .50, .15
+and .15 it changes steering, brake or throttle duty by a uniform
+increment in $[-.3,.3]$, clipped to range. Duty is the fraction of
+ticks pressed, left minus right for steering. We convert it back to
+key presses with a uniform 4--40\,ms period, carrying rounding error
+across periods. The remaining .20 shifts steering by 1--5\,ms either
+way.
+
+\subsubsection{Choice.}
+Finishes rank first by time. The scoring horizon is the end of the
+lookahead, capped at $R+300$\,ms. Discard unfinished rollouts that
+stop before it; score unfinished rollouts reaching the cap. For an
+unfinished rollout at its horizon $t$, find the time $u$ of
+the nearest reference position within $\pm4$\,s of $t$. Denote
+distance in metres by $d$, the absolute wrapped heading difference
+in degrees by $\theta$, and reference and current speeds in m/s
+by $v_u$ and $v$. \emph{Standard} minimises
+\begin{equation}
+ J=t-u+100d+20\max(0,v_u-v)+5\theta .
+ \label{eq:cost}
+\end{equation}
+Thus $R+J$ charges elapsed time, the reference time still to go and
+three penalties. \emph{Relaxed} uses the same row and drops
+$100d+5\theta$ exactly when $d\le2$ and $\theta\le30$.
+We took these tolerances from earlier tuning of a related score
+on Summer~4 and~5. They also define what we call \emph{nearby}
+in position and heading when comparing two cars at equal ticks.
+Both rules keep the first minimum, unedited first. Commit just its
+first second and search again. Only a finish under committed controls
+counts. If no candidate survives, the pass fails.
+
+By analogy with a root-only change in tree search~\cite{halving},
+we hold the later decision rule fixed.
+\emph{Once} uses Relaxed up to and including the first segment
+on which it chooses different inputs from Standard. It uses
+Standard thereafter. Such a switch must favour a rollout inside
+the tolerance region, as only those rollouts can lower their cost.
+
+\subsubsection{Study Sequence.}
+Our \href{https://github.com/SamEthanMathew/polybot-research/blob/c266ad84d6dd7190b2991ede1cf886a698a361ee/docs/paper/acg2027/dec17/paper.pdf}{17 December project draft} reported the five-track
+first passes. We specified the five-track interventions and eleven-track
+score comparison before their runs, knowing the five-track Standard
+outcomes. We designed exchanges after inspecting the new outcomes,
+then fixed playback contrasts, edit controls and late cuts before
+their runs. Immediate editing was added before recovery outcomes
+were analysed. Internal critique prompted exploratory checks on simple
+actions, checkpoint deadlines, edit timing and first-decision scores.
+No study has external registration.
+
+\subsubsection{Research Assistance.}
+Prompts to OpenAI Codex (GPT-6 and GPT-6.1-terra) included ``Can we
+add more findings?'' and requests for experiments, literature comparisons
+and criticism. It helped design and implement studies, run offline
+simulations, check outputs and analyse data.

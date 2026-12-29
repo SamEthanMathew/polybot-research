@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>When can search reuse a fast racing replay? · Results</title>
+<style>
+:root { color-scheme: light dark; --paper:light-dark(#faf9f5,#141718); --ink:light-dark(#151e27,#f3f2ee);
+  --soft:light-dark(#4c5b66,#b6c0c7); --edge:light-dark(#d4d9d8,#3e494d);
+  --green:light-dark(#006451,#75dfc5); --red:light-dark(#a0372f,#ffaba0);
+  --selected:light-dark(#e8eee9,#253635); --accent:light-dark(#294b71,#93c5fb);
+  background:var(--paper); color:var(--ink); font: 16px/1.46 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1040px;margin:auto;padding:28px clamp(14px,4vw,48px) 40px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:500 clamp(1.9rem,5.2vw,3.7rem)/1.05 Georgia,serif;letter-spacing:-.034em;margin:12px 0}
+h2{font-size:1.12rem;line-height:1.35;font-weight:650}
+h3{font-size:1rem;font-weight:600}
+header{border-block-start:3px solid;padding-top:14px;margin-bottom:22px}
+.eyebrow, .sub{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.11em;color:var(--soft)}
+.deck, .note, figcaption, footer{font-size:.89rem;color:var(--soft)}
+.deck{max-width:76ch;margin-top:8px}
+.controls{display:flex;align-items:end;gap:10px 22px;flex-wrap:wrap;margin:18px 0}
+label{display:grid;gap:5px;font-size:.82rem;color:var(--soft);font-weight:550;max-width:100%}
+button,select{font:inherit;color:inherit}
+select{font-weight:500;border:1px solid var(--edge);background:var(--paper);color:var(--ink);
+       padding:7px 12px;min-height:40px;font-size:1rem;border-radius:5px;max-width:100%}
+[hidden]{display:none!important}
+.metrics{margin-top:15px;display:flex;align-items:baseline;gap:12px 40px;flex-wrap:wrap;border-top:1px solid var(--ink);padding:16px 0 9px}
+.metrics div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.metrics strong{font:500 1.65rem/1.22 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.metrics span{font-size:.9rem;color:var(--soft)}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+figure{margin:21px 0 28px}
+#head,.line{display:grid;grid-template-columns:110px minmax(120px,1fr) 88px 92px;
+  gap:12px;align-items:center;width:100%;padding:0 9px}
+#head{font-size:.82rem;color:var(--soft);min-height:36px}
+#head span:nth-child(n+3),.line span:nth-child(n+3){text-align:right}
+.baraxis{display:flex;justify-content:space-between;gap:5px;align-items:baseline}
+.line{background:none;color:inherit;border:none;border-bottom:1px solid var(--edge);min-height:39px;
+      text-align:left;font-size:.93rem;position:relative}
+.line[aria-pressed="true"]{background:var(--selected);font-weight:650}
+.line[aria-pressed="true"] .name::before{content:"› ";font-weight:700}
+.line:hover .name{text-decoration:underline;text-underline-offset:3px}
+.line:focus-visible{z-index:1}
+.bar{height:100%;display:flex;align-items:center;position:relative}
+.bar:before{content:"";position:absolute;left:50%;width:1px;height:100%;background:var(--soft)}
+.bar i{position:absolute;background:currentColor;height:12px}
+.bar .tie{height:6px;width:6px;left:calc(50% - 2.5px);background:var(--soft);border-radius:50%}
+figcaption{padding-top:10px}
+.detail{margin-top:10px}
+.detail h2{margin-bottom:3px}
+.detail small{font-size:.83rem}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--edge);text-align:right}
+th{font-weight:550;font-size:.82rem;color:var(--soft)}
+th:first-child,td:first-child{text-align:left;padding-left:2px}
+td:last-child,th:last-child{padding-right:2px}
+tr[aria-current]{background:var(--selected)}
+td button{background:transparent;border:0;color:var(--accent);text-decoration:underline;
+  text-underline-offset:3px;min-width:38px;min-height:30px}
+#mark{border-left:3px solid var(--accent);padding-left:14px;margin:20px 0}
+#mark .note{margin-top:6px;max-width:76ch}
+.reach{display:grid;grid-template-columns:75px minmax(52px,1fr) 92px 85px;gap:12px;
+  align-items:center;text-align:right;width:100%;font-size:.92rem;padding:6px;min-height:37px}
+.reach>:first-child{text-align:left}
+button.reach{border:0;border-bottom:1px solid var(--edge);background:none}
+.reach[aria-pressed="true"]{font-weight:650;background:var(--selected)}
+.reach[aria-pressed="true"]>:first-child:before{content:"› "}
+button.reach:hover>:first-child{text-decoration:underline;text-underline-offset:3px}
+.reachbar{display:flex;align-items:stretch;height:13px;background:color-mix(in srgb,var(--edge) 45%,transparent)}
+.reachbar i:first-child{background:var(--green)}
+.reachbar i:nth-child(2){background:var(--accent);opacity:.53}
+.reach.note{font-size:.82rem}
+#cut-detail{padding-top:4px}
+#cut-detail h2{margin-bottom:5px}
+button,summary,select{cursor:pointer}
+footer{border-top:1px solid var(--edge);padding-top:14px;margin-top:30px}
+footer details{margin:8px 0 14px}
+summary{color:var(--ink);font-weight:550}
+footer p{max-width:84ch;margin-top:7px}
+@media (pointer:coarse){.line,select,td button,button.reach{min-height:44px}}
+@media(max-width:640px){
+main{padding-block:18px} .metrics{gap:8px 22px} .metrics strong{font-size:1.35rem}
+#head,.line{grid-template-columns:94px 1fr 66px;gap:6px;padding:0 3px;font-size:.86rem}
+#head>span:last-child,.line>span:last-child{display:none}
+#head{font-size:.73rem} .line{min-height:40px}
+table{font-size:.86rem}th,td{padding:7px 3px}th{font-size:.75rem}
+.optional{display:none}#panel{width:100%}
+label{flex-grow:1} .baraxis{font-size:.74rem}
+.reach{grid-template-columns:57px 1fr 55px 53px;gap:5px;padding:4px;font-size:.86rem}
+.reach.note{font-size:.75rem}
+}
+@media(max-width:385px){.small-hide{display:none} #head,.line{grid-template-columns:88px 1fr 60px}
+.controls{gap:10px}th{font-size:.7rem}td{font-size:.78rem}}
+@media print{:root{color-scheme:light}*{print-color-adjust:exact}main{padding:0}footer,.controls{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">PolyTrack 0.6.3 &nbsp; / &nbsp; <span style="white-space:nowrap">Sam Ethan Mathew</span></p>
+<h1>When does a replay help?</h1>
+<p class="deck">Compare the time saved by different scoring rules. Then switch to replay reuse to see when the original controls can still finish an improved lap.</p>
+</header>
+<div class="controls">
+<label>Experiment<select id="panel"></select></label>
+<label id="method-label">Compare with Standard<select id="method"><option>Multi</option><option>Single</option></select></label>
+<label id="budget-label">Simulation budget used<select id="budget">
+<option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option>
+</select></label>
+<label id="track-label">Track<select id="track"></select></label>
+<label id="seed-label">Seed<select id="seed"></select></label>
+<label id="start-label" hidden>Starting lap<select id="reference"></select></label>
+<label id="policy-label" hidden>Continuation<select id="policy">
+<option value="matched">One match</option><option value="clock">Original clock</option><option value="aligned">Repeated alignment</option>
+</select></label>
+</div>
+<p id="scope" class="deck"></p>
+<section id="budget-view" aria-label="Matched budget comparison">
+<div class="metrics" aria-live="polite" id="metrics"></div>
+<p class="note" id="test"></p>
+<figure>
+<h2 id="comparison"></h2>
+<div id="head"><span>Track</span><div class="baraxis" id="axis"></div><span>Mean ms</span><span>W / T / L</span></div>
+<div id="lines"></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<section class="detail" aria-live="polite">
+<h2 id="detail-heading"></h2>
+<p class="note" id="detail-scope"></p>
+<table aria-label="Verified gains on selected track in milliseconds"><thead id="columns"></thead><tbody id="pairs"></tbody></table>
+<p class="note" id="paired-note"></p>
+</section>
+</section>
+<section id="starts" hidden aria-label="Initial search passes">
+<div id="starts-summary" aria-live="polite" class="metrics"></div>
+<h2>Finish relative to the starting lap, in ms</h2>
+<p class="note">Positive values are faster. A dash marks a failed pass. Wins above compare retained times, so a failure and a slower finish both save zero. Only workers 0–7 have an extra Once run. Select a worker to inspect the first different commitment.</p>
+<div id="mark" aria-live="polite"></div>
+<table aria-label="One pass per method and worker">
+<thead><tr><th>Worker</th><th class="optional">Split at</th><th>Standard</th><th>Once</th><th>Relaxed</th><th class="small-hide">Single</th></tr></thead>
+<tbody id="passes"></tbody>
+</table>
+<p class="note">The Standard and Single results come from the original reconstruction. The new experiment reran Standard on workers 0–7 and verified that the old results matched. Pass counts are fixed here. Each pass can consume a different number of steps.</p>
+</section>
+<section id="reconnect" hidden aria-label="Replacing the end of a lap">
+<figure>
+<h2 id="reach-title"></h2>
+<p class="note" id="reach-label"></p>
+<div class="reach note"><span>Time left</span><span>Share of outputs</span><span>Finish</span><span>Gain</span></div>
+<div id="reach-bars"></div>
+<figcaption>Green shows gains. The blue portion adds other finishes. Select a cut to compare all three continuations. Time left is measured on the original lap.</figcaption>
+</figure>
+<section id="cut-detail" aria-live="polite" class="detail">
+<h2 id="cut-title"></h2>
+<p class="note" id="cut-coverage"></p>
+<table aria-label="Number of improved outputs under three continuations">
+<thead><tr><th>Method</th><th>Finish</th><th>Gain</th><th>Changed</th><th>Distinct</th></tr></thead>
+<tbody id="cut-rows"></tbody>
+</table>
+<p class="note">Changed counts gains where the replacement used different inputs from the successful lap. Distinct counts each prefix once and gives gains over the number of distinct prefixes.</p>
+<p id="post" class="deck"></p>
+</section>
+</section>
+<footer>
+<details>
+<summary>How to read the comparisons</summary>
+<p><strong>Standard</strong> matches the nearest reference position within four seconds of the elapsed time, then penalizes distance, lost speed and heading error. <strong>Relaxed</strong> uses the identical match and keeps the speed penalty, waiving the other two within 2 m and 30°. <strong>Once</strong> takes the first different commitment prescribed by Relaxed, then returns to Standard.</p>
+<p><strong>Single</strong> searches the whole reference for an eligible match and changes the fallback score. <strong>Multi</strong> can also use previously completed laps. These comparisons change more than the penalties.</p>
+<p><strong>Refined Once</strong> uses a local time correction of at most 0.5 ms per candidate at the original disputed choice and then follows Standard. The half-weight comparison changes only the scores of the original pool. It has no measured lap times.</p>
+<p><strong>One match</strong> plays the remaining inputs from the closest reference position within 2 m and 30° of heading. <strong>Original clock</strong> resumes the original inputs at the same elapsed time. <strong>Repeated alignment</strong> looks up controls by position every millisecond.</p>
+<p>Each verified improvement replaces the previous best. At a chosen cutoff, only improvements reported by that step count are eligible. The earlier cutoffs are descriptive. The experiments differ in track selection, budget and worker schedule. Read each separately.</p>
+</details>
+<p>Private research companion &nbsp;·&nbsp; When Can Search Reuse a Fast Racing Replay?</p>
+</footer>
+<noscript>Enable JavaScript in the local browser to inspect the data.</noscript>
+</main>
+<script id="data" type="application/json">###DATA###</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const pretty = track => track.charAt(0).toUpperCase() + track.slice(1).replace("-", " ");
+const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
+const sign = x => x>0 ? "pos" : x<0 ? "neg" : "";
+const signed = (x,d=0) => (x>0 ? "+" : x<0 ? "−" : "") + Math.abs(x).toFixed(d);
+const fmt = x => x.toLocaleString("en-US");
+const wtl = xs => [xs.filter(x=>x>0).length,xs.filter(x=>x===0).length,xs.filter(x=>x<0).length].join(" / ");
+const metric = (value, label, cls="") => '<div><strong class="'+cls+'">'+value+'</strong><span>'+label+'</span></div>';
+const opts = (id, choices) => choices.forEach(([v,label])=>$(id).add(new Option(label,v)));
+if (data.transfer) opts("panel", [["transfer","11 tracks · shorter searches"]]);
+opts("panel", [["original","5 tracks · original searches"],["development","5 tracks · first commitments"]]);
+if(data.horizon){
+  opts("panel", [["horizon","Replay · 12 cut points"]]);
+  opts("reference",Object.keys(data.horizon).map(key=>{
+    const [name,source]=key.split(".");
+    const label=key==="all"?"All six starts":pretty(name)+(source==="human"?" · leaderboard":" · TAS");
+    return [key,label];
+  }));
+}
+opts("track",Object.keys(data.development).map(t=>[t,pretty(t)]));
+opts("seed",[7,8,9,10,11].map(s=>[s,s]));
+let selected=null, worker=0;
+function gain(history,cap,percent) {
+  let saved=0;
+  for(const [tick,value] of history) if(100*tick <= cap*percent) saved=value;
+  return saved;
+}
+function compare(t, method, cut) {
+  const rows=Object.keys(t.Standard).map(r=>{
+    const a=gain(t.Standard[r],t.config[1],cut), b=gain(t[method][r],t.config[1],cut);
+    return {r,a,b,d:b-a};
+  });
+  const ds=rows.map(r=>r.d);
+  return {rows,ds,avg:mean(ds),record:wtl(ds)};
+}
+function detail(name) {
+  selected=name;
+  const fresh=$("panel").value==="transfer", arm=fresh?"Relaxed":$("method").value;
+  const t=data[$("panel").value][name],cut=Number($("budget").value);
+  const summary=compare(t,arm,cut);
+  for(const line of $("lines").children) line.setAttribute("aria-pressed",String(line.dataset.track===name));
+  $("detail-heading").textContent=pretty(name)+" · verified time saved in ms";
+  $("detail-scope").textContent="Start "+fmt(t.config[0])+" ms  ·  "+fmt(t.config[1]*cut/100)+" steps per search  ·  "+summary.record+" wins / ties / losses";
+  $("columns").innerHTML="<tr><th>"+(fresh?"Replicate":"Seed")+"</th><th>Standard</th><th>"+arm+"</th><th>Difference</th></tr>";
+  $("pairs").innerHTML=summary.rows.map(({r,a,b,d})=>'<tr><td>'+r+'</td><td>'+a+'</td><td>'+b+'</td><td class="'+sign(d)+'">'+signed(d)+'</td></tr>').join("");
+  $("paired-note").textContent="Zero means the starting lap remained best. Positive differences favor "+arm+".";
+}
+function budgetView() {
+  const panel=$("panel").value, fresh=panel==="transfer", arm=fresh?"Relaxed":$("method").value;
+  const tracks=Object.keys(data[panel]), cut=Number($("budget").value);
+  const rows=tracks.map(t=>({t,...compare(data[panel][t],arm,cut)}));
+  const ds=rows.flatMap(x=>x.ds), overall=mean(ds);
+  // Keep the same symmetric scale across all four cutoffs for this comparison.
+  const maximum=Math.max(...[25,50,75,100].flatMap(q=>tracks.map(t=>Math.abs(compare(data[panel][t],arm,q).avg))));
+  const span=Math.max(5,Math.ceil(maximum/5)*5);
+  $("scope").textContent=fresh ?
+    "Eleven tracks outside the original scoring panel. Each search uses one sequential planner and one fifth of the original lap-scaled budget. Five paired replicates per track." :
+    "Five tracks selected for the original scoring study. Each search shares the full lap-scaled budget across 16 workers. Five paired seed labels per track.";
+  $("metrics").innerHTML=metric(signed(overall,2)+" ms","mean difference",sign(overall))+
+    metric(wtl(ds),"wins / ties / losses")+metric(ds.length,"pairs");
+  $("test").textContent= cut<100 ? "Earlier cutoff from the recorded updates. This comparison is descriptive." :
+    (fresh ? "Sign-flip test of track means, two-sided p = "+data.test.p.toFixed(4)+" ("+data.test.extreme+" of 2,048 sign assignments). "+
+    ({unresolved:"Direction remains unresolved.",advantage:"The test supports a gain on this panel.",reversal:"The test supports a loss on this panel."})[data.decision]
+    : "Each track contributes equally to this descriptive mean. The original paper reports the paired median and the planned tests separately.");
+  $("comparison").textContent="Mean time saved by "+arm+" over Standard";
+  $("axis").innerHTML="<span>−"+span+"</span><span>0</span><span>+"+span+"</span>";
+  $("lines").replaceChildren();
+  rows.forEach(({t,avg,record})=>{
+    const button=document.createElement("button");
+    button.type="button"; button.dataset.track=t; button.className="line";
+    const style=avg===0?'class="tie"':'class="'+sign(avg)+'" style="left:'+(50+Math.min(0,avg)*50/span)+'%;width:'+(Math.abs(avg)*50/span)+'%"';
+    button.innerHTML='<span class="name">'+pretty(t)+'</span><span class="bar" aria-hidden="true"><i '+style+'></i></span><span class="'+sign(avg)+'">'+signed(avg,1)+'</span><span>'+record+'</span>';
+    button.setAttribute("aria-label",pretty(t)+", "+signed(avg,1)+" ms, "+record+" wins, ties and losses");
+    button.addEventListener("click",()=>detail(t));
+    $("lines").appendChild(button);
+  });
+  $("caption").textContent="Left favors Standard. Right favors "+arm+". A dot marks a zero mean. Select a track for its five pairs.";
+  detail(tracks.includes(selected) ? selected : tracks[0]);
+}
+function selection() {
+  const r=data.development[$("track").value][$("seed").value][worker];
+  for(const tr of $("passes").children) {
+    if (Number(tr.dataset.worker)===worker) tr.setAttribute("aria-current","true");
+    else tr.removeAttribute("aria-current");
+  }
+  const [first,count,matches,times,audit,checks]=r;
+  const delta=times[3]===null?"Single failed to finish.":times[3]===0?"Single tied the starting lap.":
+    "Single finished "+Math.abs(times[3])+" ms "+(times[3]>0?"faster":"slower")+" than the starting lap.";
+  const title="Worker "+worker+(first===null?" · no disputed commitment":" · first split at "+(first/1000)+" s");
+  const inputChoice=x=>x==="Other"?"a third option":x+"’s inputs";
+  const text=first===null ? "The two rules chose identical segment inputs throughout this pass." :
+    "Dropping only distance chose "+inputChoice(matches[1])+". Dropping only heading chose "+inputChoice(matches[2])+". Single chose "+inputChoice(matches[0])+". "+
+    "The full Relaxed path contains "+count+" disagreement"+(count===1?"":"s")+".";
+  const [distance, standard, relaxed, ticks]=audit;
+  const magnitude=x=>x===0?"0":x<.01?"<0.01":x.toFixed(2);
+  const gap=distance===0?"the same reported position":"a separation of "+magnitude(distance*100)+" cm";
+  const outcome="After "+(first/1000+1)+" s the two cars had "+gap+" ("+ticks+" changed input ticks).";
+  const value="At "+(first/1000+4)+" s, Standard preferred its own controls by "+magnitude(standard)+
+    " ms. Relaxed preferred the alternative by "+magnitude(relaxed)+" ms.";
+  $("mark").innerHTML="<h3>"+title+"</h3><p></p><p class='note'></p><p class='note'></p><p class='note'></p>";
+  const parts=$("mark").querySelectorAll("p");
+  parts[0].textContent=outcome;
+  parts[1].textContent=value+" These are score differences at one decision.";
+  parts[2].textContent=text+" "+delta;
+  const [half,changed,tied,response]=checks;
+  const later=response==="unmeasured"?"":response===null?" Refined Once failed to finish.":
+    " Refined Once "+(response===0?"tied the start.":"finished "+Math.abs(response)+" ms "+(response>0?"faster.":"slower."));
+  parts[3].textContent="At half weight the planner chose "+inputChoice(half)+". "+
+    (tied?"Different controls tied for best under Relaxed. ":"")+
+    "Refining matched time "+(changed?"changed":"preserved")+" the Relaxed choice."+later;
+}
+function firstView(){
+  const rows=data.development[$("track").value][$("seed").value];
+  const finish=t=>t===null?"—":signed(t);
+  const retained=t=>Math.max(0,t??0);
+  const deltas=rows.map(r=>retained(r[3][2])-retained(r[3][0]));
+  $("scope").textContent="Same initial reference, 16 matched streams per seed. A split is the first segment where the scoring rules choose different controls. The Once rule uses Relaxed for that commitment alone.";
+  $("starts-summary").innerHTML=metric(rows.filter(r=>r[0]!==null).length+" / 16","streams with a split")+
+    metric(wtl(deltas),"Relaxed wins / ties / losses");
+  $("passes").replaceChildren();
+  rows.forEach(([first,,,v],i)=>{
+    const tr=document.createElement("tr");tr.dataset.worker=String(i);
+    tr.innerHTML='<td><button type="button" aria-label="Worker '+i+'">'+i+'</button></td><td class="optional">'+(first===null?"None":first/1000+" s")+
+     '</td>'+v.map((t,j)=>'<td class="'+sign(t)+(j===3?' small-hide':'')+'">'+(j===1&&i>=8?"N/A":finish(t))+'</td>').join("");
+    tr.querySelector("button").addEventListener("click",()=>{worker=i;selection()});
+    $("passes").appendChild(tr);
+  });
+  selection();
+}
+let cutTime=4000;
+const policies={matched:"One match",clock:"Clock",aligned:"Aligned"};
+function cutDetail(h){
+  cutTime=h;
+  const row=data.horizon[$("reference").value].find(c=>c.h===h);
+  const n=row.outputs;
+  for(const button of $("reach-bars").children)button.setAttribute("aria-pressed",String(Number(button.dataset.cut)===h));
+  $("cut-title").textContent=h/1000+" s left · "+n+" improved outputs";
+  $("cut-coverage").textContent="Matching found an eligible row for "+row.matches+" of "+n+" outputs. "+
+    (n-row.matches)+" had no match. Misses stay in the denominator.";
+  $("cut-rows").innerHTML=Object.entries(policies).map(([key,label])=>{
+    const s=row[key];
+    return "<tr><td>"+label+"</td><td>"+s.finishes+"</td><td>"+s.gains+"</td><td>"+s.changed_suffix_gains+
+      "</td><td>"+s.distinct_gains+"/"+row.distinct_prefixes+"</td></tr>";
+  }).join("");
+  const s=row[$("policy").value];
+  $("post").textContent="With this cut and continuation, "+s.better_than_own+" of "+n+
+    " outputs also beat the improved search result. These post-search tests never updated the measured search results.";
+}
+function reuseView(){
+  const rows=data.horizon[$("reference").value], policy=$("policy").value, total=rows[0].outputs;
+  $("scope").textContent="Keep the beginning of each improved forward-search output and replace the rest with controls from its starting lap. A finish must occur by the starting time plus two seconds. A gain must beat the starting time.";
+  $("reach-title").textContent="Replacing the suffix · "+total+" improved outputs at each cut";
+  $("reach-label").textContent=({matched:"Resume at the closest qualifying position, then play unchanged.",
+    clock:"Resume at the same elapsed time, then play unchanged.",
+    aligned:"Look up the next controls by position every millisecond."})[policy];
+  $("reach-bars").replaceChildren();
+  for(const row of rows){
+    const s=row[policy], b=document.createElement("button");
+    b.type="button"; b.className="reach"; b.dataset.cut=String(row.h);
+    b.setAttribute("aria-label",row.h/1000+" seconds remaining, "+s.finishes+" finishes and "+s.gains+" gains out of "+total);
+    b.innerHTML='<span>'+row.h/1000+' s</span><span aria-hidden="true" class="reachbar"><i style="width:'+
+      s.gains*100/total+'%"></i><i style="width:'+(s.finishes-s.gains)*100/total+
+      '%"></i></span><span>'+s.finishes+'</span><span class="pos">'+s.gains+'</span>';
+    b.addEventListener("click",()=>cutDetail(row.h));
+    $("reach-bars").appendChild(b);
+  }
+  cutDetail(cutTime);
+}
+function display(){
+  const dev=$("panel").value==="development", reuse=$("panel").value==="horizon";
+  $("budget-view").hidden=dev||reuse; $("starts").hidden=!dev;
+  $("reconnect").hidden=!reuse;
+  $("track-label").hidden=!dev; $("seed-label").hidden=!dev;
+  $("start-label").hidden=!reuse; $("policy-label").hidden=!reuse;
+  $("method-label").hidden=$("panel").value!=="original"; $("budget-label").hidden=dev||reuse;
+  if(reuse) reuseView(); else if(dev) firstView(); else budgetView();
+}
+for(const id of ["panel","method","budget","track","seed","reference","policy"]) $(id).addEventListener("change",()=>{
+  if(id==="panel"){selected=null;$("budget").value="100";}
+  display();
+});
+display();
+</script>
+</body>
+</html>

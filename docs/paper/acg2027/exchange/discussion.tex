@@ -1,0 +1,41 @@
+\section{Discussion and Limits}
+
+One borrowed second left the planner able to finish most cases.
+After eight, even a search that finished 220 cases following
+its own inputs finished only 23 after borrowing. The one-second
+figures mask 43 changes of outcome, in both directions.
+The comparison within a duration holds scheduled time fixed.
+Varying the duration changes the road, inputs, state and time left.
+
+We conditioned on two successful searches by one planner on
+five tracks chosen partly for room to improve. Many exchanges
+reuse a Standard prefix. The proximity, speed and contact
+measurements leave the physical cause of divergence open. Rejected
+proposals do not establish that the car could not have been recovered
+by another policy. Removing intermediate deadlines let search act
+more often, but did not change finishes under the same final limit.
+The editing test assumes a completed partner solution is available.
+The eleven-track comparison concerns improving an existing
+lap and cannot explain exchange failures.
+
+\subsubsection{Verification and Availability.}
+Ten historical replans and both score variants' 52 Summer~2 passes
+reproduced their results; neither check adds observations. The
+unmodified offline verifier under SpiderMonkey~115 accepted all 37
+historical recordings at their stated times and rejected 74 requests
+one tick early or late. It accepted all 2,587
+distinct outputs among 3,733 successful or retained laps checked,
+grouping by track, time and applied inputs. The runtimes share
+the same game logic. This check cannot validate failures. A modified
+browser bridge produced metre-scale drift and failed to finish.
+Our conclusions concern the offline worker.
+
+No automated run was uploaded to a leaderboard. Contact the author
+for the reduced measurements and analysis scripts. Repeating the
+simulations requires separate access to the game and recordings.
+
+\subsubsection{Implication for Game Search.}
+When evaluating plan reuse, compare assignments at the same handoff
+time and record whether the planner can act. Here, position and
+heading did not guarantee recovery. Removing checkpoint cutoffs let
+all 146 blocked cases act, but none finished under the same time limit.

@@ -1,0 +1,162 @@
+\section{How Much Playback Can Search Repair?}\label{sec:recovery}
+
+\subsection{Giving Control Back to the Planner}
+
+Return to the same 122 pairs at the opening cut $b$. Each car
+either replans immediately or plays $h=1,3,8$\,s of its own or
+its partner's controls before replanning. These intervals match
+one commitment, the extra lookahead and the last separation
+measurement. At handoff, search resumes with the starting lap as
+its reference and no further controls fixed.
+
+Each of the $244\times7=1{,}708$ attempts allows at most one Standard pass,
+with the starting lap as reference throughout. The checkpoint
+deadlines apply even during playback. The finish cap is $T+300$\,ms.
+These limits are stricter than in the whole exchanges. Count early
+exits as failures. A fresh stream per pair is shared across assignments.
+Draws for skipped segments are consumed. At a given duration both
+assignments have the same scheduled in-game time for replanning.
+Simulator work varies with rollouts and when the pass ends.
+
+Let $D(h)$ be the finish rate after own playback minus the rate
+after borrowed playback. Average the two directions within each
+pair and weight pairs equally. We fixed $D(8)-D(3)$ as the main
+descriptive contrast. For a 95\% percentile interval we resampled
+the 40 seed--worker labels with replacement 20,000 times, keeping
+all selected tracks and directions for each label together. This
+describes variation over labels on the selected pairs.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/recovery.pdf}
+\Description{Among 244 receiving cases, 212 finish after immediate search. With one, three and eight seconds of playback, own controls give 206, 211 and 220 finishes. Borrowed controls give 213, 137 and 23. The increase in the gap from three to eight seconds is positive on four tracks and negative on Winter 5.}
+\caption{Left, finishes among all 244 cases per condition, including
+six exits before handoff at 8\,s. Right, change in the gap $D$ (own
+minus other) in percentage points. D, S and W denote Desert, Summer
+and Winter. Parentheses give pair counts. The diamond and bar show
+the pooled change and its 95\% interval over stream labels.}
+\label{fig:recovery}
+\end{figure}
+
+\subsubsection{Short Playback.}
+Immediate replanning finished in 212 of 244 cases.
+After one second, borrowed controls gave 213 finishes and own
+controls 206 (Fig.~\ref{fig:recovery}). In 16 pairs the playback
+windows matched, so each receiver had the same outcome under both
+assignments. Across all receivers, 43 outcomes differed
+(Table~\ref{tab:release}).
+
+How much input actually changed? Count ticks with any differing
+key in each planned window. The medians across 122 pairs were 21
+of 1,000, 65 of 3,000 and 436.5 of 8,000 ticks. At one second,
+outcomes differed in 39 of 118 receiving cases above the sample
+median and four of 126 at or below it. This split is exploratory.
+In all 122 pairs Standard matched the starting lap through $b$.
+At the same ticks after $b$, Standard's 1, 3 and 8\,s windows
+copied the starting lap in 121, 121 and 74 pairs. Once did so in
+17, 0 and 0. These checks include planned controls after an early
+exit. Each window is assigned once to its own prefix and once to
+the other prefix.
+
+\begin{table}[htbp]
+\caption{Paired outcomes by playback duration. The first four counts
+partition 244 receivers by which assignments finished. $D(h)$ is
+in percentage points. The two rightmost columns count improvements
+over the starting lap under each assignment.}
+\label{tab:release}
+\input{tables/release}
+\end{table}
+
+\subsubsection{From Three to Eight Seconds.}
+At three seconds the partner's controls gave 137 finishes against
+211. At eight seconds they gave 23 against 220. The gap widened
+by 50.4 percentage points (95\% label interval 42.4--58.3).
+It grew by 47.5 points for Standard receivers and 53.3 for Once.
+Equal track weights gave 38.2 points. Omitting one track at a time
+gave 36.9--54.3.
+Equal weights for the seven distinct Standard prefixes gave 41.9
+points. On Winter~5 the gap narrowed, with one borrowed finish at
+both durations while own finishes fell from nine to seven.
+\subsubsection{Where Does Recovery Fail?}
+The eight-second exchange attempts cost 0.680 billion simulator
+ticks against 3.067 billion with own playback, counting reference
+and prefix simulation. Six cases missed a checkpoint
+deadline before handoff. In 140 of the remaining 238 the first
+decision yielded no finite score. Of the 98 cases in which the
+planner acted, 49 lost all candidates later, 26 reached the
+time limit and 23 finished. No first pool failed after three
+borrowed seconds or eight own seconds.
+
+We replayed the 146 cases with no new action, recording where
+each candidate stopped. All $140\times129=18{,}060$ first
+candidates hit a checkpoint deadline. In 40 pools, all on
+Summer~5, this happened 624\,ms into the proposed action. In the
+other 100 it happened 1.416--3.729\,s after handoff, during the
+predicted continuation.
+In these 100 pools the planner rejected every action on the basis
+of controls it could have revised at its next decision.
+
+In an exploratory follow-up we repeated all 976 three- and
+eight-second attempts without intermediate deadlines, keeping the
+checkpoints and $T+300$\,ms finish limit. All 146 previously unable
+to act then acted, but none finished. Completion and retained gain
+were unchanged in all 976 paired cases. All 591 finishes reproduced
+their times and inputs. Without intermediate deadlines, eight-second
+exchanges cost 3.178 billion ticks versus 3.160 billion for own playback.
+
+\subsubsection{Does Proximity Identify Recoverable Cases?}
+After three borrowed seconds, 216 cases were near their donor.
+For the same receiver under both assignments, 123 finished both,
+63 only own, 14 only borrowed and 16 neither. None of the 28
+outside the region finished after borrowing.
+
+For the same 216 borrowed runs, compare each with the donor's own
+run. This exploratory pairing fixes the playback instead of the
+receiver.
+Among the 216 near comparisons after three seconds of identical controls,
+126 finished from both prefixes, 64 only from the donor's prefix,
+11 only from the other prefix and 15 from neither. Search draws
+match, but the visited states and candidate inputs can differ.
+All 107 donor windows matching the starting lap came from Standard;
+all 109 differing windows came from Once.
+
+At eight seconds six attempts ended before handoff. Of 238 remaining,
+7 of 26 near and 16 of 212 other cases finished after borrowing. All
+26 near cases came from the two Summer tracks; all 140 first-pool
+failures were outside the region.
+
+\subsection{Can Search Edit the Borrowed Plan?}
+
+Start at $b$ or after the same three borrowed seconds. All
+policies keep the unedited option and the first 64 edits. For
+edits 65--128, \emph{Base} continues to edit the position-aligned
+segment. \emph{Partner} edits the other solution at the current
+absolute ticks. To compare sources at fixed timing we added
+\emph{Clock}, which edits the starting lap at those same ticks.
+Hold the last key as needed. Apply these rules at every decision
+with the same random operations, rollout policy, score and deadlines.
+
+\begin{table}[htbp]
+\caption{Finishes among 244 cases per policy. The two ``only''
+columns compare Clock with Partner, irrespective of Base.
+First and Ever count cases where Partner's executed sequence matched
+no same-length candidate in either alternative pool, rebuilt at
+Partner's state, at the first decision or at any decision.}
+\label{tab:editing}
+\input{tables/editing}
+\end{table}
+
+Partner finished 12 fewer cases than Clock at $b$ and five fewer
+after three seconds. Across 244 cases, Partner's total retained gain exceeded
+Clock's by 25 and 31\,ms, respectively. Excluding Summer~5 put Clock
+ahead on both totals. Gains tied in 219 and 232 cases.
+
+To distinguish availability from selection~\cite{jia}, rebuild the
+three pools at Partner's 14,651 decision points and compare executed
+keys with candidates truncated to that length (Table~\ref{tab:editing}).
+Of 488 first decisions, 106 immediate and 123 delayed pools had a
+finite option absent from both alternatives; one and 119 respectively
+had one scoring better than the unedited option. Standard prefixes
+accounted for 105 of 106 and 107 of 123 cases. Handoffs differ in
+time and state, and changing the pool can change later states.
+

@@ -1,0 +1,116 @@
+\newstudy{What a checkpoint cutoff saves}
+
+A game tick advances one simulated car by one millisecond. The meter charges each such
+call for constructing the reference, executing playback, testing candidates and playing
+the chosen segment. It omits the two prior searches, conversion and setup, verification,
+failed technical attempts and other processing. CPU and elapsed times are measurements
+from the separate jobs on a shared host. Comparisons of absolute clock times across
+these runs are especially sensitive to load.
+
+\resulttable{work}{Simulation steps with and without intermediate cutoffs. Each row covers
+244 attempts at the indicated duration. Saved uses work without the cutoff as denominator.
+The last three columns count attempts costing \emph{more} with cutoffs on each metric.}
+
+For eight borrowed seconds, removing cutoffs added 2,497,453,733 ticks. Six playback exits
+accounted for 6,396 more playback ticks. The rest went to rollouts and commitments.
+Replaying the same car for another millisecond cannot be equated to a millisecond
+of wall time. Among successful attempts, finish times, chosen indices and applied-input
+digests agreed with and without cutoffs in all four conditions.
+
+\topic{Two separate limits}
+
+At decision tick $a$, let $c=\min(a+1000,L)$ denote the next commitment boundary,
+with $L=T+300$ the \emph{game-time limit}. Set $e=\min(c+3000,L)$ for long scoring
+or $e=c$ for short scoring. A trial with one parent and 128 edits can spend at most
+\[
+             129(e-a)+(c-a)
+\]
+new steps on that decision. The follow-up trials with \emph{computation caps}
+reserve this upper bound before beginning. A binding reserve censors the trial with
+the last completed action recorded. An uncensored run can use fewer steps as soon
+as a candidate fails or finishes.
+
+\topic{Checkpoint timing}
+
+If a checkpoint is still pending after a rollout step beyond its reference time plus
+2,000\,ms, stop that rollout. A checkpoint crossed on this step is no longer pending.
+A rollout ending at its scoring boundary can also receive a finite score.
+We therefore distinguish logged stops, eligibility for choice, and a separate
+strict check of crossing times along executed successful paths. A projected stop
+inside a candidate's forecast may involve controls that the planner never commits.
+A deadline reached in fixed playback prevents a first choice altogether.
+
+\detail{The original 976 conditions were selected as a complete grid over the 244 cases,
+two durations and two assignments. Comparisons use the same controls up to the planned
+handoff unless a cutoff truncates playback. The primary unit here is an attempt.}
+
+\newstudy{Four selected failures at two computation caps}
+
+Of the 100 cases in which all slots first expired during the forecast, we selected
+one per track and receiving arm listed below. We took the first eligible seed and
+worker within each listed cell. These are D1 (7, 0), S7 (8, 1), W3 (7, 0) and
+W5 (7, 2). D, S and W denote Desert, Summer and Winter. No substitution was made.
+The 96 other eligible cases enter the full study. The four cells were chosen after
+observing the failures.
+
+\resulttable{two-caps}{Long versus short scoring, with and without intermediate cutoffs.
+Slots counts the finite candidates in the first pool. Acts counts executed commitments.
+E is an empty pool, L the final game-time limit and C a binding computation cap.
+Both 8M and 16M columns report actual steps charged to that run.}
+
+At 8 million steps the two long runs without cutoffs on Summer~7 and Winter~3
+were censored. The remaining 14 runs had complete outcomes. All 16 were rerun from
+zero with 16 million steps. The two censored paths reproduced all 15 choices made
+before stopping, then continued. Every other path repeated its earlier result.
+Neither censored case is counted as a failure in the smaller grid.
+
+\topic{What the repeated grid establishes}
+
+The larger cap covered all scheduled decisions. Each long run with cutoffs lost
+all choices at the first decision. Switching to short scoring allowed one to three
+actions on each of those four, after which all choices disappeared. With cutoffs off
+all eight runs reached the final game-time limit. None finished. The two grids
+used 40,162,883 and 47,976,202 measured steps respectively. These reruns diagnose
+a budget issue in selected cases. They provide no extra independent pairs.
+
+\detail{The local records preserve one interruption in each grid and all completed
+rows. An unrecorded attempt in each was repeated with the original schedule and inputs.
+See \texttt{pruning-factorial} and \texttt{pruning-factorial-16m}.}
+
+\newstudy{Changing the search and the finish allowance}
+
+An exploratory pilot held the receiver to Standard and playback to eight seconds on
+the first eligible pair on two previously studied short tracks. We disabled intermediate
+deadlines. All 16 runs had the same 16-million-step computation cap. None exhausted it.
+Verification work and prior acquisition of the solutions are separate.
+
+\resulttable{allowances}{For each game-time allowance, cells give finish time minus $T$
+in milliseconds or a stop at the limit. Negative values beat the starting lap. The
+next column gives measured simulator steps for that attempt.}
+
+\topic{What the wider search changes}
+Width one uses the usual 128 edits plus the aligned candidate. At width four we
+divide the 128 edits across surviving parents and add one aligned candidate
+per parent. Keep at most four distinct parent and segment combinations in score
+order and retain finished continuations. More parents can mean fewer edits of
+each parent. The two policies can choose different actions even when neither
+budget binds.
+
+\topic{What the later limit changes}
+On Desert~1 both borrowed runs finished with the longer allowance, by margins
+of 309 and 306\,ms over $T$. The selected Winter~5 borrowing attempts failed in
+all four settings. All eight own runs finished. The ten finishes replayed and
+passed verification. The four short-allowance, width-one attempts matched the
+earlier cutoff-free paths. The audit used the same engine.
+
+A separate reclassification of the eight longer-allowance attempts gives four
+finishes meeting both thresholds, two meeting the longer one alone and two with
+no finish. Reclassifying the same trajectory only changes its label. Changing the
+search limit at handoff can also change the scoring horizons and choices en route.
+This distinction motivates continuing an already stopped trajectory under a fixed
+history.
+
+\detail{See \texttt{slack/pilot.json} and \texttt{slack/same-trajectory.json}.
+The original pilot manifest omitted one imported driver, the Node executable and
+the Python runtime version. Later checks cannot establish their acquisition-time
+identities.}
