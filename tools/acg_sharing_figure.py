@@ -120,12 +120,12 @@ def paired_summary():
         ax.plot([x, x], [19, 72], lw=0.52, color="#c1ccd1")
         text(x, 81, f"{v}%", size=7.25, color="#39454c")
     text(1, 21, "Set", align="left", bold=True)
-    text(34, 21, "Pairs", bold=True)
+    text(32.5, 21, "Pairs", bold=True)
     for x, name, filled in ((50, "First", False), (82, "Last", True)):
         symbol(x, 21, filled)
         text(x + 5, 21, name, align="left", bold=True, size=7.4)
-    names = ("Coin", "Fast", "Probe", "Own")
-    positions = (247, 275, 305, 334)
+    names = ("Own", "Coin", "Fast", "Probe")
+    positions = (247, 274, 301, 332)
     for x, name in zip(positions, names, strict=True):
         text(x, 21, name, bold=True)
     for i, row in enumerate(rows):
@@ -133,13 +133,13 @@ def paired_summary():
         n = row["pairs"]
         a, b = x0 + span * row["first"] / n, x0 + span * row["last"] / n
         text(1, y, row["panel"].removesuffix(" R0"), align="left", bold=True)
-        text(34, y, n)
+        text(32.5, y, n)
         text(63, y, row["first"])
         text(92, y, row["last"], bold=True)
         ax.plot([a, b], [y, y], lw=1.35, color=gfx.MID)
         symbol(a, y, False)
         symbol(b, y, True)
-        values = (f"{row['coin_halves'] / 2:g}", row["fast"], row["probe"], row["own"])
+        values = (row["own"], f"{row['coin_halves'] / 2:g}", row["fast"], row["probe"])
         for x, v in zip(positions, values, strict=True):
             text(x, y, v)
     return fig

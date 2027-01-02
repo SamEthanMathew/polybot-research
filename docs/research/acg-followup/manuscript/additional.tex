@@ -17,10 +17,10 @@ Last worked with guide A and only First with guide B.
 
 \section{Predictions on Fresh Searches}\label{sec:faster}
 
-We predicted more individual finishes under Last than First,
-a higher expectation for Coin than First and more finishes for
-Probe than Fast. We recorded these predictions before running
-112 new paired searches, eight per track on the same 14 tracks,
+We predicted that Last would allow more individual finishes than
+First, that Coin would beat First in expectation and that Probe
+would beat Fast. After recording these predictions we ran 112
+paired searches, eight per track on the same 14 tracks,
 using the fastest archived guides and new random streams.
 Applying the criteria from Nine left a set of 69 pairs on 12
 tracks, which we call \emph{Fresh}. All Once openings were new,
@@ -47,7 +47,7 @@ and 22 under Fast.
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/paired-summary.pdf}
-\Description{Pairs in which both cars finish. First and Last allow 30 and 109 of 122 pairs on Five, 15 and 37 of 54 on Nine, and 7 and 31 of 69 on Fresh. On Fresh the expected count for Coin is 19. Fast, Probe and Own give 22, 18 and 55 pairs.}
+\Description{Pairs in which both cars finish. First and Last allow 30 and 109 of 122 pairs on Five, 15 and 37 of 54 on Nine, and 7 and 31 of 69 on Fresh. On Fresh, Own gives 55 pairs, Coin an expectation of 19, Fast 22 and Probe 18.}
 \caption{Pairs with two finishes using the starting guide.
 Markers give percentages. No pair lost a finish from First to Last.
 Coin is an expectation. Plotting code by OpenAI Codex.}
@@ -74,33 +74,33 @@ Choosing the largest such margin per pair in hindsight gave
 
 \subsection{Allowing More Changes of Supplier}
 
-Allowing a switch every two seconds gives 16 sequences, with
-AB now written AABB and ABAB also possible. Sharing two of
-four positions gives six ways to agree for four seconds, each
-allowing 64 joint assignments (Fig.~\ref{fig:agreement}a).
+Allowing a switch every two seconds gives 16 sequences per
+opening, including AABB (formerly AB) and ABAB. Sharing any
+two of the four positions gives six ways to agree for four
+seconds, each allowing 64 joint assignments.
 
 Before trying the twelve new sequences on Nine, we predicted
-the most joint finishes for shared positions 3 and 4. These led
-positions 2 and 4 by 42 to 40, a lead that vanished without
-Summer~1. On both Nine and Fresh, every choice leaving the first
-two seconds free outperformed every choice sharing them.
+the most joint finishes for sharing the last two positions.
+These led by just two pairs (Fig.~\ref{fig:agreement}a), a lead
+that vanished without Summer~1. On Nine and Fresh every choice
+leaving the first two seconds free beat every choice sharing them.
 
-With positions 3 and 4 shared, fixing each car's first two
-seconds to its own inputs retained 41 of 42 pairs on Nine,
-compared with 38 for fixing position~2. We predicted the same
-ordering on Fresh before trying the additional sequences with
-the original replanning draws. More frequent switches raised
-the attainable count from 31 to 44. Keeping position~1 retained
-43, against 39 for position~2. Both searches tried eight sequences
-per opening and used 71.1\% and 56.7\% of the full search's
-steps, respectively.
+With the last two blocks shared, keeping each car's own first
+block retained 41 of 42 pairs on Nine, against 38 for keeping
+the second block instead. We predicted the same ordering on
+Fresh before trying the additional sequences with the original
+replanning draws. More frequent switches raised the attainable
+count from 31 to 44. Keeping the first block retained 43 pairs
+against 39 for the second. Both searches tried eight windows
+per opening, using 71.1\% and 56.7\% of the full search's steps,
+respectively.
 
-We also predicted an advantage for keeping position~1 with the
-faster lap F supplying the ending. Giving ABFF to A and BAFF
-to B yielded 31 of 138 finishes, against nine after swapping the
-windows. Taking one pair per distinct Standard opening could
-erase the 43--39 lead in pairs and reverse the 31--9 lead in
-individual finishes.
+We also predicted an advantage for keeping the start when the
+faster lap F supplies the ending. Giving ABFF to A and BAFF
+to B yielded 31 of 138 individual finishes, against nine after
+swapping the windows. Selecting one pair per Standard
+opening could erase the 43--39 lead in pairs or reverse the
+31--9 lead in individual finishes.
 
 \begin{figure}[!htb]
 \centering
@@ -130,10 +130,10 @@ free blocks for each opening and supplier gives $1+2+4$ binary
 choices, or 128 orders. We ranked laps by time (A first on ties)
 and used one order per restriction across all pairs.
 
-We gave each pair the same limit on simulator steps, charging
-failed trials as well as successes. At every such limit on Nine and in all four Fresh rounds,
-even the worst Last order found at least as many pairs with two
-finishes as the best First order (Fig.~\ref{fig:agreement}b).
+Each pair had the same limit on simulator steps, with failed
+trials charged in full. At every such limit on Nine and in all
+four Fresh rounds, even the worst Last order found at least as
+many pairs with two finishes as the best First order (Fig.~\ref{fig:agreement}b).
 We checked every limit at which the counts could change.
 First could lead 5 to 3 on Five, or by 1.39 percentage
 points on Fresh with equal weights per Standard opening.
