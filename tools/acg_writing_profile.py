@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/research/acg-followup"
 STYLE = DOC / "style"
 WORD = re.compile(r"\d+(?:[.,]\d+)*|[^\W\d_]+(?:[’'‐-][^\W_]+)*", re.UNICODE)
+NUMBER = re.compile(r"\b\d+(?:[.,]\d+)*\b")
+PARTS = ("abstract", "intro", "middle", "close")
 # Mask periods in common game research abbreviations and decimals before splitting.
 ABBR = re.compile(
     r"\b(?:[a-z]\.(?:[a-z]\.)+|(?:figs?|sects?|subsect|eqs?|def|ref|vs|cf|no|chap|e\.g|i\.e|al|resp|incl)\.)",
@@ -31,6 +33,8 @@ def line_numbers(spec: str) -> list[int]:
     """Ranges are one-based, inclusive, over the newline-delimited layout text."""
     indexes = []
     for part in spec.split(",") if spec else ():
+        if not re.fullmatch(r"[1-9]\d*(?:-[1-9]\d*)?", part):
+            raise ValueError(f"Invalid selection {part}")
         first, _, last = part.partition("-")
         if int(last or first) < int(first) or int(first) < 1:
             raise ValueError(f"Invalid selection {part}")
@@ -56,7 +60,8 @@ def sentences(value: str) -> list[str]:
     # Do not split the game title at its exclamation mark.
     masked = masked.replace("würfelt nicht!", "würfelt nicht∎")
     chunks = re.split(r"""(?<=[.!?])(?:[”’"')\]]*)\s+(?=[“"‘(A-Z0-9–•])""", masked)
-    return [s for s in chunks if WORD.search(s)]
+    # Restore masked punctuation before counting, so 0.25 is one numeric token.
+    return [s.replace("würfelt nicht∎", "würfelt nicht!").replace("∎", ".") for s in chunks if WORD.search(s)]
 
 
 def nearest_rank(values: list[int], percent: int) -> int:
@@ -67,6 +72,8 @@ def profile(text: str) -> dict:
     chunks = sentences(text)
     lengths = [len(WORD.findall(s)) for s in chunks]
     n = sum(lengths)
+    if not n:
+        raise ValueError("Empty prose selection")
     return {
         "words": n,
         "sentences": len(chunks),
@@ -74,19 +81,61 @@ def profile(text: str) -> dict:
         "median": statistics.median(lengths),
         "p90": nearest_rank(lengths, 90),
         "short_pct": round(100 * sum(x < 10 for x in lengths) / len(chunks), 1),
+        "ten_to_nineteen_pct": round(100 * sum(10 <= x < 20 for x in lengths) / len(chunks), 1),
+        "twenty_to_twenty_nine_pct": round(100 * sum(20 <= x < 30 for x in lengths) / len(chunks), 1),
         "long_pct": round(100 * sum(x >= 30 for x in lengths) / len(chunks), 1),
         "we": len(re.findall(r"\bwe\b", text, flags=re.I)),
         "our": len(re.findall(r"\bour\b", text, flags=re.I)),
-        "numbers": len(re.findall(r"\b\d+(?:[.,]\d+)*\b", text)),
+        "we_start_pct": round(100 * sum(bool(re.match(r"^We\b", s)) for s in chunks) / len(chunks), 1),
+        "modals": len(re.findall(r"\b(?:can|could|may|might)\b", text, flags=re.I)),
+        "numbers": len(NUMBER.findall(text)),
+        "numeric_sentence_pct": round(100 * sum(bool(NUMBER.search(s)) for s in chunks) / len(chunks), 1),
         "questions": text.count("?"),
     }
 
 
 def passages(lines: list[str], spec: str) -> str:
     nums = line_numbers(spec)
+    if nums and max(nums) >= len(lines):
+        raise ValueError("Passage outside the extracted text")
     if nums != sorted(set(nums)) or any("\f" in lines[i] for i in nums):
         raise ValueError("Overlapping passages or a page header in a passage")
     return normalize("\n".join(lines[i] for i in nums))
+
+
+def check_selections(entry: dict):
+    """Reject double-counted prose. Two display numbers may share one caption line."""
+    narrative = [i for part in PARTS for i in line_numbers(entry[part])]
+    if narrative != sorted(set(narrative)):
+        raise ValueError("Prose sections overlap or are not in reading order")
+    runins = line_numbers(entry["runins"])
+    if sorted(set(runins)) != runins or not set(runins).issubset(narrative):
+        raise ValueError("Run-in headings must be unique and inside the prose")
+    used = set(narrative)
+    for kind in ("figures", "tables"):
+        for spec in dict.fromkeys(entry[kind].split(",")):
+            nums = line_numbers(spec)
+            if used.intersection(nums):
+                raise ValueError("Caption overlaps prose or a different display")
+            used.update(nums)
+
+
+def displays(lines: list[str], spec: str, label: str) -> dict[int, tuple[int, int]]:
+    """Return caption page and token count, keyed by printed number, even in side-by-side layouts."""
+    items = spec.split(",") if spec else []
+    result = {}
+    for span in dict.fromkeys(items):
+        if not span:
+            raise ValueError(f"Missing {label} caption range")
+        page = 1 + "".join(lines[: min(line_numbers(span))]).count("\f")
+        parts = re.split(rf"\b{re.escape(label)}\s*(\d+)\.\s*", passages(lines, span))[1:]
+        if len(parts) != 2 * items.count(span):
+            raise ValueError(f"Expected {items.count(span)} {label} captions at {span}")
+        for num, caption in zip(parts[::2], parts[1::2], strict=True):
+            result[int(num)] = (page, len(WORD.findall(caption)))
+    if sorted(result) != list(range(1, len(items) + 1)):
+        raise ValueError(f"Missing or duplicate {label} number")
+    return result
 
 
 def measure(pdf: Path, entry: dict) -> dict:
@@ -96,24 +145,24 @@ def measure(pdf: Path, entry: dict) -> dict:
         raise ValueError(f"{pdf.name} layout text changed. Check the PDF and Poppler version.")
     text = raw.decode().strip("\n")
     lines = ["", *text.split("\n")]
+    check_selections(entry)
     for i in line_numbers(entry["runins"]):
+        if i >= len(lines) or "\f" in lines[i]:
+            raise ValueError(f"Invalid run-in heading line {i} in {pdf.name}")
         lines[i], n = re.subn(r"^.*?[.?!]\s+", "", lines[i], count=1)
         if not n:
             raise ValueError(f"Missing run-in heading at line {i} in {pdf.name}")
-    blocks = {part: passages(lines, entry[part]) for part in ("abstract", "intro", "middle", "close")}
-    figures = entry["figures"].split(",")
-    tables = entry["tables"].split(",") if entry["tables"] else []
-    if not all(blocks.values()) or not figures or not all(figures):
+    blocks = {part: passages(lines, entry[part]) for part in PARTS}
+    figures = displays(lines, entry["figures"], "Fig.")
+    tables = displays(lines, entry["tables"], "Table")
+    if not all(blocks.values()) or not figures:
         raise ValueError("Missing section or figure")
-    first = min(line_numbers(figures[0]))
-    caption_lengths = []
-    for spec in set(figures):
-        caption = passages(lines, spec)
-        # One pair of Evolutionary Tree Search figures has two captions on a single line.
-        captions = re.split(r"\bFig\.\s*\d+\.\s*", caption)[1:]
-        if len(captions) != figures.count(spec):
-            raise ValueError(f"Figure count disagrees in {pdf.name} at {spec}")
-        caption_lengths.extend(len(WORD.findall(c)) for c in captions)
+    if entry["doi"]:
+        with (STYLE / "figures/figures.csv").open(encoding="utf-8") as f:
+            notes = [r for r in csv.DictReader(f) if r["paper"] == entry["paper"]]
+        annotated = {int(r["figure"]): (int(r["chapter_page"]), int(r["caption_words"])) for r in notes}
+        if len(notes) != len(figures) or annotated != figures:
+            raise ValueError(f"Figure annotations disagree with the captions in {pdf.name}")
     body = " ".join(blocks[s] for s in ("intro", "middle", "close"))
     counts = profile(body)
     metrics = {
@@ -123,13 +172,14 @@ def measure(pdf: Path, entry: dict) -> dict:
         "sections": entry["sections"],
         "refs": entry["refs"],
         "figures": len(figures),
-        "first_fig_page": 1 + "".join(lines[:first]).count("\f"),
-        "fig_caption_median": statistics.median(caption_lengths),
+        "first_fig_page": min(p for p, _ in figures.values()),
+        "fig_caption_median": statistics.median(n for _, n in figures.values()),
         "tables": len(tables),
         "algorithms": entry["algorithms"],
         **{"body_" + k: v for k, v in counts.items()},
         "numbers_per_100": round(100 * counts["numbers"] / counts["words"], 1),
         "we_per_1000": round(1000 * counts["we"] / counts["words"], 1),
+        "modals_per_1000": round(1000 * counts["modals"] / counts["words"], 1),
     }
     for part in ("abstract", "intro", "close"):
         p = profile(blocks[part])
