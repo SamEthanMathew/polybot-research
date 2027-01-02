@@ -44,7 +44,7 @@ than Keep~2. A tie fails the prediction. We knew all the results for
 the original four windows and their repeats on Fresh.
 
 \topic{Counting without reusing a trial as new evidence}
-There are four possible endings. For each one, each opening has four
+Allowing switches every two seconds gives four possible endings. For each one, each opening has four
 starts in the full search and two in either smaller search. This
 gives $4\times4^2=64$ possible joint choices in full and
 $4\times2^2=16$ in each smaller search. It takes only 32 or
@@ -60,7 +60,8 @@ counts losses relative to Full. Steps are millions of simulator steps.
 Share is a percentage of Full's work.}
 
 Coarse permits only AAAA, AABB, BBAA and BBBB on either opening.
-Both own is the intersection of the two smaller searches. It fixes
+On Fresh the extra switches raise the joint count from 31 to 44, with
+agreement still required for the last four seconds. Both own is the intersection of the two smaller searches. It fixes
 the first two positions to each car's inputs, leaving all four endings
 available. On A, both smaller searches retain AAAA and AABB from Coarse.
 On B both retain BBAA and BBBB. Thus the earlier measurements alone

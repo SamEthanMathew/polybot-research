@@ -18,9 +18,10 @@ observation or a short matching trajectory identifies the full simulator state.
 
 \topic{Access to the numerical records}
 The article is self-contained. The accompanying numerical archives provide
-reduced results and analysis code. The earlier archive preserves the original
-experiments. The additional archive contains the reanalyses, recorded study
-plans, new results and numerical checks. From a clean extraction of that archive,
+reduced results and analysis code. The earlier \texttt{replication.zip} preserves
+the original experiments. The additional \texttt{followup-numerical.zip}
+contains reanalyses, recorded study plans, new results and numerical checks.
+From a clean extraction of the latter,
 use Python 3.12 with assertions enabled and run
 \begin{quote}
 \texttt{python3 -B -E -S tools/acg\_followup\_verify.py}
@@ -29,6 +30,9 @@ The checker recalculates quantities from the supplied records. It cannot authent
 private control sequences, replay physics or reconstruct missing game assets. Plot
 regeneration uses additional libraries listed in the archive. The article and
 supplement can be compiled separately from the source bundle.
+
+Open \texttt{window-explorer.html} from the author bundle to inspect individual
+pairs offline. Its two views let you vary agreement in two or four blocks.
 
 \topic{Scope and attribution}
 Kodub permitted research use of PolyTrack. The TAS recordings came from the collection

@@ -32,12 +32,11 @@ the extrema after dropping one track at a time and weighting remaining
 pairs equally. The omitted tracks may differ by column.}
 
 \topic{Choosing an ending}
-Low keeps each first block own, then shares the worse ending in each
-pair. Fast last shares the faster saved lap's ending instead. Each
-comparison allows a new search. On the original panel Low exceeds the
-best shared first block under equal pair weights but loses that advantage
-under equal track or prefix weights. Which ending we select can matter
-even when the last block is easier to share.
+After each car's own first block, Low shares the worse ending and Fast
+last shares the faster lap's ending. On Five, Low beats First weighting
+pairs equally but trails weighting tracks or openings equally.
 
-\detail{Group by track, cut and input digest. These post-hoc ranges describe
-sensitivity to weights among known cases.}
+\detail{Group by track, cut and input digest. Taking one pair per
+Standard opening, Last led First by 1--7 finishes on Five, 2--9 on Nine
+and 3--12 on Fresh. Sum each group's minimum or maximum difference for
+the endpoints. These post-hoc ranges apply only to the observed cases.}

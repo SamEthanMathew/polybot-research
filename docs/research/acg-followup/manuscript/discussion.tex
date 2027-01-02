@@ -1,35 +1,39 @@
-\section{Discussion and Limits}
+\section{Discussion and Conclusion}
 
-\input{extensions}
+If two branches must share four of the next eight seconds of
+controls, our results favour letting each branch choose its own
+first block. On all three sets with the starting guide, each
+branch needed its own first block whenever only a shared ending
+allowed two finishes in the two-block trials. The four-block experiment further
+suggests that the first two seconds are particularly important.
+The exact ranking of later positions is less stable.
 
-We condition on two solutions and reuse openings. Take one pair
-per Standard prefix. Across all such choices Last led First by
-1--7 finishes on Five, 2--9 on Nine and 3--12 on Fresh. It still
-led in every repeat with both choices optimised anew. Reusing
-round~0 winners could reverse the comparison.
+There is a cost to requiring agreement at all. On Fresh, the
+faster donor kept its own window and finished in 66 of 69 pairs.
+Of the 69 recipients, 22 finished borrowing its last block (Fast),
+three borrowing its first and 56 using their own window. When separate controls are
+available, Own beat all three rules choosing an ending in advance
+on each set. A finish can also mask a time loss. On one Summer~7
+pair First preserved both best times while Last cost at least
+130\,ms on A.
+
+We selected pairs of solutions and reused openings. Keeping one
+pair per Standard opening left Last ahead of First by 1--7
+individual finishes on Five, 2--9 on Nine and 3--12 on Fresh.
+The fresh searches changed guides, streams and selection together.
+Their results concern familiar tracks in one game.
+
+The experiment measures what a planner can retain under a sharing
+constraint and what it costs to find compatible actions. Whether
+reusing the resulting blocks saves time or storage in a larger
+search remains open.
 
 \subsubsection{Verification and Availability.}
-Identical inputs sometimes gave different record hashes.
-In 56 replays decoded fields agreed through another 1,000
-common ticks. Hidden state could still differ.
-
 The game verifier in SpiderMonkey~115 and offline Chrome~151
-accepted 37 TAS laps, 2,587 earlier outputs distinct by track,
-time and inputs, and 2,655 further requests including repeats.
-Chrome rejected both one-tick offsets and separately accepted two
-laps that failed on a modified bridge. Both runtimes share game
-logic. No automated run went to a leaderboard. Reduced results
-and code are available from the author. Replays require game
-and lap access.
-
-\subsubsection{Implication for Game Search.}
-If only one block can depend on the opening, these results
-favour keeping separate controls just after the split.
-On Fresh let the faster saved lap supply one block to both
-cars. The donor keeps its original window. The recipient finished
-22 times borrowing late against three early (20 gains, one loss)
-and 56 with its own inputs. If both recordings can be kept,
-Own beat all three rules selecting an ending before replanning
-on each original set. The experiments measure the cost of
-finding compatible actions. Any saving from storing or executing
-them jointly remains to be shown.
+accepted 37 TAS laps, 2,587 distinct earlier outputs and 2,655
+further requests including repeats. Both runtimes share game
+logic. Across 56 replays of 13 repeated input histories, some record
+hashes differed. Decoded fields agreed within each history for
+1,000 further ticks, although hidden state could differ. No automated run went to a leaderboard.
+Reduced results and code are available from the author. Replaying
+the laps requires separate access to the game and recordings.

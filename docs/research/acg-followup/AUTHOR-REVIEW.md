@@ -5,7 +5,7 @@ Sam Ethan Mathew, Carnegie Mellon University, Pittsburgh, PA, USA
 
 This is a local candidate for Advances in Computer Games 2027. The conference has received no submission from this work. The author has yet to approve the evidence, interpretation and text.
 
-The current rebuild is 13 pages after the introduction revisions. Shorten it to the 12-page conference limit before submission.
+The 2 January revision fits twelve pages including the references, five figures and two tables. Recheck the page count after any further edits.
 
 ## Start with the paper
 

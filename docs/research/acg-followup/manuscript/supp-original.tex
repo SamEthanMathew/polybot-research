@@ -3,8 +3,10 @@
 One pair has two verified laps, A (Standard) and B (Once), that disagreed at a single decision
 and thereafter used the same rule. Their executed paths can diverge. At time $b$, the end of
 the disputed second, keep one car's prefix and play either car's next $h$ seconds. Then resume
-Standard with the same search stream at the same absolute time. The plan includes four trials
-$Y_{ij}$ per pair at each duration. A trial scores 1 for a verified finish by $T+300$\,ms
+Standard with the same search stream at the same absolute time. At each duration we test each
+opening $i$ with each supplier $j$, giving four
+trials $Y_{ij}$ per pair. Subscripts name the opening
+and supplier, unlike the two-supplier labels on page~\pageref{read:example}. A trial scores 1 for a verified finish by $T+300$\,ms
 and 0 otherwise. $T$ is the duration of the starting lap. An early stop remains a zero.
 
 \topic{Count the two directions together}
@@ -28,6 +30,9 @@ differ in every pair for both longer durations. At eight seconds, both borrowed-
 at fixed prefix occur in pairs with an own-only finish in the reverse direction.
 Six assigned windows end early at a checkpoint deadline, so assignment balance refers to the
 planned controls.
+
+For one, three and eight seconds, own playback beat the starting lap's
+time $T$ in 9, 8 and 16 cases. Borrowing did so in 10, 8 and 0.
 
 \detail{This numerical companion is a separate research document. The reduced numerical files
 include the scripts producing these tables. Each comparison uses its own denominator.

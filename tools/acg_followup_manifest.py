@@ -233,7 +233,7 @@ MORE = [
     *listing(
         DRAFT + "/figures",
         "late-finishes guide-gaps replanned-crossing blocks placement "
-        "sharing-contrast sharing-work sharing-example streams segments agreement keep certificate",
+        "sharing-contrast sharing-work sharing-example paired-summary streams segments agreement keep certificate",
         ".pdf",
     ),
     *listing(

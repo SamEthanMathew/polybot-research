@@ -1,64 +1,83 @@
 \section{Game and Search}\label{sec:method}
 
-\subsubsection{Task.}
-In PolyTrack 0.6.3, visit all checkpoints and finish quickly.
-Each millisecond select any subset of left, right, brake and
-throttle. Reset is disabled. We save WebAssembly memory and
-the car record to branch offline (Node.js 24.11.1). Finishes
-must replay from zero and pass the game verifier.
+\subsection{Generating Two Laps}
 
-We normally start from the slowest tool-assisted speedrun (TAS)
-per track among 37 on 17 layouts~\cite{polytas}. Let $T$ be its
-time in ms. Development used Summer~5 and the four other tracks
-with the largest time spreads (100--186\,ms), denoted \emph{Five}.
-We used Summer~4 for tuning and eleven others to compare scores.
+In PolyTrack 0.6.3 the player must pass every checkpoint and reach
+the finish as quickly as possible. Each tick lasts one simulated
+millisecond and the player can press any combination of left, right,
+brake and throttle. We disable reset and branch offline by saving
+WebAssembly memory and the car record in Node.js 24.11.1. Every
+reported finish must replay from the start and pass the game verifier.
 
-\subsubsection{One Forward Pass.}
-Each second test a follower and 128 edits of its next second,
-forecasting up to three more seconds by following. Use the input
-after the nearest recorded 3D position (earliest on ties),
-starting with the first input. Match within $\pm4$\,s of elapsed
-time at each decision and after an edited segment. Otherwise
-match within $\pm60$\,ms of the previous match advanced one tick.
-Fill unfinished edit templates with reference inputs.
+Our starting point is a tool-assisted speedrun (TAS) drawn from
+37 recordings on 17 tracks~\cite{polytas}. This \emph{guide} supplies
+a route, a sequence of key presses and a reference time $T$ in ms.
+We use the slowest recording on each track until the test in
+Sect.~\ref{sec:faster}. For development we used Summer~5 and the
+four other tracks with the largest spreads in recorded times
+(100--186\,ms). We call these tracks \emph{Five}.
 
-Each edit draws $1+\mathrm{Poisson}(0.5)$ operations on uniformly
-placed windows of uniform length 50--500\,ms clipped to the
-segment. With probabilities .50, .15 and .15 change steering,
-brake or throttle duty by a uniform increment in $[-.3,.3]$,
-clipped to range. Duty is the fraction of ticks pressed, left
-minus right for steering. Draw a uniform 4--40\,ms period and
-press first in each period, carrying rounding error forward.
-Otherwise shift steering by 1--5\,ms either way.
+\subsubsection{One Search Step.}
+Every second the planner compares 129 ways to drive the next
+second. One follows the guide and the other 128 edit its controls.
+We simulate each candidate and follow the guide for up to three
+more seconds to evaluate it. The car executes only the selected
+first second before the search repeats. A finish during the forecast
+alone does not count.
 
-\subsubsection{Stopping and Choice.}
-Cap passes at $T+300$\,ms. After each rollout or playback
-tick, stop if the next unpassed checkpoint is over two seconds
-late. A crossing on that tick escapes the check. Commitments omit
-this cutoff. Rank finishes first by time. Score other candidates
-if they reach the capped horizon $t$, even if stopped there.
-The closest reference position within $\pm4$\,s gives time $u$,
-distance $d$ (m) and absolute wrapped heading difference $\theta$
-(degrees). With signed speeds $v_u,v$ (m/s), \emph{Standard} minimises
+To follow the guide we find its recorded position closest to the
+car in three dimensions and play the next input. Ties favour the
+earlier tick. We begin with the first input. At decisions and after edits we search within $\pm4$\,s
+of elapsed time. Between these matches we advance the previous match
+by one tick and search within $\pm60$\,ms of it. We fill incomplete
+edit templates with the guide's inputs.
+
+Each edit applies $1+\mathrm{Poisson}(0.5)$ operations to uniformly
+placed intervals of length 50--500\,ms drawn uniformly and clipped
+to the second. With probabilities .50, .15 and .15 we change the
+fraction of ticks spent steering, braking or accelerating by a uniform
+increment in $[-.3,.3]$, clipped to range. Steering uses left minus
+right. We press the key at the beginning of each period of 4--40\,ms
+drawn uniformly, carrying rounding error forward. The remaining
+operations shift steering by 1--5\,ms in either direction.
+
+\subsubsection{Choosing a Candidate.}
+A search ends by $T+300$\,ms. After each tick of candidate
+simulation or fixed playback we stop if the next unpassed checkpoint
+is over two seconds late relative to the starting lap. A crossing on that
+tick escapes the test. We omit this cutoff while executing a chosen
+second. We prefer finishes, ordered by time, and score other
+candidates only if they reach the capped forecast time $t$, including
+ones stopped there.
+
+The nearest guide position within $\pm4$\,s gives the matched time
+$u$, distance $d$ in metres and absolute wrapped difference in heading
+$\theta$ in degrees. Given signed speeds $v_u$ on the guide and $v$
+on the candidate in m/s, the \emph{Standard} rule minimises
 \begin{equation}
  J=t-u+100d+20\max(0,v_u-v)+5\theta .
  \label{eq:cost}
 \end{equation}
-Thus $T+J$ estimates finish time as $t+(T-u)$ in ms plus
-three penalties. \emph{Relaxed} drops $100d+5\theta$ when $d\le2$
-and $\theta\le30$. These tolerances from earlier tuning on
-Summer~4 and~5 also define \emph{nearby} at equal ticks.
+In effect, the planner estimates a finish at $t+(T-u)$ and adds
+penalties for distance, speed deficit and heading. The estimate
+including penalties is $T+J$ in ms. Ties favour the first candidate,
+with the unedited one first. If no candidate has a finite score,
+the search fails.
 
-Commit one second of the first minimum, unedited first, and
-replan even after a forecast finish. Only executed finishes
-count. An empty pool (no finite score) ends the pass.
-\emph{Once} uses Relaxed until it selects different inputs
-from Standard, then uses Standard from the next decision.
+\subsubsection{Creating the Split.}
+To obtain a second lap we relax the score when $d\le2$ and
+$\theta\le30$, dropping the distance and heading penalties. These
+tolerances, tuned on Summer~4 and~5, also define \emph{nearby} at
+equal ticks. Lap A always uses Standard. Lap B uses the relaxed
+rule until it first selects different inputs, then returns to
+Standard at the next decision. We call this second procedure
+\emph{Once}. The searches use the same random draws. We denote
+the time of the split by $b$.
 
 \subsubsection{Study Sequence and Assistance.}
 Our \href{https://github.com/SamEthanMathew/polybot-research/blob/c266ad84d6dd7190b2991ede1cf886a698a361ee/docs/paper/acg2027/dec17/paper.pdf}{17 December draft}
-reported five-track passes. Standard informed the choice
-interventions, then the exchanges. Plans were recorded locally
-without external registration. OpenAI Codex agents reviewed
-literature, designed and ran experiments, analysed logs and
-wrote experiment, plotting and verification code.
+reported five-track searches. We subsequently tested the effect
+of one decision and then exchanged the resulting continuations.
+We recorded plans locally without external registration. OpenAI
+Codex agents reviewed literature, designed and ran experiments,
+analysed logs and wrote experiment, plotting and verification code.

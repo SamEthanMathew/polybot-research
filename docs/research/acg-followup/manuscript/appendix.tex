@@ -61,55 +61,52 @@ Five and Nine use separate tracks. The \quick{prospective}{faster laps} reuse th
 
 \pdfbookmark[1]{Reading guide}{guide}
 \topic{What must stay specific to each opening?}
-In the \quick{example}{Desert 1 example}, two laps supply four ways to
-play eight seconds of controls. Each can be tried on either opening before
-replanning. The same eight outcomes answer two different questions. Which
-choices remain when both openings have to start alike? Which remain when
-they only have to end alike?
+In the \quick{example}{Desert 1 example}, A and B are two saved laps.
+Each row starts from one lap's opening. Each column names the suppliers of two
+four-second blocks. For AB, play A's first block and B's last, then replan.
+Can both cars finish if they must share their first block? What if they share the last?
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/sharing-example.pdf}
 \Description{Desert 1. The same eight outcomes, grouped by first and last supplier. Neither first block can take both openings to a finish. Sharing either last block can.}
-\caption{Each opening is a row. Finish times are in seconds. Dashes
-mark failures. Multiply the counts within each group to count joint
-assignments finishing both cars. Plotting code by OpenAI Codex.}
+\caption{Times in seconds. Dashes mark failures. Multiply the two row counts
+within each group. Only a shared ending permits two finishes.
+Plotting code by OpenAI Codex.}
 \end{figure}
 
-\topic{From hindsight to a decision}
-The \quick{weights}{weighting checks} address repeated openings.
-The \quick{flip}{Desert 5 reversal} shows how changing just the guiding
-lap can reverse the ordering. Compare the \quick{rule}{choices possible
-before search} with the \quick{targets}{lap-time comparison} and
-\quick{cost}{work limits}.
+\topic{Counting cars and pairs}
+Five and Nine supplied 122 and 54 pairs of solutions on separate tracks.
+\quick{prospective}{Fresh} repeats the search on those tracks using their
+fastest archived starting laps. Of 112 pairs, 69 qualified. Some tables call
+this set Fastest. Round 0 (R0) uses the first replanning draws. The
+\quick{rounds}{three repeats} use new draws on the same pairs.
 
-The \quick{prospective}{fresh experiment} uses the fastest archived
-starting laps on the same tracks. We call this set Fastest here and Fresh
-in the article. Of 112 attempted pairs, 69 qualified. Last allowed 99
-finishes and First 75, counting both openings. Taking the faster saved
-lap's ending gave 88. Trying two replays to choose an ending gave 82,
-contrary to prediction. Keeping each lap's own controls gave 122.
+On Fresh, at least one car could finish in 68 pairs. Sharing the first block
+(First) allowed two finishes in seven pairs and sharing the last (Last)
+in 31. This gives $68+7=75$ and $68+31=99$ individual finishes
+(Tables~\ref{supp:fast-tracks} and~\ref{supp:fast-results}). The
+\quick{joint}{number of winning choices} counts every assignment,
+including several on one pair.
 
-On Nine we also tried \quick{segments}{all six ways} of sharing
-two out of four two-second blocks. Both cars could finish on 17--19
-pairs when sharing the first block and 39--42 when free to differ
-there. Just two pairs separated the two highest totals. We then
-tested \quick{keep}{two smaller searches} with a common ending and
-\quick{swap}{a swap of the same two windows}.
+\topic{Finding the comparison you need}
+\textbf{Choosing before search.} Compare \quick{rule}{Fast and Probe}
+with \quick{recipient}{keeping the receiver's own inputs}. Check
+\quick{weights}{repeated openings}, a \quick{flip}{change of guide},
+\quick{map}{changes across rounds} and \quick{overlap}{sensitivity to selection}.
 
-With \quick{rounds}{new search draws}, reusing any of the first round's
-best Last choices still beat First optimised anew on each of three
-repeats. The \quick{map}{pair-by-pair results} show where the choice
-had to change to keep winning. The \quick{overlap}{selection checks}
-show why counting repeated openings differently can change the answer.
+\textbf{Changing suppliers more often.} Use \quick{segments}{Nine} or
+\quick{keepother}{Fresh} for all six ways to share two of four two-second
+blocks. The \quick{menus}{smaller searches} count pairs where both can finish.
+The \quick{swap}{fixed swap} counts individual finishes.
 
-\topic{What readers can verify}
-The \quick{joint}{counts of working choices} distinguish the chance
-of two finishes from the mean number of finishes. The
-\quick{discover}{ordered search} also pays to find them. Follow
-\quick{forecast}{one rejected forecast} through an attempted repair,
-check the \quick{records}{repeat replays} and see
-\quick{access}{how to recompute the numerical evidence}.
+\textbf{Budgeting.} Compare \quick{targets}{lap times} with simulator work.
+\quick{cost}{Hindsight} charges only the chosen successes.
+\quick{discover}{Ordered search} also pays for trials needed to find them.
+
+\textbf{Verification.} Follow \quick{forecast}{one rejected forecast},
+inspect \quick{records}{replayed records} or
+\quick{access}{recompute the numerical evidence}.
 
 \detail{This companion is separate from the conference article. The
 article's disclosures apply throughout. Each index entry links to its study.}

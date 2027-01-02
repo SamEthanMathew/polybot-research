@@ -1,42 +1,46 @@
-\section{Exchanging Verified Continuations}\label{sec:exchange}
+\subsection{Selecting Pairs of Solutions}
 
-\begin{table}[t]
-\caption{Finishes in 40 paired searches per track. Distance is the
-median separation after the disputed second among joint finishes.}
+\begin{table}[b]
+\caption{Forty paired searches per track on Five. Distance is
+the median separation at $b$ among pairs with two finishes.}
 \label{tab:cohorts}
 \input{tables/cohorts}
 \end{table}
 
-\subsubsection{One Disputed Choice.}
-On each track we paired Standard and Once with the same
-Mulberry32 stream, seeded by $1000s+w$ for $s=7,\ldots,11$
-and $w=0,\ldots,7$ (seed and worker). We checked common
-draws, pools, scores and state digests through the split. In all 200 pairs
-Standard kept the unedited segment there and Once edited it.
-The disputed second ended at $b=1$\,s in 188 pairs and $b=2$\,s
-in 12. Both finished in 122, only Standard in 56, only Once in
-13 and neither in nine (Table~\ref{tab:cohorts}). Among the 122
-joint finishes, 119 had $b=1$\,s. Counting track, tick and inputs
-gives seven Standard and 122 Once prefixes.
+We paired the two searches on each track using a common Mulberry32
+stream seeded by $1000s+w$ for five seeds $s=7,\ldots,11$ and eight
+worker indices $w=0,\ldots,7$. We checked the draws, candidates,
+scores and state digests through the split. In all 200 pairs the
+Standard rule retained the unedited second at the split and Once
+chose an edit. Both searches finished in 122 pairs, only Standard
+in 56, only Once in 13 and neither in nine (Table~\ref{tab:cohorts}).
 
-\subsubsection{Whole Continuations.}
-Write Standard as $P_A S_A$ and Once as $P_B S_B$, where $P$ ends at
-$b$ and $S$ contains the remaining controls. Replay all four
-combinations $P_i S_j$ at the original ticks, holding the last
-key beyond the donor's finish. Omit intermediate cutoffs and
-allow until $T+2$\,s.
+We need two successful laps to study agreement. Of the 122 pairs
+that qualified, 119 split after one second and three after two.
+Counting distinct openings by track, tick and executed inputs gives
+only seven for Standard, compared with 122 for Once. We therefore
+report sensitivity to repeated openings.
 
-At $b$ median differences were 1.25\,cm in position, $0.103^\circ$
-in heading and 0.0017\,m/s in signed speed. All wheels had contact.
-Velocity estimated over the preceding 10\,ms differed by a median
-0.034\,m/s. All 244 originals (227 distinct laps) reproduced their
-times. \emph{None of the 244 exchanges finished.} Nor did the 69
-exchanges in single-success pairs. Repeated position alignment
-changed all 244 borrowed sequences without rescuing a finish.
+\section{Exchanging Controls and Replanning}\label{sec:exchange}
+
+\subsection{Whole Continuations}
+
+At the split the cars were a median of 1.25\,cm apart, with median
+differences of $0.103^\circ$ in heading and 0.0017\,m/s in signed speed.
+For each opening we replayed the remaining controls of A and of B
+at their original ticks. We held the last keys after the supplying
+lap ended. To give a delayed car a chance to recover, we removed
+the intermediate cutoffs and allowed until $T+2$\,s.
+
+All 244 original combinations reproduced their finish times, but
+\emph{none of the 244 exchanges finished}. Matching the cars to
+the other lap by position at every tick changed all the borrowed
+sequences without recovering a finish.
 
 \input{separation}
 
-\subsubsection{Later Cuts and Other Openings.}
-With each car playing its own controls until $T-8$\,s, $T-3$\,s
-or $T-1$\,s, 3, 94 and 176 exchanges finished. At the last cut,
-134 of 188 outside the nearby region succeeded. No exchange beat the receiver's time.
+Timing mattered. When each car followed its own controls until
+eight, three or one second before $T$, the numbers of successful
+exchanges rose to 3, 94 and 176 respectively. At the last cut,
+134 of the 188 exchanges outside the nearby region succeeded.
+None improved on the receiving lap's time.

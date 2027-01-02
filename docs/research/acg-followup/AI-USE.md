@@ -10,13 +10,13 @@ The controllers evaluate simulated actions using the specified search and scorin
 
 ## Working usage record
 
-| Tool recorded in the draft | Dates in December 2026 | Scope to verify |
+| Tool recorded in the draft | Dates (December 2026 unless stated) | Scope to verify |
 |---|---|---|
 | OpenAI Codex, GPT-6 | 17, 24, 26–27 and 29 | Prior studies and the resumed session, including ordered search, analysis, related work, figures and revisions |
 | OpenAI Codex, GPT-6.1-terra | 26 | Additional research and manuscript assistance in the preceding draft |
 | OpenAI Codex, GPT-6.3-astra | 28 and 29 | Follow-up design and execution, literature checks, independent implementations, manuscript and companion, plots, criticism and revisions |
-
 | OpenAI Codex, GPT-6.1-sol | 29 | Final acquisition audits, integration, validation and revisions after session continuation |
+| OpenAI Codex, GPT-6 | 2 January 2027 | Compared fifteen published ACG chapters, reviewed sections from several perspectives, checked counts and explanations against the records, plotted paired outcomes, revised the text and rebuilt the review files. No new driving trials. |
 
 The earlier entries follow project records and declarations. The resumed session identifies Codex as based on GPT-6. Verify the exact model names and dates in the account history. The overlapping dates are deliberate. The summary omits technical exchanges and private correspondence.
 
@@ -27,6 +27,7 @@ The earlier entries follow project records and declarations. The resumed session
 3. Develop the selected line of research, run experiments to strengthen the results, generate graphs and compare to relevant conference papers.
 4. Draft and compile a paper in the required format. Arrange several critiques from different perspectives and propose and test responses.
 5. Reassess significance and novelty. Resume the saved research, improve it where justified and check the work again.
+6. Compare the style of earlier ACG papers, including award winners, and revise explanations and illustrations in response to readers with different backgrounds.
 
 Examples of the author's requests include “What else can we do for this paper” and “Continue from where you left off and lets strengthen our research paper as needed”. Summaries in the Methods section and declaration should convey the nature of these requests and the resulting contribution. Keep a private copy of the complete relevant prompts if available. Obtain guidance on additional disclosures if required. Avoid sharing personal correspondence or instructions unrelated to the scientific work.
 

@@ -1,4 +1,4 @@
-"""Show the same eight Desert 1 outcomes grouped by first or last supplier."""
+"""Draw the Desert 1 example and the paired comparison across three sets."""
 
 import argparse
 from pathlib import Path
@@ -7,6 +7,7 @@ import acg_results_figures as gfx
 import acg_sharing as sharing
 from acg_report_io import require
 from acg_sharing_counts import WINDOWS, profile
+from acg_sharing_times import panels
 from matplotlib.patches import Rectangle
 
 
@@ -69,9 +70,86 @@ def diagram():
     return fig
 
 
+def paired_summary():
+    """Count each eligible pair once under each two-block restriction."""
+    rows = []
+    for name, guide, pairs in panels(complete=True):
+        if guide != "source":
+            continue
+        cases = {key: sharing.analyse(pair) for key, pair in pairs.items()}
+        first = {k for k, c in cases.items() if c["first"] == 2}
+        last = {k for k, c in cases.items() if c["last"] == 2}
+        label = "Fresh" if name == "Fastest" else name
+        rows.append((label, len(cases), len(first), len(last), len(last - first), len(first - last)))
+    require(
+        rows == [("Five", 122, 30, 109, 79, 0), ("Nine", 54, 15, 37, 22, 0), ("Fresh", 69, 7, 31, 24, 0)],
+        "unexpected paired comparison",
+    )
+
+    height = 76
+    fig = gfx.plt.figure(figsize=(gfx.WIDTH, height / 72))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, gfx.WIDTH * 72), ylim=(height, 0))
+    ax.axis("off")
+
+    def text(x, y, value, align="center", bold=False, size=7.7, color=gfx.INK):
+        ax.text(
+            x,
+            y,
+            str(value),
+            ha=align,
+            va="center",
+            fontsize=size,
+            color=color,
+            weight="bold" if bold else "normal",
+            zorder=4,
+        )
+
+    def symbol(x, y, filled):
+        ax.plot(
+            x,
+            y,
+            "o" if filled else "s",
+            ms=5.2 if filled else 4.55,
+            mfc=gfx.INK if filled else "white",
+            mec=gfx.INK,
+            mew=0.95,
+            zorder=3,
+        )
+
+    # Only the middle chart uses proportions. Both flanking columns use counts.
+    x0, span = 131, 145
+    for v in (0, 25, 50, 75, 100):
+        x = x0 + span * v / 100
+        ax.plot([x, x], [14, 60], lw=0.52, color="#c1ccd1")
+        text(x, 69, f"{v}%", size=7.5, color="#39454c")
+    text(1, 6, "Set", align="left", bold=True)
+    text(48, 6, "Pairs", align="right", bold=True)
+    for x, name, filled in ((60, "First", False), (96, "Last", True)):
+        symbol(x, 6, filled)
+        text(x + 5, 6, name, align="left", bold=True)
+    text(x0 + span / 2, 6, "Pairs with two finishes", bold=True)
+    text(299, 6, "Gained", bold=True)
+    text(333, 6, "Lost", bold=True)
+    for i, (group, n, first_count, last_count, gained, lost) in enumerate(rows):
+        y = 22 + 15.5 * i
+        a, b = x0 + span * first_count / n, x0 + span * last_count / n
+        text(1, y, group, align="left", bold=True)
+        text(48, y, n, align="right")
+        text(73, y, first_count)
+        text(109, y, last_count, bold=True)
+        ax.plot([a, b], [y, y], lw=1.35, color=gfx.MID)
+        symbol(a, y, False)
+        symbol(b, y, True)
+        text(299, y, gained, bold=True)
+        text(333, y, lost)
+    return fig
+
+
 def render(write=False, preview=None):
     gfx.PLOTS["sharing-example"] = diagram
+    gfx.PLOTS["paired-summary"] = paired_summary
     gfx.render("sharing-example", write, preview)
+    gfx.render("paired-summary", write, preview)
 
 
 if __name__ == "__main__":

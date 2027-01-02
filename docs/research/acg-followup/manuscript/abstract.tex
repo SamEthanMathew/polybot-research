@@ -1,21 +1,14 @@
-If two branches of a racing plan must share four of the next
-eight seconds of controls, which four should they share? In PolyTrack, 122 of
-200 paired searches on five tracks produced two solutions.
-The cars were a median of 1.25\,cm apart after the first
-differing second. No exchanged continuation finished by two
-seconds past the starting lap's time. We tried all combinations
-of two four-second blocks before replanning separately.
-Sharing the first or last block gives the same mean number
-of finishes under uniform choice. Yet in 86 pairs
-both cars could finish but needed different windows. Of these,
-82 could share the ending and three the beginning. On nine further tracks
-sharing two of four two-second blocks allowed two finishes
-in 17--19 of 54 pairs when sharing the first and 39--42
-otherwise. On 69 fresh pairs from familiar tracks a common
-ending allowed 99 of 138 finishes against 75 for a common
-beginning. The faster lap's ending gave 88. Contrary
-to prediction, two trial replays gave only 82. Keeping each
-car's own controls gave 122. In retrospective search on these pairs, even the
-worst of 128 fixed orders for shared endings found at least
-as many double finishes as the best order for shared beginnings
-at every per-pair simulator step limit.
+When a game planner finds two ways to reach a goal, which
+parts of the plans can it reuse? We study this question in
+the racing game PolyTrack. Each branch of a search plays two
+four-second blocks of controls taken from a pair of successful
+laps and then replans from its resulting state. We compare all
+assignments that require the same first block with those that
+require the same last block. On five tracks, sharing the last
+block allowed both branches to finish in 109 of 122 pairs,
+compared with 30 for the first block. We observed the same
+ordering on nine further tracks and predicted it would persist
+in new searches on the same courses. Of 69 qualifying pairs,
+31 could share the last block and seven the first. In all 24
+pairs where only a shared ending worked, each branch needed
+its own first four-second block among the choices tested.
