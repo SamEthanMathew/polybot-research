@@ -28,6 +28,23 @@ Each pair can supply up to two finishes. The full search pays for eight trials a
 | Fresh R2 | 100 | 99 | 2,256,576,604 | 1,755,152,938 | 77.8 |
 | Fresh R3 | 93 | 92 | 2,218,428,422 | 1,706,548,212 | 76.9 |
 
-The four retained trials can cost over half the work because failures in the omitted trials can come early. These are costs of evaluating complete menus on the recorded pairs. A procedure that stops once both cars finish pays a different amount. The numbers do not measure elapsed time.
+The four retained trials can cost over half the work because failures in the omitted trials can come early. These are costs of evaluating complete menus on the recorded pairs. The numbers do not measure elapsed time.
+
+## Stopping once the joint decision is known
+
+Try the faster saved lap's ending first (A on a tie), testing the recipient before the donor. For Last, try each opening's own first block first and change it only on failure. Keep skips that retry. Both abandon an ending when one car has no successful option. Stop on two finishes with the same ending or after ruling out both endings. These decisions reproduce the pair counts above. They need not find a lone finish or the fastest times.
+
+| Set | Last trials | Keep trials | Last steps | Keep steps | Share (%) | Range (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Five | 330 | 277 | 3,422,314,659 | 3,311,739,623 | 96.8 | 96.8–98.8 |
+| Nine | 171 | 120 | 700,124,008 | 627,979,892 | 89.7 | 89.7–96.3 |
+| Fresh R0 | 236 | 149 | 988,903,928 | 865,240,294 | 87.5 | 87.5–90.6 |
+| Fresh R1 | 242 | 153 | 1,038,166,314 | 914,371,123 | 88.1 | 87.0–91.4 |
+| Fresh R2 | 235 | 151 | 972,065,652 | 895,069,387 | 92.1 | 90.4–93.8 |
+| Fresh R3 | 246 | 150 | 985,463,397 | 835,123,519 | 84.7 | 84.7–91.3 |
+
+Share compares the two total charges for this example order. Range gives the smallest and largest share across eight matched orders, each fixed across the set. The three binary choices are which ending comes first and, for each ending, whether its donor or recipient goes first. In results/research/acg-followup/layouts/joint-orders.csv the slower_first, fast_donor and slow_donor columns use one for the slower ending first or the named donor first. Three zeros give the example.
+
+A smaller menu can cost more on a single pair. On Winter 2, Fresh R0 replicate 3, try the slower ending first and each donor first. B finishes with BB and A fails with AB. Last succeeds by trying BB on A. Keep instead tests AA on A and BA on B. This costs 34,189,952 steps against 25,631,569 for Last. The comparison assumes that skipping or reordering trials never changes their outcomes or individual charges.
 
 Run python3 -B tools/acg_joint_finishes.py from the repository root. The pair rows in results/research/acg-followup/layouts/joint-finishes.csv record the two possible coin outcomes as a count in coin_halves. Divide by two for the expected contribution of a pair.

@@ -23,15 +23,18 @@ came on Desert~2, replicate~2. The repeats reuse the same openings.
 
 \topic{Which work is saved?}
 \resulttable{joint-work}{Last and Keep count individual finishes.
-The full search pays for eight trials and Keep pays for four.
-Share is the percentage of the full cost used by Keep. Both
-include direct verification replays.}
+All steps pay for eight trials and Keep steps for four.
+Share gives Keep's percentage of the full cost. Stop gives the
+range of this percentage with early stopping on both sides.
+All charges include direct verification replays.}
 
-An early failure can be cheap. Dropping four trials thus need not
-halve the work. Here we charge every retained trial even if a pair
-of finishes is already known. The \quick{discover}{ordered search}
-stops as soon as it can answer whether both cars can finish and
-may spend fewer steps even when more trials are available.
+Dropping four trials need not halve the work because failures
+can be cheap. Now stop as soon as the \quick{discover}{ordered search}
+can decide whether both cars can finish. Compare the eight orders
+that try each opening's own start before the alternative with the
+same orders omitting the retry. For each order divide total Keep
+steps by total Last steps. On Fresh R0, trying the faster ending and the recipient
+first took 149 trials for Keep and 236 for Last.
 
 \detail{The comparison uses recorded simulation costs and assumes that
 changing which other trials are run leaves each measured outcome and

@@ -297,7 +297,7 @@ MORE = [
         fast/keep-summary.json fast/keep-menus.csv fast/keep-rules.csv fast/keep-effects.csv
         layouts/trace-control-summary.json layouts/sharing-times-cases.csv layouts/sharing-times.json
         layouts/sharing-counts-intent.json layouts/sharing-counts-cases.csv layouts/sharing-counts.json
-        layouts/joint-finishes.csv
+        layouts/joint-finishes.csv layouts/joint-orders.csv
         fast/streams-summary.json fast/streams-cases.csv fast/streams-witnesses.csv fast/streams-cells.csv
         fast/recipient-intent.json fast/recipient-cases.csv fast/recipient-summary.json fast/representatives.json
         fast/decisions.json fast/summary.json fast/record-summary.json fast/pairs.csv fast/selection.csv

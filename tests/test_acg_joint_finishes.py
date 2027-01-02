@@ -34,6 +34,46 @@ class TestJointFinishes(unittest.TestCase):
         self.assertEqual((row["first"], row["last"], row["keep"]), (1, 1, 0))
         self.assertEqual((row["keep_finishes"], row["own"]), (1, 1))
 
+    def test_stopping_all_orders(self):
+        # Compare the paid queries with an independent short-circuit expression.
+        # Distinct powers of two in COSTS encode the set of trials paid for.
+        def check(bits, faster, code, retry):
+            paid = []
+
+            def trial(opening, start, end):
+                i, j = "AB".index(opening), joint.WINDOWS.index(start + end)
+                paid.append(COSTS[i][j])
+                return bits[i][j]
+
+            def possible(donor):
+                other = "A" if donor == "B" else "B"
+                first, second = (donor, other) if code[1 if donor == faster else 2] else (other, donor)
+
+                def works(car, alternative):
+                    return trial(car, car, donor) or (retry and trial(car, alternative, donor))
+
+                return works(first, second) and works(second, first)
+
+            ends = sorted("AB", key=lambda e: e != faster, reverse=bool(code[0]))
+            result = possible(ends[0]) or possible(ends[1])
+            return int(result), len(paid), sum(paid)
+
+        for mask in product((0, 1), repeat=8):
+            bits = mask[:4], mask[4:]
+            for faster, code in product("AB", joint.ORDERS):
+                last, keep, work = joint.stopping(bits, COSTS, faster, code)
+                self.assertEqual((last, work["last_trials"], work["last_stop_steps"]), check(bits, faster, code, True))
+                self.assertEqual((keep, work["keep_trials"], work["keep_stop_steps"]), check(bits, faster, code, False))
+
+    def test_restricted_search_can_cost_more(self):
+        # B's ending works for both with BB. Requiring A's own start
+        # forces testing the other ending as well.
+        bits = ((1, 0, 0, 1), (0, 0, 1, 1))
+        last, keep, work = joint.stopping(bits, COSTS, "A", (1, 1, 1))
+        self.assertEqual((last, keep), (1, 1))
+        self.assertEqual((work["last_trials"], work["keep_trials"]), (3, 4))
+        self.assertGreater(work["keep_stop_steps"], work["last_stop_steps"])
+
     def test_inputs_rejected(self):
         example = ((1, 1, 0, 0), (0, 0, 1, 1))
         for args in (

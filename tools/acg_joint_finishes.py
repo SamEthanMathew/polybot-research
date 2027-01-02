@@ -1,7 +1,7 @@
 """Recount joint finishes and the cost of keeping each first block fixed.
 
-The four-trial comparison is retrospective. Each search pays for every trial
-in its menu, including failures, even if a successful assignment appears early.
+The comparisons are retrospective. Evaluate both complete menus, then allow
+each search to stop once it has decided whether both cars can finish.
 """
 
 import argparse
@@ -9,6 +9,7 @@ import csv
 from fractions import Fraction
 from itertools import product
 
+import acg_certificate as certificate
 import acg_ending_report as endings
 import acg_fast_report as fast
 import acg_sharing as sharing
@@ -17,6 +18,7 @@ from acg_report_io import DOC, OUT, TEX, csv_text, emit, md_table, read, require
 
 WINDOWS = sharing.BLOCKS
 NAMES = ("Five", "Nine", "Fresh R0", "Fresh R1", "Fresh R2", "Fresh R3")
+ORDERS = tuple(product((0, 1), repeat=3))
 
 
 def count(bits, costs, faster, probe):
@@ -54,6 +56,35 @@ def count(bits, costs, faster, probe):
     )
 
 
+def stopping(bits, costs, faster, order):
+    """Compare Last and Keep under the same ending and opening order.
+
+    Bit 0 selects the faster (0) or slower (1) ending to test first. Bits 1
+    and 2 choose recipient (0) or donor (1) first for each respective ending.
+    Both searches try the opening's own first block first. Only Last can retry.
+    """
+    require(order in ORDERS and faster in ("A", "B"), "invalid order or faster lap")
+    first, fast_donor, slow_donor = order
+    schedule = certificate.relabel((first, 1 - fast_donor, slow_donor, 0, 1, 0, 1), "AB".index(faster))
+    last, price, seen = certificate.measure(bits, costs, 1, schedule)
+    paid = []
+    for ending in (schedule[0], 1 - schedule[0]):
+        lead = schedule[1 + ending]
+        for arm in (lead, 1 - lead):
+            column = 2 * arm + ending
+            paid.append(costs[arm][column])
+            if not bits[arm][column]:
+                break
+        else:
+            keep = True
+            break
+    else:
+        keep = False
+    return last, int(keep), dict(
+        last_trials=len(seen), keep_trials=len(paid), last_stop_steps=price, keep_stop_steps=sum(paid)
+    )
+
+
 def case(panel, key, bits, costs, choice):
     scores = count(bits, costs, choice["fast"], choice["probe"])
     # Cross-check against the existing full joint-assignment enumerator.
@@ -61,17 +92,24 @@ def case(panel, key, bits, costs, choice):
     ref = streams.score(board, choice["fast"], choice["probe"])
     require(all(scores[k] == int(ref[k] == 2) for k in ("first", "last", "own", "fast", "probe")), "joint tally")
     require(scores["last_finishes"] == ref["last"] and scores["gained"] - scores["lost"] == ref["direction"], "margin")
-    return dict(
+    labels = dict(
         panel=panel,
         track=key[0],
         seed=key[1] if len(key) == 3 else None,
         worker=key[2] if len(key) == 3 else None,
         replicate=key[1] if len(key) == 2 else None,
-        **scores,
     )
+    matched = []
+    for order in ORDERS:
+        last, keep, work = stopping(bits, costs, choice["fast"], order)
+        require((last, keep) == (scores["last"], scores["keep"]), "stopping changed the decision")
+        require(work["keep_stop_steps"] <= scores["keep_steps"], "repeated Keep trial")
+        require(work["last_stop_steps"] <= scores["full_steps"], "repeated Last trial")
+        matched.append(dict(**labels, slower_first=order[0], fast_donor=order[1], slow_donor=order[2], **work))
+    return dict(**labels, **scores), matched
 
 
-def collect():
+def measured():
     old = endings.decisions()
     for source, panel in (("old", "Five"), ("new", "Nine")):
         pairs, _ = sharing.evaluate(source)
@@ -99,6 +137,11 @@ def collect():
                 yield case(f"Fresh R{k}", key, bits, costs, choice)
 
 
+def collect():
+    for row, _ in measured():
+        yield row
+
+
 def summarize(cases):
     summaries = []
     for name, n in zip(NAMES, (122, 54, 69, 69, 69, 69), strict=True):
@@ -113,7 +156,7 @@ def summarize(cases):
     return summaries
 
 
-def check_charges(cases):
+def check_charges(cases, orders):
     """Reconcile each pair with the earlier ledger used for ordered search."""
 
     def key(row):
@@ -124,6 +167,8 @@ def check_charges(cases):
         )
 
     indexed = {key(row): row for row in cases}
+    main = {key(r): r for r in orders if not (r["slower_first"] or r["fast_donor"] or r["slow_donor"])}
+    require(main.keys() == indexed.keys(), "missing matched decision")
     require(len(indexed) == len(cases), "duplicate pair")
     seen = set()
     with (OUT / "layouts/certificate-queries.csv").open(encoding="utf-8", newline="") as f:
@@ -132,17 +177,39 @@ def check_charges(cases):
             require(k in indexed and slot in ("first", "last") and (k, slot) not in seen, "unexpected query")
             row = indexed[k]
             require(int(entry["yes"]) == row[slot] and int(entry["complete"]) == row["full_steps"], "record mismatch")
+            if slot == "last":
+                require(main[k]["last_trials"] == int(entry["trials_main"]), "ordered trial count")
+                require(main[k]["last_stop_steps"] == int(entry["cost_main"]), "ordered charge")
             seen.add((k, slot))
     require(len(seen) == 2 * len(cases), "missing ordered-search query")
 
 
+def matched_summary(orders, name, n):
+    """Percentages compare two sums at one fixed order over the entire set."""
+    panel = [v for v in orders if v["panel"] == name]
+    ratios = []
+    for code in ORDERS:
+        rows = [r for r in panel if (r["slower_first"], r["fast_donor"], r["slow_donor"]) == code]
+        require(len(rows) == n, "incomplete stopping order")
+        total = [sum(r[k] for r in rows) for k in ("last_trials", "keep_trials", "last_stop_steps", "keep_stop_steps")]
+        ratios.append(Fraction(total[3], total[2]))
+        if code == (0, 0, 0):
+            example = [name, *[f"{x:,}" for x in total], f"{100 * float(ratios[-1]):.1f}"]
+    limits = [f"{100 * float(value):.1f}" for value in (min(ratios), max(ratios))]
+    return example + ["–".join(limits)]
+
+
 def verify(write=False):
-    cases = list(collect())
-    check_charges(cases)
+    cases, orders = [], []
+    for row, matched in measured():
+        cases.append(row)
+        orders.extend(matched)
+    check_charges(cases, orders)
     summary = summarize(cases)
     counts = ["Set", "Pairs", "First", "Last", "Gain", "Loss", "Keep", "Coin", "Fast", "Probe", "Own"]
     work = ["Set", "Last", "Keep", "All steps", "Keep steps", "Share"]
-    rows, costs = [], []
+    stopping_fields = ["Set", "Last trials", "Keep trials", "Last steps", "Keep steps", "Share (%)", "Range (%)"]
+    rows, costs, decisions = [], [], []
     for v in summary:
         coin = f"{float(Fraction(v['coin_halves'], 2)):g}"
         share = f"{100 * v['keep_steps'] / v['full_steps']:.1f}"
@@ -171,6 +238,7 @@ def verify(write=False):
                 share,
             ]
         )
+        decisions.append(matched_summary(orders, v["panel"], v["pairs"]))
     report = [
         "# Keeping each first block and testing just two endings",
         "2 January 2027. Retrospective analysis of known results. The input is the same set of eight "
@@ -191,8 +259,25 @@ def verify(write=False):
         "Share gives Keep's percentage of All steps, without rounding either input.",
         md_table(work, costs),
         "The four retained trials can cost over half the work because failures in the omitted trials can come "
-        "early. These are costs of evaluating complete menus on the recorded pairs. A procedure that stops "
-        "once both cars finish pays a different amount. The numbers do not measure elapsed time.",
+        "early. These are costs of evaluating complete menus on the recorded pairs. The numbers do not "
+        "measure elapsed time.",
+        "## Stopping once the joint decision is known",
+        "Try the faster saved lap's ending first (A on a tie), testing the recipient before the donor. "
+        "For Last, try each opening's own first block first and change it only on failure. Keep skips that "
+        "retry. Both abandon an ending when one car has no successful option. Stop on two finishes with "
+        "the same ending or after ruling out both endings. These decisions reproduce the pair counts above. "
+        "They need not find a lone finish or the fastest times.",
+        md_table(stopping_fields, decisions),
+        "Share compares the two total charges for this example order. Range gives the smallest and largest "
+        "share across eight matched orders, each fixed across the set. The three binary choices are which "
+        "ending comes first and, for each ending, whether its donor or recipient goes first. In "
+        "results/research/acg-followup/layouts/joint-orders.csv the slower_first, fast_donor and slow_donor "
+        "columns use one for the slower ending first or the named donor first. Three zeros give the example.",
+        "A smaller menu can cost more on a single pair. On Winter 2, Fresh R0 replicate 3, try the slower "
+        "ending first and each donor first. B finishes with BB and A fails with AB. Last succeeds by trying "
+        "BB on A. Keep instead tests AA on A and BA on B. This costs 34,189,952 steps against 25,631,569 "
+        "for Last. The comparison assumes that skipping or reordering trials never changes their outcomes "
+        "or individual charges.",
         "Run python3 -B tools/acg_joint_finishes.py from the repository root. The pair rows in "
         "results/research/acg-followup/layouts/joint-finishes.csv record the two possible coin outcomes "
         "as a count in coin_halves. Divide by two for the expected contribution of a pair.",
@@ -200,9 +285,15 @@ def verify(write=False):
     emit(
         {
             OUT / "layouts/joint-finishes.csv": csv_text(cases),
+            OUT / "layouts/joint-orders.csv": csv_text(orders),
             DOC / "layouts/joint-finishes.md": "\n\n".join(report) + "\n",
             TEX / "joint-finishes.tex": tex_table("lrrrrrrrrrr", counts, rows, small=True),
-            TEX / "joint-work.tex": tex_table("lrrrrr", work, [r[:-1] + [r[-1] + r"\%"] for r in costs], small=True),
+            TEX / "joint-work.tex": tex_table(
+                "lrrrrrr",
+                work + ["Stop"],
+                [r + [s[-1]] for r, s in zip(costs, decisions, strict=True)],
+                small=True,
+            ),
         },
         write,
     )

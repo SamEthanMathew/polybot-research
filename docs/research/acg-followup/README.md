@@ -12,7 +12,7 @@ The [study of fifteen published ACG papers](style/README.md) compares their writ
 |---|---|
 | How are own and borrowed control windows compared? | [Paired outcomes](transitions/pairs.md), [uncertainty](transitions/uncertainty.md), [previous solutions](incumbent/report.md) |
 | Which four seconds can both openings share? | [Absolute assignments](layouts/sharing.md), [repeated openings](layouts/sharing-weights-report.md), [independent check](layouts/sharing-independent-review.md) |
-| What is retained by trying both endings with each car’s first block fixed? | [Joint finishes, decisions and costs](layouts/joint-finishes.md), [individual pairs](../../../results/research/acg-followup/layouts/joint-finishes.csv) |
+| What is retained by trying both endings with each car’s first block fixed? | [Joint finishes, decisions and costs](layouts/joint-finishes.md), [individual pairs](../../../results/research/acg-followup/layouts/joint-finishes.csv), [eight orders with early stopping](../../../results/research/acg-followup/layouts/joint-orders.csv) |
 | Does a fixed work cap change the comparison? | [Steps for two finishes](layouts/sharing-work-report.md), [all breakpoints](../../../results/research/acg-followup/layouts/sharing-work-caps.csv) |
 | What if the search pays for every attempt? | [Ordered search, all caps and order combinations](layouts/certificate-report.md), [traces](../../../results/research/acg-followup/layouts/certificate-queries.csv), [cost curves](../../../results/research/acg-followup/layouts/certificate-caps.csv) |
 | Which two of four positions can be shared? | [All six combinations on Nine](layouts/segments-report.md), [two smaller searches and swaps](layouts/keep-report.md), [follow-up plan on Fresh](fast/segments-plan.md) |

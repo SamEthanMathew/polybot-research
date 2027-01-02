@@ -59,7 +59,7 @@ block, as on Desert~1. How much would we lose by always keeping
 those starts? In retrospect we tried both endings, giving A the
 choice of AA or AB and B the choice of BA or BB. These four trials
 retained 30 of the 31 pairs and used 76.8\% of the simulator
-steps for all eight.
+steps for all eight, charging every trial even after success.
 On Winter~4, replicate~4, A could finish with AA or BB and B
 only with BB. Both needed BB to share an ending.
 
@@ -67,9 +67,10 @@ We predicted that Last would lead First in three repeats with
 new replanning draws. The margins were 24, 24 and 21 individual
 finishes. Testing only four trials again cost one pair per round.
 We also predicted that one Last assignment per pair could beat
-First chosen anew each round. In hindsight we maximised each
-pair's worst margin against the best First choice in each round.
-On this measure Last won in 13 pairs and lost in four.
+First chosen anew each round. For each assignment we took its
+smallest margin over First's best choice across all four rounds.
+Choosing the largest such margin per pair in hindsight gave
+13 wins and four losses for Last.
 
 \subsection{Allowing More Changes of Supplier}
 
@@ -143,3 +144,7 @@ found 31 pairs in 236 trials and First seven in 271. Failed trials
 were often cheap, so Last used more steps overall (989 versus
 490 million). With a limit of two trials per pair some orders
 gave First five pairs to Last's one.
+
+In eight Last orders each car tried its own first block before
+the alternative. Skipping the alternative cost one pair on Fresh
+and used 87.5--90.6\% of the steps for the corresponding order.
