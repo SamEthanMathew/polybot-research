@@ -8,16 +8,16 @@ The [2027 call](https://icga.org/?page_id=4211) specifies an identified English 
 
 ## What changed in the paper
 
-Compare the [original introduction and article](https://github.com/SamEthanMathew/polybot-research/blob/893573f/docs/research/acg-followup/paper.pdf) with the [revised 12-page article](https://github.com/SamEthanMathew/polybot-research/blob/abb76b8/docs/research/acg-followup/paper.pdf). In the revision the first example shows the same eight trials grouped in two ways. A later figure puts the choices made in advance beside what is feasible if all outcomes are known. The final section returns to a case where the preferred restriction costs time.
+Compare the [original introduction and article](https://github.com/SamEthanMathew/polybot-research/blob/893573f/docs/research/acg-followup/paper.pdf) with the [revised 12-page article](https://github.com/SamEthanMathew/polybot-research/blob/28ec148/docs/research/acg-followup/paper.pdf). In the revision the first example shows the same eight trials grouped in two ways. A later figure puts the choices made in advance beside what is feasible if all outcomes are known. The final section returns to a case where the preferred restriction costs time.
 
 ![The abstract fell from 217 to 151 words and from 18 to six numerals. Average sentence length rose from 12.9 to 16.9 words. ACG chapters had a median mean of 20.5.](comparison.svg)
 
 | Reader's question | Decision in the revision | Evidence still worth checking |
 |---|---|---|
 | Why reuse controls if both laps finish already? | The opening states a constraint on plans that branch. The title asks which part they can share. | No end-to-end saving in time or storage has been established for a larger planner. |
-| Which car drives which controls? | On p. 2 the row fixes the opening. Each letter names a supplier. The reader can count the two successful ways of sharing an ending on Desert 1. | Both panels show the same trials. Swapping two endings leaves them different. |
+| Which car drives which controls? | On p. 2 the row fixes the opening. Each letter names a supplier. The reader can count the two successful ways of sharing an ending on Desert 1. | Both panels show the same trials. Sharing means both cars use A’s ending or both use B’s. Exchanging endings still uses two different endings. |
 | Which count belongs in the abstract? | Use pairs throughout. Give 31 versus seven, then distinguish checking both endings, choosing one and keeping separate controls. | All 69 qualifying pairs came from searches on familiar tracks. Most of their Standard openings occurred earlier. |
-| How can 31 pairs yield 99 individual finishes? | The results add a second finish on 31 pairs to 68 first finishes. The table and figure say which unit they count. | First and Last are optimised with access to all eight outcomes. Choosing the faster ending in advance gave two finishes in 22 pairs. |
+| How can 31 pairs yield 99 individual finishes? | The results add a second finish on 31 pairs to 68 first finishes. The table and figure say which unit they count. | First and Last are optimised with access to all eight outcomes. Choosing the faster lap’s ending in advance gave two finishes in 22 pairs. |
 | Does halving the trial count halve the work? | Report the full cost in §6.1 and the cost of deciding whether a pair can finish in §6.3. Explain the difference with cheap failures. | The four-trial restriction retained 30 of 31 shared-ending pairs, costing 76.8% with complete evaluation and 87.5–90.6% with both searches allowed to stop early. |
 | Where does the conclusion fail? | Revisit the lost pair on Winter 4 and the time penalty on Summer 7. Include the unsuccessful prediction for Probe. | The four-trial calculation and matched order analysis are retrospective. The predictions used in the paper are identified separately. |
 
@@ -56,7 +56,7 @@ Figures count numbered captions. A figure with six panels counts once. A pair of
 | 2025 [Static and Intrinsic Diversity in Go Agents](https://doi.org/10.1007/978-3-032-23657-9_10) | 12 | 5 | 8 | 6 | 2 | 0 | 10 |
 | 2025 [Evolutionary Tree Search for Turn-Based Strategy Games](https://doi.org/10.1007/978-3-032-23657-9_12) | 12 | 6 | 5 | 4 | 5 | 0 | 13 |
 | **Draft 893573f** | 13 | 8 | 5 | 2 | 4 | 0 | 25 |
-| **Revised abb76b8** | 12 | 7 | 5 | 2 | 2 | 0 | 18 |
+| **Revised 28ec148** | 12 | 7 | 5 | 2 | 2 | 0 | 18 |
 
 ![Figure purposes by chapter. Nine of the 15 begin with a worked case or method. All three award winners include a case.](figures/sequence.svg)
 
@@ -66,7 +66,7 @@ The first numbered figure typically appears on page four. In the ten chapters th
 
 The table follows the same chapter order. Each statistic on sentence length uses narrative prose from the introduction through the closing section, omitting the abstract. P90 is the word count at the 90th percentile. The closing count includes Farkle’s separate future work section. Counts are approximate, especially for equations, abbreviations and lists.
 
-| Study | Abstract words | Sentences | Intro words | Closing words | Body words | Mean | Median | P90 | Under 10 (%) | 30+ (%) |
+| Study | Abstract words | Abstract sentences | Intro words | Closing words | Body words | Mean | Median | P90 | Under 10 (%) | 30+ (%) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | UCT | 103 | 4 | 616 | 155 | 3662 | 22.7 | 21 | 36 | 3.1 | 19.9 |
 | Adaptive | 105 | 6 | 373 | 251 | 3170 | 20.7 | 18 | 31 | 12.4 | 13.7 |
@@ -84,7 +84,7 @@ The table follows the same chapter order. Each statistic on sentence length uses
 | Diversity | 136 | 7 | 196 | 281 | 3490 | 22.8 | 22 | 35 | 3.9 | 23.5 |
 | Turns | 211 | 8 | 511 | 282 | 3167 | 19.8 | 19.5 | 28 | 5 | 6.9 |
 | Draft 893573f | 217 | 14 | 297 | 277 | 3489 | 12.9 | 12 | 20 | 34.7 | 1.1 |
-| Revised abb76b8 | 151 | 8 | 367 | 353 | 3942 | 16.9 | 17 | 25 | 9 | 3.4 |
+| Revised 28ec148 | 151 | 8 | 367 | 353 | 3934 | 16.9 | 17 | 25 | 9 | 3 |
 
 ### Language and evidence density
 
@@ -108,21 +108,21 @@ The table follows the same chapter order. Each statistic on sentence length uses
 | Diversity | 0 | 11.7 | 2.8 | 34 | 19.6 | 23.4 |
 | Turns | 3 | 17.1 | 2.6 | 3 | 23.2 | 23.5 |
 | Draft 893573f | 18 | 7.2 | 8.4 | 41 | 14.8 | 12 |
-| Revised abb76b8 | 6 | 17.5 | 6.1 | 37 | 17.5 | 16.8 |
+| Revised 28ec148 | 6 | 17.3 | 5.8 | 37 | 17.5 | 16.8 |
 
 ## How the sample reads
 
-**What the averages conceal.** The share of sentences under ten words dropped from 34.7% to 9.0%, within the published range of 2.0–12.4%. The revision still has fewer long sentences than any chapter. Sentences of 30 words or more account for 3.4% against a median of 13.7%. The middle of the revision now carries most of the explanation, with 63.5% of sentences in the 10–19 word range and 24.0% in the 20–29 word range. Preserve a short counterexample when the underlying comparison is difficult to hold in memory.
+**What the averages conceal.** The share of sentences under ten words dropped from 34.7% to 9.0%, within the published range of 2.0–12.4%. The revision still has fewer long sentences than any chapter. Sentences of 30 words or more account for 3.0% against a median of 13.7%. The middle of the revision now carries most of the explanation, with 63.1% of sentences in the 10–19 word range and 24.9% in the 20–29 word range. Preserve a short counterexample when the underlying comparison is difficult to hold in memory.
 
-**Numbers and attribution.** The original and revised papers both use a numeral in about 47.6% of body sentences, against 27.6% at the median. The number of numerals per 100 words fell from 8.4 to 6.1, still above the sampled range of 1.6–5.5. One reason to keep the pairs figure is that the reader can consult individual counts without remembering each one in the paragraph. Another is that the figure distinguishes a choice in advance from the best attainable choice. The revision keeps longer captions than the typical ACG chapter, partly to identify units and credit the plotting code.
+**Numbers and attribution.** The share of body sentences containing a numeral fell from 47.6% to 46.8%, against 27.6% at the median. The number of numerals per 100 words fell from 8.4 to 5.8, still above the sampled range of 1.6–5.5. One reason to keep the pairs figure is that the reader can consult individual counts without remembering each one in the paragraph. Another is that the figure distinguishes a choice in advance from the best attainable choice. The revision keeps longer captions than the typical ACG chapter, partly to identify units and credit the plotting code.
 
-**Who did what.** A median 8.1% of body sentences start with “We” in the full sample and 11.1% in the six recent chapters. In the racing paper that figure rose from 5.5% to 15.5%. Use the first person to identify who made predictions, chose selection rules or performed a retrospective analysis. A claim about a lap can usually start with the lap or the car instead. The words *can*, *could*, *may* and *might* occur 7.9 times per 1,000 body words in the revision, compared with 5.6 at the median. In game search these words often express feasibility under a constraint. A count of these verbs alone cannot tell whether a paper sounds cautious.
+**Who did what.** A median 8.1% of body sentences start with “We” in the full sample and 11.1% in the six recent chapters. In the racing paper that figure rose from 5.5% to 14.6%. Use the first person to identify who made predictions, chose selection rules or performed a retrospective analysis. A claim about a lap can usually start with the lap or the car instead. The words *can*, *could*, *may* and *might* occur 7.9 times per 1,000 body words in the revision, compared with 5.6 at the median. In game search these words often express feasibility under a constraint. A count of these verbs alone cannot tell whether a paper sounds cautious.
 
 **Opening and voice.** The three award-winning abstracts occupy about 103, 105 and 115 words, in four, six and four sentences. Each establishes the game or the failure of a familiar approach before describing the intervention and what it achieved. Their body prose generally uses active first-person plural to describe decisions. Across all fifteen, thirteen use “we” somewhere in the body. The Tetris and wind studies show that an impersonal style also appears. Verbs such as *compare*, *compute*, *evaluate* and *measure* make the source of a result clear. Prefer “we predicted” for a recorded prediction and “we reconstructed” for a retrospective calculation. In the introduction use the present tense for the game and the question, then the past tense for what was actually run.
 
 **Rhythm.** The median of the papers’ mean sentence lengths is about 20.5 words. The median sentence within a typical paper has 19 words. In the original racing draft the corresponding values were 12.9 and 12. They are now 16.9 and 17. The main problem with the short sentences was the missing connection between them. For instance, a reader needed to work out that the 31 joint finishes and 99 individual finishes came from precisely the same trials. A better sentence names the 68 pairs with at least one success and explains why a second success in 31 of those gives 99. Keep a short sentence when it delivers a counterexample or a limit. Longer sentences are useful where the condition and the conclusion belong together.
 
-**Scope of the abstract.** The full sample’s median is 105 words in five sentences, while the six recent chapters have a median of 166 words. No sampled abstract uses a question mark, even though two titles do. The initial racing abstract asks a good title question again, gives 18 numeric tokens in fourteen sentences and jumps between units. Let the title ask the question. Use a single unit in the abstract, spell out what each run plays, give the held comparison and say what remains unknown. Keep the unsuccessful prediction in the main results. The revision uses 151 words and eight sentences. Its six numerals are at the upper end of the sample.
+**Scope of the abstract.** The full sample’s median is 105 words in five sentences, while the six recent chapters have a median of 166 words. No sampled abstract uses a question mark, even though two titles do. The initial racing abstract asks a good title question again, gives 18 numeric tokens in fourteen sentences and jumps between units. Let the title ask the question. Use a single unit in the abstract, spell out what each run plays, report the result on new searches of the same tracks and say what remains unknown. Keep the unsuccessful prediction in the main results. The revision uses 151 words and eight sentences. Its six numerals are at the upper end of the sample.
 
 **What to show.** The median chapter has six top-level sections, three figures, two tables and sixteen references. The six recent chapters have five figures at the median. The three winners have two, three and eleven figures. A diagram earns its place when it makes a decision checkable. A plot earns its place when readers can compare the same quantity across conditions. A table earns its place when readers need exact values. For PolyTrack the essential displays are a worked assignment, the counts by set, evidence that positions diverge under identical controls, the effect of playback duration and the trade-off between the allowed switches and search cost.
 
@@ -167,7 +167,7 @@ python3 -B tools/acg_writing_profile.py --paper-only
 python3 -B tools/acg_style_report.py
 ```
 
-For the full study, generate the baseline from Git in the private directory alongside the fifteen chapters. Use the paper at `abb76b8` for the revised measurements. An edit that changes line breaks requires new selections and a new hash.
+For the full study, generate the baseline from Git in the private directory alongside the fifteen chapters. Use the paper at `28ec148` for the revised measurements. An edit that changes line breaks requires new selections and a new hash.
 
 ```sh
 git show 893573f:docs/research/acg-followup/paper.pdf > "$PRIVATE_DIR/before.pdf"
