@@ -29,33 +29,32 @@ resampling. Plotting code by OpenAI Codex.}
 \label{fig:recovery}
 \end{figure}
 
-Immediate replanning produced 212 finishes. After one second the
-totals were similar for own and borrowed controls, although the
-outcome changed for 43 of the 244 runs. Our planned comparison
-was the change in $D$ from three to eight seconds
-(Fig.~\ref{fig:recovery}). The gap grew from 30.3 to 80.7 percentage
-points. On Winter~5 alone it narrowed, because own finishes fell
-from nine to seven while borrowed finishes stayed at one.
+With immediate replanning 212 cars finished. After one second
+the totals were similar for own and borrowed controls, although
+the outcome changed for 43 of the 244 runs. In our planned
+comparison of three and eight seconds, the gap grew from 30.3
+to 80.7 percentage points (Fig.~\ref{fig:recovery}). Only on
+Winter~5 did it narrow, as own finishes fell from nine to seven
+while borrowed finishes stayed at one.
 
 To describe variation across the 40 seed and worker combinations
 we resampled those labels with replacement, retaining all qualifying
 tracks and both cars together. The central 95\% of the exact
 distribution of the pooled change spanned 42.4--58.2 points around
 the observed 50.4. Equal weights per track or per Standard opening
-gave 38.2 or 41.9 points. These comparisons condition on the
-observed solutions. Changing $h$ also changes the road, the inputs
-and the time left to search.
+gave 38.2 or 41.9 points. These comparisons apply to the solutions we found.
+Varying $h$ also changes the road, the inputs and the time
+left to search.
 
 \input{cutoffs}
 
 \subsection{Borrowing the Same Duration at Different Times}
 
-On each of 244 openings we tried borrowing the first or last
-four seconds, keeping the other block from the receiving lap.
-We scheduled both trials to resume search at $b+8$\,s
-with the same draws. Of the 176 finishes after late borrowing and 23 after early
-borrowing, 158 occurred only when borrowing late and five only
-when borrowing early.
+For each of the 244 openings we borrowed the first or last four
+seconds and kept the other block from the receiving lap. Both
+trials were due to resume search at $b+8$\,s with the same draws.
+Late borrowing gave 176 finishes against 23 early, with 158
+openings where only late worked and five where only early worked.
 
 The advantage held on every track and even when late borrowing
 changed more inputs (120 versus 20 finishes in 166 cases, selected

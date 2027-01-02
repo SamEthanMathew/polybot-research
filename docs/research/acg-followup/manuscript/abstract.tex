@@ -1,14 +1,14 @@
 We investigate which part of an action sequence two branches
 of a game search can share while still reaching the goal.
 In the racing game PolyTrack we generate pairs of successful
-laps. After the first one-second move on which the two laps
-differ, we divide the next eight seconds into two equal blocks. Each car plays either lap's controls for
-each block, then resumes search. Two exploratory studies
-suggested that sharing the last block would let both cars finish
-more often than sharing the first. We tested this prediction
-with new searches on the same fourteen tracks. Of 69 qualifying
-pairs, 31 allowed both cars to finish with a shared last block
-and seven with a shared first block. Trying both endings after
-each car's own first block retained 30 of the 31 pairs.
-Choosing the faster lap's ending in advance worked in 22 pairs,
-while keeping separate controls worked in 55.
+laps and identify the first one-second move on which they differ.
+We divide the next eight seconds into two equal blocks, allowing
+each car to take either lap's controls for each block before
+resuming search. Two exploratory studies suggested that sharing
+the last block would let both cars finish more often than sharing
+the first. We tested this prediction with new searches on the
+same fourteen tracks. Of 69 qualifying pairs, 31 allowed both
+cars to finish with a shared last block and seven with a shared
+first block. Trying both endings after each car's own first
+block retained 30 of the 31 pairs. Choosing the faster lap's ending in advance worked in 22 pairs,
+versus 55 with separate controls.

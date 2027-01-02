@@ -36,9 +36,9 @@ $68+31=99$ individual finishes out of 138. The gap of 17.4
 percentage points became 15.9 with equal weight per track
 and 17.6 with equal weight per Standard opening.
 
-The 83 expected finishes for Coin also exceeded what First
-could achieve. We fixed the choices of Fast and Probe before
-replanning. Contrary to prediction, Probe gave fewer finishes
+As predicted, even the 83 expected finishes for Coin exceeded
+the maximum under First. We fixed the choices of Fast and Probe
+before replanning. Contrary to prediction, Probe gave fewer finishes
 than Fast (82 versus 88), although it improved more saved times
 (21 versus 14). Keeping both cars' own windows gave 122 finishes
 and 33 improvements. Both cars finished in 55 pairs under Own
@@ -55,16 +55,17 @@ Coin is an expectation. Plotting code by OpenAI Codex.}
 \end{figure}
 
 In all 24 pairs gained by Last each car needed its own first
-block, as on Desert~1. How much would we lose by keeping those blocks?
-In retrospect we tried both endings, giving A the choice of AA
-or AB and B the choice of BA or BB. These four trials retained
-30 of the 31 pairs and used 76.8\% of the simulator steps for
-all eight. On Winter~4, replicate~4, A could finish with AA or
-BB and B only with BB. Both needed BB to share an ending.
+block, as on Desert~1. How much would we lose by always keeping
+those starts? In retrospect we tried both endings, giving A the
+choice of AA or AB and B the choice of BA or BB. These four trials
+retained 30 of the 31 pairs and used 76.8\% of the simulator
+steps for all eight.
+On Winter~4, replicate~4, A could finish with AA or BB and B
+only with BB. Both needed BB to share an ending.
 
 We predicted that Last would lead First in three repeats with
 new replanning draws. The margins were 24, 24 and 21 individual
-finishes. The four trials again lost one pair per round.
+finishes. Testing only four trials again cost one pair per round.
 We also predicted that one Last assignment per pair could beat
 First chosen anew each round. In hindsight we maximised each
 pair's worst margin against the best First choice in each round.
@@ -72,7 +73,7 @@ On this measure Last won in 13 pairs and lost in four.
 
 \subsection{Allowing More Changes of Supplier}
 
-Switching suppliers every two seconds gives 16 sequences, with
+Allowing a switch every two seconds gives 16 sequences, with
 AB now written AABB and ABAB also possible. Sharing two of
 four positions gives six ways to agree for four seconds, each
 allowing 64 joint assignments (Fig.~\ref{fig:agreement}a).
@@ -133,9 +134,8 @@ failed trials as well as successes. At every such limit on Nine and in all four 
 even the worst Last order found at least as many pairs with two
 finishes as the best First order (Fig.~\ref{fig:agreement}b).
 We checked every limit at which the counts could change.
-First could lead 5 to 3 on Five,
-or by 1.39 percentage points weighting Standard openings equally
-on Fresh.
+First could lead 5 to 3 on Five, or by 1.39 percentage
+points on Fresh with equal weights per Standard opening.
 
 For example, try the faster supplier first, the recipient before
 the donor and each car's own free block first. On Fresh, Last

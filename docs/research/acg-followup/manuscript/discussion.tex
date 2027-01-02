@@ -1,36 +1,38 @@
 \section{Discussion and Conclusion}
 
-If two branches must share four of the next eight seconds,
-our results favour a shared ending. A planner can often keep both
-first blocks and try only the two possible endings. Halving the
-trials saves much less than half the work because many omitted
-trials fail early. With more frequent switches the first two
-seconds still matter most, while the order of later positions
-is less stable.
+When two branches must share four of the next eight seconds,
+our results favour a common ending. On Fresh, 59 pairs allowed two
+finishes with both blocks free. Of the 31 that could share an
+ending, 30 still could when each car kept its first block.
+Halving the trials saved much less than half the work because
+many omitted trials failed early. With more frequent switches
+the first two seconds still mattered most, while the order of
+later positions was less stable.
 
-When the cars could keep separate controls, Own beat all three
-rules for choosing a shared ending in advance on each set. On
-Fresh the faster donor finished in 66 of 69 pairs. Of the
-recipients, 22 finished borrowing its last block (Fast), three
-borrowing its first and 56 keeping their own controls. Even
-when both cars finish, lap times may suffer. On one Summer~7
-pair First preserved both best times while Last cost at least
-130\,ms on A.
+There is a cost to imposing agreement. On every set, Own gave
+more finishes than any of the three rules that chose a shared
+ending before replanning. On Fresh the faster donor finished
+in 66 of 69 pairs. Of the recipients, 22 finished borrowing its
+last block (Fast), three borrowing its first and 56 keeping
+their own controls. Counting finishes alone can also hide a
+time loss. On one Summer~7 pair First preserved both best times
+while Last cost at least 130\,ms on A.
 
-Keeping one pair per Standard opening left Last ahead of First
-by 1--7 individual finishes on Five, 2--9 on Nine and 3--12
-on Fresh. We selected successful laps on familiar tracks in
-one game. Changing the guide, random draws and selection together
-prevents us from isolating the effect of guide speed. Whether sharing saves time or storage in a larger
-search remains open.
+We selected successful laps on familiar tracks in one game and
+reused many openings. Taking just one pair per Standard opening left Last
+ahead of First by 1--7 individual finishes on Five, 2--9 on Nine
+and 3--12 on Fresh. Since the fresh searches changed the guide,
+the random draws and the selected pairs together, we cannot
+isolate the effect of guide speed. Whether sharing saves time
+or storage in a larger search remains open.
 
 \subsubsection{Verification and Availability.}
-In SpiderMonkey~115 and offline Chrome~151 the game verifier
-accepted 37 TAS laps, 2,587 distinct earlier outputs and 2,655
-further requests including repeats. The two runtimes share game
-logic. Across 56 replays of 13 repeated input histories, some
-record hashes differed even though the decoded fields agreed
-within each history for 1,000 further ticks. Hidden state could
-still differ. No automated run went to a leaderboard. The author
-can supply reduced results and code. Replaying laps requires
-separate access to the game and recordings.
+The game verifier accepted 37 TAS laps, 2,587 distinct earlier
+outputs and 2,655 further requests including repeats in both
+SpiderMonkey~115 and offline Chrome~151. These checks share
+the same game logic and cannot rule out hidden state differences.
+Among 56 replays of 13 repeated input histories, some record hashes
+differed even though the decoded fields agreed within each history
+for 1,000 further ticks. No automated run went to a leaderboard.
+Reduced results and code are available from the author, while
+replay requires separate access to the game and recordings.

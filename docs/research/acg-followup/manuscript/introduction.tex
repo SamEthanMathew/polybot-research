@@ -43,23 +43,27 @@ As Fig.~\ref{fig:example} shows, neither first block works for
 both cars on Desert~1. They can share A's ending by playing
 AA on A and BA on B, or B's by playing AB on A and BB on B.
 
-We first examine why exchanging the rest of a lap can fail.
-We then ask which block the cars can share if we know all the
-outcomes, how well we can choose in advance and how much search
-it takes to find an assignment that works for both cars.
+Both saved laps already finish the time trial. Can both
+openings still lead to a finish if the planner must share
+one block and then replan?
+
+We first examine why exchanging a whole continuation can fail.
+We then compare what is attainable with all outcomes known,
+what a planner can choose in advance and how much work it takes
+to find a choice that serves both openings.
 
 \section{Related Work}
 
 \subsubsection{Reusing a Strategy.}
-Agreement can concern the state from which a plan starts or the
-actions that follow. Ohto and Tanaka~\cite{curling} exploit the
-similarity of preferred shots in similar curling positions. In Killall-Go, Lin et al.~\cite{relevance}
-reduce the region of the board that must match for a winning strategy
-to apply. Ginsberg~\cite[Def.~7.1.1]{gib} asks which bridge deals
-one plan can win. In control under uncertainty, Dyro et al.~\cite{dyro}
-vary the length of the initial interval during which actions must
-agree across scenarios. We know both starting states and fix the
-duration of agreement, leaving its position open.
+In curling, Ohto and Tanaka~\cite{curling}
+exploit the tendency for similar positions to favour similar
+shots. In Killall-Go, Lin et al.~\cite{relevance} reduce the
+region of the board that must match for a winning strategy to
+apply. Ginsberg~\cite[Def.~7.1.1]{gib} asks which bridge deals
+one plan can win. In control under uncertainty, Dyro et al.~\cite{dyro} vary how long
+actions must agree across scenarios.
+We know both starting states and fix the duration of agreement,
+leaving its position open.
 
 \subsubsection{Editing a Sequence.}
 A search can retain the best sequence found so far in Kakuro~\cite{kakuro}
@@ -80,7 +84,8 @@ different moves and regenerates part of promising sequences~\cite[Sec.~3.5]{murp
 In Trackmania, vjeux reports eleven failed exchanges at matching
 times, one with only 1.7\,cm of separation, and a successful repair on
 another track~\cite{weld}. The optimiser for \emph{N} checks contact
-and velocity before joining traces~\cite{splice}. Nearby states need not be
-mutually reachable~\cite{hepburn}. After an imperfect join between
-robot trajectories, a policy may succeed where replay fails~\cite[App.~B.6]{needle}.
-We use the game to test both directions of each exchange.
+and velocity before joining traces~\cite{splice}. Nearby states need
+not be mutually reachable~\cite{hepburn}. After an imperfect join
+between robot trajectories, a policy may succeed where replay
+fails~\cite[App.~B.6]{needle}.
+We test both directions of each exchange in the game itself.
