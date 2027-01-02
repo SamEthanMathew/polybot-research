@@ -4,7 +4,7 @@ Sam Ethan Mathew, Carnegie Mellon University
 
 Read the [working ACG paper](paper.pdf) and its [separate numerical supplement](numerical-supplement.pdf). The [evidence and submission status](READINESS.md) links a matched set of files. The [December 28–29 research record](work-log-28.md) tracks changes, known outcomes at design time and [earlier snapshots](snapshots). The [author checklist](AUTHOR-REVIEW.md) and [assistance statement](AI-USE.md) distinguish local checks from the remaining decisions for Sam. Numerical and source archives dated December 27 belong to their own snapshot.
 
-The [study of fifteen published ACG papers](style/README.md) compares their writing, figures, tables and examples with this article. It includes the measurements and award sources.
+The [study of fifteen published ACG papers](style/README.md) compares their writing, figures, tables and examples with this article. It includes the measurements, award sources and an [offline comparison](style/explore.html) with notes on every numbered figure. The [January 2 review record](manuscript/reviews/jan-02-clarity.md) traces the revisions, checks and limitations.
 
 ## Where to check the central comparisons
 

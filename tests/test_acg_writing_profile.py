@@ -1,6 +1,7 @@
 """Checks of the writing comparison using synthetic examples and public counts only."""
 
 import csv
+import json
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -18,6 +19,21 @@ def load(relative):
 
 
 class WritingProfileTests(unittest.TestCase):
+    def test_self_contained_chapter_reader(self):
+        html = (writing.STYLE / "explore.html").read_text(encoding="utf-8")
+        self.assertEqual(html, figures.reader())
+        study = json.loads(html.split('<script id="study" type="application/json">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(set(study["metrics"]), set(figures.NAMES) | {"before", "revised"})
+        self.assertEqual([c["key"] for c in study["chapters"] if c["winner"]], list(figures.WINNERS))
+        self.assertNotIn("<script src=", html)
+        for item in study["chapters"]:
+            key = item["key"]
+            self.assertEqual(bool(item["award"]), key in figures.WINNERS or key == "farkle")
+            self.assertEqual(len(item["figures"]), int(study["metrics"][key]["figures"]))
+            self.assertTrue(item["link"].startswith("https://doi.org/"))
+            self.assertTrue(all(item[k] for k in ("intro", "abstract", "close", "how", "use")))
+            self.assertTrue(all(f["paper"] == key for f in item["figures"]))
+
     def test_numbers_and_citations(self):
         text = writing.normalize("Abstract. We re-\nplayed 1,444 ticks in 1.444 seconds [20]. See Fig. 2.")
         stats = writing.profile(text)

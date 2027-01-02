@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How 15 ACG papers explain their results</title>
+<style>
+:root{color-scheme:light;--ink:#122e3e;--soft:#425d69;--line:#c8d6d9;--accent:#00665f;--light:#e5f4f1;--rust:#963e1c}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123344;color:white;border-bottom:5px solid #58c0ac}
+.wrap{max-width:1280px;margin:auto;padding:24px 32px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,'Liberation Serif',serif;font-weight:500;line-height:1.13}
+h1{font-size:clamp(33px,4vw,46px);margin:6px 0 9px}
+h2{font-size:29px;margin:9px 0}
+h3{font-size:16px;line-height:1.25;margin:18px 0 4px}
+header p{font-size:16px;color:#e0eeef;max-width:72ch}
+.kicker{font-weight:730;font-size:12px;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+header .kicker{color:#9ce3d3}
+a{color:#045d71;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+main{display:grid;grid-template-columns:minmax(420px, .96fr) minmax(430px,1.2fr);align-items:start;gap:22px}
+section,article{background:white;border:1px solid var(--line);border-radius:12px;padding:23px;min-width:0}
+button,select{font:inherit;color:inherit;cursor:pointer;max-width:100%}
+button{border:0;background:none}
+select{font-size:15px;background:white;border:1px solid #829ba3;padding:9px;border-radius:7px;min-width:0;width:100%}
+:focus-visible{outline:3px solid #096db9;outline-offset:3px}
+label{display:block;font-weight:650;font-size:14px;margin:15px 0 5px}
+.small{color:var(--soft);font-size:14px;line-height:1.43}
+#filters{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 6px}
+#filters button{font-size:14px;font-weight:650;border:1px solid var(--line);border-radius:18px;padding:6px 12px}
+#filters button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+#filters button:hover{border-color:var(--accent)}
+#note{margin:8px 0 14px}
+#sample{border-top:1px solid var(--line);padding-top:10px;margin-top:9px}
+.bar{display:grid;width:100%;align-items:center;grid-template-columns:43% 1fr 54px;gap:10px;text-align:left;
+ padding:5px 8px;min-height:34px;font-size:14px;border-radius:5px;line-height:1.25}
+.bar .name{display:flex;align-items:baseline;gap:6px}
+.name small{font-size:12px;color:var(--soft)}
+.bar strong{text-align:right}
+.rail{background:#e9eff0;height:8px;border-radius:3px;display:block}
+.rail span{background:#627e8d;height:100%;display:block;border-radius:3px}
+.first{color:var(--rust)}
+.first .rail span{background:var(--rust)}
+.last{color:var(--accent);font-weight:750}
+.last .rail span{background:var(--accent)}
+.typical{font-weight:650}
+.typical .rail span{background:var(--ink)}
+.bar[aria-pressed=true]{background:var(--light);box-shadow:inset 3px 0 var(--accent);font-weight:700}
+.bar[aria-pressed=true] .rail span{background:var(--accent)}
+button.bar:hover{background:#edf3f6}
+#reference{padding:9px 0;border-block:1px solid var(--line);margin-bottom:13px}
+#reader{scroll-margin-top:12px}
+#tag{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+#award{font-size:13px;font-weight:700;border-radius:5px;background:#fff1c9;color:#674400;padding:2px 7px}
+#railhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#railhead label{margin:0}
+#navigation{display:flex;gap:6px}
+#navigation button{border:1px solid var(--line);font-size:16px;font-weight:650;width:34px;height:30px;border-radius:6px}
+#navigation button:hover{background:var(--light)}
+#chapter{margin:7px 0 0}
+#details{margin-top:15px;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:11px 0}
+#details span{color:var(--soft);font-size:13px}
+#details b{font-size:22px;line-height:1.2;color:var(--ink);display:block}
+#action{border-left:4px solid var(--accent);padding:13px 16px;background:var(--light);margin:18px 0}
+#action h3{color:var(--accent);margin:0 0 6px}
+#figures{padding:0;list-style:none;margin:8px 0 0}
+#figures li{border-top:1px solid var(--line);padding:12px 0 5px;font-size:15px}
+#figures .id{display:inline-block;padding:2px 7px;font-weight:650;color:white;border-radius:4px;font-size:13px;margin:0 8px 5px 0}
+summary{color:#17546a;font-weight:600;cursor:pointer}
+details{margin-top:5px}
+#back{display:none}
+footer.wrap{padding-top:0}
+footer p{max-width:108ch;margin-bottom:8px}
+@media(max-width:960px){
+ .wrap{padding:18px 16px}
+ main{grid-template-columns:1fr}
+ section,article{padding:19px}
+ #back{display:block;margin-top:16px}
+}
+@media(max-width:510px){
+ .wrap{padding:16px 10px}
+ header.wrap{padding:20px}
+ h2{font-size:26px}
+ section,article{padding:16px 13px}
+ #filters button{padding:6px 9px;font-size:13px}
+ .bar{grid-template-columns:minmax(130px,52%) 1fr 44px;gap:5px;font-size:13px}
+ .bar .name{gap:4px}
+ #details span{font-size:12px}
+}
+@media print{
+ body{background:white;color:black;font-size:10pt}
+ header{background:white;color:var(--ink);border-bottom:2px solid var(--ink)}
+ header .kicker,header p{color:var(--ink)}
+ main{display:block}
+ .wrap{padding:10px}
+ section,article{border:none;padding:0}
+ article{break-before:page}
+ #filters,#navigation,#back{display:none}
+ .bar{padding:2px 6px;min-height:22px}
+ .rail,.rail span,.id{print-color-adjust:exact}
+ li,#action{break-inside:avoid}
+ h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<div class="kicker">Advances in Computer Games &nbsp; · &nbsp; Editorial study &nbsp; · &nbsp; 2 January 2027</div>
+<h1>How 15 ACG papers explain their results</h1>
+<p>Compare two PolyTrack drafts with chapters from seven editions. Pick a paper to follow its argument and see what each figure contributes.</p>
+</div></header>
+<noscript>This offline comparison needs JavaScript. The accompanying README contains the tables and reading notes.</noscript>
+<main class="wrap">
+<section aria-labelledby="comparison">
+<h2 id="comparison">Compare the writing</h2>
+<div id="filters" role="group" aria-label="Choose a sample">
+<button value="all" aria-pressed="true">All 15</button>
+<button value="recent" aria-pressed="false">2023 &amp; 2025</button>
+<button value="winner" aria-pressed="false">Best Papers</button>
+</div>
+<label for="measure">Measure</label><select id="measure"></select>
+<p id="note" class="small"></p>
+<div id="reference" aria-live="polite"></div>
+<p class="small" id="hint">Select a chapter below. Bars start at zero and use the same scale across samples.</p>
+<div id="sample" aria-describedby="hint"></div>
+</section>
+<article id="reader" tabindex="-1" aria-labelledby="chapterTitle">
+<div id="railhead"><label for="chapter">Read a chapter</label><div id="navigation">
+<button id="previous" aria-label="Previous chapter">←</button>
+<button id="next" aria-label="Next chapter">→</button>
+</div></div>
+<select id="chapter"></select>
+<div id="tag"><span id="edition" class="kicker"></span><a id="award" target="_blank" rel="noreferrer"></a></div>
+<h2 id="chapterTitle" aria-live="polite"></h2>
+<a id="doi" target="_blank" rel="noreferrer">Open published chapter ↗</a>
+<div id="details"></div>
+<h3>Opening question</h3><p id="opening"></p>
+<h3>Evidence in the abstract</h3><p id="abstract"></p>
+<h3>How the argument works</h3><p id="how"></p>
+<h3>What the authors conclude</h3><p id="closing"></p>
+<p class="small" id="location"></p>
+<div id="action"><h3>What this suggests for PolyTrack</h3><p id="use"></p></div>
+<h3 id="visuals">Figures in reading order</h3>
+<ol id="figures" aria-labelledby="visuals"></ol>
+<a id="back" href="#comparison">Back to comparison ↑</a>
+</article>
+</main>
+<footer class="wrap small">
+<p><strong>Scope.</strong> These are estimates from 15 selected, published Springer chapters. The three verified Best Papers won in 2011, 2015 and 2017. The 2017 Farkle paper placed second. Other award status is unclassified. The medians describe this sample, with one vote per chapter. They cannot predict acceptance.</p>
+<p><strong>Counting.</strong> Body text starts at the introduction and ends with the closing section. It excludes display contents, captions and references. Each numbered figure counts once, regardless of panels. Figure roles are editorial judgments. Open the notes on individual figures for alternative readings.</p>
+<p>The comparison works offline. Only links you choose to open leave the file. Some publisher links require access. <a href="https://github.com/SamEthanMathew/polybot-research/tree/main/docs/research/acg-followup/style" target="_blank" rel="noreferrer">Study, methods and measurements ↗</a></p>
+</footer>
+<script id="study" type="application/json">@@STUDY@@</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const {chapters,metrics,roles} = JSON.parse(byId('study').textContent);
+const measures = [
+  ['body_mean','Mean words per sentence','For each chapter, divide body words by body sentences. The sample median gives each chapter the same weight.'],
+  ['body_median','Median words per sentence','Half the sentences in a chapter are at or below this length.'],
+  ['body_p90','Sentence length at the 90th percentile','The length in words at or below which 90% of the body sentences fall.'],
+  ['body_short_pct','Sentences under 10 words (%)','The shortest of four sentence length groups.'],
+  ['body_ten_to_nineteen_pct','Sentences with 10–19 words (%)','Share of body sentences from ten through nineteen words.'],
+  ['body_twenty_to_twenty_nine_pct','Sentences with 20–29 words (%)','Share of body sentences from twenty through twenty-nine words.'],
+  ['body_long_pct','Sentences with 30 or more words (%)','Long sentences can help explain a condition and its consequence together.'],
+  ['abstract_words','Words in the abstract','Excludes the heading and keywords.'],
+  ['abstract_sentences','Sentences in the abstract','The racing draft now reports its abstract results in pairs throughout.'],
+  ['abstract_numbers','Numerals in the abstract','Decimals and thousands groups each count as one token.'],
+  ['intro_words','Words in the introduction','Counts the opening section before the next top-level heading.'],
+  ['close_words','Words in the closing section','Includes the separate future work section of the Farkle paper.'],
+  ['body_words','Body words','Approximate narrative text after excluding the abstract, running heads and displays.'],
+  ['numbers_per_100','Numerals per 100 words','Includes game dimensions and section numbers in prose. Spelled-out quantities do not count.'],
+  ['body_numeric_sentence_pct','Sentences containing a numeral (%)','Each body sentence counts at most once, even when it gives several results.'],
+  ['we_per_1000','Uses of “we” per 1,000 words','A measure of first-person narration. It does not distinguish a research decision from an invitation to the reader.'],
+  ['body_we_start_pct','Sentences starting with “We” (%)','Counts the exact first word of each body sentence after removing selected headings.'],
+  ['modals_per_1000','Selected modal verbs per 1,000 words','Counts can, could, may and might. These can express possibility in a game or caution in a claim.'],
+  ['figures','Numbered figures','Counts one per caption. A chapter with a single multi-panel plot may still have many visual examples.'],
+  ['first_fig_page','First figure page','Page one is the start of each chapter, independent of the page numbers of the volume.'],
+  ['fig_caption_median','Median words per figure caption','Includes plotting credits in the racing paper.'],
+  ['tables','Numbered tables','Exact values are easiest to compare when the units and column order stay consistent.'],
+  ['algorithms','Numbered algorithms','Separately numbered algorithm listings are excluded from figures and tables.'],
+  ['sections','Top-level sections','Counts main numbered sections, excluding the abstract and bibliography.'],
+  ['refs','References','Counts numbered entries in the bibliography.'],
+  ['pages','Pages','These are published lengths. The 2027 submission limit is twelve pages including references.']
+];
+function element(tag, text, className) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (className) n.className = className;
+  return n;
+}
+let group = chapters;
+let current = chapters[0];
+const measure = byId('measure');
+const chooser = byId('chapter');
+for (const [key, label] of measures) measure.add(new Option(label, key));
+const format = n => n.toLocaleString('en-US', {maximumFractionDigits:2});
+function draw() {
+  const field = measure.value;
+  const values = group.map(p => +metrics[p.key][field]).sort((a,b) => a-b);
+  const i = Math.floor(values.length/2);
+  const mid = values.length%2 ? values[i] : (values[i-1]+values[i])/2;
+  const limit = Math.max(1,...Object.values(metrics).map(m => +m[field]));
+  const summary = byId('reference');
+  const sample = byId('sample');
+  summary.replaceChildren();
+  sample.replaceChildren();
+  byId('note').textContent = measures.find(m => m[0] === field)[2];
+  function row(name, val, style, chapter) {
+    const node = element(chapter ? 'button' : 'div',undefined,'bar '+style);
+    const head = element('span',undefined,'name');
+    if (chapter) {
+      node.dataset.key = chapter.key;
+      node.setAttribute('aria-pressed', String(chapter === current));
+      node.setAttribute('aria-controls','reader');
+      node.addEventListener('click',() => {
+        read(chapter);
+        if (matchMedia('(max-width:960px)').matches) byId('reader').focus();
+      });
+      head.append(element('small',metrics[chapter.key].year));
+    }
+    head.append(element('span',name));
+    const rail = element('span',undefined,'rail');
+    const line = element('span');
+    line.style.width = 100 * val/limit+'%';
+    rail.append(line);
+    node.append(head,rail,element('strong',format(val)));
+    (chapter ? sample : summary).append(node);
+  }
+  row('Original draft',+metrics.before[field],'first');
+  row('Revised draft',+metrics.revised[field],'last');
+  row('Median of '+group.length,mid,'typical');
+  for(const c of group) row(c.short,+metrics[c.key][field],'',c);
+}
+function read(c) {
+  current = c;
+  chooser.value = c.key;
+  document.querySelectorAll('#sample button').forEach(node => {
+    node.setAttribute('aria-pressed',String(node.dataset.key === c.key));
+  });
+  const m = metrics[c.key];
+  byId('edition').textContent = 'ACG '+m.year+' · '+m.pages+' pages';
+  byId('chapterTitle').textContent = c.title;
+  byId('doi').href = c.link;
+  const award = byId('award');
+  award.hidden = !c.award;
+  if (c.award) {
+    award.href = c.award;
+    award.textContent = c.winner ? 'Best Paper ↗' : 'Second place ↗';
+  } else {
+    award.removeAttribute('href');
+    award.textContent = '';
+  }
+  const stats = byId('details');
+  stats.replaceChildren();
+  for(const [key,label] of [['abstract_words','Abstract words'],['body_mean','Words / sentence'],['figures','Figures'],['tables','Tables']]){
+    const item = element('span');
+    item.append(element('b',m[key].replace(/\.0$/, '')),label);
+    stats.append(item);
+  }
+  for(const [id,key] of [['opening','intro'],['abstract','abstract'],['how','how'],['closing','close'],['use','use']]){
+    byId(id).textContent = c[key];
+  }
+  const [open,end] = c.pages.split(' / ');
+  byId('location').textContent = 'Chapter pages for the introduction ('+open+') and closing section ('+end+').';
+  const list = byId('figures');
+  list.replaceChildren();
+  for (const fig of c.figures) {
+    const item = element('li');
+    const [,label,color] = roles[fig.purpose_id];
+    const badge = element('span','Fig. '+fig.figure+' · '+label,'id');
+    badge.style.backgroundColor = color;
+    item.append(badge,element('span','p. '+fig.chapter_page+' · '+fig.form+' · '+fig.caption_words+' caption words','small'),
+      element('p',fig.reading_note));
+    if (fig.alternative_id) {
+      const note = element('details',undefined,'small');
+      note.append(element('summary','Another reading · '+roles[fig.alternative_id][1]),element('p',fig.decision_note));
+      item.append(note);
+    }
+    list.append(item);
+  }
+}
+function chooseGroup(filter) {
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed',String(b.value === filter)));
+  group = chapters.filter(c => filter === 'all' || (filter === 'recent' ? +metrics[c.key].year >= 2023 : c.winner));
+  chooser.replaceChildren();
+  for(const c of group) chooser.add(new Option(metrics[c.key].year+' · '+c.short,c.key));
+  draw();
+  read(group.includes(current) ? current : group[0]);
+}
+byId('filters').querySelectorAll('button').forEach(b => b.onclick = () => chooseGroup(b.value));
+byId('previous').onclick = () => read(group[(group.indexOf(current)+group.length-1)%group.length]);
+byId('next').onclick = () => read(group[(group.indexOf(current)+1)%group.length]);
+chooser.onchange = () => read(group.find(c => c.key === chooser.value));
+measure.onchange = draw;
+chooseGroup('all');
+</script>
+</body>
+</html>

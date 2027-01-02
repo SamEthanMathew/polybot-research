@@ -1,9 +1,11 @@
-"""Rebuild the editorial guide's two vector charts from counts and annotations."""
+"""Rebuild the ACG guide's two vector charts and offline reader from counts and original annotations."""
 
 from __future__ import annotations
 
 import argparse
 import csv
+import json
+import re
 from html import escape
 from pathlib import Path
 from statistics import median
@@ -217,16 +219,73 @@ def sequence():
     )
 
 
+def table(text, header):
+    body = text.split("| " + header, 1)[1].split("\n\n", 1)[0].splitlines()[2:]
+    return [[s.strip() for s in row.strip("|").split("|")] for row in body]
+
+
+def reader_data():
+    guide = (STYLE / "README.md").read_text(encoding="utf-8")
+    framing = (STYLE / "framing.md").read_text(encoding="utf-8")
+    papers = table(guide, "ACG and published chapter")[:-2]
+    frames = table(framing, "Study · opening")[:-1]
+    notes = table(guide, "Chapter | How the argument works")
+    annotated = rows("figures/figures.csv")
+    profiles = {r["paper"]: r for r in rows("metrics.csv")}
+    doi = {r["paper"]: r["doi"] for r in rows("passages.csv")}
+    award_lines = guide.split("- The [2011", 1)[1].split("- I left award status", 1)[0]
+    sources = re.findall(r"\]\((https://[^)]+)\)", award_lines)
+    awards = dict(zip((*WINNERS, "farkle"), sources, strict=True))
+    chapters = []
+    for key, paper, frame_row, note in zip(NAMES, papers, frames, notes, strict=True):
+        link = "https://doi.org/" + doi[key]
+        if link not in paper[0] or link not in frame_row[0] or profiles[key]["year"] not in note[0]:
+            raise ValueError(f"Misaligned reading notes for {key}")
+        intro, abstract, close = frame_row[1:]
+        how, use = note[1:]
+        _, title = paper[0].split("[", 1)
+        chapters.append(
+            dict(
+                key=key,
+                short=NAMES[key],
+                title=title.split("](", 1)[0],
+                link=link,
+                award=awards.get(key),
+                winner=key in WINNERS,
+                pages=frame_row[0].split(" · ")[-1],
+                intro=intro,
+                abstract=abstract,
+                close=close,
+                how=how,
+                use=use,
+                figures=[r for r in annotated if r["paper"] == key],
+            )
+        )
+    return dict(chapters=chapters, metrics=profiles, roles=ROLES)
+
+
+def reader():
+    template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
+    if template.count("@@STUDY@@") != 1:
+        raise ValueError("Expected one offline data block")
+    payload = json.dumps(reader_data(), ensure_ascii=False, separators=(",", ":"))
+    return template.replace("@@STUDY@@", payload.replace("<", r"\u003c"))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--write", action="store_true", help="Update both charts in the guide")
+    cli.add_argument("--write", action="store_true", help="Update both charts and the offline reader")
     args = cli.parse_args()
-    for name, graphic in (("comparison.svg", comparison()), ("figures/sequence.svg", sequence())):
+    for name, graphic in (
+        ("comparison.svg", comparison()),
+        ("figures/sequence.svg", sequence()),
+        ("explore.html", reader()),
+    ):
         path = STYLE / name
         if args.write:
             path.write_text(graphic, encoding="utf-8")
         if path.read_bytes() != graphic.encode():
-            raise ValueError(f"Stale image {name}")
+            raise ValueError(f"Stale file {name}")
         print(f"Verified {name}")
 
 
