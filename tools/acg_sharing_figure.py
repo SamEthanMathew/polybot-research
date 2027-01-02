@@ -3,11 +3,11 @@
 import argparse
 from pathlib import Path
 
+import acg_joint_finishes as joint
 import acg_results_figures as gfx
 import acg_sharing as sharing
 from acg_report_io import require
 from acg_sharing_counts import WINDOWS, profile
-from acg_sharing_times import panels
 from matplotlib.patches import Rectangle
 
 
@@ -72,21 +72,13 @@ def diagram():
 
 def paired_summary():
     """Count each eligible pair once under each two-block restriction."""
-    rows = []
-    for name, guide, pairs in panels(complete=True):
-        if guide != "source":
-            continue
-        cases = {key: sharing.analyse(pair) for key, pair in pairs.items()}
-        first = {k for k, c in cases.items() if c["first"] == 2}
-        last = {k for k, c in cases.items() if c["last"] == 2}
-        label = "Fresh" if name == "Fastest" else name
-        rows.append((label, len(cases), len(first), len(last), len(last - first), len(first - last)))
+    rows = joint.summarize(list(joint.collect()))[:3]
     require(
-        rows == [("Five", 122, 30, 109, 79, 0), ("Nine", 54, 15, 37, 22, 0), ("Fresh", 69, 7, 31, 24, 0)],
+        [(v["panel"], v["first"], v["last"], v["lost"]) for v in rows]
+        == [("Five", 30, 109, 0), ("Nine", 15, 37, 0), ("Fresh R0", 7, 31, 0)],
         "unexpected paired comparison",
     )
-
-    height = 76
+    height = 87
     fig = gfx.plt.figure(figsize=(gfx.WIDTH, height / 72))
     ax = fig.add_axes([0, 0, 1, 1], xlim=(0, gfx.WIDTH * 72), ylim=(height, 0))
     ax.axis("off")
@@ -116,32 +108,40 @@ def paired_summary():
             zorder=3,
         )
 
-    # Only the middle chart uses proportions. Both flanking columns use counts.
-    x0, span = 131, 145
+    # Both flanks use counts of pairs. Only the middle plot converts to percentages.
+    x0, span = 121, 102
+    text(76, 6, "Best shared", bold=True)
+    text(173, 6, "Both finish", bold=True)
+    text(290, 6, "Chosen in advance", bold=True)
+    for start, stop in ((48, 104), (119, 225), (237, 344)):
+        ax.plot([start, stop], [13, 13], lw=0.6, color=gfx.MID)
     for v in (0, 25, 50, 75, 100):
         x = x0 + span * v / 100
-        ax.plot([x, x], [14, 60], lw=0.52, color="#c1ccd1")
-        text(x, 69, f"{v}%", size=7.5, color="#39454c")
-    text(1, 6, "Set", align="left", bold=True)
-    text(48, 6, "Pairs", align="right", bold=True)
-    for x, name, filled in ((60, "First", False), (96, "Last", True)):
-        symbol(x, 6, filled)
-        text(x + 5, 6, name, align="left", bold=True)
-    text(x0 + span / 2, 6, "Pairs with two finishes", bold=True)
-    text(299, 6, "Gained", bold=True)
-    text(333, 6, "Lost", bold=True)
-    for i, (group, n, first_count, last_count, gained, lost) in enumerate(rows):
-        y = 22 + 15.5 * i
-        a, b = x0 + span * first_count / n, x0 + span * last_count / n
-        text(1, y, group, align="left", bold=True)
-        text(48, y, n, align="right")
-        text(73, y, first_count)
-        text(109, y, last_count, bold=True)
+        ax.plot([x, x], [19, 72], lw=0.52, color="#c1ccd1")
+        text(x, 81, f"{v}%", size=7.25, color="#39454c")
+    text(1, 21, "Set", align="left", bold=True)
+    text(34, 21, "Pairs", bold=True)
+    for x, name, filled in ((50, "First", False), (82, "Last", True)):
+        symbol(x, 21, filled)
+        text(x + 5, 21, name, align="left", bold=True, size=7.4)
+    names = ("Coin", "Fast", "Probe", "Own")
+    positions = (247, 275, 305, 334)
+    for x, name in zip(positions, names, strict=True):
+        text(x, 21, name, bold=True)
+    for i, row in enumerate(rows):
+        y = 36 + 15.5 * i
+        n = row["pairs"]
+        a, b = x0 + span * row["first"] / n, x0 + span * row["last"] / n
+        text(1, y, row["panel"].removesuffix(" R0"), align="left", bold=True)
+        text(34, y, n)
+        text(63, y, row["first"])
+        text(92, y, row["last"], bold=True)
         ax.plot([a, b], [y, y], lw=1.35, color=gfx.MID)
         symbol(a, y, False)
         symbol(b, y, True)
-        text(299, y, gained, bold=True)
-        text(333, y, lost)
+        values = (f"{row['coin_halves'] / 2:g}", row["fast"], row["probe"], row["own"])
+        for x, v in zip(positions, values, strict=True):
+            text(x, y, v)
     return fig
 
 

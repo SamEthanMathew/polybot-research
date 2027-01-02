@@ -16,7 +16,7 @@ The controllers evaluate simulated actions using the specified search and scorin
 | OpenAI Codex, GPT-6.1-terra | 26 | Additional research and manuscript assistance in the preceding draft |
 | OpenAI Codex, GPT-6.3-astra | 28 and 29 | Follow-up design and execution, literature checks, independent implementations, manuscript and companion, plots, criticism and revisions |
 | OpenAI Codex, GPT-6.1-sol | 29 | Final acquisition audits, integration, validation and revisions after session continuation |
-| OpenAI Codex, GPT-6 | 2 January 2027 | Compared fifteen published ACG chapters, reviewed sections from several perspectives, checked counts and explanations against the records, plotted paired outcomes, revised the text and rebuilt the review files. No new driving trials. |
+| OpenAI Codex, GPT-6 | 2 January 2027 | Compared fifteen published ACG chapters, reviewed sections from several perspectives, checked counts and explanations against the records, plotted paired outcomes, compared four and eight trials retrospectively, revised the text and rebuilt the review files. No new driving trials. |
 
 The earlier entries follow project records and declarations. The resumed session identifies Codex as based on GPT-6. Verify the exact model names and dates in the account history. The overlapping dates are deliberate. The summary omits technical exchanges and private correspondence.
 

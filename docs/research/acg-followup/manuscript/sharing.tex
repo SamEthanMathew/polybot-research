@@ -1,38 +1,56 @@
 \section{Which Block Can Both Cars Share?}\label{sec:sharing}
 
-Borrowing late on both openings gives AB to A and BA to B.
-The cars exchange blocks, but neither block has a common supplier.
-To share B's ending instead, give AB to A and BB to B. We first
-asked about sharing after seeing the early and late exchanges on
-Five and on nine further tracks (\emph{Nine}).
+When both cars borrow late, A plays AB and B plays BA, exchanging
+blocks without sharing either one. To share B's ending, give AB
+to A and BB to B. We first asked about sharing after seeing the
+exchanges on Five and nine further tracks (\emph{Nine}).
 
 \subsection{Counting Compatible Choices}
 
-We tried AA, AB, BA and BB on each opening. These eight measured
-outcomes suffice to evaluate every joint assignment. In \emph{First},
-both openings must use the same supplier for the first block. In
-\emph{Last}, they must agree on the second. Each restriction allows
-eight assignments since we choose one shared supplier and one
-supplier for each of the two free blocks. The free choices may
-coincide.
+We tested AA, AB, BA and BB on each opening, with the same
+replanning draws in all eight trials. In \emph{First} the openings must
+share the first block, whereas in \emph{Last} they must share
+the second. Choosing one shared
+supplier and a supplier for each free block gives $2^3=8$
+assignments under either restriction.
 
-For each opening, list the suppliers of the required block among
-its successful windows. Both cars can finish exactly when the
-lists have a supplier in common. If either list is nonempty, we
-can always retain one finish under either restriction. The difference in individual finishes thus equals
-the net gain in pairs with two finishes.
+For each opening, list the suppliers of the shared block among
+its successful windows. Both cars can finish if and only if the
+lists overlap. Under either restriction we can retain one finish
+whenever one is possible. Thus the difference in individual
+finishes equals the net gain in pairs with two finishes.
 
-In Fig.~\ref{fig:example}, grouping by the first letter always
-leaves one row without a finish. Grouping by the last letter
-gives one success in each row for each supplier. Multiplying
-the row counts within a group counts the ways to finish both.
-Over the eight assignments First always gives one finish, whereas
-Last gives two finishes twice, none twice and one four times.
-The mean under uniform choice is identical. This holds for any
-such table because each measured outcome appears twice under
-either restriction.
+In Fig.~\ref{fig:example}, multiplying the row counts within a
+group gives the number of ways to finish both cars. While First always gives one
+finish, Last gives two finishes twice, none twice and one four
+times. The means under uniform choice are equal on any
+such table because each trial occurs twice under each restriction.
 
-\begin{table}[b]
+On Five, 113 pairs allowed two finishes with both blocks free.
+In 86 of these no single window worked for both cars. Of the 86,
+82 could share the last block and only three the first. All three
+could also share the last, giving Last a net gain of 79 finishes
+(Table~\ref{tab:sharing}) with these search draws.
+
+\subsection{Choosing an Ending Before Search}
+
+How well can a planner choose a shared ending before it knows
+the results of replanning? We let each car play its own first
+block. As a baseline, \emph{Own} also keeps both second blocks
+separate. If we choose one ending by a fair coin toss (\emph{Coin}),
+each car borrows with probability one half. On Five this gives
+$(220+176)/2=198$ expected finishes, more than First could
+achieve even with hindsight.
+
+\emph{Fast} chooses the faster saved lap's ending, using A on
+ties. To choose with \emph{Probe}, we try each car as the borrower
+of the other's ending, replaying only to the restart. The car
+with lower $J$ borrows and the other keeps its ending, with Fast
+breaking ties. On Five and Nine we reconstructed Probe from the
+recorded states and charged both playbacks. It finished more
+often than Fast on both sets.
+
+\begin{table}[!htb]
 \caption{Individual finishes out of $N$ openings (two per pair)
 with two four-second blocks. Free allows both blocks to vary and Both requires complete
 agreement. Coin is an expectation. The last row tests new searches
@@ -40,29 +58,3 @@ on familiar tracks (Sect.~\ref{sec:faster}).}
 \label{tab:sharing}
 \input{tables/fast-main}
 \end{table}
-
-On Five, 113 pairs allowed two finishes when both blocks were
-free. In 86 of them no single window worked on both openings.
-Of these 86, 82 could share the last block and only three the
-first. All three could also share the last. Thus Last gained
-79 individual finishes over First (Table~\ref{tab:sharing}).
-These maxima apply to the recorded trials with the specified
-search draws.
-
-\subsection{Choosing an Ending Before Search}
-
-Can a planner exploit this difference without knowing how
-replanning will turn out? We let each car play its own first
-block. \emph{Own} also retains each car's second block.
-\emph{Coin} chooses a single ending by a fair coin toss.
-Only two assignments are possible under Coin, giving an
-expectation of $(220+176)/2=198$ finishes on Five, more than
-First could achieve even with hindsight.
-
-\emph{Fast} chooses the faster saved lap's ending, using A on
-ties. \emph{Probe} tries each car as the borrower of the other's
-ending, replaying only to the handoff. The car with lower $J$
-borrows and the other keeps its ending. Fast breaks ties. On
-Five and Nine we reconstructed this rule from logged handoffs
-and charged both playbacks. Probe finished more often than
-Fast on both sets.

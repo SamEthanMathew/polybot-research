@@ -37,12 +37,12 @@ def diagram():
     def square(x, y, w, h, color):
         ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, linewidth=0, facecolor=color))
 
-    text(0, 6, "(a) Pairs with two finishes", size=8, align="left", bold=True)
+    text(0, 6, "(a) Four blocks of 2 s", size=8, align="left", bold=True)
     text(1, 20, "Shared", align="left")
     text(76, 20, "Nine (54)", bold=True)
     text(132, 20, "Fresh (69)", bold=True)
     for i, mask in enumerate(segments.study.SIX):
-        y = 36 + 15.7 * i
+        y = 35 + 14.7 * i + (6 if i >= 3 else 0)
         for j, number in enumerate("1234"):
             x = 6.1 + j * 11.6
             square(x, y, 10.7, 12.2, ink if number in mask else "#e8eef1")
@@ -54,7 +54,7 @@ def diagram():
                 ax.add_patch(Rectangle((start, y - 3.3), value * 34 / n, 6.6, color=col, linewidth=0))
     ax.plot([166.5] * 2, [1, 121], lw=0.55, color=pale)
 
-    text(174, 6, "(b) Fresh · pairs found out of 69", size=8, align="left", bold=True)
+    text(174, 6, "(b) Two blocks of 4 s · Fresh (69)", size=8, align="left", bold=True)
     # Ranges across 128 fixed depth-first orders. Each policy gets the same
     # allowance on every pair, including work spent on failures.
     require(right["x"][-2] <= 75, "work axis would crop a breakpoint")

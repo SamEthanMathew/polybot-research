@@ -93,11 +93,11 @@ def crossing():
     a.axis("off")
     a.set_title("(a) Whole continuations", loc="left", pad=8)
     b.set_title("(b) Separation (m, log scale)", loc="left", pad=8)
-    a.text(0.123, 0.86, "Prefix", ha="center")
+    a.text(0.123, 0.86, "Opening", ha="center")
     a.text(0.427, 0.86, "Rest", ha="center")
     a.text(0.965, 0.86, "Finished", ha="right")
     a.plot([0.24, 0.24], [0.07, 0.8], color=MID, lw=0.6)
-    a.text(0.24, 0.018, "Cut b", ha="center", va="top")
+    a.text(0.24, 0.018, "Split b", ha="center", va="top")
 
     def segment(x0, x1, y, i):
         fg, bg = ("white", INK) if i == 0 else (INK, PALE)

@@ -126,7 +126,8 @@ MORE = [
         acg_more_retries acg_more_retries_audit acg_panel_retry_audit acg_blocks_figure acg_blocks_report
         acg_fast_figure acg_fast_records acg_fast_records_report
         acg_fast_streams acg_streams_audit acg_streams_margin_audit acg_streams_verifiers acg_streams_verifiers_audit
-        acg_sharing_counts acg_sharing_figure acg_streams_results acg_streams_report acg_recipient acg_prefix_bounds
+        acg_sharing_counts acg_joint_finishes acg_sharing_figure
+        acg_streams_results acg_streams_report acg_recipient acg_prefix_bounds
         acg_streams_figure acg_agreement_figure
         acg_trace_control acg_trace_audit acg_trace_report
         acg_segments acg_segments_math acg_segments_audit acg_segments_results acg_segments_report
@@ -175,7 +176,7 @@ MORE = [
         "tests",
         "test_acg_fast_streams.py test_acg_streams_audit.py test_acg_streams_margin_audit.py "
         "test_acg_streams_verifiers.py test_acg_sharing_counts.py test_acg_streams_results.py test_acg_recipient.py "
-        "test_acg_prefix_bounds.py "
+        "test_acg_prefix_bounds.py test_acg_joint_finishes.py "
         "test_acg_segments.py test_acg_segments.mjs test_acg_segments_audit.py test_acg_segments_math.py "
         "test_acg_segments_results.py test_acg_segments_verifiers.py "
         "test_acg_fast_segments.py test_acg_fast_segments.mjs test_acg_fast_segments_audit.py "
@@ -210,7 +211,8 @@ MORE = [
         layouts/keep-report fast/segments-plan fast/segments-report
         layouts/certificate-note layouts/certificate-report
         layouts/sharing-times-plan layouts/sharing-times-report
-        layouts/sharing-counts-note layouts/sharing-counts-report fast/streams-plan fast/streams-report
+        layouts/sharing-counts-note layouts/sharing-counts-report layouts/joint-finishes
+        fast/streams-plan fast/streams-report
         fast/recipient-note fast/recipient-report fast/representatives-note fast/representatives-report
         fast/protocol fast/coverage-note fast/report fast/independent-review fast/record-plan fast/record-report
         layouts/blocks-plan layouts/retries-plan layouts/retry-criteria layouts/retry-report
@@ -247,7 +249,7 @@ MORE = [
         fast-main fast-tracks fast-results fast-cost fast-selection fast-weights fast-records
         sharing sharing-main sharing-intact sharing-rules sharing-losses sharing-weights
         share-work share-rule share-caps share-time share-delay trace-groups
-        count-work count-donor count-time
+        count-work count-donor count-time joint-finishes joint-work
         streams-rounds streams-rules streams-choice streams-margin streams-track streams-conflicts
         recipient recipient-gains recipient-ties recipient-reuse
         segments-six segments-track segments-all segments-old segments-flow segments-diff segments-work segments-unique
@@ -295,6 +297,7 @@ MORE = [
         fast/keep-summary.json fast/keep-menus.csv fast/keep-rules.csv fast/keep-effects.csv
         layouts/trace-control-summary.json layouts/sharing-times-cases.csv layouts/sharing-times.json
         layouts/sharing-counts-intent.json layouts/sharing-counts-cases.csv layouts/sharing-counts.json
+        layouts/joint-finishes.csv
         fast/streams-summary.json fast/streams-cases.csv fast/streams-witnesses.csv fast/streams-cells.csv
         fast/recipient-intent.json fast/recipient-cases.csv fast/recipient-summary.json fast/representatives.json
         fast/decisions.json fast/summary.json fast/record-summary.json fast/pairs.csv fast/selection.csv

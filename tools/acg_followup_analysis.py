@@ -199,6 +199,7 @@ def extended():
     import acg_guide_bounds as guide_bounds
     import acg_guide_report as guide
     import acg_incumbent_policy as policy
+    import acg_joint_finishes as joint
     import acg_keep_report as keep_report
     import acg_layout_immediate_audit as now
     import acg_layout_report as layouts
@@ -272,6 +273,8 @@ def extended():
     times.verify()
     time_audit.verify(complete=True)
     counts.verify()
+    joint.verify()
+    print("Checked joint outcomes and four versus eight trial costs for Five, Nine and the four Fresh rounds.")
     print("Checked the number of joint assignments and the informative time comparisons.")
     print("Compared feasible lap times when switching which block must be shared.")
     trace.verify()

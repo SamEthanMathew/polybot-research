@@ -1,0 +1,40 @@
+\newstudy{What if each car keeps its first four seconds?}\label{read:fourtrials}
+
+Suppose we want both cars to finish using the same last four seconds.
+A full search tests AA, AB, BA and BB on each opening. Can we leave
+the first four seconds as recorded and try just the two shared endings?
+
+\topic{Four trials instead of eight}
+On A, test AA and AB. On B, test BA and BB. With A's ending the
+assignment is (AA, BA). With B's it is (AB, BB). Keep selects the
+better of these assignments after replanning. This calculation is
+retrospective and uses the starting guide throughout.
+
+\resulttable{joint-finishes}{Pairs with two finishes. Gain and Loss
+compare Last with First. Keep leaves both first blocks unchanged.
+Coin gives an expectation. Fast and Probe choose one ending before
+replanning. Own leaves both windows unchanged.}
+
+On Fresh, Keep missed one pair per round. In rounds 0, 2 and 3 it was
+the same pair on Winter~4, replicate~4. In round 0, opening A could
+finish with AA or BB and opening B only with BB. Giving both cars BB
+worked, but A then had to give up its first block. In round 1 the loss
+came on Desert~2, replicate~2. The repeats reuse the same openings.
+
+\topic{Which work is saved?}
+\resulttable{joint-work}{Last and Keep count individual finishes.
+The full search pays for eight trials and Keep pays for four.
+Share is the percentage of the full cost used by Keep. Both
+include direct verification replays.}
+
+An early failure can be cheap. Dropping four trials thus need not
+halve the work. Here we charge every retained trial even if a pair
+of finishes is already known. The \quick{discover}{ordered search}
+stops as soon as it can answer whether both cars can finish and
+may spend fewer steps even when more trials are available.
+
+\detail{The comparison uses recorded simulation costs and assumes that
+changing which other trials are run leaves each measured outcome and
+charge unchanged. The search for a second finish and the count of
+individual finishes differ. In round 1, Keep also lost a lone finish
+on Desert~5, replicate~6.}

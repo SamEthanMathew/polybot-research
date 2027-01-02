@@ -1,12 +1,5 @@
 \subsection{Selecting Pairs of Solutions}
 
-\begin{table}[b]
-\caption{Forty paired searches per track on Five. Distance is
-the median separation at $b$ among pairs with two finishes.}
-\label{tab:cohorts}
-\input{tables/cohorts}
-\end{table}
-
 We paired the two searches on each track using a common Mulberry32
 stream seeded by $1000s+w$ for five seeds $s=7,\ldots,11$ and eight
 worker indices $w=0,\ldots,7$. We checked the draws, candidates,
@@ -15,22 +8,30 @@ Standard rule retained the unedited second at the split and Once
 chose an edit. Both searches finished in 122 pairs, only Standard
 in 56, only Once in 13 and neither in nine (Table~\ref{tab:cohorts}).
 
-We need two successful laps to study agreement. Of the 122 pairs
-that qualified, 119 split after one second and three after two.
-Counting distinct openings by track, tick and executed inputs gives
-only seven for Standard, compared with 122 for Once. We therefore
-report sensitivity to repeated openings.
+Since we need two successful laps, we retain the 122 pairs in
+which both cars finished. Of these, 119 split after one second
+and three after two. Counting distinct openings by track, tick
+and executed inputs gives only seven for Standard and 122 for
+Once, so we examine sensitivity to repeated openings.
+
+\begin{table}[!htb]
+\caption{Forty paired searches per track on Five. Distance is
+the median separation at $b$ among pairs with two finishes.}
+\label{tab:cohorts}
+\input{tables/cohorts}
+\end{table}
 
 \section{Exchanging Controls and Replanning}\label{sec:exchange}
 
 \subsection{Whole Continuations}
 
-At the split the cars were a median of 1.25\,cm apart, with median
-differences of $0.103^\circ$ in heading and 0.0017\,m/s in signed speed.
-For each opening we replayed the remaining controls of A and of B
-at their original ticks. We held the last keys after the supplying
-lap ended. To give a delayed car a chance to recover, we removed
-the intermediate cutoffs and allowed until $T+2$\,s.
+At the split, median differences in position, heading and
+signed speed were 1.25\,cm, $0.103^\circ$ and 0.0017\,m/s.
+
+From each opening we played the remaining controls of A and B
+at their original ticks, holding the final keys after the supplying
+lap ended. To allow for delays we removed intermediate cutoffs
+and extended the deadline to $T+2$\,s.
 
 All 244 original combinations reproduced their finish times, but
 \emph{none of the 244 exchanges finished}. Matching the cars to
@@ -39,8 +40,9 @@ sequences without recovering a finish.
 
 \input{separation}
 
-Timing mattered. When each car followed its own controls until
-eight, three or one second before $T$, the numbers of successful
-exchanges rose to 3, 94 and 176 respectively. At the last cut,
-134 of the 188 exchanges outside the nearby region succeeded.
-None improved on the receiving lap's time.
+A later exchange can work even at a greater separation.
+On Desert~1, B finished with A's controls from one second before
+$T$, when the cars were 5.63\,m apart. Across Five, exchanging
+eight, three or one second before $T$ gave 3, 94 and 176 finishes
+out of 244. At the last cut, 134 of 188 exchanges outside the
+nearby region succeeded. None improved the recipient's time.

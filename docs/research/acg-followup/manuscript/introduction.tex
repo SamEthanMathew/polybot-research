@@ -7,48 +7,46 @@ compactly. The difficulty is that an action that works on one branch
 may fail on another, even when the two states appear almost identical.
 If two branches must share part of a plan, where should they agree?
 
-Consider a time trial in PolyTrack, a racing game in which the player
-can change the keys pressed every millisecond. A recorded lap guides
-two searches that produce laps A and B. We call the end of the
-first second in which their controls differ the \emph{split}.
-Each lap up to the split is an \emph{opening}. The two cars
-are separate simulations of the same car.
+Consider a time trial in PolyTrack, a racing game in which the
+player can change the keys pressed every millisecond. Starting
+from one recorded lap, two searches produce laps A and B by
+choosing controls one second at a time. We call the end of the
+first second in which their choices differ the \emph{split}, and
+each lap up to that point an \emph{opening}. The two cars are
+separate simulations of the same car.
 
-On Desert~1 the cars split at one second, just 1.08\,cm apart.
-They receive identical inputs for the next 1,444\,ms and both
-finish with their own remaining controls. Yet if we exchange their
-entire remaining sequences at the one-second mark, neither car
-finishes within two seconds of the guiding lap's time.
+In our first pair on Desert~1 the cars split at one second, just
+1.08\,cm apart. They receive identical inputs for the next
+1,444\,ms and both finish with their own remaining controls.
+Yet if we exchange those controls at the split, neither finishes
+by the deadline of two seconds after the guiding lap's time.
 
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\textwidth]{figures/sharing-example.pdf}
 \Description{Two views of eight Desert 1 trials. From opening A only AA and AB finish. From B only BA and BB finish. Grouping the same outcomes by the first letter leaves a failed row in each group. Grouping by the last letter gives two ways to finish both runs.}
-\caption{Desert~1. Rows give the openings and columns the suppliers of
-the two blocks. Entries are finish times in seconds after replanning.
-Dashes mark failures. Products count ways to finish both cars.
-Plotting code by OpenAI Codex.}
+\caption{Desert~1. Both panels group the same eight trials.
+Rows identify openings and letters the source laps for successive
+blocks. Cells give total lap times in seconds or a dash for failure.
+Products count successful pairings. Plotting code by OpenAI Codex.}
 \label{fig:example}
 \end{figure}
 
-We can instead ask the cars to share just four of the next eight
-seconds. We divide this \emph{window} into two four-second blocks.
-For each block a car can use either saved lap's controls at their
-original times. Thus AB means playing A's first block followed by
-B's second. After eight seconds each car resumes its own search.
+Now divide the next eight seconds into two four-second blocks.
+For each block a car can take either lap's controls at their
+original times. Thus the \emph{window} AB plays A's first block
+followed by B's second, after which the car resumes search.
 Sharing a block means pressing the same keys at the same times,
 even if the cars follow different paths.
 
-Figure~\ref{fig:example} shows the eight Desert~1 trials.
-If both cars use A's first block, B fails with either ending.
-If both use B's, A fails. They can, however, share A's ending
-by playing AA on A and BA on B. Sharing B's ending also works.
+As Fig.~\ref{fig:example} shows, neither first block works for
+both cars on Desert~1. They can share A's ending by playing
+AA on A and BA on B, or B's by playing AB on A and BB on B.
 
-We first examine why exchanging an entire continuation can fail.
-We then compare the best assignments for the two positions and test
-how well a planner can choose a shared block before it knows the
-outcomes. Finally, we count the simulation steps required to find a
-choice that works for both cars.
+We first examine why exchanging the rest of a lap can fail.
+We then ask which block the cars can share if we know all the
+outcomes, how well we can choose in advance and how much search
+it takes to find an assignment that works for both cars.
 
 \section{Related Work}
 
@@ -67,9 +65,9 @@ duration of agreement, leaving its position open.
 A search can retain the best sequence found so far in Kakuro~\cite{kakuro}
 or combine sequences for a complete turn in a strategy game~\cite{tubstap}.
 Real-time planners execute the first macro-action of a plan~\cite{ptsp}
-or shift an existing plan forward~\cite{reuse}. The position of an edit
-can matter. Gaina et al.~\cite[Sec.~III-A]{rhea} favour early moves
-in one mutation operator because they influence later play. In racing,
+or shift an existing plan forward~\cite{reuse}. Gaina et al.~\cite[Sec.~III-A]{rhea} favour
+early moves in one mutation operator because they influence
+later play. In racing,
 Togelius and Lucas~\cite[Sec.~4.2]{timed} suggested that an early edit
 can leave later controls mistimed. Our experiment keeps the time
 at which search resumes fixed while changing which block comes from

@@ -1,35 +1,31 @@
 \subsection{Resuming Search After Playback}\label{sec:recovery}
 
 Can replanning compensate for borrowing the other lap's controls?
-For each opening we resumed Standard search immediately, or after
-playing $h=1,3$ or $8$ seconds of either lap's inputs. These 1,708
-attempts used the original guide, checkpoint cutoffs and the
-tighter $T+300$\,ms limit. An early stop counted as a failure.
-We used a new random stream per pair, resetting it for each trial
-and skipping the draws for 128 edits per elapsed second up to $b+h$.
-This aligns the draws when search resumes.
+For each of the 244 openings we resumed Standard search immediately
+or after playing $h=1,3$ or $8$ seconds of either lap's controls.
+All 1,708 trials used the original guide, checkpoint cutoffs and
+the tighter $T+300$\,ms limit, with early stops counted as failures.
 
-Let $Y_{i\leftarrow j}$ be one if opening $i$ finishes after playing
-lap $j$'s controls for $h$ seconds, and zero otherwise. We measure
-the advantage of each car's own controls by averaging
-\begin{equation}
- \tfrac{1}{2}\bigl[(Y_{A\leftarrow A}+Y_{B\leftarrow B})
-             -(Y_{A\leftarrow B}+Y_{B\leftarrow A})\bigr]
- \label{eq:pair}
-\end{equation}
-over pairs and multiplying by 100 to obtain $D(h)$ in percentage
-points. Each opening and each planned sequence appears once
-on either side. An advantage due solely to an easier opening or
-a better sequence therefore cancels on this scale.
+Replanning uses fresh random draws, so even a car replaying its
+own controls can lose its saved finish. We reset the new stream
+for each trial of a pair and skip the draws for 128 edits per
+elapsed second up to $b+h$ to align the draws at the restart.
 
-\begin{figure}[tb]
+For $h>0$, let $D(h)$ be the finish rate with own controls minus
+that with borrowed controls, in percentage points. Each set of
+244 trials includes every opening and planned sequence once, so
+any additive advantage of an opening or a sequence cancels in
+the difference.
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/recovery.pdf}
 \Description{Of 244 runs, 212 finish with immediate search. Own playback for one, three or eight seconds gives 206, 211 and 220 finishes. Borrowed playback gives 213, 137 and 23. The gap widens on four tracks and narrows on Winter 5.}
-\caption{Replanning on Five. The right panel shows the change
-in the finish-rate gap from 3 to 8\,s by track, with pair counts
-in parentheses. D, S and W denote Desert, Summer and Winter.
-The diamond and bar give the pooled change and central 95\% under resampling. Plotting code by OpenAI Codex.}
+\caption{Replanning on Five. (a) Finish rates and the gap $D(h)$
+in percentage points (pp). (b) Change in the gap by track, with pair
+counts in parentheses. D, S and W denote Desert, Summer and Winter.
+The diamond and bar give the pooled change and central 95\% under
+resampling. Plotting code by OpenAI Codex.}
 \label{fig:recovery}
 \end{figure}
 
@@ -54,14 +50,19 @@ and the time left to search.
 
 \subsection{Borrowing the Same Duration at Different Times}
 
-To hold the handoff fixed at $b+8$\,s, we borrowed either the
-first or the last four seconds and kept the other block from the
-receiving lap. We assigned four borrowed seconds to each of 488 trials.
-Borrowing late gave 176 finishes against 23 early, with 158 gains
-and five losses. The advantage held on every track. It also held
-when we restricted the comparison after the fact to cases where
-borrowing late changed more inputs (120 versus 20 of 166).
-Early changes have longer to propagate. The late trials used
-3.94 times as many steps, excluding verification.
+On each of 244 openings we tried borrowing the first or last
+four seconds, keeping the other block from the receiving lap.
+We scheduled both trials to resume search at $b+8$\,s
+with the same draws. Of the 176 finishes after late borrowing and 23 after early
+borrowing, 158 occurred only when borrowing late and five only
+when borrowing early.
+
+The advantage held on every track and even when late borrowing
+changed more inputs (120 versus 20 finishes in 166 cases, selected
+retrospectively). Moving the block also changes the road segment
+and the time for differences to propagate. At the restart, 143
+early trials and ten late ones had no eligible move. More cars
+stayed in play after borrowing late, so these trials used 3.94
+times as many steps, excluding verification.
 
 \input{sharing}
